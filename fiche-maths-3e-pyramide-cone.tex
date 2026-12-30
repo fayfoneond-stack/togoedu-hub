@@ -192,7 +192,7 @@
 % Figure patron d'une pyramide régulière (solution évaluation : côté 4, apothème 3)
 \newcommand{\figEvalPatron}{%
 \begin{center}
-\begin{tikzpicture}[scale=0.55,font=\small]
+\begin{tikzpicture}[scale=0.45,font=\small]
 \coordinate (A) at (-2,-2);
 \coordinate (B) at (2,-2);
 \coordinate (C) at (2,2);
@@ -387,7 +387,7 @@
 \fcolorbox{black}{peach}{\textbf{PYRAMIDE, CÔNE DE RÉVOLUTION}}
 \hfill{} \\
 \hline
-\labelblack{NOMBRE DE SEANCES} : 6 \qquad
+\labelblack{NOMBRE DE SEANCES} : 8 \qquad
 \labelblack{DUREE D'UNE SEANCE} : 55 min \\
 \hline
 \labelblack{SUPPORTS DIDACTIQUES PRINCIPAUX} : Énoncé de la situation d'apprentissage ; Programme et guide d'exécution de mathématiques 3\textsuperscript{e} ; CIAM ; CARGO \\
@@ -427,7 +427,7 @@ Aire latérale, aire totale, volume d'une pyramide régulière et d'un cône de 
 
 \vspace{4pt}
 
-{\color{dkred}\textbf{\underline{Stratégie pédagogique}}} : Travail individuel ou en petits groupes ; Méthode démonstrative ; Faire faire (travail individuel : réalisation des solides) ; Recours aux ressources du cours (définitions, patrons, formules) ; partir de situations de la vie courante (habitat, artisanat, emballage) ; investir toute situation utile à l'entraînement des apprenants à la modélisation.
+{\color{dkred}\textbf{\underline{Stratégie pédagogique}}} : Travail individuel ou en petits groupes ; Méthode démonstrative ; Faire faire (travail individuel) ; Recours aux ressources du cours (définitions, patrons, formules) ; partir de situations de la vie courante (habitat, artisanat, emballage) ; investir toute situation utile à l'entraînement des apprenants à la modélisation.
 
 \vspace{3pt}
 
@@ -457,71 +457,88 @@ Aire latérale, aire totale, volume d'une pyramide régulière et d'un cône de 
 % ---------- SÉANCE 1 ----------
 \seance{1}
 \moment{Prés requis (5 min)} &
-\exo{Exercice} : a) ABCD est un carré de côté 5 cm : calculer son aire. b) Un disque a pour rayon 3 cm : calculer son aire ($\pi \approx 3{,}14$). c) Un triangle rectangle a pour côtés de l'angle droit 6 cm et 8 cm : calculer l'hypoténuse. &
-\resol{Résolution} : a) $5 \times 5 = 25$ cm\textsuperscript{2} ; b) $\pi \times 3^2 = 9\pi \approx 28{,}26$ cm\textsuperscript{2} ; c) hypoténuse $= \sqrt{6^2 + 8^2} = 10$ cm (théorème de Pythagore). &
+\exo{Exercice} : a) ABCD est un carré de côté 5 cm : calculer son aire. b) Un disque a pour rayon 3 cm : calculer son aire ($\pi\approx3{,}14$). c) Un triangle rectangle a pour côtés de l'angle droit 6 cm et 8 cm : calculer l'hypoténuse. &
+\resol{Résolution} : a) $5\times5=25$ cm\textsuperscript{2} ; b) $\pi\times3^2=9\pi\approx28{,}26$ cm\textsuperscript{2} ; c) hypoténuse $=\sqrt{6^2+8^2}=10$ cm (théorème de Pythagore). &
 Rappel des classes antérieures : aires du carré et du disque ; théorème de Pythagore dans le triangle rectangle. \\
 \hline
 
 \moment{Présentation de la situation problème (5 min)} &
-Présenter au tableau les deux objets à fabriquer (solides réels ou leurs photographies) et la liste des tâches. Consignes du guide : mettre la classe en situation d'observation réelle du solide (matériel individuel et collectif). &
-Observer les solides, repérer leurs formes (pyramide, cône de révolution) et les tâches à accomplir : nommer les parties, construire les patrons, représenter en perspective cavalière, calculer, déterminer un coût. &
+Présenter au tableau les deux objets à fabriquer (solides réels ou leurs photographies) et la grille des tâches à étudier. &
+Recopier la situation, la lire et repérer les solides, leurs parties à nommer, les patrons et les perspectives à construire, les grandeurs à calculer et les coûts à déterminer. &
 \tracetitle{Situation d'apprentissage}
 Pour la fête de fin d'année du collège, une classe prépare deux objets en carton : une boîte en forme de pyramide régulière à base carrée (côté de la base 30 cm, apothème 25 cm) et un chapeau de forme conique (rayon de base 15 cm, génératrice 25 cm).
 
 \textbf{Questions}
 
-Question 1. Reconnaître les solides et nommer leurs parties : pour la pyramide, le sommet, la base, les faces latérales et les arêtes ; pour le cône, le sommet, la base, la hauteur et la génératrice.
+Question 1. Reconnaître la pyramide de la boîte et nommer ses parties : sommet, base, faces latérales, arêtes, hauteur et apothème.
 
-Question 2. Construire les patrons des deux solides et les représenter en perspective cavalière.
+Question 2. Reconnaître le cône du chapeau et nommer ses éléments : sommet, base, hauteur et génératrice.
 
-Question 3. Calculer les aires latérale et totale et les volumes des deux solides.
+Question 3. Construire le patron de la boîte (pyramide régulière à base carrée) et la représenter en perspective cavalière.
 
-Question 4. Déterminer la quantité de carton nécessaire pour la boîte et pour le chapeau, le coût du carton de la boîte (2\,500 F le m\textsuperscript{2}) et la contenance de la boîte. \\
+Question 4. Construire le patron du chapeau (cône de révolution) et le représenter en perspective cavalière.
+
+Question 5. Calculer les aires latérale et totale et les volumes des deux solides.
+
+Question 6. Déterminer la quantité de carton nécessaire pour la boîte et celle de tissu pour le chapeau, le coût du carton de la boîte (2\,500 F le m\textsuperscript{2}) et la contenance de la boîte. \\
 \hline
 
 \moment{Appropriation et organisation du travail (5 min)} &
-Faire expliquer les mots « pyramide », « sommet », « base », « face latérale », « arête », « patron », « perspective cavalière », « hauteur », « apothème », « génératrice », « aire latérale », « volume », puis répondre aux questions de compréhension. Consignes du guide : faire distinguer et nommer par les élèves les différentes parties du solide. &
+Faire expliquer les mots « pyramide », « sommet », « base », « face latérale », « arête », « patron », « perspective cavalière », « hauteur », « apothème », « génératrice », « aire latérale », « volume », puis répondre aux questions de compréhension. Consigne du guide : mettre la classe en situation d'observation réelle du solide (matériel individuel et collectif) ; faire distinguer et nommer par les élèves les différentes parties du solide. &
 Poser des questions de compréhension ; repérer les tâches de reconnaissance, de description, de réalisation, de représentation, de calcul et de modélisation. &
 Vocabulaire à construire : pyramide ; pyramide régulière ; cône de révolution ; sommet ; base ; faces latérales ; arêtes ; surface latérale ; hauteur ; apothème ; génératrice ; patron ; perspective cavalière ; aires ; volume. \\
 \hline
 
 \moment{Travail individuel (5 min)} &
 Donner la situation aux élèves et les laisser chercher seuls, sans aide immédiate. &
-Chercher individuellement un début de résolution des quatre questions. &
+Chercher individuellement un début de résolution des six questions. &
 Recherches individuelles des élèves. \\
 \hline
 
 \moment{Travail en groupe (15 min)} &
 Circuler, observer la manipulation des solides et les premiers patrons dessinés. &
-Chercher en petits groupes des réponses aux quatre questions et préparer une présentation. &
+Chercher en petits groupes des réponses aux six questions et préparer une présentation. &
 Essais et productions des groupes. \\
 \hline
 
 \moment{Mise en commun des premières recherches (20 min)} &
-Faire présenter les premières recherches, relever les accords et les difficultés, puis organiser la suite : une question sera résolue et validée au début de chacune des séances 2 à 5, avant le cours ; la séance 6 sera consacrée à l'évaluation et à la remédiation. &
+Faire présenter les premières recherches, relever les accords et les difficultés, puis organiser la suite : une question sera résolue et validée au début de chacune des séances 2 à 7, avant le cours ; la séance 8 sera consacrée à l'évaluation et à la remédiation. &
 Présenter identifications, patrons, perspectives et essais de calculs ; comparer les méthodes. &
-\textbf{Bilan provisoire}
-Les deux solides sont des solides usuels que l'on peut décrire (leurs parties), réaliser à plat (leurs patrons), représenter en perspective cavalière et dont on peut calculer les aires et les volumes.
-Organisation retenue : questions 1 à 4 aux séances 2 à 5 ; évaluation et remédiation à la séance 6. \\
+\textbf{Bilan provisoire}\par
+Les solides usuels des classes antérieures (cube, pavé droit, cylindre) permettent de commencer, mais il reste à systématiser le vocabulaire des pyramides et des cônes, leurs patrons, leurs représentations en perspective cavalière, leurs aires et leurs volumes, ainsi que les problèmes de modélisation (carton, tissu, contenance).\par
+Organisation retenue : questions 1 à 6 aux séances 2 à 7 ; évaluation et remédiation à la séance 8. \\
 \hline
 
 % ---------- SÉANCE 2 ----------
 \seance{2}
 \moment{Synthèse : question 1} &
-Faire rappeler la grille. Faire observer et manipuler une pyramide (matériel individuel et collectif), faire distinguer et nommer ses parties, puis découvrir la pyramide régulière, sa hauteur et son apothème. &
-Présenter la pyramide et la pyramide régulière, nommer leurs différentes parties sur la figure. &
+Faire rappeler la courte situation. Faire observer et manipuler une pyramide (matériel individuel et collectif), faire nommer ses parties sur la boîte à fabriquer avant de valider la résolution de la question 1. &
+Présenter la pyramide et nommer ses différentes parties. &
 \tracetitle{Synthèse : résolution de la question 1}
-\textbf{1) Présentation et vocabulaire}
+Pour la boîte (pyramide régulière à base carrée $SABCD$, de centre de base $O$, $M$ milieu de $[AB]$) : sommet $S$ ; base $ABCD$ ; faces latérales $SAB$, $SBC$, $SCD$, $SDA$ ; arêtes latérales $[SA]$, $[SB]$, $[SC]$, $[SD]$ ; hauteur $[SO]$ ; apothème $[SM]$. \\
+\hline
 
-a) \textbf{Pyramide}
+\moment{Institutionnalisation} &
+Travailler individuellement ou en petits groupes. Consigne du guide : mettre la classe en situation d'observation réelle du solide (matériel individuel et collectif) ; faire distinguer et nommer par les élèves les différentes parties du solide.
+
+\textbf{Évaluation visée (guide)} : reconnaissance et description d'une pyramide (définition, vocabulaire, caractéristiques). &
+Décrire la pyramide, nommer ses faces, ses arêtes, son sommet et sa base. &
+\tracetitle{1) Présentation et vocabulaire}
+\textbf{a) Pyramide}
 
 Une pyramide est un solide formé d'un polygone appelé \textbf{base} et de faces triangulaires qui se rejoignent en un point appelé \textbf{sommet}.
 
-Éléments : le \textbf{sommet} $S$ ; la \textbf{base} (par exemple le carré $ABCD$) ; les \textbf{faces latérales}, qui sont des triangles de sommet $S$ (par exemple $SAB$) ; les \textbf{arêtes latérales} (par exemple $SA$) ; les arêtes de la base. La réunion des faces latérales est la \textbf{surface latérale}.
+Éléments : le \textbf{sommet} $S$ ; la \textbf{base} (par exemple le carré $ABCD$) ; les \textbf{faces latérales}, triangles de sommet $S$ (par exemple $SAB$) ; les \textbf{arêtes latérales} (par exemple $SA$) ; les arêtes de la base. La réunion des faces latérales est la \textbf{surface latérale}.
 
-Le nombre de faces latérales est égal au nombre de côtés de la base : pyramide à base triangulaire (4 faces), à base carrée (5 faces), etc.
+Le nombre de faces latérales est égal au nombre de côtés de la base : pyramide à base triangulaire (4 faces), à base carrée (5 faces), etc. \\
+\hline
 
-b) \textbf{Pyramide régulière}
+\moment{Institutionnalisation (suite)} &
+Travailler individuellement ou en petits groupes. Consigne du guide : faire découvrir la pyramide régulière, sa hauteur et son apothème à partir de l'observation du solide.
+
+\textbf{Évaluation visée (guide)} : reconnaissance et description d'une pyramide régulière (définition, vocabulaire, hauteur, apothème). &
+Définir la pyramide régulière et nommer sa hauteur et son apothème sur la figure. &
+\textbf{b) Pyramide régulière}
 
 Une pyramide est \textbf{régulière} lorsque sa base est un polygone régulier et que le projeté orthogonal du sommet sur la base est le \textbf{centre} de ce polygone.
 
@@ -530,137 +547,245 @@ La \textbf{hauteur} est la distance du sommet à la base : segment $SO$, où $O$
 L'\textbf{apothème} est la distance du sommet au milieu d'un côté de la base, mesurée dans une face latérale : segment $SM$, où $M$ est le milieu d'un côté de la base.
 
 Dans une pyramide régulière, les faces latérales sont des triangles isocèles congrus et les arêtes latérales sont égales.
+
 \figPyrReg \\
-\hline
-
-\moment{Institutionnalisation (suite)} &
-Faire observer et manipuler un cône de révolution, faire découvrir sa génération par rotation et nommer ses éléments (sommet, base, hauteur, génératrice, surface latérale). &
-Présenter le cône de révolution, nommer ses éléments et la relation entre génératrice, rayon et hauteur. &
-c) \textbf{Cône de révolution}
-
-Un \textbf{cône de révolution} est le solide engendré par la \textbf{rotation d'un triangle rectangle} autour d'un côté de l'angle droit, appelé \textbf{axe de rotation}.
-
-Éléments : le \textbf{sommet} $S$ ; la \textbf{base}, qui est un \textbf{disque} de centre $O$ ; la \textbf{hauteur}, segment $SO$ ; les \textbf{génératrices}, segments joignant le sommet à un point du bord de la base, par exemple $SA$ (toutes les génératrices ont la même longueur $a$) ; la \textbf{surface latérale}, engendrée par le roulement d'une génératrice.
-
-Si $r$ est le rayon de la base et $h$ la hauteur, alors $a^2 = r^2 + h^2$ (théorème de Pythagore dans le triangle rectangle $SOA$).
-\figConeGen
-\figCone \\
 \hline
 
 \moment{Exercice d'application} &
 Proposer les exercices, circuler, vérifier le nommage des éléments sur les figures, puis corriger collectivement. &
-Identifier les solides et nommer leurs éléments sur les figures. &
+Identifier les éléments d'une pyramide régulière sur la figure. &
 \exo{Exercice d'application}
-1) On donne une pyramide régulière à base carrée $SABCD$ de centre de base $O$, $M$ milieu de $[AB]$ (figure ci-dessous). Nommer : le sommet ; la base ; une face latérale ; une arête latérale ; la hauteur ; l'apothème.
-2) On donne un cône de révolution de sommet $S$, de centre de base $O$ et de rayon $[OA]$ (figure). Nommer : l'axe de rotation ; la hauteur ; la génératrice ; le rayon de la base.
+\begin{enumerate}[label=\arabic*),leftmargin=*,nosep]
+\item On donne une pyramide régulière à base carrée $SABCD$ de centre de base $O$, $M$ milieu de $[AB]$ (figure ci-dessous). Nommer : le sommet ; la base ; une face latérale ; une arête latérale ; la hauteur ; l'apothème.
+\end{enumerate}
 \resol{Résolution}
 1) Sommet : $S$ ; base : $ABCD$ ; face latérale : $SAB$ (par exemple) ; arête latérale : $SA$ (par exemple) ; hauteur : $[SO]$ ; apothème : $[SM]$.
-2) Axe de rotation : $(SO)$ ; hauteur : $[SO]$ ; génératrice : $[SA]$ ; rayon de la base : $[OA]$.
-\figEvalName
-\figConeGen \\
+
+\figEvalName \\
 \hline
 
 \moment{Exercice de maison} &
 Donner les exercices de nommage à domicile. &
 Nommer les éléments du solide et définir les grandeurs présentées. &
 \exo{Exercice de maison}
-1) On donne une pyramide de base triangulaire $ABC$ et de sommet $S$ (figure). Nommer : les faces latérales ; les arêtes latérales ; les arêtes de la base ; le nombre total de faces.
-2) Définir en une phrase : la hauteur d'un cône de révolution ; une génératrice ; l'apothème d'une pyramide régulière.
+\begin{enumerate}[label=\arabic*),leftmargin=*,nosep]
+\item On donne une pyramide de base triangulaire $ABC$ et de sommet $S$ (figure ci-dessous). Nommer : les faces latérales ; les arêtes latérales ; les arêtes de la base ; le nombre total de faces.
+\item Définir en une phrase : la hauteur d'une pyramide régulière ; son apothème.
+\end{enumerate}
 \resol{Résolution}
 1) Faces latérales : $SAB$, $SBC$, $SCA$ ; arêtes latérales : $[SA]$, $[SB]$, $[SC]$ ; arêtes de la base : $[AB]$, $[BC]$, $[CA]$ ; 4 faces au total.
-2) La hauteur d'un cône est la distance du sommet au centre du disque de base. Une génératrice est un segment joignant le sommet à un point du bord de la base. L'apothème d'une pyramide régulière est la distance du sommet au milieu d'un côté de la base, mesurée dans une face latérale.
+
+2) La hauteur d'une pyramide régulière est la distance du sommet au centre de la base. Son apothème est la distance du sommet au milieu d'un côté de la base, mesurée dans une face latérale.
+
 \figPyrTri \\
 \hline
 
 % ---------- SÉANCE 3 ----------
 \seance{3}
 \moment{Synthèse : question 2} &
-Faire rappeler la grille. Faire défaire le solide en petits groupes et découvrir le patron obtenu ; présenter éventuellement d'autres formes du patron. &
-Découvrir et décrire le patron d'une pyramide régulière à base carrée. &
+Faire rappeler la courte situation. Faire observer et manipuler un cône de révolution, faire découvrir sa génération par rotation et nommer ses éléments sur le chapeau avant de valider la résolution de la question 2. &
+Présenter le cône de révolution et nommer ses éléments. &
 \tracetitle{Synthèse : résolution de la question 2}
-\textbf{2) Réalisation et représentation d'un solide}
+Pour le chapeau (cône de révolution de sommet $S$, de centre de base $O$, rayon $[OA]$) : axe de rotation $(SO)$ ; hauteur $[SO]$ ; génératrice $[SA]$ ; rayon de la base $[OA]$ ; la base est un disque de centre $O$.
 
-a) \textbf{Patron d'une pyramide régulière à base carrée}
-
-Le patron d'une pyramide régulière à base carrée est formé du \textbf{carré de la base} et de \textbf{quatre triangles isocèles congrus}, rabattus sur chaque côté du carré. La hauteur de ces triangles est l'\textbf{apothème} $a$ de la pyramide. En dépliant la surface latérale, on obtient le patron ; découpé et plié, il permet de réaliser le solide.
-\figPyrPatron \\
+\figConeGen \\
 \hline
 
-\moment{Institutionnalisation (suite)} &
-Faire découvrir le patron du cône par le déroulage de sa surface latérale ; rappeler les conventions de la perspective cavalière. &
-Décrire le patron du cône (secteur circulaire et disque) et les conventions de la perspective cavalière. &
-b) \textbf{Patron d'un cône de révolution}
+\moment{Institutionnalisation} &
+Travailler individuellement ou en petits groupes. Consigne du guide : faire découvrir le cône de révolution comme solide engendré par la rotation d'un triangle rectangle autour d'un côté de l'angle droit ; mettre la classe en situation d'observation réelle du solide.
 
-En déroulant la surface latérale, on obtient un \textbf{secteur circulaire} de rayon la \textbf{génératrice} $a$. La longueur de l'arc du secteur est égale à la circonférence de la base : $2\pi r$. L'angle du secteur mesure donc $360^\circ \times \dfrac{r}{a}$. Le patron complet est formé de ce secteur et du \textbf{disque de base}, de rayon $r$.
+\textbf{Évaluation visée (guide)} : reconnaissance et description d'un cône de révolution (définition, vocabulaire, caractéristiques). &
+Décrire le cône de révolution et nommer ses éléments sur la figure. &
+\textbf{c) Cône de révolution}
 
-Exemple : pour $r = 3$ cm et $a = 5$ cm, l'angle du secteur mesure $360^\circ \times \dfrac{3}{5} = 216^\circ$.
-\figConePatron
+Un \textbf{cône de révolution} est le solide engendré par la \textbf{rotation d'un triangle rectangle} autour d'un côté de l'angle droit, appelé \textbf{axe de rotation}.
 
-c) \textbf{Représentation en perspective cavalière}
+Éléments : le \textbf{sommet} $S$ ; la \textbf{base}, qui est un \textbf{disque} de centre $O$ ; la \textbf{hauteur}, segment $SO$ ; les \textbf{génératrices}, segments joignant le sommet à un point du bord de la base, par exemple $SA$ (toutes ont la même longueur $a$) ; la \textbf{surface latérale}, engendrée par le roulement d'une génératrice.
 
-Pour représenter un solide en perspective cavalière, on dessine la base en perspective (parallélogramme pour la base carrée, ellipse pour le disque de base), le sommet au-dessus du centre de la base, les arêtes visibles en trait plein et les arêtes cachées en pointillés (par exemple l'arête $SD$ de la pyramide). (Voir les figures de la séance 2.) \\
+Si $r$ est le rayon de la base et $h$ la hauteur, alors $a^2=r^2+h^2$ (théorème de Pythagore dans le triangle rectangle $SOA$).
+
+\figCone \\
 \hline
 
 \moment{Exercice d'application} &
-Proposer les exercices, circuler, vérifier les patrons tracés et les perspectives construites, puis corriger collectivement. &
-Tracer les patrons et représenter les solides en perspective cavalière. &
+Proposer les exercices, circuler, vérifier le nommage des éléments sur les figures, puis corriger collectivement. &
+Nommer les éléments d'un cône de révolution sur la figure. &
 \exo{Exercice d'application}
-1) Tracer le patron d'une pyramide régulière à base carrée de côté 4 cm et d'apothème 3 cm.
-2) Représenter en perspective cavalière un cône de révolution de rayon 3 cm et de hauteur 4 cm.
+\begin{enumerate}[label=\arabic*),leftmargin=*,nosep]
+\item On donne un cône de révolution de sommet $S$, de centre de base $O$, engendré par le triangle rectangle $SOA$ (figure ci-dessous). Nommer : l'axe de rotation ; la hauteur ; la génératrice ; le rayon de la base.
+\end{enumerate}
 \resol{Résolution}
-1) Le patron est formé du carré de côté 4 cm et de quatre triangles isocèles de base 4 cm et de hauteur 3 cm (voir la figure de l'évaluation, séance 6).
-2) La perspective cavalière du cône est donnée par la figure de la séance 2 : ellipse de base, sommet au-dessus du centre, hauteur en pointillés.
-\figEvalPatron \\
+1) Axe de rotation : $(SO)$ ; hauteur : $[SO]$ ; génératrice : $[SA]$ ; rayon de la base : $[OA]$.
+
+\figConeGen \\
 \hline
 
 \moment{Exercice de maison} &
-Donner les exercices de construction à domicile et exiger des figures soignées. &
-Construire le patron du cône et représenter la pyramide en perspective cavalière. &
+Donner les exercices de définitions à domicile. &
+Définir la hauteur et une génératrice d'un cône de révolution. &
 \exo{Exercice de maison}
-1) Construire le patron d'un cône de révolution de rayon 3 cm et de génératrice 5 cm ; préciser l'angle du secteur.
-2) Représenter en perspective cavalière une pyramide à base triangulaire.
+\begin{enumerate}[label=\arabic*),leftmargin=*,nosep]
+\item Définir en une phrase : la hauteur d'un cône de révolution ; une génératrice.
+\item Nommer les éléments du cône de révolution représenté en perspective à la séance 3 (institutionnalisation) : sommet, axe de rotation, hauteur, génératrice, rayon.
+\end{enumerate}
 \resol{Résolution}
-1) L'angle du secteur mesure $216^\circ$ (figure du patron ci-dessus, séance 3).
-2) La perspective est donnée par la figure ci-dessous : base triangulaire en perspective, sommet au-dessus du centre du triangle de base.
-\figPyrTri \\
+1) La hauteur d'un cône de révolution est la distance du sommet au centre du disque de base. Une génératrice est un segment joignant le sommet à un point du bord de la base.
+
+2) Sommet : $S$ ; axe de rotation : $(SO)$ ; hauteur : $[SO]$ ; génératrice : $[SA]$ ; rayon : $[OA]$. \\
 \hline
 
 % ---------- SÉANCE 4 ----------
 \seance{4}
 \moment{Synthèse : question 3} &
-Faire rappeler la grille. Faire découvrir en petits groupes les formules des aires et du volume d'une pyramide régulière, à partir des figures contenues dans le patron. Consignes du guide : s'appuyer sur la connaissance par les apprenants des formes géométriques usuelles contenues dans le patron. &
-Présenter les formules de la pyramide régulière et les appliquer à des exemples numériques. &
+Faire rappeler la courte situation. Faire défaire la boîte en petits groupes et décrire le patron obtenu avant de valider la résolution de la question 3. &
+Présenter le patron de la boîte et ses différentes parties. &
 \tracetitle{Synthèse : résolution de la question 3}
-\textbf{3) Calcul de grandeurs}
+Le patron de la boîte est formé du carré de la base (côté 30 cm) et de quatre triangles isocèles congrus de base 30 cm et de hauteur l'apothème (25 cm). La hauteur de la pyramide vaut alors $\sqrt{25^2-15^2}=20$ cm.
 
-a) \textbf{Pyramide régulière}
+\figPyrPatron \\
+\hline
+
+\moment{Institutionnalisation} &
+Travailler individuellement ou en petits groupes. Consigne du guide : défaire le solide pour découvrir le patron (présenter éventuellement d'autres formes du patron) ; rappeler les conventions de la perspective cavalière.
+
+\textbf{Évaluations visées (guide)} : construction du patron d'une pyramide régulière à base carrée ; réalisation du solide à partir de son patron ; représentation en perspective cavalière. &
+Décrire le patron d'une pyramide régulière à base carrée et les conventions de la perspective cavalière. &
+\tracetitle{2) Réalisation et représentation d'un solide}
+\textbf{a) Patron d'une pyramide régulière à base carrée}
+
+Le patron d'une pyramide régulière à base carrée est formé du \textbf{carré de la base} et de \textbf{quatre triangles isocèles congrus}, rabattus sur chaque côté du carré. La hauteur de ces triangles est l'\textbf{apothème} $a$ de la pyramide. Découpé et plié, le patron permet de réaliser le solide.
+
+\textbf{b) Perspective cavalière}
+
+Pour représenter un solide en perspective cavalière, on dessine la base en perspective (parallélogramme pour la base carrée, ellipse pour le disque de base), le sommet au-dessus du centre de la base, les arêtes visibles en trait plein et les arêtes cachées en pointillés (voir les figures des séances 2 et 3). \\
+\hline
+
+\moment{Exercice d'application} &
+Proposer les exercices, circuler, vérifier les patrons tracés et les perspectives construites, puis corriger collectivement. &
+Tracer le patron d'une pyramide régulière et la représenter en perspective cavalière. &
+\exo{Exercice d'application}
+\begin{enumerate}[label=\arabic*),leftmargin=*,nosep]
+\item Tracer le patron d'une pyramide régulière à base carrée de côté 6 cm et d'apothème 5 cm.
+\item Représenter en perspective cavalière une pyramide régulière à base carrée.
+\end{enumerate}
+\resol{Résolution}
+1) Le patron est formé du carré de côté 6 cm et de quatre triangles isocèles de base 6 cm et de hauteur 5 cm.
+
+2) Base en parallélogramme, sommet au-dessus du centre de la base, arêtes cachées en pointillés (voir la figure de la séance 2). \\
+\hline
+
+\moment{Exercice de maison} &
+Donner les exercices de construction à domicile et exiger des figures soignées. &
+Tracer un patron et représenter une pyramide en perspective cavalière. &
+\exo{Exercice de maison}
+\begin{enumerate}[label=\arabic*),leftmargin=*,nosep]
+\item Tracer le patron d'une pyramide régulière à base carrée de côté 8 cm et d'apothème 6 cm.
+\item Représenter en perspective cavalière une pyramide à base triangulaire.
+\end{enumerate}
+\resol{Résolution}
+1) Le patron est formé du carré de côté 8 cm et de quatre triangles isocèles de base 8 cm et de hauteur 6 cm.
+
+2) Base triangulaire en perspective, sommet au-dessus du centre du triangle de base (voir la figure de l'exercice de maison de la séance 2). \\
+\hline
+
+% ---------- SÉANCE 5 ----------
+\seance{5}
+\moment{Synthèse : question 4} &
+Faire rappeler la courte situation. Faire dérouler la surface latérale du chapeau en petits groupes et décrire le patron obtenu avant de valider la résolution de la question 4. &
+Présenter le patron du chapeau (secteur et disque) et ses dimensions. &
+\tracetitle{Synthèse : résolution de la question 4}
+Le patron du chapeau est formé d'un secteur circulaire de rayon la génératrice (25 cm), dont l'arc mesure $2\pi\times15$ cm, donc d'angle $360^\circ\times\dfrac{15}{25}=216^\circ$, et du disque de base de rayon 15 cm.
+
+\figConePatron \\
+\hline
+
+\moment{Institutionnalisation} &
+Travailler individuellement ou en petits groupes. Consigne du guide : faire dérouler la surface latérale pour découvrir le patron du cône ; chaque apprenant réalise personnellement le solide et sa représentation en perspective cavalière.
+
+\textbf{Évaluations visées (guide)} : construction du patron d'un cône de révolution ; réalisation du solide à partir de son patron ; représentation en perspective cavalière. &
+Décrire le patron d'un cône de révolution et sa représentation en perspective cavalière. &
+\textbf{c) Patron d'un cône de révolution}
+
+En déroulant la surface latérale, on obtient un \textbf{secteur circulaire} de rayon la \textbf{génératrice} $a$. La longueur de l'arc du secteur est égale à la circonférence de la base : $2\pi r$. L'angle du secteur mesure donc $360^\circ\times\dfrac{r}{a}$. Le patron complet est formé de ce secteur et du \textbf{disque de base}, de rayon $r$.
+
+Exemple : pour $r=3$ cm et $a=5$ cm, l'angle du secteur mesure $360^\circ\times\dfrac{3}{5}=216^\circ$. La perspective cavalière du cône (ellipse de base, sommet au-dessus du centre, hauteur en pointillés) est donnée par la figure de la séance 3. \\
+\hline
+
+\moment{Exercice d'application} &
+Proposer les exercices, circuler, vérifier les patrons tracés et les perspectives construites, puis corriger collectivement. &
+Construire le patron d'un cône et le représenter en perspective cavalière. &
+\exo{Exercice d'application}
+\begin{enumerate}[label=\arabic*),leftmargin=*,nosep]
+\item Construire le patron d'un cône de révolution de rayon 4 cm et de génératrice 5 cm ; préciser l'angle du secteur.
+\item Représenter en perspective cavalière un cône de révolution de rayon 3 cm et de hauteur 4 cm.
+\end{enumerate}
+\resol{Résolution}
+1) L'angle du secteur mesure $360^\circ\times\dfrac{4}{5}=288^\circ$ ; le patron est formé de ce secteur et du disque de base de rayon 4 cm.
+
+2) Ellipse de base, sommet au-dessus du centre, hauteur en pointillés (voir la figure de la séance 3). \\
+\hline
+
+\moment{Exercice de maison} &
+Donner les exercices de construction à domicile et exiger des figures soignées. &
+Construire le patron d'un cône et préciser l'angle de son secteur. &
+\exo{Exercice de maison}
+\begin{enumerate}[label=\arabic*),leftmargin=*,nosep]
+\item Construire le patron d'un cône de révolution de rayon 2 cm et de génératrice 4 cm ; préciser l'angle du secteur.
+\item Représenter en perspective cavalière un cône de révolution.
+\end{enumerate}
+\resol{Résolution}
+1) L'angle du secteur mesure $360^\circ\times\dfrac{2}{4}=180^\circ$ ; le patron est formé de ce secteur et du disque de base de rayon 2 cm.
+
+2) Voir la figure de la séance 3 : ellipse de base, sommet au-dessus du centre, hauteur en pointillés. \\
+\hline
+
+% ---------- SÉANCE 6 ----------
+\seance{6}
+\moment{Synthèse : question 5} &
+Faire rappeler la courte situation. Faire découvrir en petits groupes les formules des aires et du volume de la boîte à partir de son patron, puis calculer avant de valider la résolution de la question 5 pour la pyramide. &
+Présenter les formules de la pyramide régulière et les appliquer à la boîte. &
+\tracetitle{Synthèse : résolution de la question 5}
+Pour la boîte (périmètre de la base $P=120$ cm, apothème 25 cm, hauteur 20 cm) : $A_{\text{lat}}=\dfrac{120\times25}{2}=1500$ cm\textsuperscript{2} ; aire de la base $30\times30=900$ cm\textsuperscript{2}, donc $A_{\text{tot}}=1500+900=2400$ cm\textsuperscript{2} ; $V=\dfrac{1}{3}\times900\times20=6000$ cm\textsuperscript{3}. \\
+\hline
+
+\moment{Institutionnalisation} &
+Travailler individuellement ou en petits groupes. Consigne du guide : découverte des formules en petits groupes, appuyée sur la connaissance par les apprenants des formes géométriques usuelles contenues dans le patron.
+
+\textbf{Évaluation visée (guide)} : calcul de l'aire latérale, de l'aire totale et du volume d'une pyramide régulière. &
+Présenter les formules des grandeurs de la pyramide régulière. &
+\tracetitle{3) Calcul de grandeurs}
+\textbf{a) Pyramide régulière}
 
 \textbf{Aire latérale} : chaque face latérale est un triangle isocèle de hauteur l'apothème $a$. Si $P$ désigne le périmètre de la base :
 \[
-A_{\text{lat}} = \dfrac{P \times a}{2}.
+A_{\text{lat}}=\dfrac{P\times a}{2}.
 \]
-\textbf{Aire totale} : $A_{\text{tot}} = A_{\text{lat}} + A_{\text{base}}$.
+\textbf{Aire totale} : $A_{\text{tot}}=A_{\text{lat}}+A_{\text{base}}$.
 
-\textbf{Volume} : $V = \dfrac{1}{3} \times A_{\text{base}} \times h$, où $h$ est la hauteur de la pyramide.
+\textbf{Volume} : $V=\dfrac{1}{3}\times A_{\text{base}}\times h$, où $h$ est la hauteur de la pyramide.
 
-Pour une pyramide régulière à base carrée de côté $c$, le triangle de la figure est rectangle en $O$ : $a^2 = h^2 + \left(\dfrac{c}{2}\right)^2$.
+Pour une pyramide régulière à base carrée de côté $c$, le triangle de la figure est rectangle en $O$ : $a^2=h^2+\left(\dfrac{c}{2}\right)^2$.
+
 \figPyrSection \\
 \hline
 
 \moment{Institutionnalisation (suite)} &
-Faire découvrir les formules du cône à partir de son patron (aire latérale) et du volume ; faire établir la relation $a^2 = r^2 + h^2$. &
-Présenter les formules du cône et les appliquer à des exemples numériques. &
-b) \textbf{Cône de révolution}
+Travailler individuellement ou en petits groupes. Consigne du guide : découverte des formules du cône à partir de son patron (aire latérale) ; faire établir la relation entre génératrice, rayon et hauteur.
 
-\textbf{Aire latérale} : le patron est un secteur de rayon $a$ et d'arc $2\pi r$ (voir séance 3) :
+\textbf{Évaluation visée (guide)} : calcul de l'aire latérale, de l'aire totale et du volume d'un cône de révolution. &
+Présenter les formules des grandeurs du cône de révolution. &
+\textbf{b) Cône de révolution}
+
+\textbf{Aire latérale} : le patron est un secteur de rayon $a$ et d'arc $2\pi r$ (voir séance 5) :
 \[
-A_{\text{lat}} = \dfrac{2\pi r \times a}{2} = \pi r a.
+A_{\text{lat}}=\dfrac{2\pi r\times a}{2}=\pi r a.
 \]
-\textbf{Aire totale} : $A_{\text{tot}} = \pi r a + \pi r^2$ (surface latérale + disque de base).
+\textbf{Aire totale} : $A_{\text{tot}}=\pi r a+\pi r^2$ (surface latérale + disque de base).
 
-\textbf{Volume} : $V = \dfrac{1}{3} \times \pi r^2 \times h$.
+\textbf{Volume} : $V=\dfrac{1}{3}\times\pi r^2\times h$.
 
-\textbf{Relation} entre génératrice, rayon et hauteur : $a^2 = r^2 + h^2$ (triangle rectangle $SOA$).
+\textbf{Relation} entre génératrice, rayon et hauteur : $a^2=r^2+h^2$ (triangle rectangle $SOA$).
+
 \figConeSection \\
 \hline
 
@@ -668,132 +793,174 @@ A_{\text{lat}} = \dfrac{2\pi r \times a}{2} = \pi r a.
 Proposer les exercices, circuler, vérifier les formules utilisées et les calculs, puis corriger collectivement. &
 Calculer les aires et les volumes des deux solides en appliquant les formules. &
 \exo{Exercice d'application}
-1) Une pyramide régulière à base carrée a pour côté de base 6 cm, pour apothème 5 cm et pour hauteur 4 cm. Calculer son aire latérale, son aire totale et son volume.
-2) Un cône de révolution a pour rayon de base 3 cm et pour hauteur 4 cm. Calculer sa génératrice, son aire latérale, son aire totale et son volume.
+\begin{enumerate}[label=\arabic*),leftmargin=*,nosep]
+\item Une pyramide régulière à base carrée a pour côté de base 6 cm, pour apothème 5 cm et pour hauteur 4 cm. Calculer son aire latérale, son aire totale et son volume.
+\item Un cône de révolution a pour rayon de base 3 cm et pour hauteur 4 cm. Calculer sa génératrice, son aire latérale, son aire totale et son volume.
+\end{enumerate}
 \resol{Résolution}
-1) $P = 4 \times 6 = 24$ cm ; $A_{\text{lat}} = \dfrac{24 \times 5}{2} = 60$ cm\textsuperscript{2}. $A_{\text{base}} = 6 \times 6 = 36$ cm\textsuperscript{2}, donc $A_{\text{tot}} = 60 + 36 = 96$ cm\textsuperscript{2}. $V = \dfrac{1}{3} \times 36 \times 4 = 48$ cm\textsuperscript{3}.
-2) $a = \sqrt{3^2 + 4^2} = 5$ cm. $A_{\text{lat}} = \pi \times 3 \times 5 = 15\pi$ cm\textsuperscript{2} ; $A_{\text{tot}} = 15\pi + 9\pi = 24\pi$ cm\textsuperscript{2} ; $V = \dfrac{1}{3} \times \pi \times 9 \times 4 = 12\pi$ cm\textsuperscript{3} $\approx 37{,}68$ cm\textsuperscript{3}. \\
+1) $P=4\times6=24$ cm ; $A_{\text{lat}}=\dfrac{24\times5}{2}=60$ cm\textsuperscript{2}. $A_{\text{base}}=6\times6=36$ cm\textsuperscript{2}, donc $A_{\text{tot}}=60+36=96$ cm\textsuperscript{2}. $V=\dfrac{1}{3}\times36\times4=48$ cm\textsuperscript{3}.
+
+2) $a=\sqrt{3^2+4^2}=5$ cm. $A_{\text{lat}}=\pi\times3\times5=15\pi$ cm\textsuperscript{2} ; $A_{\text{tot}}=15\pi+9\pi=24\pi$ cm\textsuperscript{2} ; $V=\dfrac{1}{3}\times\pi\times9\times4=12\pi$ cm\textsuperscript{3} $\approx37{,}68$ cm\textsuperscript{3}. \\
 \hline
 
 \moment{Exercice de maison} &
 Donner les exercices de calcul à domicile. &
 Calculer les aires et les volumes des deux solides. &
 \exo{Exercice de maison}
-1) Une pyramide régulière à base carrée a pour côté de base 12 cm, pour apothème 10 cm et pour hauteur 8 cm. Calculer son aire latérale, son aire totale et son volume.
-2) Un cône de révolution a pour rayon de base 6 cm et pour hauteur 8 cm. Calculer sa génératrice, son aire latérale, son aire totale et son volume.
+\begin{enumerate}[label=\arabic*),leftmargin=*,nosep]
+\item Une pyramide régulière à base carrée a pour côté de base 12 cm, pour apothème 10 cm et pour hauteur 8 cm. Calculer son aire latérale, son aire totale et son volume.
+\item Un cône de révolution a pour rayon de base 6 cm et pour hauteur 8 cm. Calculer sa génératrice, son aire latérale, son aire totale et son volume.
+\end{enumerate}
 \resol{Résolution}
-1) $P = 48$ cm ; $A_{\text{lat}} = \dfrac{48 \times 10}{2} = 240$ cm\textsuperscript{2}. $A_{\text{base}} = 144$ cm\textsuperscript{2}, donc $A_{\text{tot}} = 384$ cm\textsuperscript{2}. $V = \dfrac{1}{3} \times 144 \times 8 = 384$ cm\textsuperscript{3}.
-2) $a = \sqrt{6^2 + 8^2} = 10$ cm. $A_{\text{lat}} = 60\pi$ cm\textsuperscript{2} ; $A_{\text{tot}} = 96\pi$ cm\textsuperscript{2} ; $V = 96\pi$ cm\textsuperscript{3} $\approx 301{,}4$ cm\textsuperscript{3}. \\
+1) $P=48$ cm ; $A_{\text{lat}}=\dfrac{48\times10}{2}=240$ cm\textsuperscript{2}. $A_{\text{base}}=144$ cm\textsuperscript{2}, donc $A_{\text{tot}}=240+144=384$ cm\textsuperscript{2}. $V=\dfrac{1}{3}\times144\times8=384$ cm\textsuperscript{3}.
+
+2) $a=\sqrt{6^2+8^2}=10$ cm. $A_{\text{lat}}=60\pi$ cm\textsuperscript{2} ; $A_{\text{tot}}=96\pi$ cm\textsuperscript{2} ; $V=96\pi$ cm\textsuperscript{3} $\approx301{,}4$ cm\textsuperscript{3}. \\
 \hline
 
-% ---------- SÉANCE 5 ----------
-\seance{5}
-\moment{Synthèse : question 4} &
-Faire rappeler la grille. Faire appliquer la méthode de modélisation à l'exemple de la boîte avant de valider la synthèse. &
-Présenter la méthode de modélisation et l'appliquer à l'exemple de la boîte. &
-\tracetitle{Synthèse : résolution de la question 4}
-\textbf{4) Modélisation d'un problème}
+% ---------- SÉANCE 7 ----------
+\seance{7}
+\moment{Synthèse : question 6} &
+Faire rappeler la situation (boîte et chapeau). Faire choisir la grandeur demandée (aire totale, aire latérale ou volume), convertir les unités, calculer puis interpréter avant de valider la synthèse. &
+Présenter les quantités de matière, les coûts et la contenance calculés. &
+\tracetitle{Synthèse : résolution de la question 6}
+Boîte : quantité de carton $=A_{\text{tot}}=2400$ cm\textsuperscript{2} $=0{,}24$ m\textsuperscript{2}, soit $0{,}24\times2500=600$ F ; contenance $V=6000$ cm\textsuperscript{3} $=6$ L.
 
+Chapeau : quantité de tissu $=A_{\text{lat}}=\pi\times15\times25=375\pi\approx1177{,}5$ cm\textsuperscript{2} $\approx0{,}12$ m\textsuperscript{2}, soit environ $0{,}11775\times2000\approx236$ F. \\
+\hline
+
+\moment{Institutionnalisation} &
+Travailler individuellement ou en petits groupes. Consigne du guide : investir toute situation utile à l'entraînement des apprenants à la modélisation ; partir de situations de la vie courante (habitat, artisanat, emballage).
+
+\textbf{Évaluation visée (guide)} : résolution de problèmes faisant appel à une pyramide régulière ou à un cône de révolution (quantité de matière, coût, contenance). &
+Choisir le solide et la grandeur demandée, convertir les unités, calculer, interpréter et rédiger la réponse. &
+\tracetitle{4) Modélisation d'un problème}
 Problèmes faisant appel à une pyramide régulière ou à un cône de révolution (quantité de matière, coût, contenance).
 
 Méthode :
-
-1) Repérer le solide et la grandeur demandée (aire latérale, aire totale ou volume).
-
-2) Choisir la formule correspondante et relever les mesures utiles (côté de la base et apothème ou hauteur ; rayon, hauteur et génératrice).
-
-3) Convertir les unités si nécessaire ($1$ m $= 100$ cm ; $1$ m\textsuperscript{2} $= 10\,000$ cm\textsuperscript{2} ; $1$ m\textsuperscript{3} $= 1\,000\,000$ cm\textsuperscript{3} ; $1$ L $= 1\,000$ cm\textsuperscript{3}).
-
-4) Calculer (prendre $\pi \approx 3{,}14$ si une valeur approchée est demandée).
-
-5) Interpréter le résultat dans le contexte (arrondir au-dessus pour une quantité de matière à acheter) et rédiger la réponse avec son unité.
-
-Exemple (boîte de la situation) : la boîte est une pyramide régulière de côté 30 cm et d'apothème 25 cm, donc de hauteur 20 cm. La quantité de carton est l'aire totale du patron : $A_{\text{lat}} = \dfrac{120 \times 25}{2} = 1\,500$ cm\textsuperscript{2} ; $A_{\text{tot}} = 1\,500 + 900 = 2\,400$ cm\textsuperscript{2} $= 0{,}24$ m\textsuperscript{2}. Coût du carton : $0{,}24 \times 2\,500 = 600$ F. Contenance : $V = \dfrac{1}{3} \times 900 \times 20 = 6\,000$ cm\textsuperscript{3} $= 6$ L. \\
+\begin{enumerate}[label=\arabic*),leftmargin=*,nosep]
+\item Repérer le solide et la grandeur demandée (aire latérale, aire totale ou volume).
+\item Choisir la formule correspondante et relever les mesures utiles (côté de la base et apothème ou hauteur ; rayon, hauteur et génératrice).
+\item Convertir les unités si nécessaire ($1$ m $=100$ cm ; $1$ m\textsuperscript{2} $=10\,000$ cm\textsuperscript{2} ; $1$ m\textsuperscript{3} $=1\,000\,000$ cm\textsuperscript{3} ; $1$ L $=1000$ cm\textsuperscript{3}).
+\item Calculer (prendre $\pi\approx3{,}14$ si une valeur approchée est demandée).
+\item Interpréter le résultat dans le contexte (arrondir au-dessus pour une quantité de matière à acheter) et rédiger la réponse avec son unité.
+\end{enumerate} \\
 \hline
 
 \moment{Exercice d'application} &
-Proposer les exercices, circuler, vérifier les choix de solides, les formules et les interprétations, puis corriger collectivement. &
+Proposer les exercices, faire circuler et rappeler qu'une grandeur calculée doit toujours être interprétée avec son unité dans le contexte du problème. &
 Modéliser les problèmes, calculer les grandeurs demandées, puis rédiger les réponses. &
 \exo{Exercice d'application}
-1) Un chapeau a la forme d'un cône de révolution de rayon de base 15 cm et de génératrice 25 cm. Quelle quantité de tissu faut-il prévoir pour le confectionner ? Le tissu coûte 2\,000 F le m\textsuperscript{2} : quel est le coût du tissu ?
-2) Un verre a la forme d'un cône de révolution de rayon de base 4 cm et de hauteur 12 cm. Quelle est sa contenance en cm\textsuperscript{3}, puis en litres ?
-3) Un tas de sable a la forme d'un cône de révolution de rayon de base 1,2 m et de hauteur 0,9 m. Calculer son volume.
+\begin{enumerate}[label=\arabic*),leftmargin=*,nosep]
+\item Un verre a la forme d'un cône de révolution de rayon de base 4 cm et de hauteur 12 cm. Quelle est sa contenance en cm\textsuperscript{3}, puis en litres ?
+\item Un tas de sable a la forme d'un cône de révolution de rayon de base 1,2 m et de hauteur 0,9 m. Calculer son volume.
+\end{enumerate}
 \resol{Résolution}
-1) Il faut la surface latérale : $A_{\text{lat}} = \pi \times 15 \times 25 = 375\pi \approx 1\,177{,}5$ cm\textsuperscript{2}, soit environ 0,12 m\textsuperscript{2}. Coût : $0{,}11775 \times 2\,000 \approx 236$ F (environ).
-2) $V = \dfrac{1}{3} \times \pi \times 4^2 \times 12 = 64\pi \approx 200{,}96$ cm\textsuperscript{3}, soit environ 0,20 L.
-3) $V = \dfrac{1}{3} \times \pi \times 1{,}2^2 \times 0{,}9 = 0{,}432\pi \approx 1{,}36$ m\textsuperscript{3}. \\
+1) $V=\dfrac{1}{3}\times\pi\times4^2\times12=64\pi\approx200{,}96$ cm\textsuperscript{3}, soit environ 0,20 L.
+
+2) $V=\dfrac{1}{3}\times\pi\times1{,}2^2\times0{,}9=0{,}432\pi\approx1{,}36$ m\textsuperscript{3}. \\
 \hline
 
 \moment{Exercice de maison} &
-Donner les exercices de modélisation à domicile. &
+Donner les deux exercices de modélisation à faire à domicile. &
 Modéliser les problèmes et calculer les grandeurs demandées. &
 \exo{Exercice de maison}
-1) Le toit d'une maison carrée de 8 m de côté a la forme d'une pyramide régulière d'apothème 5 m. Calculer la surface à couvrir, puis le coût des tuiles à 15\,000 F le m\textsuperscript{2}.
-2) Un pot de fleurs a la forme d'un cône de révolution de rayon de base 6 cm et de hauteur 8 cm. Quelle est sa contenance en cm\textsuperscript{3}, puis en litres ?
+\begin{enumerate}[label=\arabic*),leftmargin=*,nosep]
+\item Le toit d'une maison carrée de 8 m de côté a la forme d'une pyramide régulière d'apothème 5 m. Calculer la surface à couvrir, puis le coût des tuiles à 15\,000 F le m\textsuperscript{2}.
+\item Un pot de fleurs a la forme d'un cône de révolution de rayon de base 4 cm et de hauteur 6 cm. Quelle est sa contenance en cm\textsuperscript{3}, puis en litres ?
+\end{enumerate}
 \resol{Résolution}
-1) Surface à couvrir = aire latérale : $P = 32$ m, $A_{\text{lat}} = \dfrac{32 \times 5}{2} = 80$ m\textsuperscript{2}. Coût : $80 \times 15\,000 = 1\,200\,000$ F.
-2) $V = \dfrac{1}{3} \times \pi \times 6^2 \times 8 = 96\pi \approx 301{,}4$ cm\textsuperscript{3}, soit environ 0,30 L. \\
+1) Surface à couvrir $=$ aire latérale : $P=32$ m, $A_{\text{lat}}=\dfrac{32\times5}{2}=80$ m\textsuperscript{2}. Coût : $80\times15000=1\,200\,000$ F.
+
+2) $V=\dfrac{1}{3}\times\pi\times4^2\times6=32\pi\approx100{,}5$ cm\textsuperscript{3}, soit environ 0,10 L. \\
 \hline
 
-% ---------- SÉANCE 6 ----------
-\seance{6}
+% ---------- SÉANCE 8 ----------
+\seance{8}
 \moment{Évaluation et remédiation} &
 Faire rappeler les définitions (éléments des solides, patrons, perspective cavalière) et les formules d'aires et de volumes. Soumettre l'évaluation ci-contre (35 min), ramasser les copies, corriger collectivement les points sensibles, puis proposer les exercices de remédiation (20 min) selon les difficultés observées. &
 Composer individuellement, puis travailler les remédiations nécessaires selon les difficultés rencontrées. &
-\tracetitle{Évaluation (35 min)}
-\textbf{Exercice 1 (4 pts)} : On donne une pyramide régulière à base carrée $SABCD$ de centre de base $O$, $M$ milieu de $[AB]$ (figure ci-dessous). Nommer : le sommet ; la base ; une face latérale ; une arête latérale ; la hauteur ; l'apothème.
-\figEvalName
-
-\textbf{Exercice 2 (6 pts)} : a) Tracer le patron d'une pyramide régulière à base carrée de côté 4 cm et d'apothème 3 cm. b) Représenter en perspective cavalière un cône de révolution de rayon 3 cm et de hauteur 4 cm.
-
-\textbf{Exercice 3 (4 pts)} : Une pyramide régulière à base carrée a pour côté de base 10 cm et pour hauteur 12 cm. Calculer son apothème, son aire latérale, son aire totale et son volume.
-
-\textbf{Exercice 4 (6 pts)} : Une tente a la forme d'un cône de révolution dont la base a pour diamètre 3 m et la hauteur 2 m. Le tissu coûte 2\,000 F le m\textsuperscript{2}. Quelle quantité de tissu faut-il prévoir pour la surface latérale de la tente et combien coûte-t-il ? \\
-\hline
-
-\moment{Résolution de l'évaluation et des remédiations} &
-Corriger collectivement l'évaluation, relever les accords et les difficultés, puis présenter et traiter les exercices de remédiation nécessaires. &
-Présenter les identifications, les patrons, les perspectives et les calculs ; comparer les méthodes. &
 \tracetitle{Résolution de l'évaluation et des remédiations}
-\textbf{Exercice 1} : sommet $S$ ; base $ABCD$ ; face latérale $SAB$ (par exemple) ; arête latérale $SA$ (par exemple) ; hauteur $[SO]$ ; apothème $[SM]$.
 
-\textbf{Exercice 2} : a) Le patron est formé du carré de côté 4 cm et de quatre triangles isocèles de base 4 cm et de hauteur 3 cm (figure ci-dessous). b) La perspective cavalière du cône est donnée par la figure ci-dessous.
+\textbf{Exercice 1 :} sommet $S$ ; base $ABCD$ ; face latérale $SAB$ (par exemple) ; arête latérale $SA$ (par exemple) ; hauteur $[SO]$ ; apothème $[SM]$.
 
-\textbf{Exercice 3} : $a = \sqrt{12^2 + 5^2} = 13$ cm. $A_{\text{lat}} = \dfrac{40 \times 13}{2} = 260$ cm\textsuperscript{2} ; $A_{\text{tot}} = 260 + 100 = 360$ cm\textsuperscript{2} ; $V = \dfrac{1}{3} \times 100 \times 12 = 400$ cm\textsuperscript{3}.
+\textbf{Exercice 2 :} a) Le patron est formé du carré de côté 4 cm et de quatre triangles isocèles de base 4 cm et de hauteur 3 cm (voir les représentations graphiques ci-dessous). b) La perspective cavalière du cône est donnée par la figure ci-dessous.
 
-\textbf{Exercice 4} : Le rayon de base vaut $1{,}5$ m. La génératrice vaut $\sqrt{1{,}5^2 + 2^2} = 2{,}5$ m. Surface de tissu : $A_{\text{lat}} = \pi \times 1{,}5 \times 2{,}5 = 3{,}75\pi \approx 11{,}78$ m\textsuperscript{2}. Il faut donc prévoir au moins 11,78 m\textsuperscript{2} de tissu, soit 12 m\textsuperscript{2} achetés pour $12 \times 2\,000 = 24\,000$ F.
+\textbf{Exercice 3 :} $a=\sqrt{12^2+5^2}=13$ cm. $A_{\text{lat}}=\dfrac{40\times13}{2}=260$ cm\textsuperscript{2} ; $A_{\text{tot}}=260+100=360$ cm\textsuperscript{2} ; $V=\dfrac{1}{3}\times100\times12=400$ cm\textsuperscript{3}.
 
-\textbf{Remédiations} : 1) Nommer les éléments d'un cône de révolution (figure de la séance 2) : sommet, axe de rotation, hauteur, génératrice, rayon. Réponse : $S$ ; $(SO)$ ; $[SO]$ ; $[SA]$ ; $[OA]$.
+\textbf{Exercice 4 :} Le rayon de base vaut $1{,}5$ m. La génératrice vaut $\sqrt{1{,}5^2+2^2}=2{,}5$ m. Surface de tissu : $A_{\text{lat}}=\pi\times1{,}5\times2{,}5=3{,}75\pi\approx11{,}78$ m\textsuperscript{2}. Il faut donc prévoir au moins 11,78 m\textsuperscript{2} de tissu, soit 12 m\textsuperscript{2} achetés pour $12\times2000=24\,000$ F.
 
-2) Une pyramide régulière à base carrée a pour côté de base 8 cm et pour hauteur 3 cm. Calculer son apothème, son aire latérale, son aire totale et son volume. Réponse : $a = \sqrt{3^2 + 4^2} = 5$ cm ; $A_{\text{lat}} = 80$ cm\textsuperscript{2} ; $A_{\text{tot}} = 144$ cm\textsuperscript{2} ; $V = 64$ cm\textsuperscript{3}.
+\textbf{Remédiations :} 1) Nommer les éléments d'un cône de révolution (figure de la séance 3) : sommet $S$ ; axe de rotation $(SO)$ ; hauteur $[SO]$ ; génératrice $[SA]$ ; rayon $[OA]$.
 
-3) Un cône de révolution a pour rayon de base 4 cm et pour hauteur 3 cm. Calculer sa génératrice, son aire latérale, son aire totale et son volume. Réponse : $a = 5$ cm ; $A_{\text{lat}} = 20\pi$ cm\textsuperscript{2} ; $A_{\text{tot}} = 36\pi$ cm\textsuperscript{2} ; $V = 16\pi$ cm\textsuperscript{3} $\approx 50{,}24$ cm\textsuperscript{3}.
+2) Une pyramide régulière à base carrée a pour côté de base 8 cm et pour hauteur 3 cm. Calculer son apothème, son aire latérale, son aire totale et son volume. Réponse : $a=\sqrt{3^2+4^2}=5$ cm ; $A_{\text{lat}}=80$ cm\textsuperscript{2} ; $A_{\text{tot}}=144$ cm\textsuperscript{2} ; $V=64$ cm\textsuperscript{3}.
 
-4) Construire le patron d'un cône de rayon 4 cm et de génératrice 5 cm. Réponse : l'angle du secteur mesure $360^\circ \times \dfrac{4}{5} = 288^\circ$ (figure ci-dessous).
+3) Un cône de révolution a pour rayon de base 4 cm et pour hauteur 3 cm. Calculer sa génératrice, son aire latérale, son aire totale et son volume. Réponse : $a=5$ cm ; $A_{\text{lat}}=20\pi$ cm\textsuperscript{2} ; $A_{\text{tot}}=36\pi$ cm\textsuperscript{2} ; $V=16\pi$ cm\textsuperscript{3} $\approx50{,}24$ cm\textsuperscript{3}.
 
-5) Un chapeau a la forme d'un cône de rayon de base 12 cm et de hauteur 16 cm. Quelle surface de tissu faut-il prévoir ? Réponse : $a = 20$ cm ; $A_{\text{lat}} = 240\pi \approx 753{,}6$ cm\textsuperscript{2}. \\
+4) Construire le patron d'un cône de rayon 4 cm et de génératrice 5 cm. Réponse : l'angle du secteur mesure $360^\circ\times\dfrac{4}{5}=288^\circ$ (figure ci-dessous).
+
+5) Un chapeau a la forme d'un cône de rayon de base 12 cm et de hauteur 16 cm. Quelle surface de tissu faut-il prévoir ? Réponse : $a=20$ cm ; $A_{\text{lat}}=240\pi\approx753{,}6$ cm\textsuperscript{2}.
+
+Remédiations attendues : nommer les éléments d'une pyramide régulière et d'un cône de révolution sur une figure ; construire le patron d'une pyramide régulière à base carrée et celui d'un cône de révolution en précisant l'angle du secteur ; calculer l'apothème ou la génératrice à l'aide du théorème de Pythagore avant les aires et le volume ; choisir l'aire latérale ou l'aire totale selon que le solide est ouvert ou fermé ; convertir les unités et interpréter le résultat avec son unité. \\
 \hline
 
-\moment{Résolution représentations graphiques} &
+\moment{Résolution : représentations graphiques} &
 Faire présenter et commenter les représentations graphiques des exercices de l'évaluation et de la remédiation (patron de la pyramide, perspective cavalière du cône, patron du cône). &
 Lire les figures, vérifier les patrons et les perspectives, puis suivre la correction. &
 \tracetitle{Représentations graphiques (évaluation exercice 2 ; remédiation exercice 4)}
-\textbf{Patron de la pyramide (évaluation, exercice 2a) :}
+\textbf{Évaluation, exercice 2a :}
+
 \figEvalPatron
 
-\textbf{Perspective cavalière du cône (évaluation, exercice 2b) :}
+\textbf{Évaluation, exercice 2b :}
+
 \figCone
 
-\textbf{Patron du cône (remédiation, exercice 4) :}
+\textbf{Remédiation, exercice 4 :}
+
 \figRemConeDev \\
 \hline
 
-\end{longtable}
+\moment{Évaluation (35 min) et remédiation (20 min)} &
+Surveiller l'évaluation, corriger les points sensibles et organiser ensuite le travail de remédiation en fonction des erreurs observées. &
+Traiter d'abord l'évaluation, puis les exercices de remédiation qui correspondent aux difficultés rencontrées. &
+\tracetitle{Évaluation (35 min)}
 
-\vspace{4pt}
+\textbf{Exercice 1 (4 pts)}\par
+\begin{enumerate}[label=\arabic*),leftmargin=*,nosep]
+\item On donne une pyramide régulière à base carrée $SABCD$ de centre de base $O$, $M$ milieu de $[AB]$ (figure ci-dessous). Nommer : le sommet ; la base ; une face latérale ; une arête latérale ; la hauteur ; l'apothème.
+\end{enumerate}
 
-\moment{Observation :} \dotfill
+\figEvalName
+
+\textbf{Exercice 2 (6 pts)}\par
+\begin{enumerate}[label=\arabic*),leftmargin=*,nosep]
+\item Tracer le patron d'une pyramide régulière à base carrée de côté 4 cm et d'apothème 3 cm.
+\item Représenter en perspective cavalière un cône de révolution de rayon 3 cm et de hauteur 4 cm.
+\end{enumerate}
+
+\textbf{Exercice 3 (4 pts)}\par
+Une pyramide régulière à base carrée a pour côté de base 10 cm et pour hauteur 12 cm. Calculer son apothème, son aire latérale, son aire totale et son volume.
+
+\textbf{Exercice 4 (6 pts)}\par
+Une tente a la forme d'un cône de révolution dont la base a pour diamètre 3 m et la hauteur 2 m. Le tissu coûte 2\,000 F le m\textsuperscript{2}. Quelle quantité de tissu faut-il prévoir pour la surface latérale de la tente et combien coûte-t-il ?
+
+\medskip
+\tracetitle{Exercices de remédiation (20 min)}
+\begin{enumerate}[label=\arabic*),leftmargin=*,nosep]
+\item Nommer les éléments d'un cône de révolution (figure de la séance 3) : sommet, axe de rotation, hauteur, génératrice, rayon.
+\item Une pyramide régulière à base carrée a pour côté de base 8 cm et pour hauteur 3 cm. Calculer son apothème, son aire latérale, son aire totale et son volume.
+\item Un cône de révolution a pour rayon de base 4 cm et pour hauteur 3 cm. Calculer sa génératrice, son aire latérale, son aire totale et son volume.
+\item Construire le patron d'un cône de révolution de rayon 4 cm et de génératrice 5 cm.
+\item Un chapeau a la forme d'un cône de rayon de base 12 cm et de hauteur 16 cm. Quelle surface de tissu faut-il prévoir ?
+\end{enumerate}
+
+\medskip
+Observation : \dotfill
+
+\dotfill
 
 \dotfill \\
+\hline
+
+\end{longtable}
 
 \end{document}
