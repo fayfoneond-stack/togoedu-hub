@@ -1,0 +1,723 @@
+% Fiche pédagogique de mathématiques — Classe de 3e
+% Leçon : Équations de droites (Outil vectoriel, géométrie analytique)
+% À coller / téléverser dans Overleaf (pdfLaTeX).
+% Tous les calculs des exercices, de l'évaluation et des remédiations ont été vérifiés.
+% Toutes les représentations demandées sont dessinées (TikZ).
+
+\documentclass[11pt]{article}
+
+\usepackage[a4paper,landscape,left=1cm,right=1cm,top=1.15cm,bottom=1.25cm,
+  headheight=0.65cm,headsep=0.35cm,footskip=0.85cm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage[french]{babel}
+\usepackage{mathptmx}
+\usepackage[table]{xcolor}
+\usepackage{array,tabularx,longtable}
+\usepackage{amsmath,amssymb}
+\usepackage{enumitem}
+\usepackage{fancyhdr}
+\usepackage{tikz}
+\usepackage{eso-pic}
+
+\definecolor{dkblue}{HTML}{1F4E78}
+\definecolor{dkred}{HTML}{C00000}
+\definecolor{lightgreen}{HTML}{E2EFDA}
+\definecolor{lightyellow}{HTML}{FFF2CC}
+\definecolor{cellgray}{HTML}{F2F2F2}
+\definecolor{peach}{HTML}{FCE4D6}
+\definecolor{seancefill}{HTML}{E6E6FF}
+\definecolor{watermark}{HTML}{E8E8E8}
+
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{2.5pt}
+\setlength{\tabcolsep}{4.5pt}
+\renewcommand{\arraystretch}{1.14}
+
+% Filigrane « Kodjone », comme sur la fiche témoin.
+\AddToShipoutPictureBG{%
+  \begin{tikzpicture}[remember picture,overlay]
+    \node[rotate=-32,text=watermark,opacity=0.65,
+      font=\fontsize{104}{104}\selectfont\bfseries]
+      at (current page.center) {Kodjone};
+  \end{tikzpicture}%
+}
+
+% En-tête et pied de page
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[C]{\textbf{\color{dkblue}\underline{FICHE PEDAGOGIQUE DE MATHEMATIQUES}}}
+\fancyfoot[R]{%
+  \begin{tikzpicture}[baseline=-0.75ex]
+    \node[draw=black,fill=peach,circle,inner sep=1.1pt]{\thepage};
+  \end{tikzpicture}\quad
+  \textit{\textbf{Maths 3\textsuperscript{e}}}%
+}
+\renewcommand{\headrulewidth}{0pt}
+\renewcommand{\footrulewidth}{0pt}
+
+% Commandes de mise en forme reprises de la fiche témoin
+\newcommand{\seance}[1]{%
+  \tikz[baseline=(n.base)]{%
+    \node[draw=dkblue,fill=seancefill,rounded corners=2pt,inner sep=2.5pt](n)
+      {\textbf{\color{dkblue}SEANCE #1}};}\par\vspace{2pt}%
+}
+\newcommand{\moment}[1]{{\color{dkblue}\textbf{#1}}\par}
+\newcommand{\tracetitle}[1]{{\color{dkred}\textbf{#1}}\par\vspace{1pt}}
+\newcommand{\exo}[1]{{\color{dkred}\textbf{\underline{#1}}}\par\vspace{1pt}}
+\newcommand{\resol}[1]{{\color{dkred}\textbf{#1}}\par\vspace{1pt}}
+\newcommand{\labelred}[1]{\textbf{\color{dkred}\underline{#1}}}
+\newcommand{\labelblack}[1]{\textbf{\underline{#1}}}
+\newcommand{\R}{$\mathbb{R}$}
+
+% --- Figures de la leçon Équations de droites (repères orthonormés) ---
+% Figure repère orthonormé : lecture des coordonnées d'un point M(2;3)
+\newcommand{\figRepere}{%
+\begin{center}
+\begin{tikzpicture}[scale=0.85,font=\small]
+\draw[->] (-3.2,0)--(4.3,0) node[right]{$x$};
+\draw[->] (0,-1.2)--(0,4.3) node[above]{$y$};
+\foreach \x in {-2,-1,1,2,3} {
+  \draw (\x,0.08)--(\x,-0.08);
+  \node[below,font=\scriptsize] at (\x,-0.1){$\x$};
+}
+\foreach \y in {-1,1,2,3} {
+  \draw (0.08,\y)--(-0.08,\y);
+  \node[left,font=\scriptsize] at (-0.1,\y){$\y$};
+}
+\node[below left,fill=white,inner sep=1pt] at (0,0){$O$};
+\draw[dashed] (2,3)--(2,0);
+\draw[dashed] (2,3)--(0,3);
+\fill (2,3) circle (2.2pt);
+\node[above right,fill=white,inner sep=1pt] at (2,3){$M(2;3)$};
+\end{tikzpicture}
+\end{center}}
+
+% Figure droite d1 : y=2x+1, points A(0;1), B(2;5), vecteur directeur (1;2)
+\newcommand{\figDroitePres}{%
+\begin{center}
+\begin{tikzpicture}[scale=0.62,font=\small]
+\draw[->] (-2,0)--(4.2,0) node[right]{$x$};
+\draw[->] (0,-2)--(0,7.2) node[above]{$y$};
+\node[below left,fill=white,inner sep=1pt] at (0,0){$O$};
+\draw[dkblue,thick] (-1,-1)--(2.8,6.6);
+\draw[dkred,thick,->] (0,1)--(1,3);
+\fill (0,1) circle (2.2pt);
+\fill (2,5) circle (2.2pt);
+\fill (1,3) circle (1.8pt);
+\node[left,fill=white,inner sep=1pt] at (0,1){$A$};
+\node[right,fill=white,inner sep=1pt] at (2,5){$B$};
+\node[fill=white,inner sep=1pt] at (2.62,1.9){vecteur directeur};
+\node[fill=white,inner sep=1pt] at (2.95,5.55){$d_1$};
+\end{tikzpicture}
+\end{center}}
+
+% Figure intersection de d1 (y=2x+1) et d2 (y=-x+4) en E(1;3)
+\newcommand{\figInterDr}{%
+\begin{center}
+\begin{tikzpicture}[scale=0.62,font=\small]
+\draw[->] (-2,0)--(4.8,0) node[right]{$x$};
+\draw[->] (0,-2)--(0,6.8) node[above]{$y$};
+\node[below left,fill=white,inner sep=1pt] at (0,0){$O$};
+\draw (0.92,0)--(1.08,0);
+\node[below,font=\scriptsize] at (1,-0.1){$1$};
+\draw (-0.08,2.92)--(0.08,2.92);
+\draw (-0.08,3.08)--(0.08,3.08);
+\node[left,font=\scriptsize] at (-0.1,3){$3$};
+\draw[dkblue,thick] (-1,-1)--(2.6,6.2);
+\draw[dkred,thick] (-1.5,5.5)--(4.5,-0.5);
+\draw[dashed,dkred] (1,3)--(1,0);
+\draw[dashed,dkred] (1,3)--(0,3);
+\fill[dkred] (1,3) circle (2.4pt);
+\node[fill=white,inner sep=1pt] at (1.5,3.42){$E$};
+\node[fill=white,inner sep=1pt] at (2.95,5.85){$d_1$};
+\node[fill=white,inner sep=1pt] at (3.62,0.98){$d_2$};
+\end{tikzpicture}
+\end{center}}
+
+% Figure droites parallèles d1 (y=2x+1) et d4 (y=2x+4)
+\newcommand{\figParaDr}{%
+\begin{center}
+\begin{tikzpicture}[scale=0.6,font=\small]
+\draw[->] (-2,0)--(4.2,0) node[right]{$x$};
+\draw[->] (0,-2)--(0,7.4) node[above]{$y$};
+\node[below left,fill=white,inner sep=1pt] at (0,0){$O$};
+\draw[dkblue,thick] (-1,-1)--(2.5,6);
+\draw[dkred,thick] (-1,2)--(1.5,7);
+\node[fill=white,inner sep=1pt] at (2.95,4.9){$d_1$};
+\node[fill=white,inner sep=1pt] at (-0.5,4.8){$d_4$};
+\end{tikzpicture}
+\end{center}}
+
+% Figure droite y=-x+3 (application séance 3), points (0;3) et (3;0)
+\newcommand{\figAppDr}{%
+\begin{center}
+\begin{tikzpicture}[scale=0.75,font=\small]
+\draw[->] (-1.2,0)--(4.6,0) node[right]{$x$};
+\draw[->] (0,-2)--(0,5) node[above]{$y$};
+\node[below left,fill=white,inner sep=1pt] at (0,0){$O$};
+\draw[dkblue,thick] (-1,4)--(4,-1);
+\fill (0,3) circle (2.2pt);
+\fill (3,0) circle (2.2pt);
+\node[right,fill=white,inner sep=1pt] at (0.12,3){$(0;3)$};
+\node[right,fill=white,inner sep=1pt] at (3.35,0.18){$(3;0)$};
+\end{tikzpicture}
+\end{center}}
+
+% Figure droite y=x+2 (maison séance 3), points (0;2) et (1;3)
+\newcommand{\figMaisDr}{%
+\begin{center}
+\begin{tikzpicture}[scale=0.75,font=\small]
+\draw[->] (-3,0)--(3.6,0) node[right]{$x$};
+\draw[->] (0,-3)--(0,5.2) node[above]{$y$};
+\node[below left,fill=white,inner sep=1pt] at (0,0){$O$};
+\draw[dkblue,thick] (-2,0)--(3,5);
+\fill (0,2) circle (2.2pt);
+\fill (1,3) circle (2.2pt);
+\node[fill=white,inner sep=1pt] at (-0.72,2.18){$(0;2)$};
+\node[fill=white,inner sep=1pt] at (1.05,3.5){$(1;3)$};
+\end{tikzpicture}
+\end{center}}
+
+% Figure droite y=-2x+1 (évaluation exercice 2), points (0;1) et (1;-1)
+\newcommand{\figEvalDr}{%
+\begin{center}
+\begin{tikzpicture}[scale=0.65,font=\small]
+\draw[->] (-2,0)--(4.2,0) node[right]{$x$};
+\draw[->] (0,-5.2)--(0,3.4) node[above]{$y$};
+\node[below left,fill=white,inner sep=1pt] at (0,0){$O$};
+\draw[dkblue,thick] (-1,3)--(3,-5);
+\fill (0,1) circle (2.2pt);
+\fill (1,-1) circle (2.2pt);
+\node[fill=white,inner sep=1pt] at (0.52,1.3){$(0;1)$};
+\node[fill=white,inner sep=1pt] at (1.58,-0.82){$(1;-1)$};
+\end{tikzpicture}
+\end{center}}
+
+% Figure droite y=x-2 (remédiation exercice 3), points (0;-2) et (2;0)
+\newcommand{\figRemDr}{%
+\begin{center}
+\begin{tikzpicture}[scale=0.75,font=\small]
+\draw[->] (-2,0)--(4.2,0) node[right]{$x$};
+\draw[->] (0,-3.4)--(0,3.2) node[above]{$y$};
+\node[below left,fill=white,inner sep=1pt] at (0,0){$O$};
+\draw[dkblue,thick] (-1,-3)--(3.5,1.5);
+\fill (0,-2) circle (2.2pt);
+\fill (2,0) circle (2.2pt);
+\node[fill=white,inner sep=1pt] at (-0.72,-1.78){$(0;-2)$};
+\node[fill=white,inner sep=1pt] at (2.62,0.12){$(2;0)$};
+\end{tikzpicture}
+\end{center}}
+
+\begin{document}
+\fontsize{9}{11}\selectfont
+% ===== Tableau d'identification =====
+\begin{tabularx}{\textwidth}{|X|X|X|}
+\hline
+\rowcolor{cellgray}
+\labelred{NOM} : Kodjone \quad \labelred{GRADE} : PCEG &
+\labelred{DRE} : PLO &
+\labelred{FICHE N\textsuperscript{o}} : 6 \\
+\hline
+\rowcolor{cellgray}
+\labelred{PRENOM} : Kodjo &
+\labelred{IESG} : Kpalimé &
+\labelred{DISCIPLINE} : MATHS \\
+\hline
+\rowcolor{cellgray}
+\labelred{CONTACT} : 93 15 01 78 &
+\labelred{ETABLISSEMENT} : lycée Kpeta &
+\labelred{CLASSE} : 3\textsuperscript{e} \\
+\hline
+\rowcolor{cellgray}
+\labelred{EFFECTIF} : \quad \labelred{G} : ...... \qquad \labelred{F} : ...... \qquad \labelred{T} : ...... &
+\labelred{ANNEE SCOLAIRE} : 2026--2027 &
+\labelred{SEMAINE} : ...... \\
+\hline
+\end{tabularx}
+
+\vspace{3pt}
+
+% ===== Informations générales de la leçon =====
+\begin{tabularx}{\textwidth}{|X|}
+\hline
+\labelblack{COMPETENCE TERMINALE 1} : \textit{Résoudre des problèmes faisant appel aux configurations de l'espace et du plan, aux applications du plan, à l'outil vectoriel et à la géométrie analytique.} \\
+\hline
+\labelblack{THEME : OUTIL VECTORIEL, GÉOMÉTRIE ANALYTIQUE} \\
+\hline
+\labelblack{LEÇON 3 :}
+\hfill
+\fcolorbox{black}{peach}{\textbf{ÉQUATIONS DE DROITES}}
+\hfill{} \\
+\hline
+\labelblack{NOMBRE DE SEANCES} : 6 \qquad
+\labelblack{DUREE D'UNE SEANCE} : 55 min \\
+\hline
+\labelblack{SUPPORTS DIDACTIQUES PRINCIPAUX} : Énoncé de la situation d'apprentissage ; Programme et guide d'exécution de mathématiques 3\textsuperscript{e} ; CIAM ; CARGO \\
+\hline
+\labelblack{MATERIEL DIDACTIQUE ORDINAIRE} : Ardoise ; cahier d'exercices ; crayon ; gomme ; règle graduée ; papier quadrillé \\
+\hline
+\labelblack{MATERIEL DIDACTIQUE ADAPTE} : Repères orthonormés quadrillés ; plans de rues en carton ; fiches de situations de la vie courante (plans, routes, lotissements) \\
+\hline
+\labelblack{CONSIGNE POUR LE PROFESSEUR DE SUIVI} : ........................................................................................................................ \\
+\hline
+\labelblack{PREREQUIS} : coordonnées d'un point et d'un vecteur dans un repère ; équations du premier degré dans \R et dans \R$\times$\R (leçons précédentes) ; représentation des solutions dans le plan ; vecteurs colinéaires et orthogonaux dans un repère orthonormé. \\
+\hline
+\end{tabularx}
+
+\vspace{4pt}
+
+% ===== Tableau Capacités / Contenus (limité à la leçon) =====
+\begin{tabularx}{\textwidth}{|>{\raggedright\arraybackslash}p{0.24\textwidth}|X|}
+\hline
+\rowcolor{lightyellow}
+\multicolumn{1}{|c|}{\textbf{Capacités}} &
+\multicolumn{1}{c|}{\textbf{Contenus}} \\
+\hline
+Reconnaître une équation de droite &
+Équations cartésiennes ($ax+by+c=0$) ; équations de type $y=px+q$. \\
+\hline
+Représenter &
+Droite dont on connaît une équation. \\
+\hline
+Déterminer &
+Équation d'une droite : passant par deux points donnés ; connaissant un point et un vecteur directeur ; connaissant un point et le coefficient directeur ; parallèle ou perpendiculaire à une droite donnée et passant par un point donné ; coordonnées d'un vecteur directeur connaissant une équation de la droite. \\
+\hline
+Justifier &
+Appartenance d'un point à une droite ; parallélisme de deux droites ; perpendicularité de deux droites ; alignement de trois points. \\
+\hline
+\end{tabularx}
+
+\vspace{4pt}
+
+{\color{dkred}\textbf{\underline{Stratégie pédagogique}}} : Travail individuel ou en petits groupes ; Méthode démonstrative ; Faire faire (travail individuel) ; Recours aux ressources du cours (définitions, propriétés) ; partir de situations de la vie courante (plans, routes) et du lien avec les équations dans \R$\times$\R ; investir toute situation utile à l'entraînement des apprenants à la modélisation et à la justification.
+
+\vspace{3pt}
+
+% ===== Grand tableau didactique =====
+\fontsize{9}{11}\selectfont
+\renewcommand{\arraystretch}{1.13}
+\begin{longtable}{
+  |p{0.130\textwidth}
+  |p{0.200\textwidth}
+  |p{0.200\textwidth}
+  |p{0.425\textwidth}|}
+\hline
+\multicolumn{1}{|c|}{\cellcolor{lightgreen}{\textbf{\color{dkred}Moment didactique}}} &
+\multicolumn{1}{c|}{\cellcolor{lightgreen}{\textbf{\color{dkred}Activité de l'enseignant}}} &
+\multicolumn{1}{c|}{\cellcolor{lightgreen}{\textbf{\color{dkred}Activité de l'élève}}} &
+\multicolumn{1}{c|}{\cellcolor{lightgreen}{\textbf{\color{dkred}Trace écrite}}} \\
+\hline
+\endfirsthead
+\hline
+\multicolumn{1}{|c|}{\cellcolor{lightgreen}{\textbf{\color{dkred}Moment didactique}}} &
+\multicolumn{1}{c|}{\cellcolor{lightgreen}{\textbf{\color{dkred}Activité de l'enseignant}}} &
+\multicolumn{1}{c|}{\cellcolor{lightgreen}{\textbf{\color{dkred}Activité de l'élève}}} &
+\multicolumn{1}{c|}{\cellcolor{lightgreen}{\textbf{\color{dkred}Trace écrite}}} \\
+\hline
+\endhead
+
+% ---------- SÉANCE 1 ----------
+\seance{1}
+\moment{Prés requis (5 min)} &
+\exo{Exercice} : a) Calculer l'image de 2 par $f(x)=2x+1$. b) Le couple $(1;3)$ est-il solution de $x+y=4$ ? de $y=-x+4$ ? c) Les vecteurs $\vec{u}(1;2)$ et $\vec{v}(2;4)$ sont-ils colinéaires ? &
+\resol{Résolution} : a) $f(2)=5$ ; b) oui pour les deux équations ($1+3=4$ et $3=-1+4$) ; c) oui, car $\vec{v}=2\vec{u}$. &
+Rappel des classes antérieures : calcul d'une image par une application affine ; couples solutions d'équations dans \R$\times$\R ; vecteurs colinéaires dans un repère. \\
+\hline
+
+\moment{Présentation de la situation problème (5 min)} &
+Présenter au tableau le plan du lotissement et la grille des tâches à étudier. &
+Recopier la situation, la lire et repérer les droites, leurs équations à déterminer, les tracés à construire et les justifications à fournir. &
+\tracetitle{Situation d'apprentissage}
+Sur le plan d'un nouveau lotissement, dessiné dans un repère orthonormé (l'unité est 10 m), deux rues rectilignes sont déjà tracées : la rue $d_1$ passe par $A(0;1)$ et $B(2;5)$ ; la rue $d_2$ a pour équation $y=-x+4$. Une quatrième rue $d_4$, parallèle à $d_1$, doit passer par $D(0;4)$. Le centre de santé, en $C(3;2)$, doit être relié par une rue $d_3$ perpendiculaire à $d_1$.
+
+\textbf{Questions}
+
+Question 1. Déterminer l'équation de $d_1$. Donner le coefficient directeur, l'ordonnée à l'origine et un vecteur directeur de $d_1$ et de $d_2$.
+
+Question 2. Représenter $d_1$ et $d_2$ dans un repère orthonormé.
+
+Question 3. Justifier : a) $d_4$, d'équation $y=2x+4$, est parallèle à $d_1$ ; b) $A$, $B$ et $E(1;3)$ sont alignés ; c) $C$ appartient-il à $d_2$ ? ; d) $d_1$ et $d_2$ se coupent-elles en $E$ ?
+
+Question 4. Déterminer l'équation de $d_3$, justifier qu'elle est perpendiculaire à $d_1$, et déterminer les coordonnées de son point d'intersection avec $d_1$. \\
+\hline
+
+\moment{Appropriation et organisation du travail (5 min)} &
+Faire expliquer les mots « repère orthonormé », « coordonnées », « équation cartésienne », « équation réduite », « coefficient directeur », « ordonnée à l'origine », « vecteur directeur », « appartenance », « parallélisme », « perpendicularité », « alignement », puis répondre aux questions de compréhension. Consignes du guide : faire le lien avec la résolution d'une équation du premier degré dans \R$\times$\R et avec la représentation des solutions dans le plan. &
+Poser des questions de compréhension ; repérer les tâches d'identification, de détermination, de représentation, de justification et de modélisation. &
+Vocabulaire à construire : repère orthonormé ; coordonnées ; équation cartésienne ; équation réduite ; coefficient directeur ; ordonnée à l'origine ; vecteur directeur ; appartenance ; parallélisme ; perpendicularité ; alignement. \\
+\hline
+
+\moment{Travail individuel (5 min)} &
+Donner la situation aux élèves et les laisser chercher seuls, sans aide immédiate. &
+Chercher individuellement un début de résolution des quatre questions. &
+Recherches individuelles des élèves. \\
+\hline
+
+\moment{Travail en groupe (15 min)} &
+Circuler, observer les équations essayées, les tableaux de valeurs et les tracés. &
+Chercher en petits groupes des réponses aux quatre questions et préparer une présentation. &
+Essais et productions des groupes. \\
+\hline
+
+\moment{Mise en commun des premières recherches (20 min)} &
+Faire présenter les premières recherches, relever les accords et les difficultés, puis organiser la suite : une question sera résolue et validée au début de chacune des séances 2 à 5, avant le cours ; la séance 6 sera consacrée à l'évaluation et à la remédiation. &
+Présenter identifications, déterminations, tracés et essais de justification ; comparer les méthodes. &
+\textbf{Bilan provisoire}\par
+La leçon précédente (équations dans \R$\times$\R) et les leçons sur les coordonnées et les vecteurs permettent de commencer, mais il reste à systématiser l'identification d'une droite par son équation, la détermination d'une équation, la construction de la droite, la justification du parallélisme, de la perpendicularité et de l'alignement, ainsi que la modélisation de problèmes de plans et de routes.\par
+Organisation retenue : questions 1 à 4 aux séances 2 à 5 ; évaluation et remédiation à la séance 6. \\
+\hline
+
+% ---------- SÉANCE 2 ----------
+\seance{2}
+\moment{Synthèse : question 1} &
+Faire rappeler la courte situation. Faire déterminer l'équation de la rue $d_1$ passant par $A$ et $B$, puis lire le coefficient directeur, l'ordonnée à l'origine et un vecteur directeur de $d_1$ et de $d_2$ avant de valider la résolution de la question 1. &
+Présenter l'équation de $d_1$ et les éléments caractéristiques de $d_1$ et de $d_2$. &
+\tracetitle{Synthèse : résolution de la question 1}
+Équation de $d_1$ : $p=\dfrac{5-1}{2-0}=2$ ; le point $A(0;1)$ donne $q=1$, donc $d_1$ : $y=2x+1$. Vecteur directeur de $d_1$ : $(1;2)$.
+
+Rue $d_2$ : $y=-x+4$, coefficient directeur $-1$, ordonnée à l'origine $4$, vecteur directeur $(1;-1)$. \\
+\hline
+
+\moment{Institutionnalisation} &
+Travailler individuellement ou en petits groupes. Consigne du guide : faire le lien avec la résolution d'une équation du premier degré dans \R$\times$\R.
+
+\textbf{Évaluation visée (guide)} : identification d'une droite par son équation. &
+Reconnaître les équations cartésienne et réduite d'une droite et nommer coefficient directeur, ordonnée à l'origine et vecteur directeur. &
+\tracetitle{1) Présentation et vocabulaire}
+\textbf{a) Repère et coordonnées}
+
+Dans un \textbf{repère orthonormé} $(O;\vec{i};\vec{j})$, tout point $M$ a pour coordonnées $(x;y)$ : $x$ est son \textbf{abscisse}, $y$ son \textbf{ordonnée} (voir la figure).
+
+\figRepere
+
+\textbf{b) Équations d'une droite}
+
+Une droite admet une \textbf{equation cartésienne} $ax+by+c=0$ ($a$ et $b$ non tous nuls). Si $b\neq0$, on peut l'écrire sous la forme \textbf{réduite} $y=px+q$, où $p=-\dfrac{a}{b}$ et $q=-\dfrac{c}{b}$.
+
+Les solutions $(x;y)$ de l'équation sont les coordonnées des points de la droite (lien avec les équations dans \R$\times$\R).
+
+$p$ est le \textbf{coefficient directeur} de la droite : quand $x$ augmente de 1, $y$ augmente de $p$. $q$ est l'\textbf{ordonnée à l'origine} : la droite coupe l'axe des ordonnées au point $(0;q)$.
+
+Un \textbf{vecteur directeur} de la droite $y=px+q$ est le vecteur $(1;p)$ ; pour l'équation cartésienne $ax+by+c=0$, un vecteur directeur est $(-b;a)$. \\
+\hline
+
+\moment{Institutionnalisation (suite)} &
+Travailler individuellement ou en petits groupes. Consigne du guide : faire le lien avec la résolution d'une équation du premier degré dans \R$\times$\R.
+
+\textbf{Évaluations visées (guide)} : détermination de l'équation d'une droite (par deux points donnés ; connaissant un point et un vecteur directeur ; connaissant un point et le coefficient directeur) ; détermination des coordonnées d'un vecteur directeur connaissant une équation de la droite. &
+Déterminer l'équation d'une droite par deux points, par un point et son coefficient directeur, ou par un point et un vecteur directeur. &
+\tracetitle{2) Détermination d'une équation de droite}
+\textbf{a) Par deux points}
+
+Soient $A(x_A;y_A)$ et $B(x_B;y_B)$, avec $x_A\neq x_B$. Le coefficient directeur vaut $p=\dfrac{y_B-y_A}{x_B-x_A}$ ; on trouve ensuite $q$ en remplaçant $x$ et $y$ par les coordonnées de $A$ (ou de $B$) dans $y=px+q$.
+
+Exemple : $A(0;1)$, $B(2;5)$ : $p=\dfrac{5-1}{2-0}=2$, puis $1=2\times0+q$ donne $q=1$ : la droite a pour équation $y=2x+1$.
+
+\textbf{b) Connaissant un point et le coefficient directeur}
+
+Si la droite passe par $M(x_0;y_0)$ avec le coefficient directeur $p$, son équation est $y-y_0=p(x-x_0)$, que l'on développe pour obtenir la forme réduite.
+
+\textbf{c) Connaissant un point et un vecteur directeur}
+
+Si un vecteur directeur a pour coordonnées $(u;v)$ avec $u\neq0$, alors $p=\dfrac{v}{u}$ : on se ramène au cas b).
+
+\figDroitePres \\
+\hline
+
+\moment{Exercice d'application} &
+Proposer les exercices, circuler, vérifier les identifications et les remplacements dans les équations, puis corriger collectivement. &
+Identifier les éléments caractéristiques des droites et déterminer une équation par deux points. &
+\exo{Exercice d'application}
+\begin{enumerate}[label=\arabic*),leftmargin=*,nosep]
+\item Pour chacune des droites $d$ : $y=-2x+3$ et $d'$ : $2x-y+1=0$, donner le coefficient directeur, l'ordonnée à l'origine et un vecteur directeur (réduire $d'$ si nécessaire).
+\item Déterminer l'équation de la droite passant par $P(1;2)$ et $Q(3;8)$.
+\end{enumerate}
+\resol{Résolution}
+1) $d$ : $p=-2$, $q=3$, vecteur directeur $(1;-2)$. $d'$ : $y=2x+1$, $p=2$, $q=1$, vecteur directeur $(1;2)$.
+
+2) $p=\dfrac{8-2}{3-1}=3$ ; $2=3\times1+q$ donne $q=-1$ : l'équation est $y=3x-1$. \\
+\hline
+
+\moment{Exercice de maison} &
+Donner les exercices de détermination à domicile. &
+Déterminer une équation connaissant un point et le coefficient directeur, ou un vecteur directeur. &
+\exo{Exercice de maison}
+\begin{enumerate}[label=\arabic*),leftmargin=*,nosep]
+\item Déterminer l'équation de la droite de coefficient directeur $-3$ passant par $(2;5)$.
+\item Déterminer l'équation de la droite passant par $(0;4)$ et de vecteur directeur $(2;-1)$.
+\end{enumerate}
+\resol{Résolution}
+1) $y-5=-3(x-2)$, soit $y=-3x+11$.
+
+2) $p=\dfrac{-1}{2}$ ; la droite passe par $(0;4)$, donc $q=4$ : $y=-\dfrac{1}{2}x+4$. \\
+\hline
+
+% ---------- SÉANCE 3 ----------
+\seance{3}
+\moment{Synthèse : question 2} &
+Faire rappeler la courte situation. Faire construire les tableaux de valeurs de $d_1$ et de $d_2$, placer les points obtenus et tracer les deux rues avant de valider la résolution de la question 2. &
+Présenter les tableaux de valeurs, les points placés et les tracés effectués. &
+\tracetitle{Synthèse : résolution de la question 2}
+Tableaux de valeurs :
+
+$d_1$ ($y=2x+1$) : $x=0,1,2$ donne $y=1,3,5$ ; \quad $d_2$ ($y=-x+4$) : $x=0,1,2,4$ donne $y=4,3,2,0$.
+
+En traçant les deux droites, on lit leur point d'intersection : $E(1;3)$ (voir la figure).
+
+\figInterDr \\
+\hline
+
+\moment{Institutionnalisation} &
+Travailler individuellement ou en petits groupes. Consigne du guide : faire le lien avec la représentation dans le plan des solutions d'une équation du premier degré dans \R$\times$\R.
+
+\textbf{Évaluation visée (guide)} : construction d'une droite dont on connaît une équation. &
+Construire la droite d'équation $y=px+q$ à partir d'un tableau de valeurs et de deux points. &
+\textbf{b) Représentation d'une droite}
+
+Méthode pour tracer la droite d'équation $y=px+q$ :
+\begin{enumerate}[label=\arabic*),leftmargin=*,nosep]
+\item choisir deux valeurs simples de $x$ (par exemple $x=0$ et $x=1$) et calculer les ordonnées correspondantes (tableau de valeurs) ; le point $(0;q)$ est toujours sur la droite ;
+\item placer les deux points correspondants dans un repère orthonormé et tracer la droite qui les joint.
+\end{enumerate}
+
+La droite représentée est l'ensemble des points dont les coordonnées sont les solutions de l'équation dans \R$\times$\R (lien avec la leçon sur les équations dans \R$\times$\R). \\
+\hline
+
+\moment{Exercice d'application} &
+Proposer les exercices, circuler, vérifier les tableaux de valeurs, les points placés et les tracés, puis corriger collectivement. &
+Compléter un tableau de valeurs et tracer une droite. &
+\exo{Exercice d'application}
+On donne $d$ : $y=-x+3$.
+\begin{enumerate}[label=\arabic*),leftmargin=*,nosep]
+\item Compléter le tableau de valeurs de $d$ pour $x=0$ ; $1$ ; $3$.
+\item Tracer $d$ dans un repère orthonormé.
+\end{enumerate}
+\resol{Résolution}
+1) $x=0$ donne $y=3$ ; $x=1$ donne $y=2$ ; $x=3$ donne $y=0$.
+
+2) On place par exemple $(0;3)$ et $(3;0)$, puis on trace la droite.
+
+\figAppDr \\
+\hline
+
+\moment{Exercice de maison} &
+Donner les exercices de représentation à domicile. &
+Réduire une équation cartésienne et tracer la droite correspondante. &
+\exo{Exercice de maison}
+\begin{enumerate}[label=\arabic*),leftmargin=*,nosep]
+\item Réduire puis tracer la droite $x-y+2=0$ (tableau de valeurs pour $x=0$ ; $1$).
+\end{enumerate}
+\resol{Résolution}
+1) $x-y+2=0$ donne $y=x+2$ ; $x=0$ donne $y=2$, $x=1$ donne $y=3$. On place $(0;2)$ et $(1;3)$, puis on trace la droite.
+
+\figMaisDr \\
+\hline
+
+% ---------- SÉANCE 4 ----------
+\seance{4}
+\moment{Synthèse : question 3} &
+Faire rappeler la courte situation. Faire justifier le parallélisme de $d_4$ et de $d_1$, l'alignement de $A$, $B$, $E$ et dire si $C$ appartient à $d_2$ avant de valider la résolution de la question 3. &
+Présenter les justifications du parallélisme, de l'alignement et de l'appartenance. &
+\tracetitle{Synthèse : résolution de la question 3}
+a) $d_4$ : $y=2x+4$ a pour coefficient directeur 2, égal à celui de $d_1$ : les deux rues sont parallèles.
+
+b) $E(1;3)$ vérifie $y=2x+1$ ($2\times1+1=3$), donc $E$ appartient à $d_1$ : $A$, $B$ et $E$ sont alignés.
+
+c) Pour $C(3;2)$ : $-3+4=1\neq2$, donc $C$ n'appartient pas à $d_2$.
+
+d) $E$ appartient aussi à $d_2$ ($-1+4=3$) : $d_1$ et $d_2$ se coupent bien en $E(1;3)$.
+
+\figParaDr \\
+\hline
+
+\moment{Institutionnalisation} &
+Travailler individuellement ou en petits groupes. Consignes du guide : utilisation des définitions et propriétés pour justifier ; recours aux ressources du cours (définitions, propriétés) ; investir toute situation utile à l'entraînement des apprenants à la justification.
+
+\textbf{Évaluations visées (guide)} : justification du parallélisme de deux droites ; de l'alignement de trois points ; de la perpendicularité de deux droites. &
+Justifier le parallélisme, la perpendicularité et l'alignement à l'aide des coefficients directeurs et des vecteurs directeurs. &
+\tracetitle{3) Justification}
+\begin{itemize}[leftmargin=*,nosep]
+\item \textbf{Appartenance} : $M(x;y)$ appartient à $d$ : $y=px+q$ si et seulement si $y=px+q$ (on vérifie l'égalité avec les coordonnées de $M$).
+\item \textbf{Parallélisme} : deux droites de coefficients directeurs $p$ et $p'$ sont parallèles si et seulement si $p=p'$ (leurs vecteurs directeurs sont alors colinéaires).
+\item \textbf{Perpendicularité} : dans un repère orthonormé, deux droites de coefficients directeurs $p$ et $p'$ sont perpendiculaires si et seulement si $pp'=-1$ (leurs vecteurs directeurs sont orthogonaux).
+\item \textbf{Alignement} : trois points $A$, $B$, $C$ sont alignés si et seulement si les vecteurs $\overrightarrow{AB}$ et $\overrightarrow{AC}$ sont colinéaires, ou si et seulement si $C$ appartient à la droite $(AB)$.
+\end{itemize} \\
+\hline
+
+\moment{Exercice d'application} &
+Proposer les exercices, circuler, vérifier les propriétés utilisées et les justifications données, puis corriger collectivement. &
+Justifier un parallélisme, une perpendicularité et un alignement. &
+\exo{Exercice d'application}
+\begin{enumerate}[label=\arabic*),leftmargin=*,nosep]
+\item On donne $d_a$ : $y=3x-1$, $d_b$ : $y=3x+2$ et $d_c$ : $y=-\dfrac{1}{3}x+1$. Justifier que $d_a$ est parallèle à $d_b$ et perpendiculaire à $d_c$.
+\item Les points $P(0;1)$, $Q(2;5)$ et $R(3;7)$ sont-ils alignés ? Justifier.
+\end{enumerate}
+\resol{Résolution}
+1) $p_a=p_b=3$ : $d_a$ et $d_b$ sont parallèles. $3\times\left(-\dfrac{1}{3}\right)=-1$ : $d_a$ et $d_c$ sont perpendiculaires.
+
+2) La droite $(PQ)$ a pour équation $y=2x+1$ ; pour $R$ : $2\times3+1=7$, donc $R$ appartient à $(PQ)$ : les trois points sont alignés. \\
+\hline
+
+\moment{Exercice de maison} &
+Donner les exercices de justification à domicile. &
+Justifier une appartenance et un (non-)alignement. &
+\exo{Exercice de maison}
+\begin{enumerate}[label=\arabic*),leftmargin=*,nosep]
+\item Le point $S(2;-1)$ appartient-il à $d$ : $y=-2x+3$ ? Justifier.
+\item Les points $T(1;1)$, $U(3;5)$ et $V(4;6)$ sont-ils alignés ? Justifier.
+\end{enumerate}
+\resol{Résolution}
+1) $-2\times2+3=-1$ : les coordonnées de $S$ vérifient l'équation de $d$, donc $S$ appartient à $d$.
+
+2) La droite $(TU)$ a pour équation $y=2x-1$ ; pour $V$ : $2\times4-1=7\neq6$, donc $V$ n'appartient pas à $(TU)$ : les trois points ne sont pas alignés. \\
+\hline
+
+% ---------- SÉANCE 5 ----------
+\seance{5}
+\moment{Synthèse : question 4} &
+Faire rappeler la situation (centre de santé $C$ et rue principale $d_1$). Faire déterminer l'équation de $d_3$ perpendiculaire à $d_1$ passant par $C$, puis son intersection avec $d_1$ avant de valider la synthèse. &
+Présenter l'équation de $d_3$ et les coordonnées du carrefour avec $d_1$. &
+\tracetitle{Synthèse : résolution de la question 4}
+Coefficient directeur de $d_3$ : $d_3$ est perpendiculaire à $d_1$ ($p=2$), donc son coefficient vaut $-\dfrac{1}{2}$ (le produit vaut $-1$). Elle passe par $C(3;2)$ : $y-2=-\dfrac{1}{2}(x-3)$, soit $y=-\dfrac{1}{2}x+\dfrac{7}{2}$.
+
+Intersection avec $d_1$ : $2x+1=-\dfrac{1}{2}x+\dfrac{7}{2}$ donne $\dfrac{5}{2}x=\dfrac{5}{2}$, donc $x=1$ et $y=3$ : le carrefour est au point $E(1;3)$. \\
+\hline
+
+\moment{Institutionnalisation} &
+Travailler individuellement ou en petits groupes. Consigne du guide : investir toute situation utile à l'entraînement des apprenants à la modélisation ; partir de situations de la vie courante (plans, routes, lotissements).
+
+\textbf{Évaluation visée (guide)} : résolution de problèmes faisant appel aux équations de droites (détermination par deux points, ou par un point et un vecteur directeur ou le coefficient directeur ; droite parallèle ou perpendiculaire à une droite donnée passant par un point donné). &
+Repérer les données, déterminer l'équation de la droite cherchée, la représenter, vérifier et interpréter. &
+\tracetitle{4) Modélisation d'un problème}
+Problèmes faisant appel aux équations de droites dans un plan (routes, chemins, alignements de bornes).
+
+Méthode :
+\begin{enumerate}[label=\arabic*),leftmargin=*,nosep]
+\item Repérer les points et les droites donnés (coordonnées, parallélisme ou perpendicularité imposés).
+\item Choisir la méthode de détermination : deux points ; point et coefficient directeur ; point et vecteur directeur ; parallèle ou perpendiculaire à une droite donnée passant par un point donné.
+\item Calculer le coefficient directeur, puis l'ordonnée à l'origine (ou utiliser l'équation sous la forme $y-y_0=p(x-x_0)$).
+\item Représenter la droite et vérifier avec un point donné (appartenance).
+\item Interpréter le résultat dans le contexte (unités du plan) et rédiger la réponse.
+\end{enumerate} \\
+\hline
+
+\moment{Exercice d'application} &
+Proposer les exercices, faire circuler et rappeler qu'une équation déterminée doit toujours être vérifiée par les points donnés. &
+Modéliser les problèmes, déterminer les équations et les intersections demandées, puis rédiger les réponses. &
+\exo{Exercice d'application}
+\begin{enumerate}[label=\arabic*),leftmargin=*,nosep]
+\item Un chemin rectiligne passe par $P(2;3)$ et $Q(5;9)$. Déterminer son équation, puis celle d'un chemin parallèle passant par $R(0;4)$.
+\item Une route perpendiculaire au premier chemin passe par $S(4;2)$. Déterminer son équation et les coordonnées de son intersection avec le premier chemin.
+\end{enumerate}
+\resol{Résolution}
+1) $p=\dfrac{9-3}{5-2}=2$ ; $3=2\times2+q$ donne $q=-1$ : le chemin a pour équation $y=2x-1$. Le chemin parallèle a le même coefficient $2$ et passe par $R(0;4)$ : $y=2x+4$.
+
+2) $p'=-\dfrac{1}{2}$ ; $2=-\dfrac{1}{2}\times4+q$ donne $q=4$ : la route a pour équation $y=-\dfrac{1}{2}x+4$. Intersection avec le chemin : $2x-1=-\dfrac{1}{2}x+4$ donne $x=2$, puis $y=3$ : le carrefour est en $(2;3)$. \\
+\hline
+
+\moment{Exercice de maison} &
+Donner les deux exercices de modélisation à faire à domicile. &
+Modéliser les problèmes et déterminer les équations demandées. &
+\exo{Exercice de maison}
+\begin{enumerate}[label=\arabic*),leftmargin=*,nosep]
+\item Un géomètre relève deux bornes $P(-1;3)$ et $Q(3;11)$ d'un chemin rectiligne. Déterminer l'équation du chemin.
+\item Un chemin parallèle au premier passe par $R(1;2)$ : déterminer son équation.
+\end{enumerate}
+\resol{Résolution}
+1) $p=\dfrac{11-3}{3-(-1)}=2$ ; $3=2\times(-1)+q$ donne $q=5$ : le chemin a pour équation $y=2x+5$.
+
+2) Même coefficient $p=2$ ; $2=2\times1+q$ donne $q=0$ : le chemin parallèle a pour équation $y=2x$. \\
+\hline
+
+% ---------- SÉANCE 6 ----------
+\seance{6}
+\moment{Évaluation et remédiation} &
+Faire rappeler les définitions (coefficient directeur, ordonnée à l'origine, vecteur directeur), les méthodes de détermination et de représentation d'une droite, et les propriétés de parallélisme, de perpendicularité et d'alignement. Soumettre l'évaluation ci-contre (35 min), ramasser les copies, corriger collectivement les points sensibles, puis proposer les exercices de remédiation (20 min) selon les difficultés observées. &
+Composer individuellement, puis travailler les remédiations nécessaires selon les difficultés rencontrées. &
+\tracetitle{Résolution de l'évaluation et des remédiations}
+
+\textbf{Exercice 1 :} $d$ : $p=-3$, $q=2$, vecteur directeur $(1;-3)$. $d'$ : $3x+y-6=0$ donne $y=-3x+6$ : $p=-3$, $q=6$, vecteur directeur $(1;-3)$.
+
+\textbf{Exercice 2 :} $e$ : $y=-2x+1$. Pour $x=0$ ; $1$ ; $2$, on obtient $y=1$ ; $-1$ ; $-3$. On place $(0;1)$ et $(1;-1)$, puis on trace la droite (voir les représentations graphiques ci-dessous).
+
+\textbf{Exercice 3 :} $p=\dfrac{7-1}{4-1}=2$ ; $1=2\times1+q$ donne $q=-1$ : l'équation est $y=2x-1$.
+
+\textbf{Exercice 4 :} a) $f$ et $g$ ont le même coefficient directeur 3 : elles sont parallèles. b) $3\times2+1=7$ : les coordonnées de $C$ vérifient l'équation de $f$, donc $C$ appartient à $f$. c) $3\times\left(-\dfrac{1}{3}\right)=-1$ : $f$ et $h$ sont perpendiculaires.
+
+\textbf{Remédiations :} 1) $d$ : $y=4x-1$ : $p=4$, $q=-1$, vecteur directeur $(1;4)$.
+
+2) $p=\dfrac{8-2}{3-0}=2$ ; $q=2$ (par $P(0;2)$) : l'équation est $y=2x+2$.
+
+3) $y=x-2$ : pour $x=0$, $y=-2$ ; pour $x=2$, $y=0$. On place $(0;-2)$ et $(2;0)$, puis on trace la droite (figure ci-dessous).
+
+4) Les deux droites ont le même coefficient directeur 5 : elles sont parallèles.
+
+5) La droite $(AB)$ a pour équation $y=2x+1$ ; pour $C$ : $2\times4+1=9$, donc $C$ appartient à $(AB)$ : les trois points sont alignés.
+
+Remédiations attendues : distinguer équation cartésienne et équation réduite ; lire le coefficient directeur et l'ordonnée à l'origine ; déterminer $p$ par deux points puis $q$ par un point ; construire un tableau de valeurs avec deux points dont $(0;q)$ ; justifier le parallélisme par l'égalité des coefficients directeurs, la perpendicularité par le produit égal à $-1$, l'alignement par l'appartenance ; vérifier l'appartenance en remplaçant $x$ et $y$ par les coordonnées du point. \\
+\hline
+
+\moment{Résolution : représentations graphiques} &
+Faire présenter et commenter les représentations graphiques des exercices de l'évaluation et de la remédiation (tableaux de valeurs, droites tracées). &
+Lire les figures, vérifier les points placés, puis suivre la correction. &
+\tracetitle{Représentations graphiques (évaluation exercice 2 ; remédiation exercice 3)}
+\textbf{Évaluation, exercice 2 :} $e$ : $y=-2x+1$ ; points $(0;1)$ et $(1;-1)$.
+
+\figEvalDr
+
+\textbf{Remédiation, exercice 3 :} $y=x-2$ ; points $(0;-2)$ et $(2;0)$.
+
+\figRemDr \\
+\hline
+
+\moment{Évaluation (35 min) et remédiation (20 min)} &
+Surveiller l'évaluation, corriger les points sensibles et organiser ensuite le travail de remédiation en fonction des erreurs observées. &
+Traiter d'abord l'évaluation, puis les exercices de remédiation qui correspondent aux difficultés rencontrées. &
+\tracetitle{Évaluation (35 min)}
+
+\textbf{Exercice 1 (4 pts)}
+\begin{enumerate}[label=\arabic*),leftmargin=*,nosep]
+\item Pour $d$ : $y=-3x+2$, donner le coefficient directeur, l'ordonnée à l'origine et un vecteur directeur.
+\item Réduire $d'$ : $3x+y-6=0$, puis donner son coefficient directeur, son ordonnée à l'origine et un vecteur directeur.
+\end{enumerate}
+
+\textbf{Exercice 2 (6 pts)}\par
+On donne $e$ : $y=-2x+1$.
+\begin{enumerate}[label=\arabic*),leftmargin=*,nosep]
+\item Construire un tableau de valeurs de $e$ pour $x=0$ ; $1$ ; $2$.
+\item Tracer $e$ dans un repère orthonormé.
+\end{enumerate}
+
+\textbf{Exercice 3 (4 pts)}\par
+Déterminer l'équation de la droite passant par $A(1;1)$ et $B(4;7)$.
+
+\textbf{Exercice 4 (6 pts)}\par
+On donne $f$ : $y=3x+1$, $g$ : $y=3x-2$, $h$ : $y=-\dfrac{1}{3}x+2$ et $C(2;7)$.
+\begin{enumerate}[label=\arabic*),leftmargin=*,nosep]
+\item Justifier que $f$ et $g$ sont parallèles.
+\item Le point $C$ appartient-il à $f$ ? Justifier.
+\item Justifier que $f$ et $h$ sont perpendiculaires.
+\end{enumerate}
+
+\medskip
+\tracetitle{Exercices de remédiation (20 min)}
+\begin{enumerate}[label=\arabic*),leftmargin=*,nosep]
+\item Pour $d$ : $y=4x-1$, donner le coefficient directeur, l'ordonnée à l'origine et un vecteur directeur.
+\item Déterminer l'équation de la droite passant par $P(0;2)$ et $Q(3;8)$.
+\item Tracer la droite d'équation $y=x-2$ dans un repère orthonormé.
+\item Justifier que $y=5x-1$ et $y=5x+3$ sont parallèles.
+\item Les points $A(1;3)$, $B(3;7)$ et $C(4;9)$ sont-ils alignés ? Justifier.
+\end{enumerate}
+
+\medskip
+Observation : \dotfill
+
+\dotfill
+
+\dotfill \\
+\hline
+
+\end{longtable}
+
+\end{document}
