@@ -1,0 +1,610 @@
+% Fiche pédagogique de mathématiques — Classe de 3e
+% Leçon : Équations – Inéquations dans R
+% À coller / téléverser dans Overleaf (pdfLaTeX).
+% Tous les calculs des exercices, de l'évaluation et des remédiations ont été vérifiés.
+
+\documentclass[11pt]{article}
+
+\usepackage[a4paper,landscape,left=1cm,right=1cm,top=1.15cm,bottom=1.25cm,
+  headheight=0.65cm,headsep=0.35cm,footskip=0.85cm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage[french]{babel}
+\usepackage{mathptmx}
+\usepackage[table]{xcolor}
+\usepackage{array,tabularx,longtable}
+\usepackage{amsmath,amssymb}
+\usepackage{enumitem}
+\usepackage{fancyhdr}
+\usepackage{tikz}
+\usepackage{eso-pic}
+
+\definecolor{dkblue}{HTML}{1F4E78}
+\definecolor{dkred}{HTML}{C00000}
+\definecolor{lightgreen}{HTML}{E2EFDA}
+\definecolor{lightyellow}{HTML}{FFF2CC}
+\definecolor{cellgray}{HTML}{F2F2F2}
+\definecolor{peach}{HTML}{FCE4D6}
+\definecolor{seancefill}{HTML}{E6E6FF}
+\definecolor{watermark}{HTML}{E8E8E8}
+
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{2.5pt}
+\setlength{\tabcolsep}{4.5pt}
+\renewcommand{\arraystretch}{1.14}
+
+% Filigrane « Kodjone », comme sur la fiche témoin.
+\AddToShipoutPictureBG{%
+  \begin{tikzpicture}[remember picture,overlay]
+    \node[rotate=-32,text=watermark,opacity=0.65,
+      font=\fontsize{104}{104}\selectfont\bfseries]
+      at (current page.center) {Kodjone};
+  \end{tikzpicture}%
+}
+
+% En-tête et pied de page
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[C]{\textbf{\color{dkblue}\underline{FICHE PEDAGOGIQUE DE MATHEMATIQUES}}}
+\fancyfoot[R]{%
+  \begin{tikzpicture}[baseline=-0.75ex]
+    \node[draw=black,fill=peach,circle,inner sep=1.1pt]{\thepage};
+  \end{tikzpicture}\quad
+  \textit{\textbf{Maths 3\textsuperscript{e}}}%
+}
+\renewcommand{\headrulewidth}{0pt}
+\renewcommand{\footrulewidth}{0pt}
+
+% Commandes de mise en forme reprises de la fiche témoin
+\newcommand{\seance}[1]{%
+  \tikz[baseline=(n.base)]{%
+    \node[draw=dkblue,fill=seancefill,rounded corners=2pt,inner sep=2.5pt](n)
+      {\textbf{\color{dkblue}SEANCE #1}};}\par\vspace{2pt}%
+}
+\newcommand{\moment}[1]{{\color{dkblue}\textbf{#1}}\par}
+\newcommand{\tracetitle}[1]{{\color{dkred}\textbf{#1}}\par\vspace{1pt}}
+\newcommand{\exo}[1]{{\color{dkred}\textbf{\underline{#1}}}\par\vspace{1pt}}
+\newcommand{\resol}[1]{{\color{dkred}\textbf{#1}}\par\vspace{1pt}}
+\newcommand{\labelred}[1]{\textbf{\color{dkred}\underline{#1}}}
+\newcommand{\labelblack}[1]{\textbf{\underline{#1}}}
+\newcommand{\R}{\mathbb{R}}
+
+\begin{document}
+\fontsize{9}{11}\selectfont
+
+% ===== Tableau d'identification =====
+\begin{tabularx}{\textwidth}{|X|X|X|}
+\hline
+\rowcolor{cellgray}
+\labelred{NOM} : Kodjone &
+\labelred{DRE} : PLO &
+\labelred{FICHE N\textsuperscript{o}} : 2 \\
+\hline
+\rowcolor{cellgray}
+\labelred{PRENOM} : Kodjo &
+\labelred{IESG} : Kpalimé &
+\labelred{DISCIPLINE} : MATHS \\
+\hline
+\rowcolor{cellgray}
+\labelred{CONTACT} : 93 15 01 78 &
+\labelred{ETABLISSEMENT} : lycée Kpeta &
+\labelred{CLASSE} : 3\textsuperscript{e} \\
+\hline
+\rowcolor{cellgray}
+\labelred{EFFECTIF} : \quad \labelred{G} : ...... \qquad \labelred{F} : ...... \qquad \labelred{T} : ...... &
+\labelred{ANNEE SCOLAIRE} : 2026--2027 &
+\labelred{SEMAINE} : ...... \\
+\hline
+\end{tabularx}
+
+\vspace{3pt}
+
+% ===== Informations générales de la leçon =====
+\begin{tabularx}{\textwidth}{|X|}
+\hline
+\labelblack{COMPETENCE TERMINALE 2} : \textit{Résoudre des problèmes faisant appel aux nombres, aux fractions, aux puissances, au calcul littéral.} \\
+\hline
+\labelblack{THEME : PROGRAMME DE CALCUL -- CALCUL LITTÉRAL} \\
+\hline
+\labelblack{LEÇON 2 :}
+\hfill
+\fcolorbox{black}{peach}{\textbf{ÉQUATIONS -- INÉQUATIONS DANS $\R$}}
+\hfill{} \\
+\hline
+\labelblack{NOMBRE DE SEANCES} : 6 \qquad
+\labelblack{DUREE D'UNE SEANCE} : 55 min \\
+\hline
+\labelblack{SUPPORTS DIDACTIQUES PRINCIPAUX} : Énoncé de la situation d'apprentissage ; Programme et guide d'exécution de mathématiques 3\textsuperscript{e} ; CIAM ; CARGO \\
+\hline
+\labelblack{MATERIEL DIDACTIQUE ORDINAIRE} : Ardoise ; cahier d'exercices ; crayon ; gomme ; calculatrice pour les vérifications \\
+\hline
+\labelblack{MATERIEL DIDACTIQUE ADAPTE} : Cartes d'équations et d'inéquations ; droite réelle graduée ; tableau des propriétés de conservation des inégalités ; fiches de modélisation \\
+\hline
+\labelblack{CONSIGNE POUR LE PROFESSEUR DE SUIVI} : ........................................................................................................................ \\
+\hline
+\labelblack{PREREQUIS} : expressions algébriques de 4\textsuperscript{e} (développement, réduction, factorisation), égalités de polynômes, ensembles de nombres et intervalles de $\R$. \\
+\hline
+\end{tabularx}
+
+\vspace{4pt}
+
+% ===== Tableau Capacités / Contenus (limité à la leçon dans R) =====
+\begin{tabularx}{\textwidth}{|>{\raggedright\arraybackslash}p{0.24\textwidth}|X|}
+\hline
+\rowcolor{lightyellow}
+\multicolumn{1}{|c|}{\textbf{Capacités}} &
+\multicolumn{1}{c|}{\textbf{Contenus}} \\
+\hline
+Reconnaître &
+Équation et inéquation du premier degré dans $\R$ ; système d'inéquations du premier degré dans $\R$. \\
+\hline
+Résoudre &
+Équations du premier degré à une inconnue dans $\R$ : $ax+b=cx+d$ ; équations se ramenant au premier degré : $(ax+b)(cx+d)=0$, $x^2=a$ ; inéquations du premier degré dans $\R$ : $ax+b<cx+d$ ; systèmes de deux inéquations du premier degré dans $\R$. \\
+\hline
+Modéliser un problème &
+Problèmes conduisant à la résolution d'une équation ou d'une inéquation du premier degré dans $\R$, ou d'un système d'inéquations du premier degré dans $\R$. \\
+\hline
+\end{tabularx}
+
+\vspace{4pt}
+
+{\color{dkred}\textbf{\underline{Stratégie pédagogique}}} : Travail individuel ou en petits groupes ; Méthode démonstrative ; Faire faire (travail individuel) ; Recours aux ressources du cours (définitions, propriétés, utilisation d'égalités) ; Investir toute situation utile à l'entraînement des apprenants à la modélisation.
+
+\vspace{3pt}
+
+% ===== Grand tableau didactique =====
+\fontsize{9}{11}\selectfont
+\renewcommand{\arraystretch}{1.13}
+\begin{longtable}{
+  |p{0.130\textwidth}
+  |p{0.200\textwidth}
+  |p{0.200\textwidth}
+  |p{0.425\textwidth}|}
+\hline
+\multicolumn{1}{|c|}{\cellcolor{lightgreen}{\textbf{\color{dkred}Moment didactique}}} &
+\multicolumn{1}{c|}{\cellcolor{lightgreen}{\textbf{\color{dkred}Activité de l'enseignant}}} &
+\multicolumn{1}{c|}{\cellcolor{lightgreen}{\textbf{\color{dkred}Activité de l'élève}}} &
+\multicolumn{1}{c|}{\cellcolor{lightgreen}{\textbf{\color{dkred}Trace écrite}}} \\
+\hline
+\endfirsthead
+\hline
+\multicolumn{1}{|c|}{\cellcolor{lightgreen}{\textbf{\color{dkred}Moment didactique}}} &
+\multicolumn{1}{c|}{\cellcolor{lightgreen}{\textbf{\color{dkred}Activité de l'enseignant}}} &
+\multicolumn{1}{c|}{\cellcolor{lightgreen}{\textbf{\color{dkred}Activité de l'élève}}} &
+\multicolumn{1}{c|}{\cellcolor{lightgreen}{\textbf{\color{dkred}Trace écrite}}} \\
+\hline
+\endhead
+
+% ---------- SÉANCE 1 ----------
+\seance{1}
+\moment{Prés requis (5 min)} &
+\exo{Exercice} : réduire $3(x-2)-(x+5)$ et calculer $3x-4$ pour $x=2$. &
+\resol{Résolution} : $3(x-2)-(x+5)=2x-11$ ; pour $x=2$, $3x-4=2$. &
+Rappel de 4\textsuperscript{e} : on développe et on réduit une expression algébrique avant de calculer sa valeur numérique. \\
+\hline
+
+\moment{Présentation de la situation problème (5 min)} &
+Recopier la courte situation au tableau, la lire à haute voix et présenter les expressions à étudier. &
+Recopier la situation, la lire et repérer l'inconnue, les égalités, les inégalités et le problème à modéliser. &
+\tracetitle{Situation d'apprentissage}
+Lors d'un concours de calcul organisé au collège, une équipe reçoit la grille suivante :
+
+$E_1 : 5x-3=3x+17$ ; \quad $E_2 : (2x-6)(x+4)=0$ ; \quad $E_3 : x^2=81$ ;
+
+$I_1 : 4x+3>2x+15$ ; \quad
+$S : \begin{cases}
+2x-1\geq 5,\\
+3x+2<20.
+\end{cases}$
+
+Problème : la longueur d'un rectangle mesure 3 cm de plus que sa largeur $x$ et son périmètre est 42 cm.
+
+\textbf{Questions}
+
+Question 1. Identifier la nature de $E_1$, puis résoudre $E_1$.
+
+Question 2. Résoudre $E_2$ et $E_3$.
+
+Question 3. Résoudre $I_1$ et le système $S$.
+
+Question 4. Modéliser le problème du rectangle et trouver ses dimensions. \\
+\hline
+
+\moment{Appropriation et organisation du travail (5 min)} &
+Faire expliquer les mots « inconnue », « équation », « inéquation », « système », « solution » et « ensemble de solutions », puis répondre aux questions de compréhension. Consigne du guide : renforcer les expressions algébriques de 4\textsuperscript{e} et partir de situations pouvant déboucher sur les systèmes. &
+Poser des questions de compréhension ; repérer les tâches d'identification, de résolution et de modélisation. &
+Vocabulaire à construire : inconnue ; équation ; inéquation ; système ; solution ; ensemble de solutions. \\
+\hline
+
+\moment{Travail individuel (5 min)} &
+Donner la grille aux élèves et les laisser chercher seuls, sans aide immédiate. &
+Chercher individuellement un début de résolution des quatre questions. &
+Recherches individuelles des élèves. \\
+\hline
+
+\moment{Travail en groupe (15 min)} &
+Circuler, observer les regroupements de termes, les changements de signe et les représentations sur la droite réelle. &
+Chercher en petits groupes des réponses aux quatre questions et préparer une présentation. &
+Essais et productions des groupes. \\
+\hline
+
+\moment{Mise en commun des premières recherches (20 min)} &
+Faire présenter les premières recherches, relever les accords et les difficultés, puis organiser la suite : une question sera résolue et validée au début de chacune des séances 2 à 5, avant le cours ; la séance 6 sera consacrée à l'évaluation et à la remédiation. &
+Présenter identifications, résolutions et essais de modélisation ; comparer les méthodes. &
+\textbf{Bilan provisoire}\par
+Les expressions algébriques de 4\textsuperscript{e} permettent de commencer, mais il reste à systématiser le vocabulaire, la résolution des équations et des inéquations du premier degré dans $\R$, les systèmes de deux inéquations et la modélisation.\par
+Organisation retenue : questions 1 à 4 aux séances 2 à 5 ; évaluation et remédiation à la séance 6. \\
+\hline
+
+% ---------- SÉANCE 2 ----------
+\seance{2}
+\moment{Synthèse : question 1} &
+Faire rappeler la courte situation. Faire définir l'inconnue, l'équation et la solution, identifier $E_1$, regrouper les termes en $x$ d'un côté et les termes constants de l'autre, puis diviser par le coefficient de $x$ avant de valider la résolution de la question 1. &
+Présenter le vocabulaire et les transformations qui conduisent à la valeur de l'inconnue. &
+\tracetitle{Synthèse : résolution de la question 1}
+$E_1$ est une équation du premier degré à une inconnue dans $\R$.
+
+$5x-3=3x+17 \iff 2x=20 \iff x=10$.
+
+L'ensemble des solutions est $S_1=\{10\}$. \\
+\hline
+
+\moment{Institutionnalisation} &
+Travailler individuellement ou en petits groupes. Consigne du guide : renforcer et clarifier les notions sur les expressions algébriques déjà installées en classe de 4\textsuperscript{e} ; partir de situations pouvant déboucher sur les systèmes d'inéquations dans $\R$.
+
+\textbf{Évaluation visée (guide)} : identification d'équations, d'inéquations et de systèmes dans $\R$. &
+Expliquer les notions d'inconnue, de solution et de système ; classer des expressions. &
+\tracetitle{1) Présentation et vocabulaire}
+\textbf{a) Équation et inéquation}
+
+Une \textbf{équation} est une égalité dans laquelle intervient une inconnue. Une \textbf{inéquation} est une inégalité dans laquelle intervient une inconnue.
+
+Une solution d'une équation est une valeur de l'inconnue qui rend l'égalité vraie. On cherche ici les solutions dans $\R$.
+
+\textbf{b) Système}
+
+Un \textbf{système} est la réunion de plusieurs conditions portant sur la même inconnue. Sa solution est la valeur, ou l'ensemble des valeurs, qui vérifie simultanément toutes les conditions. \\
+\hline
+
+\moment{Institutionnalisation (suite)} &
+Faire transformer $ax+b=cx+d$ en $(a-c)x=d-b$, puis distinguer les cas $a\neq c$ et $a=c$. &
+Résoudre des équations du type $ax+b=cx+d$ en regroupant les termes semblables. &
+\tracetitle{2) Résolution d'équations, d'inéquations et de systèmes dans $\R$}
+\textbf{a) Équation du premier degré à une inconnue}
+
+On peut additionner ou soustraire le même nombre aux deux membres d'une égalité, et multiplier ou diviser les deux membres par un même nombre non nul.
+
+Pour $a,b,c,d\in\R$ :
+\[
+ax+b=cx+d \iff (a-c)x=d-b.
+\]
+Si $a\neq c$, l'équation a une seule solution : $\displaystyle x=\frac{d-b}{a-c}$.
+
+Si $a=c$, alors : si $b=d$, toute valeur de $x$ convient ; si $b\neq d$, il n'y a aucune solution. \\
+\hline
+
+\moment{Exercice d'application} &
+Proposer les exercices, circuler, vérifier le regroupement des termes et la division finale, puis corriger collectivement. &
+Identifier la nature des expressions et résoudre l'équation. &
+\exo{Exercice d'application}
+\begin{enumerate}[label=\arabic*),leftmargin=*,nosep]
+\item Parmi $3x+2=11$, $y-5<9$ et $\begin{cases}x\geq2\\2x<8\end{cases}$, identifier l'équation, l'inéquation et le système.
+\item Résoudre $7x-4=3x+20$ dans $\R$.
+\item Le nombre 4 est-il solution de $2x+3=12$ ? Justifier.
+\end{enumerate}
+\resol{Résolution}
+1) La première expression est une équation, la deuxième une inéquation et la troisième un système.
+
+2) $7x-4=3x+20 \iff 4x=24 \iff x=6$, donc $S=\{6\}$.
+
+3) Pour $x=4$, $2x+3=11\neq12$ ; donc 4 n'est pas solution. \\
+\hline
+
+\moment{Exercice de maison} &
+Donner l'exercice à faire à domicile et rappeler les propriétés à utiliser. &
+Résoudre l'équation et identifier l'inéquation. &
+\exo{Exercice de maison}
+Résoudre $4x+9=2x+3$ dans $\R$. Identifier ensuite la nature de $5x\leq2x+9$.
+\resol{Résolution}
+$4x+9=2x+3 \iff 2x=-6 \iff x=-3$, donc $S=\{-3\}$. La deuxième expression est une inéquation du premier degré dans $\R$. \\
+\hline
+
+% ---------- SÉANCE 3 ----------
+\seance{3}
+\moment{Synthèse : question 2} &
+Faire rappeler la grille. Faire appliquer la règle du produit nul pour $E_2$, puis traduire $E_3$ sous la forme $x^2=a$ avant de valider la résolution de la question 2. &
+Présenter les deux méthodes et les ensembles de solutions. &
+\tracetitle{Synthèse : résolution de la question 2}
+$(2x-6)(x+4)=0 \iff 2x-6=0$ ou $x+4=0 \iff x=3$ ou $x=-4$.
+
+Donc $S_2=\{-4\,;\,3\}$.
+
+$x^2=81 \iff x^2=9^2 \iff x=9$ ou $x=-9$. Donc $S_3=\{-9\,;\,9\}$. \\
+\hline
+
+\moment{Institutionnalisation} &
+Travailler individuellement ou en petits groupes. Consigne du guide : proposer des situations simples de mise en équation et demander aux élèves de les résoudre en utilisant les propriétés.
+
+\textbf{Évaluation visée (guide)} : résolution, dans $\R$, d'équations du type $ax+b=cx+d$, $(ax+b)(cx+d)=0$ et $x^2=a$. &
+Transformer une équation se ramenant au premier degré en équations du premier degré déjà étudiées. &
+\tracetitle{b) Équations se ramenant au premier degré}
+\textbf{a) Produit nul}
+
+Un produit est nul si et seulement si au moins l'un de ses facteurs est nul :
+\[
+(ax+b)(cx+d)=0 \iff ax+b=0\ \text{ou}\ cx+d=0.
+\]
+On résout ensuite chaque équation du premier degré.
+
+\textbf{b) Équation de la forme $x^2=a$}
+
+Si $a<0$, l'équation $x^2=a$ n'a pas de solution réelle.
+
+Si $a=0$, son unique solution est $x=0$.
+
+Si $a>0$, elle a deux solutions opposées : $x=\sqrt{a}$ et $x=-\sqrt{a}$. \\
+\hline
+
+\moment{Exercice d'application} &
+Proposer les exercices, circuler, vérifier l'application de la règle du produit nul et le signe de $a$, puis corriger collectivement. &
+Résoudre les équations et donner les ensembles de solutions. &
+\exo{Exercice d'application}
+Résoudre dans $\R$ :
+\begin{enumerate}[label=\arabic*),leftmargin=*,nosep]
+\item $(3x-9)(x+5)=0$ ;
+\item $x^2=36$ ;
+\item $x^2+4=0$.
+\end{enumerate}
+\resol{Résolution}
+1) $3x-9=0$ ou $x+5=0$, donc $x=3$ ou $x=-5$ ; $S=\{-5\,;\,3\}$.
+
+2) $x^2=36 \iff x=6$ ou $x=-6$ ; $S=\{-6\,;\,6\}$.
+
+3) $x^2+4=0 \iff x^2=-4$ ; comme $-4<0$, $S=\varnothing$. \\
+\hline
+
+\moment{Exercice de maison} &
+Donner l'exercice à faire à domicile et préciser que les réponses doivent être présentées sous forme d'ensembles de solutions. &
+Résoudre les deux équations à domicile. &
+\exo{Exercice de maison}
+Résoudre dans $\R$ : $(x-2)(4x+8)=0$ et $x^2=25$.
+\resol{Résolution}
+$(x-2)(4x+8)=0 \iff x=2$ ou $x=-2$, donc $S=\{-2\,;\,2\}$.
+
+$x^2=25 \iff x=5$ ou $x=-5$, donc $S=\{-5\,;\,5\}$. \\
+\hline
+
+% ---------- SÉANCE 4 ----------
+\seance{4}
+\moment{Synthèse : question 3} &
+Faire rappeler la grille. Faire appliquer les propriétés de conservation des inégalités à $I_1$, résoudre séparément les deux inéquations du système $S$, puis déterminer leur intersection. &
+Présenter les ensembles de solutions, l'intervalle commun et sa représentation sur la droite réelle. &
+\tracetitle{Synthèse : résolution de la question 3}
+$I_1 : 4x+3>2x+15 \iff 2x>12 \iff x>6$.
+
+Donc $S_{I_1}=]6\,;+\infty[$.
+
+Pour le système $S$ :
+\[
+\begin{cases}
+2x-1\geq5\\
+3x+2<20
+\end{cases}
+\iff
+\begin{cases}
+x\geq3\\
+x<6.
+\end{cases}
+\]
+L'ensemble des solutions communes est $[3\,;6[$. \\
+\hline
+
+\moment{Institutionnalisation} &
+Travailler individuellement ou en petits groupes. Consigne du guide : proposer des situations simples de mise en équation et demander aux élèves de les résoudre en utilisant les propriétés des inégalités.
+
+\textbf{Évaluations visées (guide)} : résolution d'inéquations du type $ax+b<cx+d$ et de systèmes de deux inéquations du premier degré dans $\R$. &
+Résoudre chaque inéquation, tenir compte du signe du coefficient obtenu, puis déterminer l'intersection des ensembles de solutions. &
+\tracetitle{c) Inéquations du premier degré dans $\R$}
+On résout d'abord $ax+b<cx+d$ comme une équation, en regroupant les termes :
+\[
+ax+b<cx+d \iff (a-c)x<d-b.
+\]
+
+On peut ajouter ou soustraire le même nombre aux deux membres sans changer le sens de l'inégalité.
+
+Si on multiplie ou si on divise par un nombre positif, le sens est conservé. Si on multiplie ou si on divise par un nombre négatif, le sens est renversé. Les mêmes règles s'appliquent aux signes $\leq$, $>$ et $\geq$.
+
+On écrit l'ensemble des solutions sous forme d'intervalle et on peut le représenter sur la droite réelle. \\
+\hline
+
+\moment{Institutionnalisation (suite)} &
+Faire résoudre séparément les deux inéquations, écrire leurs ensembles de solutions, puis rechercher les valeurs communes. &
+Déterminer et représenter graphiquement l'ensemble des solutions d'un système de deux inéquations. &
+\tracetitle{d) Systèmes de deux inéquations du premier degré dans $\R$}
+On résout chaque inéquation, on écrit son ensemble de solutions, puis on prend l'intersection des deux ensembles : seules les valeurs communes vérifient le système.
+
+Exemple :
+\[
+\begin{cases}
+4x+1\geq13\\
+2x-3<9
+\end{cases}
+\iff
+\begin{cases}
+x\geq3\\
+x<6
+\end{cases}
+\iff x\in[3\,;6[.
+\] \\
+\hline
+
+\moment{Exercice d'application} &
+Proposer les exercices, circuler, vérifier les sens des inégalités, les bornes incluses ou exclues et l'intersection des intervalles, puis corriger collectivement. &
+Résoudre les inéquations et le système, puis représenter les solutions sur une droite graduée. &
+\exo{Exercice d'application}
+\begin{enumerate}[label=\arabic*),leftmargin=*,nosep]
+\item Résoudre $5x-2<3x+12$ dans $\R$.
+\item Résoudre $-2x+3\geq x-9$ dans $\R$.
+\item Résoudre le système $\begin{cases}4x+1\geq13\\2x-3<9\end{cases}$.
+\end{enumerate}
+\resol{Résolution}
+1) $5x-2<3x+12 \iff 2x<14 \iff x<7$ ; $S=]-\infty\,;7[$.
+
+2) $-2x+3\geq x-9 \iff -3x\geq-12 \iff x\leq4$ ; $S=]-\infty\,;4]$.
+
+3) Le système équivaut à $x\geq3$ et $x<6$ ; $S=[3\,;6[$. \\
+\hline
+
+\moment{Exercice de maison} &
+Donner l'exercice à faire à domicile et exiger une représentation sur la droite réelle pour le système. &
+Résoudre l'inéquation et le système à domicile. &
+\exo{Exercice de maison}
+Résoudre $3x+5\leq2x+17$ dans $\R$, puis résoudre le système
+$\begin{cases}x-2>1\\3x+4\leq19\end{cases}$.
+\resol{Résolution}
+$3x+5\leq2x+17 \iff x\leq12$, donc $S=]-\infty\,;12]$.
+
+Le système équivaut à $x>3$ et $x\leq5$, donc $S=]3\,;5]$. \\
+\hline
+
+% ---------- SÉANCE 5 ----------
+\seance{5}
+\moment{Synthèse : question 4} &
+Faire rappeler le problème du rectangle. Faire choisir l'inconnue, traduire le périmètre par une équation, résoudre, puis interpréter le résultat avant de valider la synthèse. &
+Présenter la traduction, le calcul et le contrôle des dimensions obtenues. &
+\tracetitle{Synthèse : résolution de la question 4}
+Soit $x$ la largeur, en cm. La longueur est $x+3$ cm.
+
+$2\bigl(x+(x+3)\bigr)=42 \iff 4x+6=42 \iff x=9$.
+
+La largeur mesure 9 cm et la longueur 12 cm. Le périmètre vaut alors $2(9+12)=42$ cm. \\
+\hline
+
+\moment{Institutionnalisation} &
+Travail individuel ou en petits groupes. Consigne du guide : investir toute situation utile à l'entraînement des apprenants à la modélisation.
+
+\textbf{Évaluation visée (guide)} : résolution de problèmes faisant appel aux équations, inéquations et systèmes dans $\R$. &
+Choisir une inconnue, traduire la situation, résoudre, interpréter et vérifier la réponse. &
+\tracetitle{3) Modélisation d'un problème dans $\R$}
+Problèmes conduisant à la résolution :
+\begin{itemize}[leftmargin=*,nosep]
+\item d'une équation ou d'une inéquation du premier degré dans $\R$ ;
+\item d'un système d'inéquations du premier degré dans $\R$.
+\end{itemize}
+
+Méthode :
+\begin{enumerate}[label=\arabic*),leftmargin=*,nosep]
+\item Choisir l'inconnue et préciser son unité.
+\item Traduire la situation par une équation, une inéquation ou un système.
+\item Résoudre dans $\R$.
+\item Interpréter le résultat dans le contexte et vérifier les contraintes.
+\item Rédiger la réponse.
+\end{enumerate} \\
+\hline
+
+\moment{Exercice d'application} &
+Proposer les exercices, faire circuler et rappeler qu'une solution algébrique doit toujours être interprétée dans le contexte du problème. &
+Modéliser, résoudre, puis donner une réponse rédigée. &
+\exo{Exercice d'application}
+\begin{enumerate}[label=\arabic*),leftmargin=*,nosep]
+\item Trois cahiers identiques et une livraison de 1\,500 F coûtent 10\,500 F. Calculer le prix d'un cahier.
+\item Avec 10\,000 F, on achète un sac à 2\,500 F et des cahiers à 1\,500 F l'un. Déterminer le nombre maximal de cahiers.
+\item Un nombre réel $t$ vérifie $2t+1\geq9$ et $4t-3<17$. Déterminer l'ensemble des valeurs possibles de $t$.
+\end{enumerate}
+\resol{Résolution}
+1) Soit $x$ le prix d'un cahier : $3x+1500=10500$, donc $3x=9000$ et $x=3000$ F.
+
+2) Soit $n$ le nombre de cahiers : $2500+1500n\leq10000 \iff n\leq5$. On peut donc acheter au maximum 5 cahiers.
+
+3) $2t+1\geq9 \iff t\geq4$ et $4t-3<17 \iff t<5$. Donc $t\in[4\,;5[$. \\
+\hline
+
+\moment{Exercice de maison} &
+Donner les deux exercices de modélisation à faire à domicile. &
+Écrire les équations ou inéquations, les résoudre et répondre aux questions. &
+\exo{Exercice de maison}
+\begin{enumerate}[label=\arabic*),leftmargin=*,nosep]
+\item Le périmètre d'un rectangle de largeur $x$ cm et de longueur $x+4$ cm est 36 cm. Calculer $x$, puis les dimensions du rectangle.
+\item Traduire et résoudre : « Un nombre augmenté de 7 est inférieur au triple de ce nombre diminué de 5. »
+\end{enumerate}
+\resol{Résolution}
+1) $2\bigl(x+(x+4)\bigr)=36 \iff 4x+8=36 \iff x=7$. Les dimensions sont 7 cm et 11 cm.
+
+2) $x+7<3x-5 \iff 12<2x \iff x>6$. Donc $S=]6\,;+\infty[$. \\
+\hline
+
+% ---------- SÉANCE 6 ----------
+\seance{6}
+\moment{Évaluation et remédiation} &
+Faire rappeler les définitions d'équation, d'inéquation et de système, les propriétés de conservation et les méthodes de résolution. Soumettre l'évaluation ci-contre (35 min), ramasser les copies, corriger collectivement les points sensibles, puis proposer les exercices de remédiation (20 min) selon les difficultés observées. &
+Composer individuellement, puis travailler les remédiations nécessaires selon les difficultés rencontrées. &
+\tracetitle{Résolution de l'évaluation et des remédiations}
+
+\textbf{Exercice 1 :} $4x-3=2x+9$ est une équation ; $3t+2>t-5$ est une inéquation ; le troisième ensemble est un système. Pour $x=-2$, $5x+4=-6$ et $3x-8=-14$ ; donc $-2$ n'est pas solution.
+
+\textbf{Exercice 2 :} $6x-5=2x+15 \iff x=5$ ; $(x-4)(3x+12)=0 \iff x=4$ ou $x=-4$ ; $x^2=49 \iff x=7$ ou $x=-7$.
+
+\textbf{Exercice 3 :} $-3x+7\leq2x-3 \iff x\geq2$ ; $4x-6<2x+10 \iff x<8$ ; le système équivaut à $x\geq3$ et $x<7$, donc $[3\,;7[$.
+
+\textbf{Exercice 4 :} soit $x$ la largeur : $2\bigl(x+(x+5)\bigr)=74$, donc $x=16$. Les dimensions sont 16 m et 21 m.
+
+\textbf{Remédiations :} $2x+3=7$ est une équation, $x-4>1$ une inéquation et le troisième ensemble un système ; $4x+3=2x+15 \iff x=6$.
+
+$(2x-8)(x+3)=0 \iff x=4$ ou $x=-3$ ; $x^2=16 \iff x=4$ ou $x=-4$.
+
+$-x+5<3x-7 \iff x>3$ ; le système équivaut à $x\geq4$ et $x<5$.
+
+Le prix du cahier vérifie $4x+500=6500$, donc $x=1500$ F.
+
+Remédiations attendues : identifier la nature d'une expression ; regrouper les termes ; appliquer la règle du produit nul ; renverser le sens d'une inégalité lors d'une division par un nombre négatif ; déterminer l'intersection des intervalles ; interpréter le résultat d'une modélisation. \\
+\hline
+
+\moment{Évaluation (35 min) et remédiation (20 min)} &
+Surveiller l'évaluation, corriger les points sensibles et organiser ensuite le travail de remédiation en fonction des erreurs observées. &
+Traiter d'abord l'évaluation, puis les exercices de remédiation qui correspondent aux difficultés rencontrées. &
+\tracetitle{Évaluation (35 min)}
+
+\textbf{Exercice 1 (4 pts)}
+\begin{enumerate}[label=\arabic*),leftmargin=*,nosep]
+\item Identifier la nature de chacune des expressions : $4x-3=2x+9$ ; $3t+2>t-5$ ; $\begin{cases}x\leq4\\2x+1>5\end{cases}$.
+\item Le nombre $-2$ est-il solution de $5x+4=3x-8$ ? Justifier.
+\end{enumerate}
+
+\textbf{Exercice 2 (6 pts)}\par
+Résoudre dans $\R$ :
+\begin{enumerate}[label=\arabic*),leftmargin=*,nosep]
+\item $6x-5=2x+15$ ;
+\item $(x-4)(3x+12)=0$ ;
+\item $x^2=49$.
+\end{enumerate}
+
+\textbf{Exercice 3 (6 pts)}\par
+\begin{enumerate}[label=\arabic*),leftmargin=*,nosep]
+\item Résoudre $-3x+7\leq2x-3$ dans $\R$.
+\item Résoudre $4x-6<2x+10$ dans $\R$.
+\item Résoudre le système $\begin{cases}3x-2\geq7\\x+4<11\end{cases}$.
+\end{enumerate}
+
+\textbf{Exercice 4 (4 pts)}\par
+Un terrain rectangulaire a une longueur égale à sa largeur augmentée de 5 m. Son périmètre est 74 m. Déterminer ses dimensions.
+
+\medskip
+\tracetitle{Exercices de remédiation (20 min)}
+\begin{enumerate}[label=\arabic*),leftmargin=*,nosep]
+\item Identifier $2x+3=7$, $x-4>1$ et $\begin{cases}x>2\\3x\leq12\end{cases}$, puis résoudre $4x+3=2x+15$.
+\item Résoudre $(2x-8)(x+3)=0$ et $x^2=16$.
+\item Résoudre $-x+5<3x-7$, puis le système $\begin{cases}2x+2\geq10\\3x-1<14\end{cases}$.
+\item Quatre cahiers identiques et une reliure de 500 F coûtent 6\,500 F. Calculer le prix d'un cahier.
+\end{enumerate}
+
+\medskip
+Observation : ................................................................................................................................
+
+................................................................................................................................................................
+
+................................................................................................................................................................ \\
+\hline
+
+\end{longtable}
+
+\end{document}
