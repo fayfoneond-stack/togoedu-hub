@@ -1,0 +1,731 @@
+% Fiche pédagogique de mathématiques — Classe de 3e
+% Leçon : Applications linéaires, applications affines (cours suivant « Équations – Inéquations dans R × R »)
+% À coller / téléverser dans Overleaf (pdfLaTeX).
+% Tous les calculs des exercices, de l'évaluation et des remédiations ont été vérifiés.
+% Toutes les représentations graphiques demandées sont dessinées (TikZ).
+
+\documentclass[11pt]{article}
+
+\usepackage[a4paper,landscape,left=1cm,right=1cm,top=1.15cm,bottom=1.25cm,
+  headheight=0.65cm,headsep=0.35cm,footskip=0.85cm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage[french]{babel}
+\usepackage{mathptmx}
+\usepackage[table]{xcolor}
+\usepackage{array,tabularx,longtable}
+\usepackage{amsmath,amssymb}
+\usepackage{enumitem}
+\usepackage{fancyhdr}
+\usepackage{tikz}
+\usepackage{eso-pic}
+
+\definecolor{dkblue}{HTML}{1F4E78}
+\definecolor{dkred}{HTML}{C00000}
+\definecolor{lightgreen}{HTML}{E2EFDA}
+\definecolor{lightyellow}{HTML}{FFF2CC}
+\definecolor{cellgray}{HTML}{F2F2F2}
+\definecolor{peach}{HTML}{FCE4D6}
+\definecolor{seancefill}{HTML}{E6E6FF}
+\definecolor{watermark}{HTML}{E8E8E8}
+
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{2.5pt}
+\setlength{\tabcolsep}{4.5pt}
+\renewcommand{\arraystretch}{1.14}
+
+% Filigrane « Kodjone », comme sur la fiche témoin.
+\AddToShipoutPictureBG{%
+  \begin{tikzpicture}[remember picture,overlay]
+    \node[rotate=-32,text=watermark,opacity=0.65,
+      font=\fontsize{104}{104}\selectfont\bfseries]
+      at (current page.center) {Kodjone};
+  \end{tikzpicture}%
+}
+
+% En-tête et pied de page
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[C]{\textbf{\color{dkblue}\underline{FICHE PEDAGOGIQUE DE MATHEMATIQUES}}}
+\fancyfoot[R]{%
+  \begin{tikzpicture}[baseline=-0.75ex]
+    \node[draw=black,fill=peach,circle,inner sep=1.1pt]{\thepage};
+  \end{tikzpicture}\quad
+  \textit{\textbf{Maths 3\textsuperscript{e}}}%
+}
+\renewcommand{\headrulewidth}{0pt}
+\renewcommand{\footrulewidth}{0pt}
+
+% Commandes de mise en forme reprises de la fiche témoin
+\newcommand{\seance}[1]{%
+  \tikz[baseline=(n.base)]{%
+    \node[draw=dkblue,fill=seancefill,rounded corners=2pt,inner sep=2.5pt](n)
+      {\textbf{\color{dkblue}SEANCE #1}};}\par\vspace{2pt}%
+}
+\newcommand{\moment}[1]{{\color{dkblue}\textbf{#1}}\par}
+\newcommand{\tracetitle}[1]{{\color{dkred}\textbf{#1}}\par\vspace{1pt}}
+\newcommand{\exo}[1]{{\color{dkred}\textbf{\underline{#1}}}\par\vspace{1pt}}
+\newcommand{\resol}[1]{{\color{dkred}\textbf{#1}}\par\vspace{1pt}}
+\newcommand{\labelred}[1]{\textbf{\color{dkred}\underline{#1}}}
+\newcommand{\labelblack}[1]{\textbf{\underline{#1}}}
+\newcommand{\R}{\mathbb{R}}
+
+% --- Représentations graphiques de la trace écrite (TikZ) ---
+% Figure présentation : f(x)=2x (linéaire) et g(x)=3x-1 (affine)
+\newcommand{\figPres}{%
+\begin{center}
+\begin{tikzpicture}[scale=0.5,font=\small]
+\draw[->] (-2,0)--(5,0) node[right]{$x$};
+\draw[->] (0,-2)--(0,7) node[above]{$y$};
+\draw[dkblue,thick] (-1,-2)--(3,6);
+\draw[dkred,thick] (-0.4,-2)--(2.3,6);
+\fill[dkblue] (0,0) circle (2.4pt) node[below left]{$O(0;0)$};
+\fill[dkred] (0,-1) circle (2.4pt) node[below left]{$(0;-1)$};
+\node[text=dkblue] at (2.4,5.6){$f(x)=2x$};
+\node[text=dkred] at (-1.1,1.6){$g(x)=3x-1$};
+\end{tikzpicture}
+\end{center}}
+
+% Figure lecture graphique (synthèse séance 3) : images de 2 par f et par g
+\newcommand{\figLecture}{%
+\begin{center}
+\begin{tikzpicture}[scale=0.45,font=\small]
+\draw[->] (-1,0)--(4,0) node[right]{$x$};
+\draw[->] (0,-1)--(0,7) node[above]{$y$};
+\draw[dkblue,thick] (-0.4,-1)--(3,6);
+\draw[dkred,thick] (0,-1)--(2.7,7);
+\draw[black,dashed,thin] (2,0)--(2,5);
+\draw[black,dashed,thin] (0,4)--(2,4);
+\fill[dkblue] (2,4) circle (2.4pt) node[right]{$f(2)=4$};
+\fill[dkred] (2,5) circle (2.4pt) node[right]{$g(2)=5$};
+\node[text=dkblue] at (-0.2,5.8){$f$};
+\node[text=dkred] at (1.2,3.6){$g$};
+\end{tikzpicture}
+\end{center}}
+
+% Figure application séance 3 : g(x)=2x+1, lecture image de 1 et antécédent de 5
+\newcommand{\figS3App}{%
+\begin{center}
+\begin{tikzpicture}[scale=0.5,font=\small]
+\draw[->] (-2,0)--(3,0) node[right]{$x$};
+\draw[->] (0,-2)--(0,6) node[above]{$y$};
+\draw[dkblue,thick] (-1.5,-2)--(2.5,6);
+\draw[black,dashed,thin] (1,0)--(1,3);
+\draw[black,dashed,thin] (0,3)--(1,3);
+\fill (0,1) circle (2pt) node[left]{$(0;1)$};
+\fill[dkred] (1,3) circle (2.4pt) node[above right]{$g(1)=3$};
+\fill (2,5) circle (2pt) node[above right]{$(2;5)$};
+\node[text=dkblue] at (2.0,5.9){$g(x)=2x+1$};
+\end{tikzpicture}
+\end{center}}
+
+% Figure maison séance 3 : h(x)=-2x+4
+\newcommand{\figS3Maison}{%
+\begin{center}
+\begin{tikzpicture}[scale=0.5,font=\small]
+\draw[->] (-1,0)--(3,0) node[right]{$x$};
+\draw[->] (0,-2)--(0,5) node[above]{$y$};
+\draw[dkblue,thick] (-0.5,5)--(3,-2);
+\fill (0,4) circle (2pt) node[above left]{$(0;4)$};
+\fill (1,2) circle (2pt) node[above right]{$(1;2)$};
+\fill[dkred] (2,0) circle (2.4pt) node[below right]{$h(2)=0$};
+\node[text=dkblue] at (0.7,4.7){$h(x)=-2x+4$};
+\end{tikzpicture}
+\end{center}}
+
+% Figure sens de variation (synthèse séance 4) : g croissante, h décroissante
+\newcommand{\figVar}{%
+\begin{center}
+\begin{tikzpicture}[scale=0.45,font=\small]
+\draw[->] (-1,0)--(4,0) node[right]{$x$};
+\draw[->] (0,-2)--(0,7) node[above]{$y$};
+\draw[dkblue,thick] (-0.4,-2)--(2.3,6);
+\draw[dkred,thick] (-1,5)--(4,0);
+\node[text=dkblue] at (1.9,6.4){$g$ : $a>0$, croissante};
+\node[text=dkred] at (2.7,0.9){$h$ : $a<0$, décroissante};
+\end{tikzpicture}
+\end{center}}
+
+% Figure application séance 4 : k(x)=5-3x décroissante, comparer k(0) et k(2)
+\newcommand{\figVarApp}{%
+\begin{center}
+\begin{tikzpicture}[scale=0.5,font=\small]
+\draw[->] (-1,0)--(3,0) node[right]{$x$};
+\draw[->] (0,-2)--(0,6) node[above]{$y$};
+\draw[dkred,thick] (-0.3,6)--(2.3,-2);
+\fill (0,5) circle (2pt) node[above left]{$(0;5)$};
+\fill (1,2) circle (2pt) node[above right]{$(1;2)$};
+\fill[dkblue] (2,-1) circle (2.4pt) node[below right]{$(2;-1)$};
+\node[text=dkred] at (1.3,4.4){$k(x)=5-3x$};
+\end{tikzpicture}
+\end{center}}
+
+% Figure évaluation séance 6 exercice 2 : g(x)=2x-1, lecture image de 2
+\newcommand{\figEvalG}{%
+\begin{center}
+\begin{tikzpicture}[scale=0.5,font=\small]
+\draw[->] (-1,0)--(3,0) node[right]{$x$};
+\draw[->] (0,-2)--(0,5) node[above]{$y$};
+\draw[dkblue,thick] (-0.5,-2)--(3,5);
+\draw[black,dashed,thin] (2,0)--(2,3);
+\draw[black,dashed,thin] (0,3)--(2,3);
+\fill (0,-1) circle (2pt) node[below left]{$(0;-1)$};
+\fill (1,1) circle (2pt) node[below left]{$(1;1)$};
+\fill[dkred] (2,3) circle (2.4pt) node[above right]{$g(2)=3$};
+\node[text=dkblue] at (1.3,4.5){$g(x)=2x-1$};
+\end{tikzpicture}
+\end{center}}
+
+% Figure remédiation séance 6 : t(x)=x+2
+\newcommand{\figRemT}{%
+\begin{center}
+\begin{tikzpicture}[scale=0.5,font=\small]
+\draw[->] (-1,0)--(4,0) node[right]{$x$};
+\draw[->] (0,-1)--(0,6) node[above]{$y$};
+\draw[dkblue,thick] (-1,1)--(4,6);
+\fill (0,2) circle (2pt) node[below left]{$(0;2)$};
+\fill (1,3) circle (2pt) node[above right]{$(1;3)$};
+\fill (2,4) circle (2pt) node[above right]{$(2;4)$};
+\node[text=dkblue] at (2.4,5.7){$t(x)=x+2$};
+\end{tikzpicture}
+\end{center}}
+
+\begin{document}
+\fontsize{9}{11}\selectfont
+
+% ===== Tableau d'identification =====
+\begin{tabularx}{\textwidth}{|X|X|X|}
+\hline
+\rowcolor{cellgray}
+\labelred{NOM} : Kodjone \quad \labelred{GRADE} : PCEG &
+\labelred{DRE} : PLO &
+\labelred{FICHE N\textsuperscript{o}} : 4 \\
+\hline
+\rowcolor{cellgray}
+\labelred{PRENOM} : Kodjo &
+\labelred{IESG} : Kpalimé &
+\labelred{DISCIPLINE} : MATHS \\
+\hline
+\rowcolor{cellgray}
+\labelred{CONTACT} : 93 15 01 78 &
+\labelred{ETABLISSEMENT} : lycée Kpeta &
+\labelred{CLASSE} : 3\textsuperscript{e} \\
+\hline
+\rowcolor{cellgray}
+\labelred{EFFECTIF} : \quad \labelred{G} : ...... \qquad \labelred{F} : ...... \qquad \labelred{T} : ...... &
+\labelred{ANNEE SCOLAIRE} : 2026--2027 &
+\labelred{SEMAINE} : ...... \\
+\hline
+\end{tabularx}
+
+\vspace{3pt}
+
+% ===== Informations générales de la leçon =====
+\begin{tabularx}{\textwidth}{|X|}
+\hline
+\labelblack{COMPETENCE TERMINALE 3} : \textit{Résoudre des problèmes faisant appel à l'organisation des données et aux fonctions.} \\
+\hline
+\labelblack{THEME : ORGANISATION DES DONNÉES ET FONCTIONS} \\
+\hline
+\labelblack{LEÇON 1 :}
+\hfill
+\fcolorbox{black}{peach}{\textbf{APPLICATIONS LINÉAIRES, APPLICATIONS AFFINES}}
+\hfill{} \\
+\hline
+\labelblack{NOMBRE DE SEANCES} : 6 \qquad
+\labelblack{DUREE D'UNE SEANCE} : 55 min \\
+\hline
+\labelblack{SUPPORTS DIDACTIQUES PRINCIPAUX} : Énoncé de la situation d'apprentissage ; Programme et guide d'exécution de mathématiques 3\textsuperscript{e} ; CIAM ; CARGO \\
+\hline
+\labelblack{MATERIEL DIDACTIQUE ORDINAIRE} : Ardoise ; cahier d'exercices ; crayon ; gomme ; calculatrice pour les vérifications \\
+\hline
+\labelblack{MATERIEL DIDACTIQUE ADAPTE} : Plan quadrillé avec repère orthonormé ; tableaux de valeurs vierges ; cartes d'applications linéaires et affines ; fiches de situations de la vie courante (prix, location, salaire) \\
+\hline
+\labelblack{CONSIGNE POUR LE PROFESSEUR DE SUIVI} : ........................................................................................................................ \\
+\hline
+\labelblack{PREREQUIS} : situations de proportionnalité des classes antérieures ; expressions algébriques et équations du premier degré dans $\R$ ; droites et représentations graphiques dans $\R\times\R$ (leçons précédentes) ; repérage d'un point par ses coordonnées. \\
+\hline
+\end{tabularx}
+
+\vspace{4pt}
+
+% ===== Tableau Capacités / Contenus (limité à la leçon) =====
+\begin{tabularx}{\textwidth}{|>{\raggedright\arraybackslash}p{0.24\textwidth}|X|}
+\hline
+\rowcolor{lightyellow}
+\multicolumn{1}{|c|}{\textbf{Capacités}} &
+\multicolumn{1}{c|}{\textbf{Contenus}} \\
+\hline
+Reconnaître/Décrire une application &
+Application linéaire, application affine : définition, vocabulaire, écritures. \\
+\hline
+Représenter une application &
+Tableaux ; Graphiques. \\
+\hline
+Calculer &
+Image, antécédent d'un nombre réel par une application linéaire, une application affine ; utilisation de la représentation graphique ; comparaison de nombres réels (sens de variation d'une application affine). \\
+\hline
+Modéliser un problème &
+Problèmes faisant appel aux applications linéaires, affines. \\
+\hline
+\end{tabularx}
+
+\vspace{4pt}
+
+{\color{dkred}\textbf{\underline{Stratégie pédagogique}}} : Travail individuel ou en petits groupes ; Méthode démonstrative ; Faire faire (travail individuel) ; Recours aux ressources du cours (définitions, propriétés, utilisation d'égalités) ; partir de situations de la vie courante et du lien avec la proportionnalité ; investir toute situation utile à l'entraînement des apprenants à la modélisation.
+
+\vspace{3pt}
+
+% ===== Grand tableau didactique =====
+\fontsize{9}{11}\selectfont
+\renewcommand{\arraystretch}{1.13}
+\begin{longtable}{
+  |p{0.130\textwidth}
+  |p{0.200\textwidth}
+  |p{0.200\textwidth}
+  |p{0.425\textwidth}|}
+\hline
+\multicolumn{1}{|c|}{\cellcolor{lightgreen}{\textbf{\color{dkred}Moment didactique}}} &
+\multicolumn{1}{c|}{\cellcolor{lightgreen}{\textbf{\color{dkred}Activité de l'enseignant}}} &
+\multicolumn{1}{c|}{\cellcolor{lightgreen}{\textbf{\color{dkred}Activité de l'élève}}} &
+\multicolumn{1}{c|}{\cellcolor{lightgreen}{\textbf{\color{dkred}Trace écrite}}} \\
+\hline
+\endfirsthead
+\hline
+\multicolumn{1}{|c|}{\cellcolor{lightgreen}{\textbf{\color{dkred}Moment didactique}}} &
+\multicolumn{1}{c|}{\cellcolor{lightgreen}{\textbf{\color{dkred}Activité de l'enseignant}}} &
+\multicolumn{1}{c|}{\cellcolor{lightgreen}{\textbf{\color{dkred}Activité de l'élève}}} &
+\multicolumn{1}{c|}{\cellcolor{lightgreen}{\textbf{\color{dkred}Trace écrite}}} \\
+\hline
+\endhead
+
+% ---------- SÉANCE 1 ----------
+\seance{1}
+\moment{Prés requis (5 min)} &
+\exo{Exercice} : trois stylos coûtent 2\,400 F ; combien coûtent sept stylos ? Résoudre aussi $2x+3=11$ dans $\R$. &
+\resol{Résolution} : un stylo coûte 800 F, donc sept stylos coûtent 5\,600 F (proportionnalité) ; $x=4$. &
+Rappel des classes antérieures : le prix total est proportionnel au nombre d'articles ; on résout une équation du premier degré dans $\R$. \\
+\hline
+
+\moment{Présentation de la situation problème (5 min)} &
+Recopier la courte situation au tableau, la lire à haute voix et présenter la grille d'applications à étudier. &
+Recopier la situation, la lire et repérer les applications, les images et les antécédents à déterminer, ainsi que le problème à modéliser. &
+\tracetitle{Situation d'apprentissage}
+Lors d'un concours de calcul organisé au collège, une équipe reçoit la grille suivante :
+
+$f(x)=2x$ ; \quad $g(x)=3x-1$ ; \quad $h(x)=-x+4$.
+
+Problème : pour louer un vélo, on paie un frais de départ de 2\,000 F, puis 500 F par heure de location. On note $C(t)$ le coût, en F, d'une location de $t$ heures.
+
+\textbf{Questions}
+
+Question 1. Identifier la nature de $f$, $g$ et $h$. Calculer l'image de 2 par $g$ et par $h$. Déterminer l'antécédent de 6 par $f$.
+
+Question 2. Construire un tableau de valeurs de $f$ et de $g$, tracer leurs droites représentatives dans le même repère, puis lire graphiquement l'image de 2 par $f$ et par $g$.
+
+Question 3. Comparer $g(0)$ et $g(3)$, puis $h(1)$ et $h(4)$, en utilisant le sens de variation.
+
+Question 4. Modéliser le problème de location du vélo. Calculer le coût d'une location de 6 heures, puis la durée correspondant à un budget de 7\,000 F. \\
+\hline
+
+\moment{Appropriation et organisation du travail (5 min)} &
+Faire expliquer les mots « application linéaire », « application affine », « coefficient », « image », « antécédent », « tableau de valeurs » et « représentation graphique », puis répondre aux questions de compréhension. Consignes du guide : partir de situations de la vie courante pour introduire les applications affines ; faire le lien entre les applications linéaires et les situations de proportionnalité des classes antérieures. &
+Poser des questions de compréhension ; repérer les tâches d'identification, de calcul d'images et d'antécédents, de représentation graphique, de comparaison et de modélisation. &
+Vocabulaire à construire : application linéaire ; application affine ; coefficient ; image ; antécédent ; tableau de valeurs ; représentation graphique. \\
+\hline
+
+\moment{Travail individuel (5 min)} &
+Donner la grille aux élèves et les laisser chercher seuls, sans aide immédiate. &
+Chercher individuellement un début de résolution des quatre questions. &
+Recherches individuelles des élèves. \\
+\hline
+
+\moment{Travail en groupe (15 min)} &
+Circuler, observer les tableaux de valeurs, les tracés de droites et les lectures graphiques. &
+Chercher en petits groupes des réponses aux quatre questions et préparer une présentation. &
+Essais et productions des groupes. \\
+\hline
+
+\moment{Mise en commun des premières recherches (20 min)} &
+Faire présenter les premières recherches, relever les accords et les difficultés, puis organiser la suite : une question sera résolue et validée au début de chacune des séances 2 à 5, avant le cours ; la séance 6 sera consacrée à l'évaluation et à la remédiation. &
+Présenter identifications, calculs, tableaux, tracés et essais de modélisation ; comparer les méthodes. &
+\textbf{Bilan provisoire}\par
+La proportionnalité et les droites de la leçon précédente permettent de commencer, mais il reste à systématiser les définitions, les calculs d'images et d'antécédents, les représentations graphiques, le sens de variation et la modélisation.\par
+Organisation retenue : questions 1 à 4 aux séances 2 à 5 ; évaluation et remédiation à la séance 6. \\
+\hline
+
+% ---------- SÉANCE 2 ----------
+\seance{2}
+\moment{Synthèse : question 1} &
+Faire rappeler la courte situation. Faire identifier la nature de $f$, $g$ et $h$ en repérant la forme de leurs écritures, calculer les images demandées et déterminer l'antécédent demandé avant de valider la résolution de la question 1. &
+Présenter les identifications, les calculs d'images et la résolution de l'équation pour l'antécédent. &
+\tracetitle{Synthèse : résolution de la question 1}
+$f(x)=2x$ est une application linéaire (coefficient $2$).
+
+$g(x)=3x-1$ et $h(x)=-x+4$ sont des applications affines : $g$ a pour coefficient $3$ et pour terme constant $-1$ ; $h$ a pour coefficient $-1$ et pour terme constant $4$.
+
+Images : $g(2)=3\times2-1=5$ ; $h(2)=-2+4=2$.
+
+Antécédent de 6 par $f$ : $2x=6$, donc $x=3$. L'antécédent de 6 par $f$ est $3$. \\
+\hline
+
+\moment{Institutionnalisation} &
+Travailler individuellement ou en petits groupes. Consignes du guide : partir de situations de la vie courante pour introduire les applications affines ; amener les élèves à faire le lien entre les applications linéaires et les situations de proportionnalité déjà rencontrées dans les classes antérieures. \textbf{N.B. du guide : la notion de bijection ne sera pas abordée en troisième.}
+
+\textbf{Évaluations visées (guide)} : identification d'une application linéaire ou affine ; représentation graphique d'une application linéaire ou affine. &
+Décrire les applications linéaires et affines, reconnaître leurs écritures et lire leurs tableaux et graphiques. &
+\tracetitle{1) Présentation et vocabulaire}
+\textbf{a) Application linéaire}
+
+Une \textbf{application linéaire} est une application $f:\R\to\R$ qui s'écrit $f(x)=ax$, où $a$ est un nombre réel appelé \textbf{coefficient}.
+
+L'image est proportionnelle à $x$ : le tableau de valeurs est un tableau de proportionnalité. La représentation graphique est une droite passant par l'origine $O(0;0)$ et par le point $(1;a)$.
+
+\textbf{b) Application affine}
+
+Une \textbf{application affine} est une application $g:\R\to\R$ qui s'écrit $g(x)=ax+b$, avec $a\neq0$ et $a,b\in\R$. Le nombre $a$ est le \textbf{coefficient} de $g$ ; le nombre $b$ est le \textbf{terme constant}, image de $0$ (ordonnée à l'origine).
+
+La représentation graphique est une droite passant par $(0;b)$ ; elle ne passe par $O$ que si $b=0$, cas où l'application affine est aussi linéaire.
+
+\textbf{c) Vocabulaire}
+
+Pour un nombre $x_0$, $f(x_0)$ est l'\textbf{image} de $x_0$ par $f$ ; $x_0$ est un \textbf{antécédent} du nombre $f(x_0)$. Un \textbf{tableau de valeurs} associe à des valeurs de $x$ leurs images ; la \textbf{représentation graphique} est l'ensemble des points $(x;f(x))$ dans un repère.
+
+\figPres \\
+\hline
+
+\moment{Institutionnalisation (suite)} &
+Travailler individuellement ou en petits groupes. Consigne du guide : proposer des situations faisant appel au calcul d'image et d'antécédent par une application affine (et linéaire).
+
+\textbf{Évaluation visée (guide)} : calculs de l'image et de l'antécédent d'un nombre réel par une application linéaire ou affine. &
+Calculer une image en remplaçant $x$ par la valeur donnée ; déterminer un antécédent en résolvant une équation du premier degré. &
+\tracetitle{2) Calculs de grandeurs}
+\textbf{a) Image et antécédent}
+
+Pour calculer l'image d'un nombre $x_0$ par $f(x)=ax+b$, on remplace $x$ par $x_0$ dans l'écriture de $f$.
+
+Pour déterminer l'antécédent d'un nombre $y_0$, on résout l'équation $f(x)=y_0$, c'est-à-dire $ax+b=y_0$. Comme $a\neq0$, on obtient un antécédent unique : $\displaystyle x=\frac{y_0-b}{a}$.
+
+Exemple : pour $g(x)=3x-1$, l'antécédent de $5$ vérifie $3x-1=5$, donc $x=2$. \\
+\hline
+
+\moment{Exercice d'application} &
+Proposer les exercices, circuler, vérifier les identifications et les remplacements dans les écritures, puis corriger collectivement. &
+Identifier les applications, calculer des images et un antécédent. &
+\exo{Exercice d'application}
+On donne $p(x)=-4x$, $q(x)=5x+2$ et $r(x)=7-x$.
+\begin{enumerate}[label=\arabic*),leftmargin=*,nosep]
+\item Identifier la nature de $p$, $q$ et $r$ en précisant leurs coefficients.
+\item Calculer l'image de 3 par $p$ et par $q$.
+\item Déterminer l'antécédent de 12 par $q$.
+\end{enumerate}
+\resol{Résolution}
+1) $p$ est linéaire (coefficient $-4$) ; $q$ est affine (coefficient $5$, terme constant $2$) ; $r$ est affine (coefficient $-1$, terme constant $7$).
+
+2) $p(3)=-12$ ; $q(3)=17$.
+
+3) $5x+2=12$ donne $x=2$ : l'antécédent de 12 par $q$ est $2$. \\
+\hline
+
+\moment{Exercice de maison} &
+Donner les exercices à domicile sur les mêmes calculs. &
+Calculer une image, un antécédent et identifier une application. &
+\exo{Exercice de maison}
+On donne $s(x)=4x-3$ et $t(x)=3x$.
+\begin{enumerate}[label=\arabic*),leftmargin=*,nosep]
+\item Calculer l'image de $-2$ par $s$.
+\item Déterminer l'antécédent de 5 par $s$.
+\item Identifier la nature de $t$ et déterminer l'antécédent de 12 par $t$.
+\end{enumerate}
+\resol{Résolution}
+1) $s(-2)=-8-3=-11$.
+
+2) $4x-3=5$ donne $x=2$ : l'antécédent de 5 par $s$ est $2$.
+
+3) $t$ est linéaire (coefficient $3$) ; $3x=12$ donne $x=4$ : l'antécédent de 12 par $t$ est $4$. \\
+\hline
+
+% ---------- SÉANCE 3 ----------
+\seance{3}
+\moment{Synthèse : question 2} &
+Faire rappeler la grille. Faire construire les tableaux de valeurs de $f$ et de $g$, tracer les deux droites dans le même repère, puis lire graphiquement les images de 2 par $f$ et par $g$ avant de valider la résolution de la question 2. &
+Présenter les tableaux, les tracés et les lectures graphiques effectuées. &
+\tracetitle{Synthèse : résolution de la question 2}
+Tableaux de valeurs :
+
+$f$ : $x=0,1,2,3$ donne $f(x)=0,2,4,6$ ; \quad $g$ : $x=0,1,2$ donne $g(x)=-1,2,5$.
+
+En traçant les deux droites dans le même repère, on lit graphiquement, pour $x=2$ : $f(2)=4$ et $g(2)=5$ (voir les pointillés sur la figure).
+
+\figLecture \\
+\hline
+
+\moment{Institutionnalisation} &
+Travailler individuellement ou en petits groupes. Consigne du guide : proposer des situations faisant appel au calcul d'image et d'antécédent par une application affine, en utilisant aussi la représentation graphique.
+
+\textbf{Évaluation visée (guide)} : représentation graphique d'une application linéaire ou affine ; utilisation de la représentation graphique pour lire une image ou un antécédent. &
+Construire un tableau de valeurs, placer les points, tracer la droite représentative et lire une image ou un antécédent sur le graphique. &
+\tracetitle{b) Représentation graphique d'une application affine ou linéaire}
+
+Méthode pour tracer la droite représentative de $f(x)=ax+b$ :
+\begin{enumerate}[label=\arabic*),leftmargin=*,nosep]
+\item choisir deux valeurs simples de $x$ (par exemple $x=0$ et $x=1$) et calculer leurs images ;
+\item placer les deux points correspondants dans un repère orthonormé et tracer la droite qui les joint.
+\end{enumerate}
+
+Lecture graphique : l'image de $x_0$ est l'ordonnée du point de la droite d'abscisse $x_0$ ; l'antécédent de $y_0$ est l'abscisse du point de la droite d'ordonnée $y_0$ (on utilise des pointillés verticaux et horizontaux). \\
+\hline
+
+\moment{Exercice d'application} &
+Proposer les exercices, circuler, vérifier les tableaux de valeurs, les points placés et les lectures graphiques, puis corriger collectivement. &
+Compléter le tableau de valeurs, tracer la droite et lire une image et un antécédent. &
+\exo{Exercice d'application}
+On donne $g(x)=2x+1$.
+\begin{enumerate}[label=\arabic*),leftmargin=*,nosep]
+\item Compléter le tableau de valeurs pour $x=-1$ ; $0$ ; $1$ ; $2$.
+\item Tracer la droite représentative de $g$ dans un repère.
+\item Lire graphiquement l'image de 1 par $g$ et l'antécédent de 5 par $g$.
+\end{enumerate}
+\resol{Résolution}
+1) $g(-1)=-1$ ; $g(0)=1$ ; $g(1)=3$ ; $g(2)=5$.
+
+2) On place par exemple $(0;1)$ et $(2;5)$, puis on trace la droite.
+
+3) Graphiquement : l'image de 1 est $3$ ; l'antécédent de 5 est $2$ (voir la figure).
+
+\figS3App \\
+\hline
+
+\moment{Exercice de maison} &
+Donner l'exercice à domicile et exiger un graphique soigné dans un repère. &
+Construire le tableau, tracer la droite et lire les résultats demandés. &
+\exo{Exercice de maison}
+On donne $h(x)=-2x+4$. Construire un tableau de valeurs pour $x=0$ ; $1$ ; $2$ ; $3$, tracer la droite représentative de $h$, puis lire graphiquement l'image de 3 par $h$ et l'antécédent de 0 par $h$.
+\resol{Résolution}
+$h(0)=4$ ; $h(1)=2$ ; $h(2)=0$ ; $h(3)=-2$. On place par exemple $(0;4)$ et $(2;0)$, puis on trace la droite.
+
+Graphiquement : l'image de 3 est $-2$ ; l'antécédent de 0 est $2$ (voir la figure).
+
+\figS3Maison \\
+\hline
+
+% ---------- SÉANCE 4 ----------
+\seance{4}
+\moment{Synthèse : question 3} &
+Faire rappeler la grille. Faire observer le coefficient de $g$ (positif) et de $h$ (négatif), en déduire le sens de variation de chacune, puis comparer les images demandées avant de valider la résolution de la question 3. &
+Présenter les sens de variation et les comparaisons obtenues sans calcul direct des images. &
+\tracetitle{Synthèse : résolution de la question 3}
+$g(x)=3x-1$ a un coefficient positif : $g$ est croissante. Comme $0<3$, on a $g(0)<g(3)$.
+
+$h(x)=-x+4$ a un coefficient négatif : $h$ est décroissante. Comme $1<4$, on a $h(1)>h(4)$.
+
+Graphiquement, la droite de $g$ monte de gauche à droite, celle de $h$ descend (voir la figure).
+
+\figVar \\
+\hline
+
+\moment{Institutionnalisation} &
+Travailler individuellement ou en petits groupes. Consigne du guide : proposer des situations faisant appel au calcul d'image et d'antécédent par une application affine, et à la comparaison de nombres réels.
+
+\textbf{Évaluation visée (guide)} : comparaison de nombres réels (sens de variation d'une application affine). &
+Comparer des images en utilisant le sens de variation déduit du signe du coefficient, avec vérification possible par le calcul. &
+\tracetitle{c) Comparaison de nombres réels : sens de variation d'une application affine}
+
+Soit $g(x)=ax+b$ avec $a\neq0$ :
+\begin{itemize}[leftmargin=*,nosep]
+\item si $a>0$, $g$ est \textbf{croissante} : $x_1<x_2\Rightarrow g(x_1)<g(x_2)$ ; sa droite monte de gauche à droite ;
+\item si $a<0$, $g$ est \textbf{décroissante} : $x_1<x_2\Rightarrow g(x_1)>g(x_2)$ ; sa droite descend de gauche à droite.
+\end{itemize}
+
+Pour comparer deux images $g(x_1)$ et $g(x_2)$, on compare d'abord $x_1$ et $x_2$, puis on applique le sens de variation selon le signe de $a$. En cas de doute, on peut toujours calculer les images pour vérifier. \\
+\hline
+
+\moment{Exercice d'application} &
+Proposer les exercices, circuler, vérifier le signe du coefficient utilisé et le sens de l'inégalité obtenue, puis corriger collectivement. &
+Comparer les images en utilisant le sens de variation. &
+\exo{Exercice d'application}
+\begin{enumerate}[label=\arabic*),leftmargin=*,nosep]
+\item $f(x)=3x$ : comparer $f(2)$ et $f(5)$.
+\item $g(x)=-2x+6$ : comparer $g(-1)$ et $g(4)$.
+\item $k(x)=5-3x$ : déterminer le sens de variation de $k$, puis comparer $k(0)$ et $k(2)$.
+\end{enumerate}
+\resol{Résolution}
+1) $a=3>0$ : $f$ est croissante ; $2<5$, donc $f(2)<f(5)$ (en fait $6<15$).
+
+2) $a=-2<0$ : $g$ est décroissante ; $-1<4$, donc $g(-1)>g(4)$ (en fait $8>-2$).
+
+3) $a=-3<0$ : $k$ est décroissante ; $0<2$, donc $k(0)>k(2)$ (en fait $5>-1$, voir la figure).
+
+\figVarApp \\
+\hline
+
+\moment{Exercice de maison} &
+Donner les exercices de comparaison à domicile. &
+Comparer les images en précisant le sens de variation utilisé. &
+\exo{Exercice de maison}
+\begin{enumerate}[label=\arabic*),leftmargin=*,nosep]
+\item $m(x)=4x-2$ : comparer $m(1)$ et $m(3)$.
+\item $n(x)=1-2x$ : comparer $n(-2)$ et $n(1)$.
+\end{enumerate}
+\resol{Résolution}
+1) $a=4>0$ : $m$ est croissante ; $1<3$, donc $m(1)<m(3)$ (en fait $2<10$).
+
+2) $a=-2<0$ : $n$ est décroissante ; $-2<1$, donc $n(-2)>n(1)$ (en fait $5>-1$). \\
+\hline
+
+% ---------- SÉANCE 5 ----------
+\seance{5}
+\moment{Synthèse : question 4} &
+Faire rappeler le problème de location du vélo. Faire choisir la variable, traduire le coût par une application affine, calculer le coût demandé (image), puis déterminer la durée correspondant au budget (antécédent) avant de valider la synthèse. &
+Présenter la modélisation, le calcul de l'image et la résolution de l'équation pour l'antécédent. &
+\tracetitle{Synthèse : résolution de la question 4}
+Soit $t$ la durée de location, en heures, et $C(t)$ le coût, en F :
+
+$C(t)=2000+500t$, application affine de coefficient $500$.
+
+Coût de 6 heures : $C(6)=2000+500\times6=5000$ F (image de 6).
+
+Budget de 7\,000 F : $2000+500t=7000$, donc $t=10$ heures (antécédent de 7\,000). \\
+\hline
+
+\moment{Institutionnalisation} &
+Travail individuel ou en petits groupes. Consigne du guide : investir toute situation utile à l'entraînement des apprenants à la modélisation ; partir de situations de la vie courante.
+
+\textbf{Évaluation visée (guide)} : résolution de problèmes faisant appel aux applications linéaires et affines. &
+Choisir une variable, traduire la situation par une application linéaire ou affine, calculer une image ou un antécédent, interpréter et vérifier. &
+\tracetitle{3) Modélisation d'un problème}
+Problèmes faisant appel aux applications linéaires (prix proportionnel à une quantité) et aux applications affines (frais fixe + part proportionnelle).
+
+Méthode :
+\begin{enumerate}[label=\arabic*),leftmargin=*,nosep]
+\item Repérer la grandeur qui varie et choisir la variable $x$ avec son unité.
+\item Traduire la situation : $f(x)=ax$ (linéaire) ou $f(x)=ax+b$ (affine), en précisant le sens de $a$ et de $b$.
+\item Calculer l'image demandée, ou bien déterminer l'antécédent correspondant à une valeur donnée en résolvant une équation du premier degré.
+\item Interpréter le résultat dans le contexte (unités, quantités positives, nombres entiers d'objets, \dots) et vérifier par le calcul.
+\item Rédiger la réponse.
+\end{enumerate} \\
+\hline
+
+\moment{Exercice d'application} &
+Proposer les exercices, faire circuler et rappeler qu'une réponse algébrique doit toujours être interprétée dans le contexte du problème. &
+Modéliser, calculer les images et antécédents demandés, puis rédiger les réponses. &
+\exo{Exercice d'application}
+\begin{enumerate}[label=\arabic*),leftmargin=*,nosep]
+\item Un stylo coûte 800 F. On note $P(n)$ le prix payé pour $n$ stylos. Quelle est la nature de $P$ ? Calculer $P(7)$, puis le nombre de stylos achetables avec 12\,000 F.
+\item Un plombier facture 15\,000 F de déplacement, plus 2\,500 F par heure de travail. Modéliser le coût $C(t)$ d'une intervention de $t$ heures. Calculer $C(4)$, puis la durée correspondant à un budget de 40\,000 F.
+\item Un taxi prend 2\,000 F de prise en charge, plus 300 F par kilomètre. Modéliser le coût $D(x)$ d'un trajet de $x$ kilomètres. Calculer $D(12)$, puis la distance correspondant à un budget de 11\,000 F.
+\end{enumerate}
+\resol{Résolution}
+1) $P(n)=800n$ : application linéaire. $P(7)=5600$ F. $800n=12000$ donne $n=15$ stylos.
+
+2) $C(t)=2500t+15000$ : application affine. $C(4)=25000$ F. $2500t+15000=40000$ donne $t=10$ heures.
+
+3) $D(x)=300x+2000$ : application affine. $D(12)=5600$ F. $300x+2000=11000$ donne $x=30$ kilomètres. \\
+\hline
+
+\moment{Exercice de maison} &
+Donner les deux exercices de modélisation à faire à domicile. &
+Écrire les applications, calculer les images et antécédents demandés. &
+\exo{Exercice de maison}
+\begin{enumerate}[label=\arabic*),leftmargin=*,nosep]
+\item Les pommes coûtent 1\,200 F le kilogramme. Modéliser le prix $P(x)$ payé pour $x$ kilogrammes. Calculer $P(5)$, puis la masse achetable avec 9\,000 F.
+\item La location d'une salle coûte 10\,000 F, plus 2\,000 F par personne. Modéliser le coût $C(n)$ pour $n$ personnes. Calculer $C(25)$, puis le nombre de personnes correspondant à un budget de 50\,000 F.
+\end{enumerate}
+\resol{Résolution}
+1) $P(x)=1200x$ : application linéaire. $P(5)=6000$ F. $1200x=9000$ donne $x=7{,}5$ kilogrammes.
+
+2) $C(n)=2000n+10000$ : application affine. $C(25)=60000$ F. $2000n+10000=50000$ donne $n=20$ personnes. \\
+\hline
+
+% ---------- SÉANCE 6 ----------
+\seance{6}
+\moment{Évaluation et remédiation} &
+Faire rappeler les définitions (coefficient, terme constant), le calcul d'une image et d'un antécédent, les méthodes de représentation graphique et le sens de variation. Soumettre l'évaluation ci-contre (35 min), ramasser les copies, corriger collectivement les points sensibles, puis proposer les exercices de remédiation (20 min) selon les difficultés observées. &
+Composer individuellement, puis travailler les remédiations nécessaires selon les difficultés rencontrées. &
+\tracetitle{Résolution de l'évaluation et des remédiations}
+
+\textbf{Exercice 1 :} $p(x)=5x$ est linéaire (coefficient $5$) ; $q(x)=-2x+3$ est affine (coefficient $-2$, terme constant $3$). $q(4)=-8+3=-5$. Antécédent de 10 par $p$ : $5x=10$, donc $x=2$.
+
+\textbf{Exercice 2 :} $g(0)=-1$ ; $g(1)=1$ ; $g(2)=3$. On place $(0;-1)$ et $(2;3)$, puis on trace la droite. Graphiquement : l'image de 2 est $3$ ; l'antécédent de 3 est $2$ (voir les représentations graphiques ci-dessous).
+
+\textbf{Exercice 3 :} $f(x)=4x+1$, $a=4>0$ : $f$ est croissante ; $-2<3$, donc $f(-2)<f(3)$ (en fait $-7<13$). $g(x)=-3x+2$, $a=-3<0$ : $g$ est décroissante ; $0<5$, donc $g(0)>g(5)$ (en fait $2>-13$).
+
+\textbf{Exercice 4 :} soit $x$ la distance, en kilomètres : $C(x)=200x+3000$. $C(25)=8000$ F. $200x+3000=13000$ donne $x=50$ kilomètres.
+
+\textbf{Remédiations :} $r(x)=-3x$ est linéaire (coefficient $-3$) ; $s(x)=6x-4$ est affine (coefficient $6$, terme constant $-4$). $s(2)=8$. Antécédent de 6 par $r$ : $-3x=6$, donc $x=-2$.
+
+$t(0)=2$ ; $t(1)=3$ ; $t(2)=4$ ; droite par $(0;2)$ et $(2;4)$. Graphiquement : l'image de 4 est $6$ ; l'antécédent de 5 est $3$ (voir les représentations graphiques ci-dessous).
+
+$u(x)=2x+5$, $a=2>0$ : $u(1)<u(4)$ (en fait $7<13$). $v(x)=-x+1$, $a=-1<0$ : $v$ est décroissante ; $-3<2$, donc $v(-3)>v(2)$ (en fait $4>-1$).
+
+$P(n)=1500n+1000$ : $P(8)=13000$ F. $1500n+1000=16000$ donne $n=10$ cahiers.
+
+Remédiations attendues : distinguer écriture linéaire $f(x)=ax$ et écriture affine $f(x)=ax+b$ ; ne pas oublier le terme constant dans le calcul d'une image ; résoudre $f(x)=y_0$ en regroupant correctement les termes ; tracer une droite à partir de deux points issus d'un tableau de valeurs ; lire une image et un antécédent avec des pointillés ; déduire le sens de variation du signe du coefficient avant de comparer ; interpréter le résultat d'une modélisation avec son unité. \\
+\hline
+
+\moment{Résolution : représentations graphiques} &
+Faire présenter et commenter les représentations graphiques des exercices graphiques de l'évaluation et de la remédiation (tableau de valeurs, droite tracée, lecture d'image et d'antécédent). &
+Lire les figures, vérifier les points placés et les lectures effectuées, puis suivre la correction. &
+\tracetitle{Représentations graphiques (évaluation exercice 2 ; remédiation exercice 2)}
+\textbf{Évaluation, exercice 2 :} $g(x)=2x-1$ ; image de 2 lue graphiquement : $g(2)=3$.
+
+\figEvalG
+
+\textbf{Remédiation, exercice 2 :} $t(x)=x+2$ ; image de 4 : $t(4)=6$ ; antécédent de 5 : $3$.
+
+\figRemT \\
+\hline
+
+\moment{Évaluation (35 min) et remédiation (20 min)} &
+Surveiller l'évaluation, corriger les points sensibles et organiser ensuite le travail de remédiation en fonction des erreurs observées. &
+Traiter d'abord l'évaluation, puis les exercices de remédiation qui correspondent aux difficultés rencontrées. &
+\tracetitle{Évaluation (35 min)}
+
+\textbf{Exercice 1 (4 pts)}
+\begin{enumerate}[label=\arabic*),leftmargin=*,nosep]
+\item Identifier la nature de $p(x)=5x$ et de $q(x)=-2x+3$, en précisant leurs coefficients.
+\item Calculer l'image de 4 par $q$. Déterminer l'antécédent de 10 par $p$.
+\end{enumerate}
+
+\textbf{Exercice 2 (6 pts)}\par
+On donne $g(x)=2x-1$.
+\begin{enumerate}[label=\arabic*),leftmargin=*,nosep]
+\item Construire un tableau de valeurs de $g$ pour $x=0$ ; $1$ ; $2$.
+\item Tracer la droite représentative de $g$ dans un repère orthonormé.
+\item Lire graphiquement l'image de 2 par $g$ et l'antécédent de 3 par $g$.
+\end{enumerate}
+
+\textbf{Exercice 3 (4 pts)}\par
+\begin{enumerate}[label=\arabic*),leftmargin=*,nosep]
+\item $f(x)=4x+1$ : comparer $f(-2)$ et $f(3)$ en utilisant le sens de variation de $f$.
+\item $g(x)=-3x+2$ : comparer $g(0)$ et $g(5)$ en utilisant le sens de variation de $g$.
+\end{enumerate}
+
+\textbf{Exercice 4 (6 pts)}\par
+Pour louer une moto, on paie un frais de départ de 3\,000 F, plus 200 F par kilomètre parcouru. On note $C(x)$ le coût, en F, d'un trajet de $x$ kilomètres.
+\begin{enumerate}[label=\arabic*),leftmargin=*,nosep]
+\item Modéliser le coût $C(x)$ et préciser la nature de l'application obtenue.
+\item Calculer le coût d'un trajet de 25 kilomètres.
+\item Déterminer la distance correspondant à un budget de 13\,000 F.
+\end{enumerate}
+
+\medskip
+\tracetitle{Exercices de remédiation (20 min)}
+\begin{enumerate}[label=\arabic*),leftmargin=*,nosep]
+\item Identifier la nature de $r(x)=-3x$ et de $s(x)=6x-4$. Calculer l'image de 2 par $s$. Déterminer l'antécédent de 6 par $r$.
+\item On donne $t(x)=x+2$. Construire un tableau de valeurs pour $x=0$ ; $1$ ; $2$, tracer la droite représentative de $t$, puis lire graphiquement l'image de 4 et l'antécédent de 5.
+\item $u(x)=2x+5$ : comparer $u(1)$ et $u(4)$. $v(x)=-x+1$ : comparer $v(-3)$ et $v(2)$.
+\item Pour faire relier des cahiers, on paie 1\,000 F de reliure, plus 1\,500 F par cahier. Modéliser le coût $P(n)$ pour $n$ cahiers, calculer $P(8)$, puis déterminer le nombre de cahiers correspondant à un budget de 16\,000 F.
+\end{enumerate}
+
+\medskip
+Observation : ................................................................................................................................
+
+................................................................................................................................................................
+
+................................................................................................................................................................ \\
+\hline
+
+\end{longtable}
+
+\end{document}
