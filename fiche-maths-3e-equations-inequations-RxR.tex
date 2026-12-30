@@ -1,0 +1,636 @@
+% Fiche pédagogique de mathématiques — Classe de 3e
+% Leçon : Équations – Inéquations dans R × R (leçon suivante de « Équations – Inéquations dans R »)
+% À coller / téléverser dans Overleaf (pdfLaTeX).
+% Tous les calculs des exercices, de l'évaluation et des remédiations ont été vérifiés.
+
+\documentclass[11pt]{article}
+
+\usepackage[a4paper,landscape,left=1cm,right=1cm,top=1.15cm,bottom=1.25cm,
+  headheight=0.65cm,headsep=0.35cm,footskip=0.85cm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage[french]{babel}
+\usepackage{mathptmx}
+\usepackage[table]{xcolor}
+\usepackage{array,tabularx,longtable}
+\usepackage{amsmath,amssymb}
+\usepackage{enumitem}
+\usepackage{fancyhdr}
+\usepackage{tikz}
+\usepackage{eso-pic}
+
+\definecolor{dkblue}{HTML}{1F4E78}
+\definecolor{dkred}{HTML}{C00000}
+\definecolor{lightgreen}{HTML}{E2EFDA}
+\definecolor{lightyellow}{HTML}{FFF2CC}
+\definecolor{cellgray}{HTML}{F2F2F2}
+\definecolor{peach}{HTML}{FCE4D6}
+\definecolor{seancefill}{HTML}{E6E6FF}
+\definecolor{watermark}{HTML}{E8E8E8}
+
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{2.5pt}
+\setlength{\tabcolsep}{4.5pt}
+\renewcommand{\arraystretch}{1.14}
+
+% Filigrane « Kodjone », comme sur la fiche témoin.
+\AddToShipoutPictureBG{%
+  \begin{tikzpicture}[remember picture,overlay]
+    \node[rotate=-32,text=watermark,opacity=0.65,
+      font=\fontsize{104}{104}\selectfont\bfseries]
+      at (current page.center) {Kodjone};
+  \end{tikzpicture}%
+}
+
+% En-tête et pied de page
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[C]{\textbf{\color{dkblue}\underline{FICHE PEDAGOGIQUE DE MATHEMATIQUES}}}
+\fancyfoot[R]{%
+  \begin{tikzpicture}[baseline=-0.75ex]
+    \node[draw=black,fill=peach,circle,inner sep=1.1pt]{\thepage};
+  \end{tikzpicture}\quad
+  \textit{\textbf{Maths 3\textsuperscript{e}}}%
+}
+\renewcommand{\headrulewidth}{0pt}
+\renewcommand{\footrulewidth}{0pt}
+
+% Commandes de mise en forme reprises de la fiche témoin
+\newcommand{\seance}[1]{%
+  \tikz[baseline=(n.base)]{%
+    \node[draw=dkblue,fill=seancefill,rounded corners=2pt,inner sep=2.5pt](n)
+      {\textbf{\color{dkblue}SEANCE #1}};}\par\vspace{2pt}%
+}
+\newcommand{\moment}[1]{{\color{dkblue}\textbf{#1}}\par}
+\newcommand{\tracetitle}[1]{{\color{dkred}\textbf{#1}}\par\vspace{1pt}}
+\newcommand{\exo}[1]{{\color{dkred}\textbf{\underline{#1}}}\par\vspace{1pt}}
+\newcommand{\resol}[1]{{\color{dkred}\textbf{#1}}\par\vspace{1pt}}
+\newcommand{\labelred}[1]{\textbf{\color{dkred}\underline{#1}}}
+\newcommand{\labelblack}[1]{\textbf{\underline{#1}}}
+\newcommand{\R}{\mathbb{R}}
+
+% --- Petites figures de la trace écrite (graphique et régionnement du plan) ---
+% Figure 1 : droite des solutions de 2x + 3y = 12
+\newcommand{\figE}{%
+\begin{center}
+\begin{tikzpicture}[scale=0.55,font=\small]
+\draw[->] (-1,0)--(7,0) node[right]{$x$};
+\draw[->] (0,-1)--(0,5) node[above]{$y$};
+\draw[dkblue,thick] (0,4)--(6,0);
+\fill (0,4) circle (2pt) node[above left]{$(0;4)$};
+\fill (3,2) circle (2pt) node[below right]{$(3;2)$};
+\fill (6,0) circle (2pt) node[below right]{$(6;0)$};
+\node[text=dkblue] at (3.7,3.3){$(D):2x+3y=12$};
+\end{tikzpicture}
+\end{center}}
+
+% Figure 2 : intersection des droites du système x + y = 7 , x - y = 1
+\newcommand{\figSeq}{%
+\begin{center}
+\begin{tikzpicture}[scale=0.45,font=\small]
+\draw[->] (-1,0)--(8,0) node[right]{$x$};
+\draw[->] (0,-2)--(0,8) node[above]{$y$};
+\draw[dkblue,thick] (0,7)--(7,0);
+\draw[dkred,thick] (0,-1)--(6,5);
+\fill (0,7) circle (2pt) node[above left]{$(0;7)$};
+\fill (7,0) circle (2pt) node[below right]{$(7;0)$};
+\fill[dkred] (4,3) circle (2.6pt) node[above right]{$(4;3)$};
+\node[text=dkblue] at (1.8,6.6){$D_1:x+y=7$};
+\node[text=dkred] at (2.7,0.1){$D_2:x-y=1$};
+\end{tikzpicture}
+\end{center}}
+
+% Figure 3 : régionnement d'un système de deux inéquations
+\newcommand{\figSineq}{%
+\begin{center}
+\begin{tikzpicture}[scale=0.45,font=\small]
+\fill[lightgreen,opacity=0.55] (-2,-2)--(0,-2)--(6,4)--(2,8)--(-2,8)--cycle;
+\draw[->] (-2,0)--(8,0) node[right]{$x$};
+\draw[->] (0,-2)--(0,8) node[above]{$y$};
+\draw[dkblue,thick] (2,8)--(8,2);
+\draw[dkred,thick] (0,-2)--(8,6);
+\fill[dkblue] (6,4) circle (2.6pt) node[below right]{$(6;4)$};
+\node[text=dkblue] at (3.1,7.2){$x+y=10$};
+\node[text=dkred] at (1.1,-1.2){$x-y=2$};
+\end{tikzpicture}
+\end{center}}
+
+\begin{document}
+\fontsize{9}{11}\selectfont
+
+% ===== Tableau d'identification =====
+\begin{tabularx}{\textwidth}{|X|X|X|}
+\hline
+\rowcolor{cellgray}
+\labelred{NOM} : Kodjone \quad \labelred{GRADE} : PCEG &
+\labelred{DRE} : PLO &
+\labelred{FICHE N\textsuperscript{o}} : 3 \\
+\hline
+\rowcolor{cellgray}
+\labelred{PRENOM} : Kodjo &
+\labelred{IESG} : Kpalimé &
+\labelred{DISCIPLINE} : MATHS \\
+\hline
+\rowcolor{cellgray}
+\labelred{CONTACT} : 93 15 01 78 &
+\labelred{ETABLISSEMENT} : lycée Kpeta &
+\labelred{CLASSE} : 3\textsuperscript{e} \\
+\hline
+\rowcolor{cellgray}
+\labelred{EFFECTIF} : \quad \labelred{G} : ...... \qquad \labelred{F} : ...... \qquad \labelred{T} : ...... &
+\labelred{ANNEE SCOLAIRE} : 2026--2027 &
+\labelred{SEMAINE} : ...... \\
+\hline
+\end{tabularx}
+
+\vspace{3pt}
+
+% ===== Informations générales de la leçon =====
+\begin{tabularx}{\textwidth}{|X|}
+\hline
+\labelblack{COMPETENCE TERMINALE 2} : \textit{Résoudre des problèmes faisant appel aux nombres, aux fractions, aux puissances, au calcul littéral.} \\
+\hline
+\labelblack{THEME : PROGRAMME DE CALCUL -- CALCUL LITTÉRAL} \\
+\hline
+\labelblack{LEÇON 2 (SUITE) :}
+\hfill
+\fcolorbox{black}{peach}{\textbf{ÉQUATIONS -- INÉQUATIONS DANS $\R\times\R$}}
+\hfill{} \\
+\hline
+\labelblack{NOMBRE DE SEANCES} : 6 \qquad
+\labelblack{DUREE D'UNE SEANCE} : 55 min \\
+\hline
+\labelblack{SUPPORTS DIDACTIQUES PRINCIPAUX} : Énoncé de la situation d'apprentissage ; Programme et guide d'exécution de mathématiques 3\textsuperscript{e} ; CIAM ; CARGO \\
+\hline
+\labelblack{MATERIEL DIDACTIQUE ORDINAIRE} : Ardoise ; cahier d'exercices ; crayon ; gomme ; calculatrice pour les vérifications \\
+\hline
+\labelblack{MATERIEL DIDACTIQUE ADAPTE} : Plan quadrillé avec repère orthonormé ; cartes de couples de nombres réels ; fiches de régionnement du plan ; tableau des méthodes de résolution (graphique, substitution, combinaison) \\
+\hline
+\labelblack{CONSIGNE POUR LE PROFESSEUR DE SUIVI} : ........................................................................................................................ \\
+\hline
+\labelblack{PREREQUIS} : équations, inéquations et systèmes de deux inéquations du premier degré dans $\R$ (leçon précédente) ; couples de nombres réels et repérage d'un point dans le plan ; lecture graphique d'un point et d'une droite. \\
+\hline
+\end{tabularx}
+
+\vspace{4pt}
+
+% ===== Tableau Capacités / Contenus (limité à la leçon dans R × R) =====
+\begin{tabularx}{\textwidth}{|>{\raggedright\arraybackslash}p{0.24\textwidth}|X|}
+\hline
+\rowcolor{lightyellow}
+\multicolumn{1}{|c|}{\textbf{Capacités}} &
+\multicolumn{1}{c|}{\textbf{Contenus}} \\
+\hline
+Reconnaître &
+Équation et inéquation du premier degré dans $\R\times\R$ ; système d'équations du premier degré dans $\R\times\R$ ; système d'inéquations du premier degré dans $\R\times\R$. \\
+\hline
+Résoudre &
+Équations du premier degré dans $\R\times\R$ (couples solutions) ; systèmes de deux équations du premier degré dans $\R\times\R$ (résolution graphique, par substitution, par combinaison) ; inéquations du premier degré à deux inconnues (résolution graphique, par régionnement du plan) ; exemples de systèmes d'inéquations du premier degré à deux inconnues (résolution graphique, par régionnement du plan). \\
+\hline
+Modéliser un problème &
+Problèmes conduisant à la résolution d'une équation ou d'une inéquation du premier degré dans $\R\times\R$, ou d'un système d'équations ou d'inéquations du premier degré dans $\R\times\R$. \\
+\hline
+\end{tabularx}
+
+\vspace{4pt}
+
+{\color{dkred}\textbf{\underline{Stratégie pédagogique}}} : Travail individuel ou en petits groupes ; Méthode démonstrative ; Faire faire (travail individuel) ; Recours aux ressources du cours (définitions, propriétés, utilisation d'égalités) ; Investir toute situation utile à l'entraînement des apprenants à la modélisation.
+
+\vspace{3pt}
+
+% ===== Grand tableau didactique =====
+\fontsize{9}{11}\selectfont
+\renewcommand{\arraystretch}{1.13}
+\begin{longtable}{
+  |p{0.130\textwidth}
+  |p{0.200\textwidth}
+  |p{0.200\textwidth}
+  |p{0.425\textwidth}|}
+\hline
+\multicolumn{1}{|c|}{\cellcolor{lightgreen}{\textbf{\color{dkred}Moment didactique}}} &
+\multicolumn{1}{c|}{\cellcolor{lightgreen}{\textbf{\color{dkred}Activité de l'enseignant}}} &
+\multicolumn{1}{c|}{\cellcolor{lightgreen}{\textbf{\color{dkred}Activité de l'élève}}} &
+\multicolumn{1}{c|}{\cellcolor{lightgreen}{\textbf{\color{dkred}Trace écrite}}} \\
+\hline
+\endfirsthead
+\hline
+\multicolumn{1}{|c|}{\cellcolor{lightgreen}{\textbf{\color{dkred}Moment didactique}}} &
+\multicolumn{1}{c|}{\cellcolor{lightgreen}{\textbf{\color{dkred}Activité de l'enseignant}}} &
+\multicolumn{1}{c|}{\cellcolor{lightgreen}{\textbf{\color{dkred}Activité de l'élève}}} &
+\multicolumn{1}{c|}{\cellcolor{lightgreen}{\textbf{\color{dkred}Trace écrite}}} \\
+\hline
+\endhead
+
+% ---------- SÉANCE 1 ----------
+\seance{1}
+\moment{Prés requis (5 min)} &
+\exo{Exercice} : résoudre $x+5=2x-3$ dans $\R$ et vérifier que le couple $(2;-1)$ est solution de $x-2y=4$. &
+\resol{Résolution} : $x=8$ ; $2-2\times(-1)=4$, donc $(2;-1)$ est bien un couple solution. &
+Rappel de la leçon précédente : on résout une équation du premier degré dans $\R$ et on vérifie un couple de nombres réels dans une égalité à deux inconnues. \\
+\hline
+
+\moment{Présentation de la situation problème (5 min)} &
+Recopier la courte situation au tableau, la lire à haute voix et présenter la grille d'expressions à étudier. &
+Recopier la situation, la lire et repérer les inconnues $x$ et $y$, les égalités, les inégalités et le problème à modéliser. &
+\tracetitle{Situation d'apprentissage}
+Lors d'un concours de calcul organisé au collège, une équipe reçoit la grille suivante :
+
+$E_1 : 2x+3y=12$ ; \quad $I_1 : x-y\leq 2$ ;
+
+$S_{eq} : \begin{cases}
+x+y=7,\\
+x-y=1 ;
+\end{cases}
+\qquad
+S_{ineq} : \begin{cases}
+x+y\leq 10,\\
+x-y\leq 2.
+\end{cases}$
+
+Problème : un libraire vend des cahiers à 1\,500 F et des livres à 2\,500 F. Il vend 20 articles pour une recette totale de 38\,000 F.
+
+\textbf{Questions}
+
+Question 1. Identifier la nature de $E_1$ et de $I_1$. Le couple $(3;2)$ est-il solution de $E_1$ ? de $I_1$ ?
+
+Question 2. Résoudre le système $S_{eq}$.
+
+Question 3. Résoudre graphiquement $I_1$, puis le système $S_{ineq}$.
+
+Question 4. Modéliser le problème du libraire et trouver le nombre de cahiers et de livres vendus. \\
+\hline
+
+\moment{Appropriation et organisation du travail (5 min)} &
+Faire expliquer les mots « inconnues », « couple solution », « système », « droite », « demi-plan » et « régionnement », puis répondre aux questions de compréhension. Consigne du guide : partir de situations pouvant déboucher sur les systèmes d'équations et d'inéquations dans $\R\times\R$. &
+Poser des questions de compréhension ; repérer les tâches d'identification, de résolution graphique et algébrique, et de modélisation. &
+Vocabulaire à construire : inconnues $x$ et $y$ ; couple solution ; système ; droite ; demi-plan ; régionnement du plan. \\
+\hline
+
+\moment{Travail individuel (5 min)} &
+Donner la grille aux élèves et les laisser chercher seuls, sans aide immédiate. &
+Chercher individuellement un début de résolution des quatre questions. &
+Recherches individuelles des élèves. \\
+\hline
+
+\moment{Travail en groupe (15 min)} &
+Circuler, observer les essais de couples solutions, les tracés de droites et les coloriages de demi-plans. &
+Chercher en petits groupes des réponses aux quatre questions et préparer une présentation. &
+Essais et productions des groupes. \\
+\hline
+
+\moment{Mise en commun des premières recherches (20 min)} &
+Faire présenter les premières recherches, relever les accords et les difficultés, puis organiser la suite : une question sera résolue et validée au début de chacune des séances 2 à 5, avant le cours ; la séance 6 sera consacrée à l'évaluation et à la remédiation. &
+Présenter identifications, couples essais, tracés et essais de modélisation ; comparer les méthodes. &
+\textbf{Bilan provisoire}\par
+La leçon précédente permet de commencer, mais il reste à systématiser les couples solutions dans $\R\times\R$, la résolution graphique des équations et des systèmes, le régionnement du plan pour les inéquations, et la modélisation à deux inconnues.\par
+Organisation retenue : questions 1 à 4 aux séances 2 à 5 ; évaluation et remédiation à la séance 6. \\
+\hline
+
+% ---------- SÉANCE 2 ----------
+\seance{2}
+\moment{Synthèse : question 1} &
+Faire rappeler la courte situation. Faire identifier $E_1$ et $I_1$, vérifier le couple $(3;2)$ dans chacune des deux expressions, puis donner d'autres couples solutions de $E_1$ avant de valider la résolution de la question 1. &
+Présenter les identifications, les vérifications et les couples solutions proposés. &
+\tracetitle{Synthèse : résolution de la question 1}
+$E_1$ est une équation du premier degré à deux inconnues dans $\R\times\R$ et $I_1$ est une inéquation du premier degré à deux inconnues dans $\R\times\R$.
+
+Pour $(3;2)$ : $2\times3+3\times2=12$, donc $(3;2)$ est solution de $E_1$ ; $3-2=1\leq2$, donc $(3;2)$ est aussi solution de $I_1$.
+
+Autres couples solutions de $E_1$ : $(0;4)$, $(6;0)$, \dots L'ensemble des solutions de $E_1$ est représenté par la droite $(D):2x+3y=12$.
+
+\figE \\
+\hline
+
+\moment{Institutionnalisation} &
+Travailler individuellement ou en petits groupes. Consigne du guide : partir de situations pouvant déboucher sur les systèmes d'équations et d'inéquations dans $\R\times\R$.
+
+\textbf{Évaluation visée (guide)} : identification d'équations, d'inéquations et de systèmes dans $\R\times\R$ ; détermination de couples solutions. &
+Expliquer les notions d'inconnues, de couple solution et de système ; classer des expressions à deux inconnues. &
+\tracetitle{1) Présentation et vocabulaire}
+\textbf{a) Équation et inéquation à deux inconnues}
+
+Une \textbf{équation du premier degré à deux inconnues} dans $\R\times\R$ s'écrit $ax+by=c$, avec $(a;b)\neq(0;0)$ et $a,b,c\in\R$.
+
+Une \textbf{inéquation du premier degré à deux inconnues} s'écrit $ax+by<c$, $ax+by\leq c$, $ax+by>c$ ou $ax+by\geq c$.
+
+Un \textbf{couple solution} est un couple $(x_0;y_0)$ de nombres réels qui vérifie l'égalité ou l'inégalité. On cherche les couples solutions dans $\R\times\R$.
+
+\textbf{b) Systèmes}
+
+Un \textbf{système de deux équations} (ou de deux inéquations) est la réunion de deux conditions portant sur les mêmes inconnues $x$ et $y$. Sa solution est le couple, ou l'ensemble des couples, qui vérifie simultanément les deux conditions. \\
+\hline
+
+\moment{Institutionnalisation (suite)} &
+Faire exprimer $y$ en fonction de $x$ dans $ax+by=c$ lorsque $b\neq0$, faire donner plusieurs couples solutions, puis représenter la droite obtenue dans un repère orthonormé. &
+Déterminer des couples solutions d'une équation à deux inconnues et tracer la droite correspondante. &
+\tracetitle{2) Résolution d'équations, d'inéquations et de systèmes dans $\R\times\R$}
+\textbf{a) Équation du premier degré à deux inconnues : couples solutions}
+
+Si $b\neq0$, on peut écrire $\displaystyle y=\frac{c-ax}{b}$ : à chaque valeur de $x$ correspond une valeur de $y$. L'équation a donc une infinité de couples solutions.
+
+Dans un repère orthonormé, l'ensemble des couples solutions est représenté par une \textbf{droite}. Pour la tracer, on place deux couples solutions, par exemple les points d'intersection avec les axes.
+
+Si $b=0$ (resp. $a=0$), on obtient une droite $x=\text{constante}$ (resp. $y=\text{constante}$), parallèle à l'axe des ordonnées (resp. des abscisses). \\
+\hline
+
+\moment{Exercice d'application} &
+Proposer les exercices, circuler, vérifier les identifications et les couples solutions proposés, puis corriger collectivement. &
+Identifier la nature des expressions, tester des couples et donner des couples solutions. &
+\exo{Exercice d'application}
+\begin{enumerate}[label=\arabic*),leftmargin=*,nosep]
+\item Identifier la nature de chacune des expressions : $3x-y=5$ ; $x+y>4$ ; $\begin{cases}x+y=3\\x-y=1\end{cases}$ ; $\begin{cases}x+y\leq5\\y\geq1\end{cases}$.
+\item Le couple $(1;2)$ est-il solution de $x+2y=5$ ? Et de $x-y=2$ ?
+\item Donner trois couples solutions de $x+3y=9$.
+\end{enumerate}
+\resol{Résolution}
+1) Équation, inéquation, système de deux équations, système de deux inéquations, tous dans $\R\times\R$.
+
+2) $1+2\times2=5$ : $(1;2)$ est solution de la première équation. $1-2=-1\neq2$ : il n'est pas solution de la deuxième.
+
+3) Par exemple $(0;3)$, $(3;2)$ et $(6;1)$. \\
+\hline
+
+\moment{Exercice de maison} &
+Donner l'exercice à domicile et rappeler qu'un couple solution doit être vérifié dans l'équation. &
+Donner trois couples solutions et identifier une inéquation. &
+\exo{Exercice de maison}
+Donner trois couples solutions de $2x-y=4$. Identifier ensuite la nature de $2x+1>5y$ dans $\R\times\R$.
+\resol{Résolution}
+Par exemple $(0;-4)$, $(2;0)$ et $(3;2)$ : dans chaque cas, $2x-y=4$.
+
+$2x+1>5y$ est une inéquation du premier degré à deux inconnues dans $\R\times\R$. \\
+\hline
+
+% ---------- SÉANCE 3 ----------
+\seance{3}
+\moment{Synthèse : question 2} &
+Faire rappeler la grille. Faire résoudre $S_{eq}$ par substitution, le vérifier par combinaison, puis interpréter le résultat comme le point d'intersection des deux droites avant de valider la résolution de la question 2. &
+Présenter les deux méthodes algébriques et l'interprétation graphique. &
+\tracetitle{Synthèse : résolution de la question 2}
+Par substitution : $y=7-x$, d'où $x-(7-x)=1$, soit $2x=8$ et $x=4$ ; alors $y=3$.
+
+Par combinaison : en ajoutant les deux équations, $2x=8$, donc $x=4$, puis $y=3$.
+
+Le système a pour unique couple solution $(4;3)$, point d'intersection des droites $D_1:x+y=7$ et $D_2:x-y=1$.
+
+\figSeq \\
+\hline
+
+\moment{Institutionnalisation} &
+Travailler individuellement ou en petits groupes. Consigne du guide : proposer des situations simples de mise en équation et demander aux élèves de les résoudre en utilisant les propriétés.
+
+\textbf{Évaluation visée (guide)} : résolution, dans $\R\times\R$, de systèmes de deux équations du premier degré (graphique, substitution, combinaison). &
+Résoudre un système de deux équations par substitution ou par combinaison, et lire le couple solution sur un graphique. &
+\tracetitle{b) Système de deux équations du premier degré dans $\R\times\R$}
+
+\textbf{--- Résolution graphique :} on trace les deux droites ; lorsqu'elles se coupent en un point, ses coordonnées donnent le couple solution.
+
+\textbf{--- Par substitution :} on exprime une inconnue en fonction de l'autre dans une équation, on remplace dans la seconde, on résout l'équation à une inconnue obtenue, puis on revient à l'autre inconnue.
+
+\textbf{--- Par combinaison :} on multiplie les équations par des constantes convenables pour éliminer une inconnue, on ajoute ou on soustrait les équations, puis on termine comme ci-dessus.
+
+Selon la position relative des deux droites (sécantes, parallèles ou confondues), le système admet un couple solution unique, aucun couple solution, ou une infinité de couples solutions. \\
+\hline
+
+\moment{Exercice d'application} &
+Proposer les exercices, circuler, vérifier les étapes de substitution et de combinaison ainsi que les droites tracées, puis corriger collectivement. &
+Résoudre les systèmes par la méthode indiquée. &
+\exo{Exercice d'application}
+\begin{enumerate}[label=\arabic*),leftmargin=*,nosep]
+\item Résoudre par substitution : $\begin{cases}x+y=5\\2x-y=4\end{cases}$.
+\item Résoudre par combinaison : $\begin{cases}x+2y=8\\2x-y=1\end{cases}$.
+\item Résoudre graphiquement : $\begin{cases}x+y=6\\x-y=2\end{cases}$.
+\end{enumerate}
+\resol{Résolution}
+1) $y=5-x$, d'où $2x-(5-x)=4$, soit $3x=9$ et $x=3$ ; alors $y=2$. Couple solution $(3;2)$.
+
+2) En doublant la deuxième équation ($4x-2y=2$) et en l'ajoutant à la première : $5x=10$, donc $x=2$ ; alors $y=3$. Couple solution $(2;3)$.
+
+3) $D_1$ passe par $(0;6)$ et $(6;0)$ ; $D_2$ ($y=x-2$) passe par $(0;-2)$ et $(4;2)$. Les droites se coupent en $(4;2)$, couple solution. \\
+\hline
+
+\moment{Exercice de maison} &
+Donner l'exercice à domicile et préciser la méthode à utiliser. &
+Résoudre le système par substitution à domicile. &
+\exo{Exercice de maison}
+Résoudre par substitution : $\begin{cases}2x+y=7\\x-y=2\end{cases}$.
+\resol{Résolution}
+$y=7-2x$, d'où $x-(7-2x)=2$, soit $3x=9$ et $x=3$ ; alors $y=1$.
+
+Le couple solution est $(3;1)$. \\
+\hline
+
+% ---------- SÉANCE 4 ----------
+\seance{4}
+\moment{Synthèse : question 3} &
+Faire rappeler la grille. Faire tracer la droite frontière de $I_1$, choisir un point test pour déterminer le demi-plan solution, puis superposer les deux régionnements du système $S_{ineq}$ avant de valider la résolution de la question 3. &
+Présenter le demi-plan solution de $I_1$ et la région commune aux deux inéquations du système. &
+\tracetitle{Synthèse : résolution de la question 3}
+$I_1 : x-y\leq2$. La droite frontière $(\Delta):x-y=2$ (ou $y=x-2$) passe par $(0;-2)$ et $(2;0)$.
+
+Le point test $O(0;0)$ vérifie $0\leq2$ : le demi-plan solution est le demi-plan fermé limité par $(\Delta)$ qui contient $O$.
+
+Le système $S_{ineq}$ a pour ensemble de solutions la partie commune des deux demi-plans ; par exemple $(6;4)$ est sur les deux frontières et $(0;0)$ est solution des deux inéquations.
+
+\figSineq \\
+\hline
+
+\moment{Institutionnalisation} &
+Travailler individuellement ou en petits groupes. Consigne du guide : proposer des situations simples de mise en équation et demander aux élèves de les résoudre en utilisant les propriétés des inégalités.
+
+\textbf{Évaluation visée (guide)} : résolution, dans $\R\times\R$, d'inéquations du premier degré à deux inconnues et d'exemples de systèmes de deux inéquations (régionnement du plan). &
+Tracer la droite frontière, choisir un point test et déterminer le demi-plan solution ; superposer deux demi-plans pour un système. &
+\tracetitle{c) Inéquation du premier degré à deux inconnues : régionnement du plan}
+
+Pour résoudre graphiquement une inéquation $ax+by\leq c$ (ou $<$, $>$, $\geq$) :
+\begin{enumerate}[label=\arabic*),leftmargin=*,nosep]
+\item tracer la droite frontière $ax+by=c$ ;
+\item choisir un point test hors de la droite (souvent l'origine, si elle n'est pas sur la droite) et vérifier s'il satisfait l'inégalité ;
+\item le demi-plan solution est celui qui contient le point test si le test est vrai, et le demi-plan opposé sinon.
+\end{enumerate}
+
+Si l'inégalité est large ($\leq$ ou $\geq$), la frontière fait partie de l'ensemble des solutions : elle est tracée en trait plein (demi-plan fermé). Si elle est stricte ($<$ ou $>$), la frontière est exclue : demi-plan ouvert. \\
+\hline
+
+\moment{Institutionnalisation (suite)} &
+Faire résoudre séparément les deux inéquations, représenter leurs demi-plans dans le même repère, puis garder la partie commune. &
+Déterminer graphiquement l'ensemble des couples solutions d'un système de deux inéquations. &
+\tracetitle{d) Système de deux inéquations du premier degré dans $\R\times\R$}
+
+On résout graphiquement chaque inéquation, puis on superpose les deux régionnements : l'ensemble des solutions du système est la \textbf{partie commune} des deux demi-plans.
+
+Exemple : $\begin{cases}x+y\leq6\\y\geq1\end{cases}$. La droite $x+y=6$ passe par $(0;6)$ et $(6;0)$ ; le point test $O(0;0)$ donne le demi-plan sous la droite. La droite $y=1$ donne le demi-plan au-dessus de la droite $y=1$. La partie commune est la région comprise entre les deux droites ; par exemple $(3;2)$ est solution du système. \\
+\hline
+
+\moment{Exercice d'application} &
+Proposer les exercices, circuler, vérifier les points tests choisis, les frontières incluses ou exclues et la partie commune retenue, puis corriger collectivement. &
+Résoudre graphiquement les inéquations et le système. &
+\exo{Exercice d'application}
+\begin{enumerate}[label=\arabic*),leftmargin=*,nosep]
+\item Résoudre graphiquement $x+2y<6$ dans $\R\times\R$.
+\item Le couple $(2;1)$ est-il solution de $2x-y\geq3$ ?
+\item Résoudre graphiquement le système $\begin{cases}x+y\leq6\\y\geq1\end{cases}$.
+\end{enumerate}
+\resol{Résolution}
+1) La droite $x+2y=6$ passe par $(0;3)$ et $(6;0)$ ; $O(0;0)$ vérifie $0<6$, donc le demi-plan solution est le demi-plan ouvert contenant $O$ (frontière exclue, inégalité stricte).
+
+2) $2\times2-1=3\geq3$ : oui, $(2;1)$ est solution (il est sur la frontière, qui est incluse).
+
+3) Partie commune du demi-plan $x+y\leq6$ et du demi-plan $y\geq1$ (exemple traité ci-dessus). \\
+\hline
+
+\moment{Exercice de maison} &
+Donner les exercices à domicile et exiger une représentation graphique soignée dans un repère. &
+Résoudre graphiquement l'inéquation et le système à domicile. &
+\exo{Exercice de maison}
+\begin{enumerate}[label=\arabic*),leftmargin=*,nosep]
+\item Résoudre graphiquement $y\leq x+1$ dans $\R\times\R$.
+\item Résoudre graphiquement le système $\begin{cases}x+y<7\\x-y\geq-1\end{cases}$.
+\end{enumerate}
+\resol{Résolution}
+1) La droite $y=x+1$ passe par $(0;1)$ et $(-1;0)$ ; $O(0;0)$ vérifie $0\leq1$, donc le demi-plan solution est le demi-plan fermé sous la droite, contenant $O$.
+
+2) Droites frontières $x+y=7$ (par $(0;7)$ et $(7;0)$, stricte : exclue) et $x-y=-1$ (par $(0;1)$ et $(-1;0)$, large : incluse). Partie commune des deux demi-plans, par exemple $(2;2)$ est solution ; les deux droites se coupent en $(3;4)$. \\
+\hline
+
+% ---------- SÉANCE 5 ----------
+\seance{5}
+\moment{Synthèse : question 4} &
+Faire rappeler le problème du libraire. Faire choisir les inconnues, traduire le nombre total d'articles et la recette par deux équations, résoudre le système, puis interpréter le résultat avant de valider la synthèse. &
+Présenter la traduction, la résolution et le contrôle des nombres obtenus. &
+\tracetitle{Synthèse : résolution de la question 4}
+Soit $x$ le nombre de cahiers et $y$ le nombre de livres vendus.
+
+$\begin{cases}x+y=20\\1500x+2500y=38000\end{cases}$, soit $\begin{cases}x+y=20\\3x+5y=76\end{cases}$.
+
+Par substitution ($y=20-x$) : $3x+5(20-x)=76$, donc $x=12$ et $y=8$.
+
+Le libraire a vendu 12 cahiers et 8 livres ; recette : $12\times1500+8\times2500=38000$ F. \\
+\hline
+
+\moment{Institutionnalisation} &
+Travail individuel ou en petits groupes. Consigne du guide : investir toute situation utile à l'entraînement des apprenants à la modélisation.
+
+\textbf{Évaluation visée (guide)} : résolution de problèmes faisant appel aux équations, inéquations et systèmes dans $\R\times\R$. &
+Choisir deux inconnues, traduire la situation, résoudre, interpréter et vérifier la réponse. &
+\tracetitle{3) Modélisation d'un problème dans $\R\times\R$}
+Problèmes conduisant à la résolution :
+\begin{itemize}[leftmargin=*,nosep]
+\item d'une équation ou d'une inéquation du premier degré dans $\R\times\R$ ;
+\item d'un système d'équations ou d'inéquations du premier degré dans $\R\times\R$.
+\end{itemize}
+
+Méthode :
+\begin{enumerate}[label=\arabic*),leftmargin=*,nosep]
+\item Choisir les inconnues $x$ et $y$ et préciser leurs unités.
+\item Traduire la situation par une équation, une inéquation ou un système.
+\item Résoudre dans $\R\times\R$ (graphiquement ou algébriquement).
+\item Interpréter le résultat dans le contexte (quantités positives, nombres entiers d'objets, \dots) et vérifier les contraintes.
+\item Rédiger la réponse.
+\end{enumerate} \\
+\hline
+
+\moment{Exercice d'application} &
+Proposer les exercices, faire circuler et rappeler qu'un couple solution algébrique doit toujours être interprété dans le contexte du problème. &
+Modéliser, résoudre, puis donner une réponse rédigée. &
+\exo{Exercice d'application}
+\begin{enumerate}[label=\arabic*),leftmargin=*,nosep]
+\item La somme de deux nombres est 18 et leur différence est 4. Trouver ces deux nombres.
+\item Un cahier coûte 1\,000 F et un stylo 500 F. Pour 20\,000 F au plus, les couples $(10;15)$ et $(15;12)$ sont-ils possibles ?
+\item Trois kilogrammes de riz et deux kilogrammes de haricot coûtent 8\,500 F ; un kilogramme de riz et quatre kilogrammes de haricot coûtent 7\,000 F. Calculer le prix d'un kilogramme de riz et celui d'un kilogramme de haricot.
+\end{enumerate}
+\resol{Résolution}
+1) $\begin{cases}x+y=18\\x-y=4\end{cases}$ donne $x=11$ et $y=7$.
+
+2) Modèle : $1000x+500y\leq20000$. $(10;15)$ : $10000+7500=17500\leq20000$, possible. $(15;12)$ : $15000+6000=21000>20000$, impossible.
+
+3) Soit $x$ le prix du kilogramme de riz et $y$ celui du haricot : $\begin{cases}3x+2y=8500\\x+4y=7000\end{cases}$, d'où $x=2000$ F et $y=1250$ F. \\
+\hline
+
+\moment{Exercice de maison} &
+Donner les deux exercices de modélisation à faire à domicile. &
+Écrire les systèmes, les résoudre et répondre aux questions. &
+\exo{Exercice de maison}
+\begin{enumerate}[label=\arabic*),leftmargin=*,nosep]
+\item La somme de deux nombres est 24 et l'un est le triple de l'autre. Trouver ces deux nombres.
+\item Douze billets de 1\,000 F et de 2\,000 F valent 17\,000 F au total. Combien y a-t-il de billets de chaque valeur ?
+\end{enumerate}
+\resol{Résolution}
+1) $\begin{cases}x+y=24\\x=3y\end{cases}$ donne $x=18$ et $y=6$.
+
+2) Soit $x$ le nombre de billets de 1\,000 F et $y$ celui de 2\,000 F : $\begin{cases}x+y=12\\1000x+2000y=17000\end{cases}$, d'où $x=7$ et $y=5$. \\
+\hline
+
+% ---------- SÉANCE 6 ----------
+\seance{6}
+\moment{Évaluation et remédiation} &
+Faire rappeler les définitions (couple solution, système, demi-plan), les méthodes de résolution et le régionnement du plan. Soumettre l'évaluation ci-contre (35 min), ramasser les copies, corriger collectivement les points sensibles, puis proposer les exercices de remédiation (20 min) selon les difficultés observées. &
+Composer individuellement, puis travailler les remédiations nécessaires selon les difficultés rencontrées. &
+\tracetitle{Résolution de l'évaluation et des remédiations}
+
+\textbf{Exercice 1 :} $4x-y=7$ équation ; $x+3y\geq2$ inéquation ; $\begin{cases}x+y=5\\x-y=1\end{cases}$ système d'équations ; $\begin{cases}x\geq0\\y\leq3\end{cases}$ système d'inéquations. $(2;3)$ : $2x+y=7$ est vrai et $x-y=-1\leq0$ ; mais $x+y=5\neq6$, donc $(2;3)$ n'est pas solution du système $\begin{cases}x+y=6\\x-y=2\end{cases}$.
+
+\textbf{Exercice 2 :} par substitution ($y=8-2x$) : $x+3(8-2x)=9$, soit $-5x=-15$, donc $x=3$ puis $y=2$. Par combinaison : en triplant la première équation ($6x+3y=24$) et en retranchant la seconde équation, on obtient $5x=15$, donc $x=3$ et $y=2$. Couple solution $(3;2)$.
+
+\textbf{Exercice 3 :} 1) Droite $x-2y=4$ par $(0;-2)$ et $(4;0)$ ; $O$ vérifie $0\leq4$ : demi-plan fermé contenant $O$. 2) Région commune au demi-plan $x+y\leq7$ et au demi-plan $y\geq2$ ; $(3;3)$ est solution, $(6;3)$ ne l'est pas.
+
+\textbf{Exercice 4 :} soit $x$ le nombre d'enfants et $y$ celui d'adultes : $\begin{cases}x+y=30\\1000x+2000y=45000\end{cases}$, d'où $x=15$ et $y=15$.
+
+\textbf{Remédiations :} $5x+y=10$ équation ; $x-y>2$ inéquation ; $\begin{cases}x+y=4\\x-y=0\end{cases}$ système d'équations ; $(2;2)$ vérifie les deux équations ($x+y=4$ et $x-y=0$).
+
+$\begin{cases}x+y=7\\2x-y=5\end{cases}$ : en ajoutant, $3x=12$, donc $x=4$ et $y=3$.
+
+$x+y\geq5$ : droite par $(0;5)$ et $(5;0)$ ; $O$ ne vérifie pas $0\geq5$, donc demi-plan fermé opposé à celui qui contient $O$. Le système $\begin{cases}x\leq4\\x+y\leq6\end{cases}$ a pour solutions la partie commune des deux demi-plans.
+
+$3x+2y=8000$ et $x+y=3000$ donnent $x=2000$ F (cahier) et $y=1000$ F (stylo).
+
+Remédiations attendues : vérifier un couple dans une égalité et dans une inégalité ; tracer une droite frontière à partir de deux couples solutions ; choisir un point test avant de colorier un demi-plan ; distinguer frontière incluse (trait plein) et frontière exclue (inégalité stricte) ; appliquer la substitution et la combinaison sans erreur de signe ; interpréter un couple solution dans le contexte d'une modélisation. \\
+\hline
+
+\moment{Évaluation (35 min) et remédiation (20 min)} &
+Surveiller l'évaluation, corriger les points sensibles et organiser ensuite le travail de remédiation en fonction des erreurs observées. &
+Traiter d'abord l'évaluation, puis les exercices de remédiation qui correspondent aux difficultés rencontrées. &
+\tracetitle{Évaluation (35 min)}
+
+\textbf{Exercice 1 (4 pts)}
+\begin{enumerate}[label=\arabic*),leftmargin=*,nosep]
+\item Identifier la nature de chacune des expressions dans $\R\times\R$ : $4x-y=7$ ; $x+3y\geq2$ ; $\begin{cases}x+y=5\\x-y=1\end{cases}$ ; $\begin{cases}x\geq0\\y\leq3\end{cases}$.
+\item Le couple $(2;3)$ est-il solution de $2x+y=7$ ? de $x-y\leq0$ ? du système $\begin{cases}x+y=6\\x-y=2\end{cases}$ ? Justifier.
+\end{enumerate}
+
+\textbf{Exercice 2 (6 pts)}\par
+On considère le système $\begin{cases}2x+y=8\\x+3y=9\end{cases}$.
+\begin{enumerate}[label=\arabic*),leftmargin=*,nosep]
+\item Résoudre ce système par substitution.
+\item Résoudre le même système par combinaison.
+\end{enumerate}
+
+\textbf{Exercice 3 (6 pts)}\par
+\begin{enumerate}[label=\arabic*),leftmargin=*,nosep]
+\item Résoudre graphiquement $x-2y\leq4$ dans $\R\times\R$ (régionnement du plan).
+\item Résoudre graphiquement le système $\begin{cases}x+y\leq7\\y\geq2\end{cases}$. Le couple $(3;3)$ est-il solution ? Et le couple $(6;3)$ ?
+\end{enumerate}
+
+\textbf{Exercice 4 (4 pts)}\par
+Dans un parc, le billet enfant coûte 1\,000 F et le billet adulte 2\,000 F. Pour 30 visiteurs, la recette est de 45\,000 F. Combien y a-t-il d'enfants et d'adultes ?
+
+\medskip
+\tracetitle{Exercices de remédiation (20 min)}
+\begin{enumerate}[label=\arabic*),leftmargin=*,nosep]
+\item Identifier $5x+y=10$, $x-y>2$ et $\begin{cases}x+y=4\\x-y=0\end{cases}$ dans $\R\times\R$. Le couple $(2;2)$ est-il solution du système ?
+\item Résoudre par combinaison : $\begin{cases}x+y=7\\2x-y=5\end{cases}$.
+\item Résoudre graphiquement $x+y\geq5$ dans $\R\times\R$, puis le système $\begin{cases}x\leq4\\x+y\leq6\end{cases}$.
+\item Trois cahiers et deux stylos coûtent 8\,000 F ; un cahier et un stylo coûtent 3\,000 F. Calculer le prix d'un cahier et celui d'un stylo.
+\end{enumerate}
+
+\medskip
+Observation : ................................................................................................................................
+
+................................................................................................................................................................
+
+................................................................................................................................................................ \\
+\hline
+
+\end{longtable}
+
+\end{document}
