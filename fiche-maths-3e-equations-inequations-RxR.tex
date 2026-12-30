@@ -115,6 +115,126 @@
 \end{tikzpicture}
 \end{center}}
 
+% Figure 4 : application séance 3, système x + y = 6 , x - y = 2 (droites sécantes)
+\newcommand{\figAppSeq}{%
+\begin{center}
+\begin{tikzpicture}[scale=0.4,font=\small]
+\draw[->] (-1,0)--(7,0) node[right]{$x$};
+\draw[->] (0,-2)--(0,7) node[above]{$y$};
+\draw[dkblue,thick] (0,6)--(6,0);
+\draw[dkred,thick] (0,-2)--(6,4);
+\fill[dkred] (4,2) circle (2.6pt) node[above right]{$(4;2)$};
+\node[text=dkblue] at (2.0,4.8){$D_1:x+y=6$};
+\node[text=dkred] at (5.0,1.0){$D_2:x-y=2$};
+\end{tikzpicture}
+\end{center}}
+
+% Figure 5 : inéquation stricte x + 2y < 6 (frontière en pointillés, exclue)
+\newcommand{\figIneqS4}{%
+\begin{center}
+\begin{tikzpicture}[scale=0.45,font=\small]
+\fill[lightgreen,opacity=0.5] (-1,-1)--(7,-1)--(7,-0.5)--(0,3)--(-1,3.5)--cycle;
+\draw[->] (-1,0)--(7,0) node[right]{$x$};
+\draw[->] (0,-1)--(0,5) node[above]{$y$};
+\draw[dkblue,thick,dashed] (-1,3.5)--(7,-0.5);
+\fill (0,0) circle (2pt) node[below right]{$O$};
+\node[text=dkblue] at (4.3,0.1){$x+2y=6$};
+\end{tikzpicture}
+\end{center}}
+
+% Figure 6 : système d'inéquations du cours, x + y <= 6 et y >= 1 (partie commune)
+\newcommand{\figSysS4}{%
+\begin{center}
+\begin{tikzpicture}[scale=0.4,font=\small]
+\fill[lightgreen,opacity=0.5] (-1,1)--(5,1)--(0,6)--(-1,7)--cycle;
+\draw[->] (-1,0)--(7,0) node[right]{$x$};
+\draw[->] (0,-1)--(0,7) node[above]{$y$};
+\draw[dkblue,thick] (-1,7)--(6,0);
+\draw[dkred,thick] (-1,1)--(7,1);
+\fill[dkblue] (5,1) circle (2.6pt) node[below right]{$(5;1)$};
+\node[text=dkblue] at (1.7,5.4){$x+y=6$};
+\node[text=dkred] at (6.2,1.7){$y=1$};
+\end{tikzpicture}
+\end{center}}
+
+% Figure 7 : exercice de maison séance 4, inéquation y <= x + 1
+\newcommand{\figMaisonIneq}{%
+\begin{center}
+\begin{tikzpicture}[scale=0.4,font=\small]
+\fill[lightgreen,opacity=0.5] (-3,-3)--(6,-3)--(6,6)--(5,6)--(-3,-2)--cycle;
+\draw[->] (-3,0)--(6,0) node[right]{$x$};
+\draw[->] (0,-3)--(0,6) node[above]{$y$};
+\draw[dkred,thick] (-3,-2)--(5,6);
+\node[text=dkred] at (2.2,1.9){$y=x+1$};
+\end{tikzpicture}
+\end{center}}
+
+% Figure 8 : exercice de maison séance 4, système x + y < 7 et x - y >= -1
+\newcommand{\figMaisonSys}{%
+\begin{center}
+\begin{tikzpicture}[scale=0.38,font=\small]
+\fill[lightgreen,opacity=0.5] (-2,-2)--(8,-2)--(8,-1)--(3,4)--(-2,-1)--cycle;
+\draw[->] (-2,0)--(8,0) node[right]{$x$};
+\draw[->] (0,-2)--(0,8) node[above]{$y$};
+\draw[dkblue,thick,dashed] (-1,8)--(8,-1);
+\draw[dkred,thick] (-2,-1)--(7,8);
+\fill[dkblue] (3,4) circle (2.6pt) node[above right]{$(3;4)$};
+\node[text=dkblue] at (5.0,3.3){$x+y=7$};
+\node[text=dkred] at (-0.7,-1.7){$x-y=-1$};
+\end{tikzpicture}
+\end{center}}
+
+% Figures de la séance 6 (évaluation exercice 3 et remédiation 3), format réduit
+\newcommand{\figEvalIneq}{%
+\begin{center}
+\begin{tikzpicture}[scale=0.34,font=\footnotesize]
+\fill[lightgreen,opacity=0.5] (-2,-3)--(7,1.5)--(7,6)--(-2,6)--cycle;
+\draw[->] (-2,0)--(7,0) node[right]{$x$};
+\draw[->] (0,-3)--(0,6) node[above]{$y$};
+\draw[dkblue,thick] (-2,-3)--(7,1.5);
+\node[text=dkblue] at (3.0,-1.3){$x-2y=4$};
+\end{tikzpicture}
+\end{center}}
+
+\newcommand{\figEvalSys}{%
+\begin{center}
+\begin{tikzpicture}[scale=0.34,font=\footnotesize]
+\fill[lightgreen,opacity=0.5] (-1,2)--(5,2)--(0,7)--(-1,8)--cycle;
+\draw[->] (-1,0)--(8,0) node[right]{$x$};
+\draw[->] (0,-1)--(0,8) node[above]{$y$};
+\draw[dkblue,thick] (-1,8)--(7,0);
+\draw[dkred,thick] (-1,2)--(8,2);
+\fill[dkblue] (5,2) circle (2.4pt) node[below right]{$(5;2)$};
+\node[text=dkblue] at (1.8,6.3){$x+y=7$};
+\node[text=dkred] at (6.4,2.7){$y=2$};
+\end{tikzpicture}
+\end{center}}
+
+\newcommand{\figRemIneq}{%
+\begin{center}
+\begin{tikzpicture}[scale=0.34,font=\footnotesize]
+\fill[lightgreen,opacity=0.5] (-1,6)--(-1,7)--(7,7)--(7,-1)--(6,-1)--cycle;
+\draw[->] (-1,0)--(7,0) node[right]{$x$};
+\draw[->] (0,-1)--(0,7) node[above]{$y$};
+\draw[dkblue,thick] (-1,6)--(6,-1);
+\node[text=dkblue] at (0.7,5.2){$x+y=5$};
+\end{tikzpicture}
+\end{center}}
+
+\newcommand{\figRemSys}{%
+\begin{center}
+\begin{tikzpicture}[scale=0.34,font=\footnotesize]
+\fill[lightgreen,opacity=0.5] (-2,-2)--(4,-2)--(4,2)--(-1,7)--(-2,7)--cycle;
+\draw[->] (-2,0)--(6,0) node[right]{$x$};
+\draw[->] (0,-2)--(0,7) node[above]{$y$};
+\draw[dkblue,thick] (-1,7)--(6,-1);
+\draw[dkred,thick] (4,-2)--(4,4);
+\fill[dkblue] (4,2) circle (2.4pt) node[above right]{$(4;2)$};
+\node[text=dkblue] at (-0.4,5.9){$x+y=6$};
+\node[text=dkred] at (4.9,3.6){$x=4$};
+\end{tikzpicture}
+\end{center}}
+
 \begin{document}
 \fontsize{9}{11}\selectfont
 
@@ -406,7 +526,9 @@ Résoudre les systèmes par la méthode indiquée. &
 
 2) En doublant la deuxième équation ($4x-2y=2$) et en l'ajoutant à la première : $5x=10$, donc $x=2$ ; alors $y=3$. Couple solution $(2;3)$.
 
-3) $D_1$ passe par $(0;6)$ et $(6;0)$ ; $D_2$ ($y=x-2$) passe par $(0;-2)$ et $(4;2)$. Les droites se coupent en $(4;2)$, couple solution. \\
+3) $D_1$ passe par $(0;6)$ et $(6;0)$ ; $D_2$ ($y=x-2$) passe par $(0;-2)$ et $(4;2)$. Les droites se coupent en $(4;2)$, couple solution.
+
+\figAppSeq \\
 \hline
 
 \moment{Exercice de maison} &
@@ -459,7 +581,9 @@ Déterminer graphiquement l'ensemble des couples solutions d'un système de deux
 
 On résout graphiquement chaque inéquation, puis on superpose les deux régionnements : l'ensemble des solutions du système est la \textbf{partie commune} des deux demi-plans.
 
-Exemple : $\begin{cases}x+y\leq6\\y\geq1\end{cases}$. La droite $x+y=6$ passe par $(0;6)$ et $(6;0)$ ; le point test $O(0;0)$ donne le demi-plan sous la droite. La droite $y=1$ donne le demi-plan au-dessus de la droite $y=1$. La partie commune est la région comprise entre les deux droites ; par exemple $(3;2)$ est solution du système. \\
+Exemple : $\begin{cases}x+y\leq6\\y\geq1\end{cases}$. La droite $x+y=6$ passe par $(0;6)$ et $(6;0)$ ; le point test $O(0;0)$ donne le demi-plan sous la droite. La droite $y=1$ donne le demi-plan au-dessus de la droite $y=1$. La partie commune est la région comprise entre les deux droites ; par exemple $(3;2)$ est solution du système.
+
+\figSysS4 \\
 \hline
 
 \moment{Exercice d'application} &
@@ -474,9 +598,11 @@ Résoudre graphiquement les inéquations et le système. &
 \resol{Résolution}
 1) La droite $x+2y=6$ passe par $(0;3)$ et $(6;0)$ ; $O(0;0)$ vérifie $0<6$, donc le demi-plan solution est le demi-plan ouvert contenant $O$ (frontière exclue, inégalité stricte).
 
+\figIneqS4
+
 2) $2\times2-1=3\geq3$ : oui, $(2;1)$ est solution (il est sur la frontière, qui est incluse).
 
-3) Partie commune du demi-plan $x+y\leq6$ et du demi-plan $y\geq1$ (exemple traité ci-dessus). \\
+3) Partie commune du demi-plan $x+y\leq6$ et du demi-plan $y\geq1$ (exemple traité ci-dessus, voir la figure de l'institutionnalisation). \\
 \hline
 
 \moment{Exercice de maison} &
@@ -490,7 +616,11 @@ Résoudre graphiquement l'inéquation et le système à domicile. &
 \resol{Résolution}
 1) La droite $y=x+1$ passe par $(0;1)$ et $(-1;0)$ ; $O(0;0)$ vérifie $0\leq1$, donc le demi-plan solution est le demi-plan fermé sous la droite, contenant $O$.
 
-2) Droites frontières $x+y=7$ (par $(0;7)$ et $(7;0)$, stricte : exclue) et $x-y=-1$ (par $(0;1)$ et $(-1;0)$, large : incluse). Partie commune des deux demi-plans, par exemple $(2;2)$ est solution ; les deux droites se coupent en $(3;4)$. \\
+\figMaisonIneq
+
+2) Droites frontières $x+y=7$ (par $(0;7)$ et $(7;0)$, stricte : exclue) et $x-y=-1$ (par $(0;1)$ et $(-1;0)$, large : incluse). Partie commune des deux demi-plans, par exemple $(2;2)$ est solution ; les deux droites se coupent en $(3;4)$.
+
+\figMaisonSys \\
 \hline
 
 % ---------- SÉANCE 5 ----------
@@ -585,6 +715,27 @@ $x+y\geq5$ : droite par $(0;5)$ et $(5;0)$ ; $O$ ne vérifie pas $0\geq5$, donc 
 $3x+2y=8000$ et $x+y=3000$ donnent $x=2000$ F (cahier) et $y=1000$ F (stylo).
 
 Remédiations attendues : vérifier un couple dans une égalité et dans une inégalité ; tracer une droite frontière à partir de deux couples solutions ; choisir un point test avant de colorier un demi-plan ; distinguer frontière incluse (trait plein) et frontière exclue (inégalité stricte) ; appliquer la substitution et la combinaison sans erreur de signe ; interpréter un couple solution dans le contexte d'une modélisation. \\
+\hline
+
+\moment{Résolution : représentations graphiques} &
+Faire présenter et commenter les représentations graphiques des exercices 3 de l'évaluation et de la remédiation : droite frontière, point test, frontière incluse ou exclue, partie commune des deux demi-plans. &
+Lire les figures, vérifier les points tests et les frontières, puis suivre la correction. &
+\tracetitle{Représentations graphiques (évaluation exercice 3 ; remédiation exercice 3)}
+\textbf{Évaluation 3.1)} $x-2y\leq4$ : demi-plan fermé au-dessus de la droite $x-2y=4$ (trait plein, frontière incluse).
+
+\figEvalIneq
+
+\textbf{Évaluation 3.2)} $\begin{cases}x+y\leq7\\y\geq2\end{cases}$ : partie commune des deux demi-plans fermés.
+
+\figEvalSys
+
+\textbf{Remédiation 3.1)} $x+y\geq5$ : demi-plan fermé au-dessus de la droite $x+y=5$.
+
+\figRemIneq
+
+\textbf{Remédiation 3.2)} $\begin{cases}x\leq4\\x+y\leq6\end{cases}$ : partie commune des deux demi-plans fermés.
+
+\figRemSys \\
 \hline
 
 \moment{Évaluation (35 min) et remédiation (20 min)} &
