@@ -1,0 +1,532 @@
+% Fiche pédagogique de mathématiques — Classe de 3e
+% Leçon : Symétrie orthogonale, symétrie centrale — FICHE N°1, LEÇON 1 (Applications du plan, classe de 4e)
+% À coller / téléverser dans Overleaf (pdfLaTeX).
+% Tous les calculs des exercices, de l'évaluation et des remédiations ont été vérifiés.
+% Toutes les représentations demandées sont dessinées (TikZ).
+
+\documentclass[11pt]{article}
+
+\usepackage[a4paper,landscape,left=1cm,right=1cm,top=1.15cm,bottom=1.25cm,
+  headheight=0.65cm,headsep=0.35cm,footskip=0.85cm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage[french]{babel}
+\usepackage{mathptmx}
+\usepackage[table]{xcolor}
+\usepackage{array,tabularx,longtable}
+\usepackage{amsmath,amssymb}
+\usepackage{enumitem}
+\usepackage{fancyhdr}
+\usepackage{tikz}
+\usepackage{eso-pic}
+
+\definecolor{dkblue}{HTML}{1F4E78}
+\definecolor{dkred}{HTML}{C00000}
+\definecolor{lightgreen}{HTML}{E2EFDA}
+\definecolor{lightyellow}{HTML}{FFF2CC}
+\definecolor{cellgray}{HTML}{F2F2F2}
+\definecolor{peach}{HTML}{FCE4D6}
+\definecolor{seancefill}{HTML}{E6E6FF}
+\definecolor{watermark}{HTML}{E8E8E8}
+
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{2.5pt}
+\setlength{\tabcolsep}{4.5pt}
+\renewcommand{\arraystretch}{1.14}
+
+% Filigrane « Kodjone », comme sur la fiche témoin.
+\AddToShipoutPictureBG{%
+  \begin{tikzpicture}[remember picture,overlay]
+    \node[rotate=-32,text=watermark,opacity=0.65,
+      font=\fontsize{104}{104}\selectfont\bfseries]
+      at (current page.center) {Kodjone};
+  \end{tikzpicture}%
+}
+
+% En-tête et pied de page
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[C]{\textbf{\color{dkblue}\underline{FICHE PEDAGOGIQUE DE MATHEMATIQUES}}}
+\fancyfoot[R]{%
+  \begin{tikzpicture}[baseline=-0.75ex]
+    \node[draw=black,fill=peach,circle,inner sep=1.1pt]{\thepage};
+  \end{tikzpicture}\quad
+  \textit{\textbf{Maths 3\textsuperscript{e}}}%
+}
+\renewcommand{\headrulewidth}{0pt}
+\renewcommand{\footrulewidth}{0pt}
+
+% Commandes de mise en forme reprises de la fiche témoin
+\newcommand{\seance}[1]{%
+  \tikz[baseline=(n.base)]{%
+    \node[draw=dkblue,fill=seancefill,rounded corners=2pt,inner sep=2.5pt](n)
+      {\textbf{\color{dkblue}SEANCE #1}};}\par\vspace{2pt}%
+}
+\newcommand{\moment}[1]{{\color{dkblue}\textbf{#1}}\par}
+\newcommand{\tracetitle}[1]{{\color{dkred}\textbf{#1}}\par\vspace{1pt}}
+\newcommand{\exo}[1]{{\color{dkred}\textbf{\underline{#1}}}\par\vspace{1pt}}
+\newcommand{\resol}[1]{{\color{dkred}\textbf{#1}}\par\vspace{1pt}}
+\newcommand{\labelred}[1]{\textbf{\color{dkred}\underline{#1}}}
+\newcommand{\labelblack}[1]{\textbf{\underline{#1}}}
+\newcommand{\R}{$\mathbb{R}$}
+
+% --- Figures de la leçon Symétrie orthogonale, symétrie centrale (4e) ---
+\newcommand{\figMotifAxe}{%
+\begin{center}
+\begin{tikzpicture}[x=0.75cm,y=0.75cm,font=\footnotesize]
+\foreach \i in {0,...,8} {\draw[gray!22] (\i,0) -- (\i,6);}
+\foreach \j in {0,...,6} {\draw[gray!22] (0,\j) -- (8,\j);}
+\draw[red!70!black,dashed,very thick] (4,-0.5) -- (4,6.5);
+\node[anchor=south] at (4,6.55) {$(d)$};
+\draw[very thick,blue!55!black] (1,1) -- (2,3) -- (1,5) -- (0,3) -- cycle;
+\fill[blue!55!black] (1,1) circle (2.2pt);
+\fill[blue!55!black] (2,3) circle (2.2pt);
+\fill[blue!55!black] (1,5) circle (2.2pt);
+\fill[blue!55!black] (0,3) circle (2.2pt);
+\node[below] at (1,0.85) {$A$};
+\node[above] at (2,3.12) {$B$};
+\node[above] at (1,5.12) {$C$};
+\node[left] at (-0.12,3) {$D$};
+\end{tikzpicture}
+\end{center}}
+
+\newcommand{\figSymetrieAxiale}{%
+\begin{center}
+\begin{tikzpicture}[x=0.75cm,y=0.75cm,font=\footnotesize]
+\foreach \i in {0,...,8} {\draw[gray!22] (\i,0) -- (\i,6);}
+\foreach \j in {0,...,6} {\draw[gray!22] (0,\j) -- (8,\j);}
+\draw[red!70!black,dashed,very thick] (4,-0.5) -- (4,6.5);
+\node[anchor=south] at (4,6.55) {$(d)$};
+\draw[dashed,gray] (1,1) -- (7,1);
+\draw[dashed,gray] (2,3) -- (6,3);
+\draw[dashed,gray] (1,5) -- (7,5);
+\draw[dashed,gray] (0,3) -- (8,3);
+\draw[very thick,blue!55!black] (1,1) -- (2,3) -- (1,5) -- (0,3) -- cycle;
+\draw[very thick,red!70!black] (7,1) -- (6,3) -- (7,5) -- (8,3) -- cycle;
+\fill[blue!55!black] (1,1) circle (2.2pt);
+\fill[blue!55!black] (2,3) circle (2.2pt);
+\fill[blue!55!black] (1,5) circle (2.2pt);
+\fill[blue!55!black] (0,3) circle (2.2pt);
+\fill[red!70!black] (7,1) circle (2.2pt);
+\fill[red!70!black] (6,3) circle (2.2pt);
+\fill[red!70!black] (7,5) circle (2.2pt);
+\fill[red!70!black] (8,3) circle (2.2pt);
+\node[below] at (1,0.85) {$A$};
+\node[above] at (2,3.12) {$B$};
+\node[above] at (1,5.12) {$C$};
+\node[left] at (-0.12,3) {$D$};
+\node[below] at (7,0.85) {$A'$};
+\node[above] at (6,3.12) {$B'$};
+\node[above] at (7,5.12) {$C'$};
+\node[right] at (8.12,3) {$D'$};
+\end{tikzpicture}
+\end{center}}
+
+\newcommand{\figMotifCentre}{%
+\begin{center}
+\begin{tikzpicture}[x=0.75cm,y=0.75cm,font=\footnotesize]
+\foreach \i in {0,...,8} {\draw[gray!22] (\i,0) -- (\i,6);}
+\foreach \j in {0,...,6} {\draw[gray!22] (0,\j) -- (8,\j);}
+\draw[very thick,blue!55!black] (1,5) -- (3,5) -- (2,3) -- cycle;
+\fill[blue!55!black] (1,5) circle (2.2pt);
+\fill[blue!55!black] (3,5) circle (2.2pt);
+\fill[blue!55!black] (2,3) circle (2.2pt);
+\node[above left] at (1,5.12) {$M$};
+\node[above] at (3,5.12) {$N$};
+\node[below] at (2,2.85) {$P$};
+\fill[red!70!black] (4,3) circle (2.6pt);
+\node[anchor=west] at (4.2,3) {$O$};
+\end{tikzpicture}
+\end{center}}
+
+\newcommand{\figSymetrieCentrale}{%
+\begin{center}
+\begin{tikzpicture}[x=0.75cm,y=0.75cm,font=\footnotesize]
+\foreach \i in {0,...,8} {\draw[gray!22] (\i,0) -- (\i,6);}
+\foreach \j in {0,...,6} {\draw[gray!22] (0,\j) -- (8,\j);}
+\draw[dashed,gray] (1,5) -- (7,1);
+\draw[dashed,gray] (3,5) -- (5,1);
+\draw[dashed,gray] (2,3) -- (6,3);
+\draw[very thick,blue!55!black] (1,5) -- (3,5) -- (2,3) -- cycle;
+\draw[very thick,red!70!black] (7,1) -- (5,1) -- (6,3) -- cycle;
+\fill[blue!55!black] (1,5) circle (2.2pt);
+\fill[blue!55!black] (3,5) circle (2.2pt);
+\fill[blue!55!black] (2,3) circle (2.2pt);
+\fill[red!70!black] (4,3) circle (2.6pt);
+\node[anchor=west] at (4.2,3) {$O$};
+\fill[red!70!black] (7,1) circle (2.2pt);
+\fill[red!70!black] (5,1) circle (2.2pt);
+\fill[red!70!black] (6,3) circle (2.2pt);
+\node[above left] at (1,5.12) {$M$};
+\node[above] at (3,5.12) {$N$};
+\node[below] at (2,2.85) {$P$};
+\node[below right] at (7.05,0.85) {$M'$};
+\node[below] at (5,0.85) {$N'$};
+\node[above] at (6,3.12) {$P'$};
+\end{tikzpicture}
+\end{center}}
+
+\begin{document}
+\fontsize{9}{11}\selectfont
+% ===== Tableau d'identification =====
+\begin{tabularx}{\textwidth}{|X|X|X|}
+\hline
+\rowcolor{cellgray}
+\labelred{NOM} : Kodjone \quad \labelred{GRADE} : PCEG &
+\labelred{DRE} : PLO &
+\labelred{FICHE N\textsuperscript{o}} : 1 \\
+\hline
+\rowcolor{cellgray}
+\labelred{PRENOM} : Kodjo &
+\labelred{IESG} : Kpalimé &
+\labelred{DISCIPLINE} : MATHS \\
+\hline
+\rowcolor{cellgray}
+\labelred{CONTACT} : 93 15 01 78 &
+\labelred{ETABLISSEMENT} : lycée Kpeta &
+\labelred{CLASSE} : 4\textsuperscript{e} \\
+\hline
+\labelred{EFFECTIF} : \quad \labelred{G} : ...... \qquad \labelred{F} : ...... \qquad \labelred{T} : ...... &
+\labelred{ANNEE SCOLAIRE} : 2026--2027 &
+\labelred{SEMAINE} : ...... \\
+\hline
+\end{tabularx}
+
+\vspace{3pt}
+
+% ===== Informations générales de la leçon =====
+\begin{tabularx}{\textwidth}{|X|}
+\hline
+\labelblack{COMPETENCE TERMINALE 1} : \textit{Résoudre des problèmes faisant appel aux configurations de l'espace et du plan, aux applications du plan, à l'outil vectoriel et à la géométrie analytique.} \\
+\hline
+\labelblack{THEME 3 : APPLICATIONS DU PLAN} \\
+\hline
+\labelblack{LEÇON 1 :}
+\hfill
+\fcolorbox{black}{peach}{\textbf{SYMÉTRIE ORTHOGONALE, SYMÉTRIE CENTRALE}}
+\hfill{} \\
+\hline
+\labelblack{NOMBRE DE SEANCES} : 4 \qquad
+\labelblack{DUREE D'UNE SEANCE} : 55 min \\
+\hline
+\labelblack{SUPPORTS DIDACTIQUES PRINCIPAUX} : Énoncé de la situation d'apprentissage ; Programme et guide d'exécution de mathématiques 4\textsuperscript{e} ; CIAM ; CARGO \\
+\hline
+\labelblack{MATERIEL DIDACTIQUE ORDINAIRE} : Ardoise ; cahier d'exercices ; crayon ; gomme \\
+\hline
+\labelblack{MATERIEL DIDACTIQUE ADAPTE} : Règle graduée ; équerre ; compas ; papier calque ; papier quadrillé \\
+\hline
+\labelblack{CONSIGNE POUR LE PROFESSEUR DE SUIVI} : ........................................................................................................................ \\
+\hline
+\labelblack{PREREQUIS} : pliage et symétrie axiale, axes de symétrie des figures usuelles (6\textsuperscript{e}/5\textsuperscript{e}) ; programmes de construction : perpendiculaire à une droite en un point, médiatrice d'un segment, milieu d'un segment (5\textsuperscript{e}) ; cercle : centre et rayon. \\
+\hline
+\end{tabularx}
+
+\vspace{4pt}
+
+% ===== Tableau Capacités / Contenus (limité à la leçon) =====
+\begin{tabularx}{\textwidth}{|>{\raggedright\arraybackslash}p{0.24\textwidth}|X|}
+\hline
+\rowcolor{lightyellow}
+\multicolumn{1}{|c|}{\textbf{Capacités}} &
+\multicolumn{1}{c|}{\textbf{Contenus}} \\
+\hline
+Reconnaître / Identifier &
+Vocabulaire des symétries (axe, centre, point symétrique, figure symétrique) ; tableaux de correspondance. \\
+\hline
+Construire &
+Image d'un point, d'un segment, d'une droite, d'un cercle et d'une figure composée par une symétrie orthogonale ou par une symétrie centrale. \\
+\hline
+Calculer &
+Distances, mesures d'angle et aires conservées par les symétries. \\
+\hline
+Justifier &
+Propriétés des configurations symétriques (alignement, parallélisme, perpendicularité, points invariants) ; programmes de construction des symétriques. \\
+\hline
+\end{tabularx}
+
+\vspace{4pt}
+
+{\color{dkred}\textbf{\underline{Stratégie pédagogique}}} : Observation et manipulation en petits groupes ; Méthode démonstrative ; Faire faire (travail individuel) ; faire observer la correspondance entre un point et son symétrique et la matérialiser par un tableau de correspondance (guide) ; travailler la maîtrise des instruments de géométrie.
+
+\vspace{3pt}
+
+% ===== Grand tableau didactique =====
+\fontsize{9}{11}\selectfont
+\renewcommand{\arraystretch}{1.13}
+\setlength{\LTpost}{0pt}
+\begin{longtable}{
+  |p{0.130\textwidth}
+  |p{0.200\textwidth}
+  |p{0.200\textwidth}
+  |p{0.425\textwidth}|}
+\hline
+\multicolumn{1}{|c|}{\cellcolor{lightgreen}{\textbf{\color{dkred}Moment didactique}}} &
+\multicolumn{1}{c|}{\cellcolor{lightgreen}{\textbf{\color{dkred}Activité de l'enseignant}}} &
+\multicolumn{1}{c|}{\cellcolor{lightgreen}{\textbf{\color{dkred}Activité de l'élève}}} &
+\multicolumn{1}{c|}{\cellcolor{lightgreen}{\textbf{\color{dkred}Trace écrite}}} \\
+\hline
+\endfirsthead
+\hline
+\multicolumn{1}{|c|}{\cellcolor{lightgreen}{\textbf{\color{dkred}Moment didactique}}} &
+\multicolumn{1}{c|}{\cellcolor{lightgreen}{\textbf{\color{dkred}Activité de l'enseignant}}} &
+\multicolumn{1}{c|}{\cellcolor{lightgreen}{\textbf{\color{dkred}Activité de l'élève}}} &
+\multicolumn{1}{c|}{\cellcolor{lightgreen}{\textbf{\color{dkred}Trace écrite}}} \\
+\hline
+\endhead
+
+% ---------- SÉANCE 1 ----------
+\seance{1}
+\moment{Prés requis (5 min)} &
+\exo{Exercice} : a) Énoncer le programme de construction de la médiatrice d'un segment $[AB]$. b) Un rectangle non carré a combien d'axes de symétrie ? Un carré ? c) Que devient un point situé sur l'axe de pliage lors d'un pliage ? &
+\resol{Résolution} : a) Centrer le compas en $A$ puis en $B$ avec le même écart (plus grand que la moitié de $AB$) : les deux arcs se coupent en deux points ; la droite joignant ces points est la médiatrice. b) Rectangle non carré : 2 axes (médiatrices des côtés) ; carré : 4 axes. c) Il reste sur place : il est invariant par le pliage. &
+Rappel des classes antérieures : pliage et symétrie axiale (6\textsuperscript{e}) ; axes de symétrie des figures usuelles, médiatrice et programmes de construction (5\textsuperscript{e}). \\
+\hline
+
+\moment{Présentation de la situation problème (5 min)} &
+Présenter la situation, puis la lire à haute voix en insistant sur le quadrillage, la droite (d) et le point O. Consigne du guide : faire observer la correspondance qui lie un point à son symétrique et s'assurer de la maîtrise des programmes de construction déjà utilisés en 6\textsuperscript{e} et 5\textsuperscript{e}. &
+Lire la situation et repérer les deux motifs, la droite (d), le point O et le quadrillage. &
+\tracetitle{Situation d'apprentissage}
+Le club arts plastiques du lycée prépare une fresque à motifs géométriques sur une grande feuille quadrillée (1 carreau $=1$ cm). Deux motifs sont déjà dessinés : le premier à gauche d'une droite (d) tracée sur la feuille (figure 1), le second autour d'un point O marqué sur la feuille (figure 2). La fresque doit être complétée avec les images de ces motifs.
+
+\figMotifAxe
+
+\figMotifCentre
+
+\textbf{Question 1.}
+\begin{enumerate}[label=\arabic*),leftmargin=*,nosep]
+\item Construire, sur le quadrillage, le symétrique du premier motif par rapport à la droite (d).
+\item Dresser le tableau de correspondance des sommets du motif et de leurs symétriques.
+\end{enumerate}
+
+\textbf{Question 2.}
+\begin{enumerate}[label=\arabic*),leftmargin=*,nosep]
+\item Construire l'image du second motif par le demi-tour de centre O.
+\item Dresser le tableau de correspondance des sommets du motif et de leurs images.
+\end{enumerate} \\
+\hline
+
+\moment{Appropriation et organisation du travail (5 min)} &
+Faire expliquer les mots : symétrie orthogonale, axe de symétrie, symétrique d'un point, symétrie centrale, centre de symétrie, demi-tour, tableau de correspondance, point invariant ; puis répondre aux questions de compréhension. Consigne du guide : s'assurer que les élèves maîtrisent le programme de construction déjà utilisé en 6\textsuperscript{e} et 5\textsuperscript{e}. &
+Poser des questions de compréhension ; repérer les tâches (construire une image, dresser un tableau de correspondance). &
+Vocabulaire à construire : axe de symétrie (d) ; centre de symétrie O ; symétrique d'un point par rapport à (d) ou par rapport à O ; demi-tour de centre O ; tableau de correspondance ; point invariant. \\
+\hline
+
+\moment{Travail individuel (5 min)} &
+Donner la situation aux élèves et les laisser chercher seuls, sans aide immédiate. &
+Chercher individuellement un début de résolution des deux questions (pliage, papier calque, comptage de carreaux). &
+Recherches individuelles des élèves. \\
+\hline
+
+\moment{Travail en groupe (15 min)} &
+Distribuer papier quadrillé, papier calque, règles, équerres et compas. Circuler, observer les pliages tentés, les constructions à main levée et les premiers tableaux de correspondance. &
+Manipuler en petits groupes ; chercher des réponses aux deux questions et préparer une présentation. &
+Essais et constructions des groupes. \\
+\hline
+
+\moment{Mise en commun des premières recherches (20 min)} &
+Faire présenter les premières constructions, relever les accords et les difficultés, puis organiser la suite : la question 1 sera résolue et institutionnalisée à la séance 2, la question 2 à la séance 3 ; la séance 4 sera consacrée à l'évaluation et à la remédiation. &
+Présenter motifs complétés et tableaux de correspondance tentés ; comparer les méthodes (pliage, comptage de carreaux, instruments). &
+\textbf{Bilan provisoire}\par
+Le pliage et les axes de symétrie des figures usuelles (6\textsuperscript{e}/5\textsuperscript{e}) permettent de reconnaître et de compléter des motifs symétriques, mais il reste à systématiser : définir le symétrique d'un point par rapport à une droite puis par rapport à un point (demi-tour), construire l'image d'une configuration complète, dresser les tableaux de correspondance, énoncer les programmes de construction, puis calculer (distances, angles, aires) et justifier les propriétés conservées.\par
+Organisation retenue : question 1 à la séance 2 ; question 2 à la séance 3 ; évaluation et remédiation à la séance 4. \\
+\hline
+
+% ---------- SÉANCE 2 ----------
+\seance{2}
+\moment{Synthèse : question 1} &
+Faire rappeler la courte situation et la figure du premier motif avec son axe (d). Faire construire le symétrique du motif sur le quadrillage (comptage de carreaux puis vérification à l'équerre), dresser le tableau de correspondance, avant de valider la synthèse de la question 1. &
+Présenter le motif symétrique construit et le tableau de correspondance des sommets. &
+\tracetitle{Synthèse : résolution de la question 1}
+\textbf{1a)} Le motif symétrique (construit sur le quadrillage) est le quadrilatère $A'B'C'D'$ à droite de (d), image de $ABCD$.
+
+\textbf{1b)} Tableau de correspondance :
+\begin{itemize}[leftmargin=*,nosep]
+\item $A \longleftrightarrow A'$, $B \longleftrightarrow B'$, $C \longleftrightarrow C'$, $D \longleftrightarrow D'$ ;
+\item chaque segment joignant un sommet à son symétrique est perpendiculaire à (d) et coupé en son milieu par (d).
+\end{itemize} \\
+\hline
+
+\moment{Institutionnalisation} &
+Méthode démonstrative ; faire faire (travail individuel). Consigne du guide : faire observer la correspondance qui lie un point à son symétrique ; matérialiser la symétrie orthogonale par le tableau de correspondance ; travailler la maîtrise des instruments de géométrie.
+
+\textbf{Évaluations visées (guide)} : reconnaissance d'une symétrie orthogonale et de son axe ; construction de l'image d'une configuration par une symétrie orthogonale. &
+Définir le symétrique d'un point par rapport à une droite ; construire des images par la symétrie d'axe (d) ; dresser un tableau de correspondance. &
+\tracetitle{1) Symétrie orthogonale : point symétrique et construction}
+Le symétrique d'un point $M$ par rapport à une droite (d), noté $M'$, est le point tel que (d) soit la \textbf{médiatrice} de $[MM']$ : la droite $(MM')$ est perpendiculaire à (d) et (d) coupe $[MM']$ en son milieu. Si $M\in(d)$, alors $M'=M$ : $M$ est \textbf{invariant}. La droite (d) est l'\textbf{axe} de la symétrie orthogonale.
+
+Programme de construction du symétrique d'un point $M$ hors de (d) : tracer à l'équerre la perpendiculaire à (d) passant par $M$ ; elle coupe (d) en $H$ ; reporter $HM$ de l'autre côté de (d) au compas (ou à la règle graduée) : le point obtenu est $M'$. Sur quadrillage, on compte les carreaux de part et d'autre de (d).
+
+\figSymetrieAxiale
+
+\tracetitle{2) Image d'une configuration et propriétés conservées}
+L'image d'une configuration par la symétrie d'axe (d) est la configuration formée des symétriques de ses points : l'image d'un segment est le segment joignant les symétriques de ses extrémités ; l'image d'une droite est une droite ; l'image d'un cercle est un cercle de même rayon, dont le centre est le symétrique du centre du premier.
+
+La symétrie orthogonale \textbf{conserve} : les longueurs (distances), les mesures d'angle, les aires, l'alignement, la perpendicularité et le parallélisme. Tous les points de l'axe (d) sont invariants. \\
+\hline
+
+\moment{Exercice d'application} &
+Proposer les tâches, circuler, vérifier les comptages de carreaux et les rapports d'aire et de distance, puis corriger collectivement. &
+Utiliser la symétrie d'axe (d) pour calculer une distance entre un point et son symétrique, et une aire conservée. &
+\exo{Exercice d'application}
+\begin{enumerate}[label=\arabic*),leftmargin=*,nosep]
+\item Sur le quadrillage de la figure, le point $B$ est à 2 carreaux de (d) : à quelle distance de (d) se trouve $B'$ ? Quelle est la distance $BB'$ ?
+\item Le motif $ABCD$ est un losange de diagonales 4 carreaux et 2 carreaux. Calculer son aire, puis l'aire de son symétrique.
+\end{enumerate}
+\resol{Résolution}
+1) $B'$ est à 2 carreaux de (d), de l'autre côté. $BB'$ est perpendiculaire à (d) et coupé en son milieu par (d) : $BB'=2\times2=4$ carreaux.
+
+2) Aire de $ABCD$ $=\dfrac{4\times2}{2}=4$ carreaux\textsuperscript{2}$. La symétrie conserve les aires : l'aire de $A'B'C'D'$ vaut aussi 4 carreaux\textsuperscript{2}. \\
+\hline
+
+\moment{Exercice de maison} &
+Donner les tâches à domicile et exiger les programmes de construction rédigés en étapes. &
+Énoncer le programme de construction d'un symétrique ; calculer une distance à un axe. &
+\exo{Exercice de maison}
+\begin{enumerate}[label=\arabic*),leftmargin=*,nosep]
+\item Énoncer le programme de construction du symétrique d'un cercle de centre $C$ et de rayon 3 cm par rapport à une droite (d).
+\item Un point $M$ est à 3 cm de la droite (d). À quelle distance de (d) se trouve son symétrique $M'$ ? Quelle est la distance $MM'$ ?
+\end{enumerate}
+\resol{Résolution}
+1) Construire le symétrique $C'$ du centre $C$ par rapport à (d) (perpendiculaire + report de distance) ; tracer le cercle de centre $C'$ et de rayon 3 cm : c'est l'image du cercle donné.
+
+2) $M'$ est à 3 cm de (d), de l'autre côté. $MM'=2\times3=6$ cm. \\
+\hline
+
+% ---------- SÉANCE 3 ----------
+\seance{3}
+\moment{Synthèse : question 2} &
+Faire rappeler la courte situation et la figure du second motif avec le point O. Faire construire l'image du motif par le demi-tour de centre O (alignement, report des distances au compas ou sur quadrillage), dresser le tableau de correspondance, avant de valider la synthèse de la question 2. &
+Présenter le motif image construit et le tableau de correspondance des sommets. &
+\tracetitle{Synthèse : résolution de la question 2}
+\textbf{2a)} L'image du motif par le demi-tour de centre O est le triangle $M'N'P'$ de l'autre côté de O.
+
+\textbf{2b)} Tableau de correspondance :
+\begin{itemize}[leftmargin=*,nosep]
+\item $M \longleftrightarrow M'$, $N \longleftrightarrow N'$, $P \longleftrightarrow P'$ ;
+\item O est le milieu de chaque segment $[MM']$, $[NN']$, $[PP']$.
+\end{itemize} \\
+\hline
+
+\moment{Institutionnalisation} &
+Méthode démonstrative ; faire faire (travail individuel). Consigne du guide : faire observer la correspondance qui lie un point à son symétrique ; matérialiser la symétrie centrale par le tableau de correspondance ; travailler la maîtrise des instruments de géométrie.
+
+\textbf{Évaluations visées (guide)} : reconnaissance d'une symétrie centrale et de son centre ; construction de l'image d'une configuration par une symétrie centrale. &
+Définir le symétrique d'un point par rapport à un point (demi-tour) ; construire des images par la symétrie de centre O ; dresser un tableau de correspondance. &
+\tracetitle{1) Symétrie centrale : point symétrique et demi-tour}
+Le symétrique d'un point $M$ par rapport à un point $O$, noté $M'$, est le point tel que $O$ soit le \textbf{milieu} de $[MM']$. On l'obtient par un \textbf{demi-tour} de centre $O$ autour de $O$. Si $M=O$, alors $M'=O$ : $O$ est invariant. Le point $O$ est le \textbf{centre} de la symétrie centrale.
+
+Programme de construction du symétrique d'un point $M$ par rapport à $O$ : tracer la droite $(MO)$ ; reporter la distance $OM$ de l'autre côté de $O$ au compas ou à la règle graduée : le point obtenu est $M'$.
+
+\figSymetrieCentrale
+
+\tracetitle{2) Image d'une configuration et propriétés conservées}
+Comme pour la symétrie orthogonale : l'image d'un segment est le segment joignant les symétriques des extrémités, de même longueur ; l'image d'un cercle est un cercle de même rayon, de centre le symétrique du centre ; l'image d'une droite ne passant pas par $O$ est une droite \textbf{parallèle} à la droite de départ ; l'image d'une droite passant par $O$ est elle-même.
+
+La symétrie centrale \textbf{conserve} : les longueurs, les mesures d'angle, les aires, l'alignement et le parallélisme. Le centre $O$ est le seul point invariant. Une figure qui se confond avec son image par le demi-tour de centre $O$ a $O$ pour \textbf{centre de symétrie} (exemple : le parallélogramme, dont le centre est le point d'intersection des diagonales). \\
+\hline
+
+\moment{Exercice d'application} &
+Proposer les calculs et la justification, circuler, vérifier le report des distances et les propriétés utilisées, puis corriger collectivement. &
+Appliquer les propriétés de la symétrie centrale : longueurs conservées, parallélisme des images de droites. &
+\exo{Exercice d'application}
+\begin{enumerate}[label=\arabic*),leftmargin=*,nosep]
+\item $M$ est un point tel que $OM=3$ cm, où $O$ est le centre de la symétrie. Calculer $OM'$ puis $MM'$, où $M'$ est le symétrique de $M$.
+\item Une droite (d) ne passe pas par $O$. Que peut-on dire de son image (d') par le demi-tour de centre $O$ ? Justifier en une phrase.
+\end{enumerate}
+\resol{Résolution}
+1) $O$ est le milieu de $[MM']$ : $OM'=OM=3$ cm et $MM'=2\times3=6$ cm.
+
+2) (d') est parallèle à (d) : la symétrie centrale conserve le parallélisme (et (d') est l'image de (d) par le demi-tour). \\
+\hline
+
+\moment{Exercice de maison} &
+Donner les tâches à domicile et exiger les justifications par les propriétés conservées. &
+Énoncer un programme de construction ; déterminer le centre de symétrie d'un parallélogramme. &
+\exo{Exercice de maison}
+\begin{enumerate}[label=\arabic*),leftmargin=*,nosep]
+\item Énoncer le programme de construction du symétrique d'un point $M$ par rapport à un point $O$ donné.
+\item Justifier que le point d'intersection des diagonales d'un parallélogramme est son centre de symétrie.
+\end{enumerate}
+\resol{Résolution}
+1) Tracer la droite $(MO)$ ; avec le compas (ou la règle graduée), placer $M'$ sur cette droite, de l'autre côté de $O$, tel que $OM'=OM$.
+
+2) Dans un parallélogramme, les diagonales se coupent en leur milieu commun $O$ : $O$ est le milieu de $[MM']$ pour chaque couple de sommets opposés $M,M'$, donc le demi-tour de centre $O$ échange les sommets opposés et envoie la figure sur elle-même : $O$ est son centre de symétrie. \\
+\hline
+
+% ---------- SÉANCE 4 ----------
+\seance{4}
+\moment{Évaluation et remédiation} &
+Faire rappeler les deux symétries : point symétrique par rapport à une droite (médiatrice, axe) et par rapport à un point (milieu, demi-tour), les programmes de construction, les tableaux de correspondance et les propriétés conservées (longueurs, angles, aires, parallélisme). Soumettre l'évaluation ci-contre (35 min), ramasser les copies, corriger collectivement les points sensibles, puis proposer les exercices de remédiation (20 min) selon les difficultés observées. &
+Composer individuellement, puis travailler les remédiations nécessaires selon les difficultés rencontrées. &
+\tracetitle{Résolution de l'évaluation et des remédiations}
+
+\textbf{Exercice 1 :} a) $M'$ est le symétrique de $M$ par rapport à (d) si (d) est la médiatrice de $[MM']$. b) Tracer la perpendiculaire à (d) passant par $M$ (équerre), elle coupe (d) en $H$ ; reporter $HM$ de l'autre côté de (d) au compas : $M'$. c) Oui : (d) est formée de points invariants, donc son symétrique est elle-même.
+
+\textbf{Exercice 2 :} a) $M'$ est le symétrique de $M$ par rapport à $O$ si $O$ est le milieu de $[MM']$ (demi-tour de centre $O$). b) Tracer $(MO)$ puis reporter $OM$ de l'autre côté de $O$ : $M'$. c) Elle reste elle-même : chaque point de la droite est échangé avec son symétrique sur la même droite.
+
+\textbf{Exercice 3 :} a) $MM'=2\times2{,}5=5$ cm. b) 12 cm\textsuperscript{2} (aire conservée). c) 40$^{\circ}$ (angle conservé).
+
+\textbf{Exercice 4 :} a) Les diagonales d'un parallélogramme se coupent en leur milieu commun $O$ : le demi-tour de centre $O$ échange les sommets opposés, donc $O$ est le centre de symétrie. b) Par définition du point symétrique, (d) est perpendiculaire à $[AA']$ en son milieu : c'est la médiatrice de $[AA']$.
+
+\textbf{Remédiations :} 1) $M'$ est le symétrique de $M$ par rapport à (d) si (d) est la médiatrice de $[MM']$ : $(MM')\perp(d)$ et (d) coupe $[MM']$ en son milieu ; si $M\in(d)$, $M'=M$.
+
+2) Tracer la droite $(MO)$ ; placer $M'$ de l'autre côté de $O$ tel que $OM'=OM$ (compas ou règle graduée) : $O$ est alors le milieu de $[MM']$.
+
+3) Les deux symétries conservent : les longueurs, les mesures d'angle, les aires, l'alignement et le parallélisme.
+
+4) Le symétrique est à 4 carreaux de (d) ; la distance entre le point et son symétrique vaut $2\times4=8$ carreaux.
+
+Remédiations attendues : pour construire un symétrique, toujours partir de la définition (médiatrice pour un axe, milieu pour un centre) puis appliquer le programme en étapes ; pour un calcul, identifier la quantité conservée (distance à l'axe doublée pour joindre le symétrique, longueurs, angles et aires inchangés) avant tout résultat ; pour justifier, citer la propriété utilisée (point invariant, milieu, parallélisme conservé). \\
+\hline
+
+\moment{Évaluation (35 min) et remédiation (20 min)} &
+Surveiller l'évaluation, corriger les points sensibles et organiser ensuite le travail de remédiation en fonction des erreurs observées. &
+Traiter d'abord l'évaluation, puis les exercices de remédiation qui correspondent aux difficultés rencontrées. &
+\tracetitle{Évaluation (35 min)}
+
+\textbf{Exercice 1 (5 pts)}\par
+\begin{enumerate}[label=\arabic*),leftmargin=*,nosep]
+\item Définir le symétrique d'un point $M$ par rapport à une droite (d).
+\item Énoncer le programme de construction de ce symétrique $M'$ (équerre et compas).
+\item Quel est le symétrique de la droite (d) par rapport à (d) ? Justifier.
+\end{enumerate}
+
+\textbf{Exercice 2 (5 pts)}\par
+\begin{enumerate}[label=\arabic*),leftmargin=*,nosep]
+\item Définir le symétrique d'un point $M$ par rapport à un point $O$.
+\item Énoncer le programme de construction de ce symétrique $M'$ (compas ou règle graduée).
+\item Quel est le symétrique d'une droite passant par $O$, par le demi-tour de centre $O$ ? Justifier.
+\end{enumerate}
+
+\textbf{Exercice 3 (5 pts)}\par
+\begin{enumerate}[label=\arabic*),leftmargin=*,nosep]
+\item Un point $M$ est à 2,5 cm de la droite (d). Calculer la distance entre $M$ et son symétrique $M'$ par rapport à (d).
+\item Une figure d'aire 12 cm\textsuperscript{2} est transformée par une symétrie (orthogonale ou centrale). Quelle est l'aire de son image ? Justifier.
+\item Un angle mesure 40$^{\circ}$. Quelle est la mesure de son image par une symétrie ? Justifier.
+\end{enumerate}
+
+\textbf{Exercice 4 (5 pts)}\par
+\begin{enumerate}[label=\arabic*),leftmargin=*,nosep]
+\item Justifier que le point d'intersection des diagonales d'un parallélogramme est son centre de symétrie.
+\item $A'$ est le symétrique de $A$ par rapport à une droite (d). Justifier que (d) est la médiatrice du segment $[AA']$.
+\end{enumerate}
+
+\medskip
+\tracetitle{Exercices de remédiation (20 min)}
+\begin{enumerate}[label=\arabic*),leftmargin=*,nosep]
+\item Définir le symétrique d'un point par rapport à une droite (d). Que devient un point situé sur (d) ?
+\item Construire (énoncer le programme) le symétrique d'un point $M$ par rapport à un point $O$ donné.
+\item Citer trois propriétés conservées par les symétries orthogonale et centrale.
+\item Un point est à 4 carreaux d'une droite (d) sur un quadrillage. À quelle distance de (d) se trouve son symétrique ? Quelle est la distance entre le point et son symétrique ?
+\end{enumerate}
+
+\medskip
+Observation : \dotfill
+
+\dotfill
+
+\dotfill \\
+\hline
+
+\end{longtable}
+\end{document}
