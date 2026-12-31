@@ -116,29 +116,6 @@
 \end{tikzpicture}
 \end{center}}
 
-\newcommand{\figDroiteTrouee}{%
-\begin{center}
-\begin{tikzpicture}[x=0.8cm,y=0.8cm,font=\footnotesize]
-\draw[gray!30,step=1] (-2,-1.5) grid (4.5,4.5);
-\draw[black!35] (-2,-1.5) rectangle (4.5,4.5);
-\draw[->,black!55] (-2,0) -- (4.5,0);
-\draw[->,black!55] (0,-1.5) -- (0,4.5);
-\node at (4.25,0.55) {$x$};
-\node at (0.55,4.25) {$y$};
-\draw[blue!55!black,thick] (-2,-1) -- (0.82,1.82);
-\draw[blue!55!black,thick] (1.18,2.18) -- (3.5,4.5);
-\draw[black!70,thick,fill=white] (1,2) circle (3pt);
-\fill (-1,0) circle (1.8pt);
-\node at (-1.0,-0.65) {$(-1;0)$};
-\fill (0,1) circle (1.8pt);
-\node at (-0.85,1.35) {$(0;1)$};
-\fill (2,3) circle (1.8pt);
-\fill (3,4) circle (1.8pt);
-\node at (2.65,1.35) {interdit en $x=1$};
-\node at (2.1,4.35) {$y=x+1$};
-\end{tikzpicture}
-\end{center}}
-
 \begin{document}
 \fontsize{9}{11}\selectfont
 % ===== Tableau d'identification =====
@@ -559,27 +536,6 @@ Composer individuellement, puis travailler les remédiations nécessaires selon 
 4) Le dénominateur $x+2$ s'annule pour $x=-2$ : valeur interdite $-2$. Comme $x^2-4=(x-2)(x+2)$, la fraction se simplifie en $x-2$ pour $x\neq-2$. Pour $x=1$ : $\dfrac{1-4}{1+2}=\dfrac{-3}{3}=-1$ (on vérifie : $1-2=-1$).
 
 Remédiations attendues : ne pas confondre monôme (un seul terme) et polynôme (somme de monômes), et donner le degré et les coefficients après réduction ; en développement, ne pas oublier les quatre produits puis réduire les termes semblables, et appliquer les identités remarquables dans le bon sens (attention au double produit $2ab$ et aux signes) ; en factorisation, reconnaître d'abord un facteur commun, sinon une différence de carrés ou un carré, et toujours vérifier en redéveloppant ; pour une fraction rationnelle, déterminer d'abord la valeur interdite (dénominateur nul), ne simplifier qu'après factorisation complète, et garder la mention de la valeur interdite. \\
-\hline
-
-\moment{Résolution : représentations graphiques} &
-Faire présenter et commenter le tableau de valeurs de la fraction de la question 4 et sa représentation graphique (droite trouée), ainsi que les valeurs numériques de l'évaluation. &
-Lire le tableau et la figure, vérifier les valeurs calculées et l'absence de valeur en $x=1$, puis suivre la correction. &
-\tracetitle{Représentations graphiques (fraction de la question 4)}
-Valeurs numériques de $\dfrac{x^2-1}{x-1}$ (égales à $x+1$ dès que $x\neq1$) :
-
-\begin{center}
-\begin{tabular}{|c|c|c|c|c|c|c|}
-\hline
-$x$ & $-1$ & $0$ & $1$ & $2$ & $3$ & $4$ \\
-\hline
-$\dfrac{x^2-1}{x-1}$ & $0$ & $1$ & interdit & $3$ & $4$ & $5$ \\
-\hline
-\end{tabular}
-\end{center}
-
-Graphiquement, la forme simplifiée $y=x+1$ est une droite, mais la fraction de départ n'a pas de valeur en $x=1$ : la droite est \textbf{trouée} au point $(1 ; 2)$ (cercle vide), alors que les autres points calculés sont sur la droite.
-
-\figDroiteTrouee \\
 \hline
 
 \moment{Évaluation (35 min) et remédiation (20 min)} &
