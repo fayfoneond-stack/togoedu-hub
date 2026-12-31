@@ -1,0 +1,691 @@
+% Fiche pédagogique de mathématiques — Classe de 3e
+% Leçon : Propriété de Thalès — FICHE N°15, LEÇON 2 (Configurations du plan)
+% À coller / téléverser dans Overleaf (pdfLaTeX).
+% Tous les calculs des exercices, de l'évaluation et des remédiations ont été vérifiés.
+% Toutes les représentations demandées sont dessinées (TikZ).
+
+\documentclass[11pt]{article}
+
+\usepackage[a4paper,landscape,left=1cm,right=1cm,top=1.15cm,bottom=1.25cm,
+  headheight=0.65cm,headsep=0.35cm,footskip=0.85cm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage[french]{babel}
+\usepackage{mathptmx}
+\usepackage[table]{xcolor}
+\usepackage{array,tabularx,longtable}
+\usepackage{amsmath,amssymb}
+\usepackage{enumitem}
+\usepackage{fancyhdr}
+\usepackage{tikz}
+\usepackage{eso-pic}
+
+\definecolor{dkblue}{HTML}{1F4E78}
+\definecolor{dkred}{HTML}{C00000}
+\definecolor{lightgreen}{HTML}{E2EFDA}
+\definecolor{lightyellow}{HTML}{FFF2CC}
+\definecolor{cellgray}{HTML}{F2F2F2}
+\definecolor{peach}{HTML}{FCE4D6}
+\definecolor{seancefill}{HTML}{E6E6FF}
+\definecolor{watermark}{HTML}{E8E8E8}
+
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{2.5pt}
+\setlength{\tabcolsep}{4.5pt}
+\renewcommand{\arraystretch}{1.14}
+
+% Filigrane « Kodjone », comme sur la fiche témoin.
+\AddToShipoutPictureBG{%
+  \begin{tikzpicture}[remember picture,overlay]
+    \node[rotate=-32,text=watermark,opacity=0.65,
+      font=\fontsize{104}{104}\selectfont\bfseries]
+      at (current page.center) {Kodjone};
+  \end{tikzpicture}%
+}
+
+% En-tête et pied de page
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[C]{\textbf{\color{dkblue}\underline{FICHE PEDAGOGIQUE DE MATHEMATIQUES}}}
+\fancyfoot[R]{%
+  \begin{tikzpicture}[baseline=-0.75ex]
+    \node[draw=black,fill=peach,circle,inner sep=1.1pt]{\thepage};
+  \end{tikzpicture}\quad
+  \textit{\textbf{Maths 3\textsuperscript{e}}}%
+}
+\renewcommand{\headrulewidth}{0pt}
+\renewcommand{\footrulewidth}{0pt}
+
+% Commandes de mise en forme reprises de la fiche témoin
+\newcommand{\seance}[1]{%
+  \tikz[baseline=(n.base)]{%
+    \node[draw=dkblue,fill=seancefill,rounded corners=2pt,inner sep=2.5pt](n)
+      {\textbf{\color{dkblue}SEANCE #1}};}\par\vspace{2pt}%
+}
+\newcommand{\moment}[1]{{\color{dkblue}\textbf{#1}}\par}
+\newcommand{\tracetitle}[1]{{\color{dkred}\textbf{#1}}\par\vspace{1pt}}
+\newcommand{\exo}[1]{{\color{dkred}\textbf{\underline{#1}}}\par\vspace{1pt}}
+\newcommand{\resol}[1]{{\color{dkred}\textbf{#1}}\par\vspace{1pt}}
+\newcommand{\labelred}[1]{\textbf{\color{dkred}\underline{#1}}}
+\newcommand{\labelblack}[1]{\textbf{\underline{#1}}}
+\newcommand{\R}{$\mathbb{R}$}
+
+% --- Figures de la leçon Propriété de Thalès ---
+
+\newcommand{\figTriEmb}{%
+\begin{center}
+\begin{tikzpicture}[font=\footnotesize]
+\coordinate (A) at (0,3.0);
+\coordinate (B) at (-2.8,-0.4);
+\coordinate (C) at (3.2,-0.4);
+\coordinate (D) at (-1.26,1.47);
+\coordinate (E) at (1.44,1.47);
+\draw[black!70,thick] (A) -- (B) -- (C) -- cycle;
+\draw[blue!55!black,thick] (D) -- (E);
+\draw[black!70] (0.11,-0.52) -- (0.22,-0.4) -- (0.11,-0.28);
+\draw[blue!55!black] (-0.02,1.36) -- (0.09,1.47) -- (-0.02,1.58);
+\fill (D) circle (1.8pt);
+\fill (E) circle (1.8pt);
+\node at (0,3.35) {$A$};
+\node at (-3.05,-0.75) {$B$};
+\node at (3.45,-0.75) {$C$};
+\node at (-1.58,1.78) {$D$};
+\node at (1.72,1.78) {$E$};
+\end{tikzpicture}
+\end{center}}
+
+\newcommand{\figPapillon}{%
+\begin{center}
+\begin{tikzpicture}[font=\footnotesize]
+\coordinate (O) at (0,0);
+\coordinate (X) at (-2.7,1.8);
+\coordinate (Y) at (2.7,1.8);
+\coordinate (Xp) at (1.94,-1.3);
+\coordinate (Yp) at (-1.94,-1.3);
+\draw[black!70,thick] (X) -- (Xp);
+\draw[black!70,thick] (Y) -- (Yp);
+\draw[black!70,thick] (X) -- (Y);
+\draw[blue!55!black,thick] (Xp) -- (Yp);
+\fill (O) circle (1.8pt);
+\draw[black!70] (-0.11,1.68) -- (0,1.8) -- (-0.11,1.92);
+\draw[blue!55!black] (-0.11,-1.42) -- (0,-1.3) -- (-0.11,-1.18);
+\node at (0.24,-0.42) {$O$};
+\node at (-2.95,2.05) {$X$};
+\node at (2.9,2.05) {$Y$};
+\node at (2.18,-1.62) {$X'$};
+\node at (-2.18,-1.62) {$Y'$};
+\end{tikzpicture}
+\end{center}}
+
+\newcommand{\figSecantes}{%
+\begin{center}
+\begin{tikzpicture}[font=\footnotesize]
+\coordinate (O) at (0,3.0);
+\coordinate (M) at (-1.1,1.5);
+\coordinate (N) at (1.6,1.5);
+\coordinate (Mp) at (-2.2,0);
+\coordinate (Np) at (3.2,0);
+\draw[black!70,thick] (O) -- (Mp);
+\draw[black!70,thick] (O) -- (Np);
+\draw[blue!55!black,thick] (M) -- (N);
+\draw[black!70,thick] (Mp) -- (Np);
+\fill (M) circle (1.8pt);
+\fill (N) circle (1.8pt);
+\draw[blue!55!black] (0.14,1.38) -- (0.25,1.5) -- (0.14,1.62);
+\draw[black!70] (0.39,-0.12) -- (0.5,0) -- (0.39,0.12);
+\node at (0,3.35) {$O$};
+\node at (-1.38,1.82) {$M$};
+\node at (1.85,1.82) {$N$};
+\node at (-2.5,-0.32) {$M'$};
+\node at (3.5,-0.32) {$N'$};
+\end{tikzpicture}
+\end{center}}
+
+\newcommand{\figOmbre}{%
+\begin{center}
+\begin{tikzpicture}[font=\footnotesize]
+\coordinate (S) at (4.2,0);
+\coordinate (B) at (2.2,0);
+\coordinate (T) at (2.2,1.5);
+\coordinate (A) at (-1.8,0);
+\coordinate (C) at (-1.8,4.5);
+\draw[black!55,thick] (-2.6,0) -- (4.7,0);
+\draw[black!70] (S) -- (C);
+\draw[orange!70!black,thick] (B) -- (T);
+\draw[blue!55!black,thick] (A) -- (C);
+\draw[orange!70!black] (2.09,0.86) -- (2.2,0.75) -- (2.09,0.64);
+\draw[blue!55!black] (-1.91,2.36) -- (-1.8,2.25) -- (-1.91,2.14);
+\fill (S) circle (1.8pt);
+\fill (T) circle (1.6pt);
+\node[rotate=-37] at (1.1,2.85) {rayon de soleil};
+\node at (4.35,-0.38) {$S$};
+\node at (2.2,-0.42) {$B$};
+\node at (2.5,1.5) {$T$};
+\node at (-1.8,-0.42) {$A$};
+\node at (-2.1,4.55) {$C$};
+\end{tikzpicture}
+\end{center}}
+
+\begin{document}
+\fontsize{9}{11}\selectfont
+% ===== Tableau d'identification =====
+\begin{tabularx}{\textwidth}{|X|X|X|}
+\hline
+\rowcolor{cellgray}
+\labelred{NOM} : Kodjone \quad \labelred{GRADE} : PCEG &
+\labelred{DRE} : PLO &
+\labelred{FICHE N\textsuperscript{o}} : 15 \\
+\hline
+\rowcolor{cellgray}
+\labelred{PRENOM} : Kodjo &
+\labelred{IESG} : Kpalimé &
+\labelred{DISCIPLINE} : MATHS \\
+\hline
+\rowcolor{cellgray}
+\labelred{CONTACT} : 93 15 01 78 &
+\labelred{ETABLISSEMENT} : lycée Kpeta &
+\labelred{CLASSE} : 3\textsuperscript{e} \\
+\hline
+\rowcolor{cellgray}
+\labelred{EFFECTIF} : \quad \labelred{G} : ...... \qquad \labelred{F} : ...... \qquad \labelred{T} : ...... &
+\labelred{ANNEE SCOLAIRE} : 2026--2027 &
+\labelred{SEMAINE} : ...... \\
+\hline
+\end{tabularx}
+
+\vspace{3pt}
+
+% ===== Informations générales de la leçon =====
+\begin{tabularx}{\textwidth}{|X|}
+\hline
+\labelblack{COMPETENCE TERMINALE 1} : \textit{Résoudre des problèmes faisant appel aux configurations de l'espace et du plan, aux applications du plan, à l'outil vectoriel et à la géométrie analytique.} \\
+\hline
+\labelblack{THEME : CONFIGURATIONS DU PLAN} \\
+\hline
+\labelblack{LEÇON 2 :}
+\hfill
+\fcolorbox{black}{peach}{\textbf{PROPRIÉTÉ DE THALÈS}}
+\hfill{} \\
+\hline
+\labelblack{NOMBRE DE SEANCES} : 8 \qquad
+\labelblack{DUREE D'UNE SEANCE} : 55 min \\
+\hline
+\labelblack{SUPPORTS DIDACTIQUES PRINCIPAUX} : Énoncé de la situation d'apprentissage ; Programme et guide d'exécution de mathématiques 3\textsuperscript{e} ; CIAM ; CARGO \\
+\hline
+\labelblack{MATERIEL DIDACTIQUE ORDINAIRE} : Ardoise ; cahier d'exercices ; crayon ; gomme \\
+\hline
+\labelblack{MATERIEL DIDACTIQUE ADAPTE} : Papier quadrillé ; règle graduée ; compas ; équerre \\
+\hline
+\labelblack{CONSIGNE POUR LE PROFESSEUR DE SUIVI} : ........................................................................................................................ \\
+\hline
+\labelblack{PREREQUIS} : droites parallèles et leur codage ; triangles (sommets, côtés, points sur les côtés, points alignés) ; quotients égaux et égalité de fractions ($a/b=c/d$) ; mesures à la règle graduée et constructions au compas. \\
+\hline
+\end{tabularx}
+
+\vspace{4pt}
+
+% ===== Tableau Capacités / Contenus (limité à la leçon) =====
+\begin{tabularx}{\textwidth}{|>{\raggedright\arraybackslash}p{0.24\textwidth}|X|}
+\hline
+\rowcolor{lightyellow}
+\multicolumn{1}{|c|}{\textbf{Capacités}} &
+\multicolumn{1}{c|}{\textbf{Contenus}} \\
+\hline
+Reconnaître / Identifier une configuration &
+Configurations de Thalès : cas particulier du triangle, cas général. \\
+\hline
+Calculer des grandeurs &
+Longueur des segments (côtés du triangle) : cas particulier, cas général ; partage d'un segment selon une proportion donnée. \\
+\hline
+Justifier &
+Parallélisme de droites (propriété réciproque). \\
+\hline
+\end{tabularx}
+
+\vspace{4pt}
+
+{\color{dkred}\textbf{\underline{Stratégie pédagogique}}} : Observation et manipulation en petits groupes ; Méthode démonstrative ; Faire faire (travail individuel) ; Partir du cas particulier d'un triangle et généraliser la propriété ; Proposer des situations nécessitant l'utilisation de la propriété de Thalès pour calculer des longueurs de segments.
+
+\vspace{3pt}
+
+% ===== Grand tableau didactique =====
+\fontsize{9}{11}\selectfont
+\renewcommand{\arraystretch}{1.13}
+\setlength{\LTpost}{0pt}
+\begin{longtable}{
+  |p{0.130\textwidth}
+  |p{0.200\textwidth}
+  |p{0.200\textwidth}
+  |p{0.425\textwidth}|}
+\hline
+\multicolumn{1}{|c|}{\cellcolor{lightgreen}{\textbf{\color{dkred}Moment didactique}}} &
+\multicolumn{1}{c|}{\cellcolor{lightgreen}{\textbf{\color{dkred}Activité de l'enseignant}}} &
+\multicolumn{1}{c|}{\cellcolor{lightgreen}{\textbf{\color{dkred}Activité de l'élève}}} &
+\multicolumn{1}{c|}{\cellcolor{lightgreen}{\textbf{\color{dkred}Trace écrite}}} \\
+\hline
+\endfirsthead
+\hline
+\multicolumn{1}{|c|}{\cellcolor{lightgreen}{\textbf{\color{dkred}Moment didactique}}} &
+\multicolumn{1}{c|}{\cellcolor{lightgreen}{\textbf{\color{dkred}Activité de l'enseignant}}} &
+\multicolumn{1}{c|}{\cellcolor{lightgreen}{\textbf{\color{dkred}Activité de l'élève}}} &
+\multicolumn{1}{c|}{\cellcolor{lightgreen}{\textbf{\color{dkred}Trace écrite}}} \\
+\hline
+\endhead
+
+% ---------- SÉANCE 1 ----------
+\seance{1}
+\moment{Prés requis (5 min)} &
+\exo{Exercice} : a) Calculer $x$ tel que $\dfrac{3}{5}=\dfrac{x}{20}$. b) Simplifier les fractions $\dfrac{8}{12}$ et $\dfrac{10}{15}$, puis comparer les résultats obtenus. &
+\resol{Résolution} : a) $x=\dfrac{3\times20}{5}=12$. b) $\dfrac{8}{12}=\dfrac{2}{3}$ et $\dfrac{10}{15}=\dfrac{2}{3}$ : les deux fractions sont égales. &
+Rappel des classes antérieures : quotients égaux et égalité de fractions ($\dfrac{a}{b}=\dfrac{c}{d}$ entraîne $ad=bc$) ; simplification de fractions ; droites parallèles ; points alignés sur les côtés d'un triangle. \\
+\hline
+
+\moment{Présentation de la situation problème (5 min)} &
+Présenter la situation, puis la lire à haute voix en insistant sur les points alignés et les droites parallèles. Consigne du guide : proposer des situations nécessitant l'utilisation de la propriété de Thalès pour calculer des longueurs de segments. &
+Lire la situation et repérer les configurations, les longueurs données et les longueurs cherchées. &
+\tracetitle{Situation d'apprentissage}
+Le club maths du collège étudie des configurations de triangles construites à la règle graduée et au compas sur papier quadrillé.
+
+On considère d'abord la figure 1 : un triangle $ABC$, un point $D$ sur $[AB]$, un point $E$ sur $[AC]$, et la droite $(DE)$ parallèle à $(BC)$.
+
+\figTriEmb
+
+\textbf{Question 1.}
+\begin{enumerate}[label=\arabic*),leftmargin=*,nosep]
+\item Nommer les deux triangles emboîtés et les deux droites parallèles.
+\item Écrire les égalités de rapports correspondantes.
+\end{enumerate}
+
+\textbf{Question 2.} On donne $AD=4$ cm, $AB=10$ cm, $AE=6$ cm, $AC=15$ cm et $BC=20$ cm. Calculer $DE$ en justifiant la réponse.
+
+\textbf{Question 3.} On considère maintenant deux triangles opposés par le sommet $O$ : $XOY$ et $X'OY'$, avec $X$, $O$, $X'$ alignés, $Y$, $O$, $Y'$ alignés et $(XY)$ parallèle à $(X'Y')$. Écrire les égalités de rapports correspondantes.
+
+\textbf{Question 4.} Dans un triangle $ABC$, $D$ est sur $[AB]$ et $E$ sur $[AC]$.
+\begin{enumerate}[label=\arabic*),leftmargin=*,nosep]
+\item Si $AD=8$ cm, $AB=12$ cm, $AE=10$ cm et $AC=15$ cm, les droites $(DE)$ et $(BC)$ sont-elles parallèles ? Justifier.
+\item Même question avec $AE=9$ cm, les autres longueurs restant inchangées.
+\end{enumerate}
+
+\textbf{Question 5.} Partager un segment $[MN]$ de longueur 35 cm selon la proportion $2:3$, c'est-à-dire en deux parties dont les longueurs sont dans le rapport $\dfrac{2}{3}$. Calculer la longueur de chaque partie.
+
+\textbf{Question 6.} Le même jour, au même endroit, l'ombre d'un bâton vertical de $1{,}5$ m mesure 2 m et l'ombre d'un arbre vertical mesure 14 m. Calculer la hauteur de l'arbre. \\
+\hline
+
+\moment{Appropriation et organisation du travail (5 min)} &
+Faire expliquer les mots : configuration, emboîtés, opposés, alignés, parallèles, rapports égaux, réciproque, partage proportionnel ; puis répondre aux questions de compréhension. Consigne du guide : partir du cas particulier d'un triangle et généraliser la propriété. &
+Poser des questions de compréhension ; repérer les tâches (identifier, calculer, justifier). &
+Vocabulaire à construire : configuration de Thalès ; triangles emboîtés, triangles opposés ; points alignés ; sommet commun ; rapports égaux ; propriété directe et réciproque ; partage selon une proportion donnée. \\
+\hline
+
+\moment{Travail individuel (5 min)} &
+Donner la situation aux élèves et les laisser chercher seuls, sans aide immédiate. &
+Chercher individuellement un début de résolution des six questions. &
+Recherches individuelles des élèves. \\
+\hline
+
+\moment{Travail en groupe (15 min)} &
+Distribuer papier quadrillé, règle graduée et compas. Circuler, observer les figures construites, les mesures relevées et les rapports calculés ou conjecturés. &
+Construire et mesurer les configurations en petits groupes ; chercher des réponses aux six questions et préparer une présentation. &
+Constructions, mesures et essais des groupes. \\
+\hline
+
+\moment{Mise en commun des premières recherches (20 min)} &
+Faire présenter les premières recherches, relever les accords et les difficultés, puis organiser la suite : la question 1 sera résolue et institutionnalisée à la séance 2, la question 2 à la séance 3, la question 3 à la séance 4, la question 4 à la séance 5, la question 5 à la séance 6, la question 6 à la séance 7 ; la séance 8 sera consacrée à l'évaluation et à la remédiation. &
+Présenter configurations identifiées, rapports écrits, longueurs calculées et justifications essayées ; comparer les méthodes. &
+\textbf{Bilan provisoire}\par
+La manipulation des figures emboîtées permet de deviner des égalités de rapports, mais il reste à systématiser : identifier une configuration de Thalès (cas du triangle, puis cas général), calculer une longueur inconnue par la propriété directe, conclure au parallélisme par la réciproque, partager un segment selon une proportion donnée et calculer une hauteur inaccessible.\par
+Organisation retenue : question 1 à la séance 2 ; question 2 à la séance 3 ; question 3 à la séance 4 ; question 4 à la séance 5 ; question 5 à la séance 6 ; question 6 à la séance 7 ; évaluation et remédiation à la séance 8. \\
+\hline
+
+% ---------- SÉANCE 2 ----------
+\seance{2}
+\moment{Synthèse : question 1} &
+Faire rappeler la courte situation. Faire nommer les deux triangles emboîtés et les droites parallèles de la figure 1, puis écrire les égalités de rapports correspondantes, avant de valider la synthèse de la question 1. &
+Présenter les triangles emboîtés, les droites parallèles et les rapports égaux. &
+\tracetitle{Synthèse : résolution de la question 1}
+\textbf{1a)} Les deux triangles emboîtés sont $ADE$, le petit triangle, et $ABC$, le grand triangle ; ils ont le sommet commun $A$. Les droites parallèles sont $(DE)$ et $(BC)$.
+
+\textbf{1b)} Les points $D$ et $E$ sont sur les côtés du grand triangle : $A$, $D$, $B$ sont alignés et $A$, $E$, $C$ sont alignés. Les égalités de rapports correspondantes sont :
+$$\frac{AD}{AB}=\frac{AE}{AC}=\frac{DE}{BC}.$$ \\
+\hline
+
+\moment{Institutionnalisation} &
+Observation et manipulation en petits groupes. Consigne du guide : partir du cas particulier d'un triangle et généraliser la propriété.
+
+\textbf{Évaluation visée (guide)} : identification d'une configuration de Thalès (cas particulier du triangle). &
+Identifier une configuration de Thalès dans un triangle et écrire les égalités de rapports. &
+\tracetitle{1) Configurations de Thalès dans un triangle : vocabulaire et rapports}
+\textbf{Vocabulaire.} Dans le triangle $ABC$, avec $D$ sur $[AB]$, $E$ sur $[AC]$ et $(DE)$ parallèle à $(BC)$, on dit que les triangles $ADE$ et $ABC$ sont \textbf{emboîtés} : ils ont le sommet commun $A$, et les points $A$, $D$, $B$ sont alignés sur un côté, $A$, $E$, $C$ sur l'autre.
+
+\textbf{Propriété de Thalès (propriété directe).} Si $(DE)$ est parallèle à $(BC)$, alors les rapports des segments correspondants sont égaux :
+$$\frac{AD}{AB}=\frac{AE}{AC}=\frac{DE}{BC}.$$
+Lecture : sur chaque droite issue de $A$, on écrit le \textbf{petit} segment (celui du petit triangle) au numérateur et le \textbf{grand} segment (celui du grand triangle) au dénominateur.
+
+\figTriEmb \\
+\hline
+
+\moment{Exercice d'application} &
+Proposer la figure et les longueurs, circuler, vérifier l'identification des triangles et l'écriture des rapports, puis corriger collectivement. &
+Identifier les triangles emboîtés et écrire les égalités de rapports. &
+\exo{Exercice d'application}
+Dans le triangle $ABC$, $D$ est sur $[AB]$, $E$ sur $[AC]$ et $(DE)$ est parallèle à $(BC)$. On donne $AD=3$ cm, $AB=9$ cm, $AE=5$ cm, $AC=15$ cm.
+\begin{enumerate}[label=\arabic*),leftmargin=*,nosep]
+\item Nommer les deux triangles emboîtés.
+\item Écrire les égalités de rapports et calculer la valeur commune des deux premiers rapports.
+\end{enumerate}
+\resol{Résolution}
+1) Les triangles emboîtés sont $ADE$ et $ABC$, de sommet commun $A$.
+
+2) $\dfrac{AD}{AB}=\dfrac{AE}{AC}=\dfrac{DE}{BC}$, soit $\dfrac{3}{9}=\dfrac{5}{15}=\dfrac{DE}{BC}$. La valeur commune vaut $\dfrac{3}{9}=\dfrac13$ (et $\dfrac{5}{15}=\dfrac13$ : vérification cohérente). \\
+\hline
+
+\moment{Exercice de maison} &
+Donner la figure et les longueurs à domicile et exiger les égalités de rapports avec le calcul de la valeur commune. &
+Écrire les égalités de rapports de Thalès dans un triangle. &
+\exo{Exercice de maison}
+Dans le triangle $ABC$, $D$ est sur $[AB]$, $E$ sur $[AC]$ et $(DE)$ est parallèle à $(BC)$. On donne $AD=6$ cm, $AB=8$ cm, $AE=9$ cm, $AC=12$ cm. Écrire les égalités de rapports et calculer leur valeur commune.
+
+\resol{Résolution}
+$\dfrac{AD}{AB}=\dfrac{AE}{AC}=\dfrac{DE}{BC}$, soit $\dfrac{6}{8}=\dfrac{9}{12}=\dfrac{DE}{BC}$. La valeur commune vaut $\dfrac{6}{8}=\dfrac34$ (et $\dfrac{9}{12}=\dfrac34$). \\
+\hline
+
+% ---------- SÉANCE 3 ----------
+\seance{3}
+\moment{Synthèse : question 2} &
+Faire rappeler la courte situation. Faire calculer $DE$ en citant la propriété de Thalès et en isolant l'inconnue, puis valider la synthèse de la question 2. &
+Présenter le calcul de $DE$ justifié par la propriété de Thalès. &
+\tracetitle{Synthèse : résolution de la question 2}
+Dans le triangle $ABC$, $D$ est sur $[AB]$, $E$ sur $[AC]$ et $(DE)$ est parallèle à $(BC)$. D'après la propriété de Thalès :
+$$\frac{AD}{AB}=\frac{AE}{AC}=\frac{DE}{BC}\quad\text{soit}\quad\frac{4}{10}=\frac{6}{15}=\frac{DE}{20}.$$
+Les deux premiers rapports valent $\dfrac{4}{10}=\dfrac25$ (et $\dfrac{6}{15}=\dfrac25$). Donc $\dfrac{DE}{20}=\dfrac25$, d'où $DE=\dfrac25\times20=8$ cm. \\
+\hline
+
+\moment{Institutionnalisation} &
+Méthode démonstrative ; faire faire (travail individuel). Consigne du guide : proposer des situations nécessitant l'utilisation de la propriété de Thalès pour calculer des longueurs de segments.
+
+\textbf{Évaluation visée (guide)} : calcul de la longueur d'un segment, côté d'un triangle (cas particulier). &
+Calculer une longueur inconnue en utilisant la propriété de Thalès. &
+\tracetitle{2) Propriété de Thalès : calculer une longueur}
+\textbf{Méthode en trois étapes :}
+\begin{enumerate}[label=\arabic*),leftmargin=*,nosep]
+\item Écrire l'égalité des rapports en citant la propriété : « Dans le triangle $ABC$, $D\in[AB]$, $E\in[AC]$ et $(DE)$ parallèle à $(BC)$, donc $\dfrac{AD}{AB}=\dfrac{AE}{AC}=\dfrac{DE}{BC}$ » ;
+\item Remplacer les longueurs connues et simplifier les rapports donnés ;
+\item Isoler l'inconnue : si $\dfrac{a}{b}=\dfrac{x}{d}$, alors $x=\dfrac{a\times d}{b}$ (rappel : $\dfrac{a}{b}=\dfrac{c}{d}$ entraîne $ad=bc$).
+\end{enumerate}
+On termine par la phrase de conclusion avec l'unité : « Donc $DE=8$ cm. » \\
+\hline
+
+\moment{Exercice d'application} &
+Proposer la figure et les données, circuler, vérifier la rédaction (citation de la propriété, égalité, isolement de l'inconnue), puis corriger collectivement. &
+Calculer la longueur d'un côté inconnue avec la propriété de Thalès. &
+\exo{Exercice d'application}
+Dans le triangle $ABC$, $D$ est sur $[AB]$, $E$ sur $[AC]$ et $(DE)$ est parallèle à $(BC)$. On donne $AD=9$ cm, $AB=12$ cm, $AC=20$ cm. Calculer $AE$.
+
+\resol{Résolution}
+D'après la propriété de Thalès : $\dfrac{AD}{AB}=\dfrac{AE}{AC}$, soit $\dfrac{9}{12}=\dfrac{AE}{20}$. Le rapport commun vaut $\dfrac{9}{12}=\dfrac34$, donc $AE=\dfrac34\times20=15$ cm. \\
+\hline
+
+\moment{Exercice de maison} &
+Donner la figure et les données à domicile et exiger une rédaction complète en trois étapes. &
+Calculer la longueur d'un côté inconnue avec la propriété de Thalès. &
+\exo{Exercice de maison}
+Dans le triangle $ABC$, $D$ est sur $[AB]$, $E$ sur $[AC]$ et $(DE)$ est parallèle à $(BC)$. On donne $AB=14$ cm, $AD=7$ cm et $DE=11$ cm. Calculer $BC$.
+
+\resol{Résolution}
+D'après la propriété de Thalès : $\dfrac{AD}{AB}=\dfrac{DE}{BC}$, soit $\dfrac{7}{14}=\dfrac{11}{BC}$. Le rapport commun vaut $\dfrac{7}{14}=\dfrac12$, donc $\dfrac{11}{BC}=\dfrac12$ et $BC=11\times2=22$ cm. \\
+\hline
+
+% ---------- SÉANCE 4 ----------
+\seance{4}
+\moment{Synthèse : question 3} &
+Faire rappeler la courte situation. Faire identifier les deux triangles opposés par le sommet $O$, les alignements et les droites parallèles, puis écrire les égalités de rapports correspondantes, avant de valider la synthèse de la question 3. &
+Présenter les triangles opposés, les droites parallèles et les rapports égaux. &
+\tracetitle{Synthèse : résolution de la question 3}
+Les deux triangles $XOY$ et $X'OY'$ sont opposés par le sommet $O$ : les points $X$, $O$, $X'$ sont alignés et les points $Y$, $O$, $Y'$ sont alignés. Les droites $(XY)$ et $(X'Y')$ sont parallèles.
+
+Les égalités de rapports correspondantes sont :
+$$\frac{OX}{OX'}=\frac{OY}{OY'}=\frac{XY}{X'Y'}.$$ \\
+\hline
+
+\moment{Institutionnalisation} &
+Partir du cas particulier d'un triangle et généraliser la propriété. Consigne du guide : observation et manipulation en petits groupes.
+
+\textbf{Évaluation visée (guide)} : identification d'une configuration de Thalès (cas général). &
+Identifier une configuration de Thalès dans le cas général et écrire les égalités de rapports. &
+\tracetitle{3) Cas général : triangles opposés et deux sécantes}
+\textbf{Deux dispositions.} Les triangles liés par des droites parallèles peuvent être \textbf{emboîtés} (un sommet commun, un triangle dans l'autre) ou \textbf{opposés par le sommet} (deux triangles de part et d'autre du point commun $O$).
+
+\textbf{Énoncé général.} Si $O$, $M$, $M'$ sont alignés, $O$, $N$, $N'$ sont alignés et $(MN)$ est parallèle à $(M'N')$, alors :
+$$\frac{OM}{OM'}=\frac{ON}{ON'}=\frac{MN}{M'N'}.$$
+Lecture : sur chaque sécante issue de $O$, le segment le plus proche de $O$ au numérateur, le segment correspondant de l'autre figure au dénominateur.
+
+Triangles opposés par le sommet $O$ :
+
+\figPapillon
+
+Deux droites parallèles coupées par deux sécantes issues de $O$ :
+
+\figSecantes \\
+\hline
+
+\moment{Exercice d'application} &
+Proposer la configuration opposée et les longueurs, circuler, vérifier l'identification (alignements, parallèles) et les rapports, puis corriger collectivement. &
+Écrire les rapports dans le cas général et calculer une longueur. &
+\exo{Exercice d'application}
+Les points $X$, $O$, $X'$ sont alignés, les points $Y$, $O$, $Y'$ sont alignés et $(XY)$ est parallèle à $(X'Y')$. On donne $OX=6$ cm, $OX'=18$ cm, $OY=8$ cm, $OY'=24$ cm et $XY=7$ cm. Calculer $X'Y'$.
+
+\resol{Résolution}
+D'après le cas général de la propriété de Thalès : $\dfrac{OX}{OX'}=\dfrac{OY}{OY'}=\dfrac{XY}{X'Y'}$, soit $\dfrac{6}{18}=\dfrac{8}{24}=\dfrac{7}{X'Y'}$. Le rapport commun vaut $\dfrac13$, donc $X'Y'=7\times3=21$ cm. \\
+\hline
+
+\moment{Exercice de maison} &
+Donner la configuration de sécantes et les longueurs à domicile et exiger les rapports puis le calcul demandé. &
+Écrire les rapports dans le cas général et calculer une longueur. &
+\exo{Exercice de maison}
+Les points $O$, $M$, $M'$ sont alignés, les points $O$, $N$, $N'$ sont alignés et $(MN)$ est parallèle à $(M'N')$. On donne $OM=5$ cm, $OM'=20$ cm, $ON=7$ cm, $MN=6$ cm et $M'N'=24$ cm. Calculer $ON'$.
+
+\resol{Résolution}
+D'après le cas général : $\dfrac{OM}{OM'}=\dfrac{ON}{ON'}=\dfrac{MN}{M'N'}$, soit $\dfrac{5}{20}=\dfrac{7}{ON'}=\dfrac{6}{24}$. Le rapport commun vaut $\dfrac14$, donc $\dfrac{7}{ON'}=\dfrac14$ et $ON'=7\times4=28$ cm. \\
+\hline
+
+% ---------- SÉANCE 5 ----------
+\seance{5}
+\moment{Synthèse : question 4} &
+Faire rappeler la courte situation. Faire calculer et simplifier les deux rapports dans chaque cas, puis conclure au parallélisme ou au non-parallélisme par la réciproque, avant de valider la synthèse de la question 4. &
+Présenter la comparaison des rapports et la conclusion sur les droites $(DE)$ et $(BC)$. &
+\tracetitle{Synthèse : résolution de la question 4}
+\textbf{4a)} $D$ est sur $[AB]$ et $E$ sur $[AC]$. On calcule : $\dfrac{AD}{AB}=\dfrac{8}{12}=\dfrac23$ et $\dfrac{AE}{AC}=\dfrac{10}{15}=\dfrac23$. Les deux rapports sont égaux, donc, par la réciproque de la propriété de Thalès, $(DE)$ est parallèle à $(BC)$.
+
+\textbf{4b)} Avec $AE=9$ cm : $\dfrac{AE}{AC}=\dfrac{9}{15}=\dfrac35$, alors que $\dfrac{AD}{AB}=\dfrac23$. Les deux rapports sont différents, donc $(DE)$ n'est pas parallèle à $(BC)$. \\
+\hline
+
+\moment{Institutionnalisation} &
+Méthode démonstrative ; faire faire (travail individuel). Consigne du guide : recourir aux ressources du cours (définitions, propriétés) pour justifier le parallélisme de deux droites ; investir toute situation utile à l'entraînement des apprenants à la justification.
+
+\textbf{Évaluation visée (guide)} : justification du parallélisme de deux droites (propriété réciproque). &
+Justifier qu'une droite est parallèle — ou non — à une autre par la réciproque de la propriété de Thalès. &
+\tracetitle{4) Réciproque de la propriété de Thalès : parallélisme de droites}
+\textbf{Énoncé (réciproque).} Dans un triangle $ABC$, si $D$ est sur $[AB]$, $E$ sur $[AC]$ et si $\dfrac{AD}{AB}=\dfrac{AE}{AC}$, alors $(DE)$ est parallèle à $(BC)$. Le même énoncé vaut dans le cas général : sur chaque sécante issue du point commun $O$, les deux rapports petit segment / segment correspondant doivent être égaux.
+
+\textbf{Méthode :} 1) Identifier les alignements et les points sur les côtés (ou sur les sécantes) ; 2) calculer et simplifier les deux rapports, toujours dans le même sens (petit segment sur grand segment correspondant) ; 3) comparer : égaux, les droites sont parallèles (réciproque) ; différents, les droites ne sont pas parallèles. \\
+\hline
+
+\moment{Exercice d'application} &
+Proposer les données, circuler, vérifier le calcul des rapports (ne pas oublier $AB=AD+DB$) et la conclusion rédigée, puis corriger collectivement. &
+Justifier le parallélisme de deux droites par la réciproque. &
+\exo{Exercice d'application}
+Dans le triangle $ABC$, $D$ est sur $[AB]$ avec $AD=6$ cm et $DB=9$ cm ; $E$ est sur $[AC]$ avec $AE=10$ cm et $AC=25$ cm. Les droites $(DE)$ et $(BC)$ sont-elles parallèles ? Justifier.
+
+\resol{Résolution}
+$AB=AD+DB=6+9=15$ cm. Alors $\dfrac{AD}{AB}=\dfrac{6}{15}=\dfrac25$ et $\dfrac{AE}{AC}=\dfrac{10}{25}=\dfrac25$. Les deux rapports sont égaux, donc, par la réciproque de la propriété de Thalès, $(DE)$ est parallèle à $(BC)$. \\
+\hline
+
+\moment{Exercice de maison} &
+Donner les données à domicile et exiger la comparaison des rapports simplifiés avec la conclusion. &
+Justifier le non-parallélisme de deux droites par comparaison des rapports. &
+\exo{Exercice de maison}
+Dans le triangle $ABC$, $D$ est sur $[AB]$ avec $AD=15$ cm et $AB=20$ cm ; $E$ est sur $[AC]$ avec $AE=12$ cm et $AC=20$ cm. Les droites $(DE)$ et $(BC)$ sont-elles parallèles ? Justifier.
+
+\resol{Résolution}
+$\dfrac{AD}{AB}=\dfrac{15}{20}=\dfrac34$ et $\dfrac{AE}{AC}=\dfrac{12}{20}=\dfrac35$. Les deux rapports sont différents ($\dfrac34\neq\dfrac35$), donc $(DE)$ n'est pas parallèle à $(BC)$. \\
+\hline
+
+% ---------- SÉANCE 6 ----------
+\seance{6}
+\moment{Synthèse : question 5} &
+Faire rappeler la courte situation. Faire partager les 35 cm en $2+3=5$ parts égales, calculer l'unité de partage, puis la longueur des deux parties, avant de valider la synthèse de la question 5. &
+Présenter le calcul de l'unité de partage et des deux longueurs. &
+\tracetitle{Synthèse : résolution de la question 5}
+Partager selon la proportion $2:3$ revient à couper le segment en $2+3=5$ parts égales, puis à prendre 2 parts d'un côté et 3 parts de l'autre.
+
+L'unité de partage vaut $35\div5=7$ cm. Les deux parties mesurent donc :
+$$2\times7=14\ \text{cm}\qquad\text{et}\qquad3\times7=21\ \text{cm}.$$
+Vérification : $14+21=35$ cm et $\dfrac{14}{21}=\dfrac23$. \\
+\hline
+
+\moment{Institutionnalisation} &
+Méthode démonstrative ; faire faire (travail individuel). Consigne du guide : proposer des situations nécessitant l'utilisation de la propriété de Thalès pour calculer des longueurs de segments.
+
+\textbf{Évaluation visée (guide)} : partage d'un segment selon une proportion donnée. &
+Partager un segment selon une proportion donnée, par le calcul et par la construction à la règle et au compas. &
+\tracetitle{5) Partage d'un segment selon une proportion donnée}
+\textbf{Par le calcul.} Pour partager $[MN]$ selon la proportion $a:b$ : l'unité de partage vaut $\dfrac{MN}{a+b}$ ; les deux parties mesurent $a\times\text{unité}$ et $b\times\text{unité}$.
+
+\textbf{Par la construction (règle et compas).} 1) Tracer une demi-droite d'origine $M$ ; 2) y reporter $a+b$ segments de même longueur (unité quelconque) au compas ; 3) joindre le dernier point au point $N$ ; 4) mener, par le point marquant la $a$-ième part, la parallèle à la droite joignant le dernier point à $N$ : elle coupe $[MN]$ au point de partage (la réciproque de Thalès garantit le rapport $a:b$). Vérifier ensuite la mesure à la règle graduée. \\
+\hline
+
+\moment{Exercice d'application} &
+Proposer le partage, circuler, vérifier le calcul de l'unité (somme des parts) et les deux longueurs, puis corriger collectivement. &
+Calculer les longueurs des deux parties d'un partage selon une proportion donnée. &
+\exo{Exercice d'application}
+Partager un segment $[AB]$ de longueur 48 cm selon la proportion $3:5$. Calculer la longueur de chaque partie.
+
+\resol{Résolution}
+L'unité de partage vaut $48\div(3+5)=48\div8=6$ cm. Les deux parties mesurent $3\times6=18$ cm et $5\times6=30$ cm. Vérification : $18+30=48$ cm et $\dfrac{18}{30}=\dfrac35$. \\
+\hline
+
+\moment{Exercice de maison} &
+Donner le partage à domicile et exiger le calcul de l'unité, des deux longueurs et la vérification par la somme. &
+Calculer les longueurs des deux parties d'un partage selon une proportion donnée. &
+\exo{Exercice de maison}
+Partager un segment $[PQ]$ de longueur 56 cm selon la proportion $5:3$. Calculer la longueur de chaque partie.
+
+\resol{Résolution}
+L'unité de partage vaut $56\div(5+3)=56\div8=7$ cm. Les deux parties mesurent $5\times7=35$ cm et $3\times7=21$ cm. Vérification : $35+21=56$ cm et $\dfrac{35}{21}=\dfrac53$. \\
+\hline
+
+% ---------- SÉANCE 7 ----------
+\seance{7}
+\moment{Synthèse : question 6} &
+Faire rappeler la courte situation. Faire identifier les triangles emboîtés au point $S$, écrire l'égalité de Thalès avec les ombres, puis calculer la hauteur de l'arbre, avant de valider la synthèse de la question 6. &
+Présenter l'identification des triangles, l'égalité des rapports et le calcul de la hauteur. &
+\tracetitle{Synthèse : résolution de la question 6}
+Le bâton et l'arbre sont verticaux, donc parallèles ; les rayons de soleil sont parallèles. Les ombres finissent au même point $S$ : les triangles emboîtés sont le petit triangle du bâton et le grand triangle de l'arbre, de sommet commun $S$.
+
+D'après la propriété de Thalès : $\dfrac{SB}{SA}=\dfrac{TB}{AC}$, soit $\dfrac{2}{14}=\dfrac{1{,}5}{AC}$. Donc $AC=1{,}5\times\dfrac{14}{2}=10{,}5$ m. La hauteur de l'arbre est de $10{,}5$ m. \\
+\hline
+
+\moment{Institutionnalisation} &
+Méthode démonstrative ; faire faire (travail individuel). Consigne du guide : proposer des situations nécessitant l'utilisation de la propriété de Thalès pour calculer des longueurs de segments.
+
+\textbf{Évaluation visée (guide)} : calcul de la longueur d'un segment (hauteur inaccessible par les ombres). &
+Calculer une hauteur inaccessible en identifiant la configuration de Thalès formée par les ombres. &
+\tracetitle{6) Application : hauteur inaccessible par les ombres}
+\textbf{Principe.} Au même instant et au même endroit, les rayons du soleil sont parallèles et les objets verticaux (bâton, arbre, poteau…) sont parallèles entre eux. L'extrémité commune des ombres, notée $S$, est le sommet commun de deux triangles emboîtés.
+
+On écrit alors l'égalité des rapports (ombre du bâton / ombre de l'arbre = hauteur du bâton / hauteur de l'arbre) et on calcule la hauteur inconnue. Les ombres changent au cours de la journée (le soleil se déplace) : bâton et arbre doivent donc être mesurés au même instant.
+
+\figOmbre \\
+\hline
+
+\moment{Exercice d'application} &
+Proposer la situation d'ombres, circuler, vérifier l'identification du sommet commun $S$ et le calcul de la hauteur, puis corriger collectivement. &
+Calculer une hauteur par les ombres en utilisant la propriété de Thalès. &
+\exo{Exercice d'application}
+L'ombre d'un poteau vertical de 2 m mesure 3 m. Au même moment, l'ombre d'un arbre vertical mesure 24 m. Calculer la hauteur de l'arbre.
+
+\resol{Résolution}
+Les triangles emboîtés au point $S$ (extrémité commune des ombres) donnent : $\dfrac{\text{ombre du poteau}}{\text{ombre de l'arbre}}=\dfrac{\text{hauteur du poteau}}{\text{hauteur de l'arbre}}$, soit $\dfrac{3}{24}=\dfrac{2}{AC}$. Donc $AC=2\times\dfrac{24}{3}=16$ m. \\
+\hline
+
+\moment{Exercice de maison} &
+Donner la situation d'ombres à domicile et exiger l'identification des triangles et le calcul de la hauteur. &
+Calculer une hauteur par les ombres en utilisant la propriété de Thalès. &
+\exo{Exercice de maison}
+L'ombre d'un bâton vertical de $1{,}2$ m mesure $1{,}6$ m. Au même moment, l'ombre d'un arbre vertical mesure 12 m. Calculer la hauteur de l'arbre.
+
+\resol{Résolution}
+Au point $S$, extrémité commune des ombres : $\dfrac{1{,}6}{12}=\dfrac{1{,}2}{AC}$. Donc $AC=1{,}2\times\dfrac{12}{1{,}6}=9$ m. \\
+\hline
+
+% ---------- SÉANCE 8 ----------
+\seance{8}
+\moment{Évaluation et remédiation} &
+Faire rappeler le vocabulaire (configurations emboîtée et opposée, points alignés, sommet commun), les égalités de rapports, la propriété directe pour calculer une longueur, la réciproque pour justifier le parallélisme, le partage selon une proportion donnée et le calcul d'une hauteur par les ombres. Soumettre l'évaluation ci-contre (35 min), ramasser les copies, corriger collectivement les points sensibles, puis proposer les exercices de remédiation (20 min) selon les difficultés observées. &
+Composer individuellement, puis travailler les remédiations nécessaires selon les difficultés rencontrées. &
+\tracetitle{Résolution de l'évaluation et des remédiations}
+
+\textbf{Exercice 1 :} 1) Les triangles emboîtés sont $KPQ$ et $KLM$, de sommet commun $K$ ; les droites parallèles sont $(PQ)$ et $(LM)$. 2) $\dfrac{KP}{KL}=\dfrac{KQ}{KM}=\dfrac{PQ}{LM}$.
+
+\textbf{Exercice 2 :} D'après la propriété de Thalès : $\dfrac{AD}{AB}=\dfrac{AE}{AC}=\dfrac{DE}{BC}$, soit $\dfrac{6}{18}=\dfrac{9}{27}=\dfrac{DE}{24}$. Le rapport commun vaut $\dfrac13$, donc $DE=\dfrac13\times24=8$ cm.
+
+\textbf{Exercice 3 :} $\dfrac{AD}{AB}=\dfrac{10}{15}=\dfrac23$ et $\dfrac{AE}{AC}=\dfrac{8}{12}=\dfrac23$. Les deux rapports sont égaux, donc, par la réciproque de la propriété de Thalès, $(DE)$ est parallèle à $(BC)$.
+
+\textbf{Exercice 4 :} L'unité de partage vaut $45\div(2+3)=9$ cm. Les deux parties mesurent $2\times9=18$ cm et $3\times9=27$ cm (vérification : $18+27=45$ cm).
+
+\textbf{Exercice 5 :} Au point $S$, extrémité commune des ombres, les rayons de soleil et les objets verticaux sont parallèles : $\dfrac{2{,}4}{16}=\dfrac{1{,}8}{AC}$, donc $AC=1{,}8\times\dfrac{16}{2{,}4}=12$ m.
+
+\textbf{Remédiations :} 1) Les triangles opposés sont $XOY$ et $X'OY'$, de sommet commun $O$ ; les alignements sont $X$, $O$, $X'$ et $Y$, $O$, $Y'$ ; les parallèles sont $(XY)$ et $(X'Y')$ ; les rapports sont $\dfrac{OX}{OX'}=\dfrac{OY}{OY'}=\dfrac{XY}{X'Y'}$.
+
+2) D'après la propriété de Thalès : $\dfrac{AD}{AB}=\dfrac{AE}{AC}$, soit $\dfrac{5}{20}=\dfrac{AE}{24}$. Le rapport commun vaut $\dfrac14$, donc $AE=\dfrac14\times24=6$ cm.
+
+3) $\dfrac{AD}{AB}=\dfrac{4}{12}=\dfrac13$ et $\dfrac{AE}{AC}=\dfrac{6}{15}=\dfrac25$. Les rapports sont différents, donc $(DE)$ n'est pas parallèle à $(BC)$.
+
+4) L'unité de partage vaut $28\div(3+1)=7$ cm ; les deux parties mesurent $3\times7=21$ cm et $1\times7=7$ cm.
+
+Remédiations attendues : vérifier d'abord les alignements et les droites parallèles avant d'écrire les rapports ; toujours écrire petit segment / segment correspondant sur chaque sécante (ne pas mélanger les rapports) ; en calcul, isoler proprement l'inconnue et donner l'unité ; en réciproque, simplifier les deux fractions avant de comparer ; pour un partage, calculer d'abord l'unité de partage (longueur totale divisée par la somme des parts) ; pour les ombres, identifier le sommet commun $S$ et mesurer bâton et arbre au même instant. \\
+\hline
+
+\moment{Évaluation (35 min) et remédiation (20 min)} &
+Surveiller l'évaluation, corriger les points sensibles et organiser ensuite le travail de remédiation en fonction des erreurs observées. &
+Traiter d'abord l'évaluation, puis les exercices de remédiation qui correspondent aux difficultés rencontrées. &
+\tracetitle{Évaluation (35 min)}
+
+\textbf{Exercice 1 (4 pts)}\par
+Dans le triangle $KLM$, $P$ est sur $[KL]$, $Q$ est sur $[KM]$ et $(PQ)$ est parallèle à $(LM)$.
+\begin{enumerate}[label=\arabic*),leftmargin=*,nosep]
+\item Nommer les deux triangles emboîtés et les deux droites parallèles.
+\item Écrire les égalités de rapports de Thalès correspondantes.
+\end{enumerate}
+
+\textbf{Exercice 2 (5 pts)}\par
+Dans le triangle $ABC$, $D$ est sur $[AB]$, $E$ sur $[AC]$ et $(DE)$ est parallèle à $(BC)$. On donne $AD=6$ cm, $AB=18$ cm, $AE=9$ cm, $AC=27$ cm et $BC=24$ cm. Calculer $DE$.
+
+\textbf{Exercice 3 (5 pts)}\par
+Dans le triangle $ABC$, $D$ est sur $[AB]$ avec $AD=10$ cm et $AB=15$ cm ; $E$ est sur $[AC]$ avec $AE=8$ cm et $AC=12$ cm. Les droites $(DE)$ et $(BC)$ sont-elles parallèles ? Justifier.
+
+\textbf{Exercice 4 (3 pts)}\par
+Partager un segment $[UV]$ de longueur 45 cm selon la proportion $2:3$. Calculer la longueur de chaque partie.
+
+\textbf{Exercice 5 (3 pts)}\par
+L'ombre d'un poteau vertical de $1{,}8$ m mesure $2{,}4$ m. Au même moment, au même endroit, l'ombre d'un arbre vertical mesure 16 m. Calculer la hauteur de l'arbre.
+
+\medskip
+\tracetitle{Exercices de remédiation (20 min)}
+\begin{enumerate}[label=\arabic*),leftmargin=*,nosep]
+\item Les points $X$, $O$, $X'$ sont alignés, les points $Y$, $O$, $Y'$ sont alignés et $(XY)$ est parallèle à $(X'Y')$. Nommer les deux triangles, les alignements et les droites parallèles, puis écrire les égalités de rapports.
+\item Dans le triangle $ABC$, $D$ est sur $[AB]$, $E$ sur $[AC]$ et $(DE)$ est parallèle à $(BC)$. On donne $AD=5$ cm, $AB=20$ cm et $AC=24$ cm. Calculer $AE$.
+\item Dans le triangle $ABC$, $D$ est sur $[AB]$ avec $AD=4$ cm et $AB=12$ cm ; $E$ est sur $[AC]$ avec $AE=6$ cm et $AC=15$ cm. Les droites $(DE)$ et $(BC)$ sont-elles parallèles ? Justifier.
+\item Partager un segment $[MN]$ de longueur 28 cm selon la proportion $3:1$. Calculer la longueur de chaque partie.
+\end{enumerate}
+
+\medskip
+Observation : \dotfill
+
+\dotfill
+
+\dotfill \\
+\hline
+
+\end{longtable}
+\end{document}
