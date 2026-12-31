@@ -1,0 +1,705 @@
+% Fiche pédagogique de mathématiques — Classe de 3e
+% Leçon : Trigonométrie dans le triangle rectangle — FICHE N°17, LEÇON 4 (Configurations du plan)
+% À coller / téléverser dans Overleaf (pdfLaTeX).
+% Tous les calculs des exercices, de l'évaluation et des remédiations ont été vérifiés.
+% Toutes les représentations demandées sont dessinées (TikZ).
+
+\documentclass[11pt]{article}
+
+\usepackage[a4paper,landscape,left=1cm,right=1cm,top=1.15cm,bottom=1.25cm,
+  headheight=0.65cm,headsep=0.35cm,footskip=0.85cm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage[french]{babel}
+\usepackage{mathptmx}
+\usepackage[table]{xcolor}
+\usepackage{array,tabularx,longtable}
+\usepackage{amsmath,amssymb}
+\usepackage{enumitem}
+\usepackage{fancyhdr}
+\usepackage{tikz}
+\usepackage{eso-pic}
+
+\definecolor{dkblue}{HTML}{1F4E78}
+\definecolor{dkred}{HTML}{C00000}
+\definecolor{lightgreen}{HTML}{E2EFDA}
+\definecolor{lightyellow}{HTML}{FFF2CC}
+\definecolor{cellgray}{HTML}{F2F2F2}
+\definecolor{peach}{HTML}{FCE4D6}
+\definecolor{seancefill}{HTML}{E6E6FF}
+\definecolor{watermark}{HTML}{E8E8E8}
+
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{2.5pt}
+\setlength{\tabcolsep}{4.5pt}
+\renewcommand{\arraystretch}{1.14}
+
+% Filigrane « Kodjone », comme sur la fiche témoin.
+\AddToShipoutPictureBG{%
+  \begin{tikzpicture}[remember picture,overlay]
+    \node[rotate=-32,text=watermark,opacity=0.65,
+      font=\fontsize{104}{104}\selectfont\bfseries]
+      at (current page.center) {Kodjone};
+  \end{tikzpicture}%
+}
+
+% En-tête et pied de page
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[C]{\textbf{\color{dkblue}\underline{FICHE PEDAGOGIQUE DE MATHEMATIQUES}}}
+\fancyfoot[R]{%
+  \begin{tikzpicture}[baseline=-0.75ex]
+    \node[draw=black,fill=peach,circle,inner sep=1.1pt]{\thepage};
+  \end{tikzpicture}\quad
+  \textit{\textbf{Maths 3\textsuperscript{e}}}%
+}
+\renewcommand{\headrulewidth}{0pt}
+\renewcommand{\footrulewidth}{0pt}
+
+% Commandes de mise en forme reprises de la fiche témoin
+\newcommand{\seance}[1]{%
+  \tikz[baseline=(n.base)]{%
+    \node[draw=dkblue,fill=seancefill,rounded corners=2pt,inner sep=2.5pt](n)
+      {\textbf{\color{dkblue}SEANCE #1}};}\par\vspace{2pt}%
+}
+\newcommand{\moment}[1]{{\color{dkblue}\textbf{#1}}\par}
+\newcommand{\tracetitle}[1]{{\color{dkred}\textbf{#1}}\par\vspace{1pt}}
+\newcommand{\exo}[1]{{\color{dkred}\textbf{\underline{#1}}}\par\vspace{1pt}}
+\newcommand{\resol}[1]{{\color{dkred}\textbf{#1}}\par\vspace{1pt}}
+\newcommand{\labelred}[1]{\textbf{\color{dkred}\underline{#1}}}
+\newcommand{\labelblack}[1]{\textbf{\underline{#1}}}
+\newcommand{\R}{$\mathbb{R}$}
+
+% --- Figures de la leçon Trigonométrie dans le triangle rectangle ---
+
+\newcommand{\figEchelle}{%
+\begin{center}
+\begin{tikzpicture}[font=\footnotesize]
+\coordinate (B) at (0,0);
+\coordinate (T) at (0,2.9);
+\coordinate (E) at (3.3,0);
+\draw[black!55,thick] (-0.6,0) -- (4.6,0);
+\draw[black!70,thick] (0,0) -- (0,3.9);
+\draw[orange!70!black,very thick] (E) -- (-0.4,3.25);
+\draw[black!70] (E) ++(180:0.75) arc (180:138.7:0.75);
+\draw[black!70] (0.35,0) -- (0.35,0.35) -- (0,0.35);
+\node[rotate=90] at (-0.34,1.9) {mur};
+\node at (2.32,0.4) {$\alpha$};
+\node at (-0.3,-0.38) {$B$};
+\node at (0.2,2.6) {$T$};
+\node at (3.3,-0.4) {$E$};
+\end{tikzpicture}
+\end{center}}
+
+\newcommand{\figIsoRect}{%
+\begin{center}
+\begin{tikzpicture}[font=\footnotesize]
+\coordinate (A) at (0,0);
+\coordinate (B) at (2.4,0);
+\coordinate (C) at (0,2.4);
+\draw[black!70,thick] (A) -- (B) -- (C) -- cycle;
+\draw[blue!55!black,thick] (B) -- (C);
+\draw[black!70] (0.35,0) -- (0.35,0.35) -- (0,0.35);
+\draw[black!70] (B) ++(135:0.55) arc (135:180:0.55);
+\draw[black!70] (C) ++(270:0.55) arc (270:315:0.55);
+\fill (B) circle (1.6pt);
+\fill (C) circle (1.6pt);
+\node at (-0.3,-0.3) {$A$};
+\node at (2.68,-0.18) {$B$};
+\node at (-0.32,2.58) {$C$};
+\node at (1.2,-0.34) {$1$};
+\node at (-0.34,1.2) {$1$};
+\node[rotate=-45] at (1.02,1.52) {$\sqrt{2}$};
+\node at (1.78,0.32) {$45^\circ$};
+\node at (0.34,1.82) {$45^\circ$};
+\end{tikzpicture}
+\end{center}}
+
+\newcommand{\figDemiEq}{%
+\begin{center}
+\begin{tikzpicture}[font=\footnotesize]
+\coordinate (A) at (0,0);
+\coordinate (B) at (4,0);
+\coordinate (C) at (2,3.35);
+\coordinate (D) at (2,0);
+\draw[black!70,thick] (A) -- (B) -- (C) -- cycle;
+\draw[blue!55!black,thick,dashed] (C) -- (D);
+\draw[black!70] (2.3,0) -- (2.3,0.3) -- (2,0.3);
+\draw[black!70] (A) ++(0:0.7) arc (0:59:0.7);
+\fill (D) circle (1.6pt);
+\node at (-0.3,-0.3) {$A$};
+\node at (4.3,-0.3) {$B$};
+\node at (2,3.68) {$C$};
+\node at (2,-0.4) {$D$};
+\node at (1,-0.34) {$1$};
+\node at (3,-0.34) {$1$};
+\node[rotate=59] at (0.78,1.72) {$2$};
+\node[rotate=-59] at (3.22,1.72) {$2$};
+\node at (2.3,1.7) {$\sqrt{3}$};
+\node at (1.12,0.42) {$30^\circ$};
+\node at (2.42,2.92) {$60^\circ$};
+\end{tikzpicture}
+\end{center}}
+
+\begin{document}
+\fontsize{9}{11}\selectfont
+% ===== Tableau d'identification =====
+\begin{tabularx}{\textwidth}{|X|X|X|}
+\hline
+\rowcolor{cellgray}
+\labelred{NOM} : Kodjone \quad \labelred{GRADE} : PCEG &
+\labelred{DRE} : PLO &
+\labelred{FICHE N\textsuperscript{o}} : 17 \\
+\hline
+\rowcolor{cellgray}
+\labelred{PRENOM} : Kodjo &
+\labelred{IESG} : Kpalimé &
+\labelred{DISCIPLINE} : MATHS \\
+\hline
+\rowcolor{cellgray}
+\labelred{CONTACT} : 93 15 01 78 &
+\labelred{ETABLISSEMENT} : lycée Kpeta &
+\labelred{CLASSE} : 3\textsuperscript{e} \\
+\hline
+\rowcolor{cellgray}
+\labelred{EFFECTIF} : \quad \labelred{G} : ...... \qquad \labelred{F} : ...... \qquad \labelred{T} : ...... &
+\labelred{ANNEE SCOLAIRE} : 2026--2027 &
+\labelred{SEMAINE} : ...... \\
+\hline
+\end{tabularx}
+
+\vspace{3pt}
+
+% ===== Informations générales de la leçon =====
+\begin{tabularx}{\textwidth}{|X|}
+\hline
+\labelblack{COMPETENCE TERMINALE 1} : \textit{Résoudre des problèmes faisant appel aux configurations de l'espace et du plan, aux applications du plan, à l'outil vectoriel et à la géométrie analytique.} \\
+\hline
+\labelblack{THEME : CONFIGURATIONS DU PLAN} \\
+\hline
+\labelblack{LEÇON 4 :}
+\hfill
+\fcolorbox{black}{peach}{\textbf{TRIGONOMÉTRIE DANS LE TRIANGLE RECTANGLE}}
+\hfill{} \\
+\hline
+\labelblack{NOMBRE DE SEANCES} : 8 \qquad
+\labelblack{DUREE D'UNE SEANCE} : 55 min \\
+\hline
+\labelblack{SUPPORTS DIDACTIQUES PRINCIPAUX} : Énoncé de la situation d'apprentissage ; Programme et guide d'exécution de mathématiques 3\textsuperscript{e} ; CIAM ; CARGO \\
+\hline
+\labelblack{MATERIEL DIDACTIQUE ORDINAIRE} : Ardoise ; cahier d'exercices ; crayon ; gomme \\
+\hline
+\labelblack{MATERIEL DIDACTIQUE ADAPTE} : Papier quadrillé ; règle graduée ; rapporteur ; calculatrice (touches sin, cos, tan) \\
+\hline
+\labelblack{CONSIGNE POUR LE PROFESSEUR DE SUIVI} : ........................................................................................................................ \\
+\hline
+\labelblack{PREREQUIS} : triangle rectangle et théorème de Pythagore ; angles aigus complémentaires (leur somme vaut $90^\circ$) ; fractions et calculs de quotients ; racines carrées (leçon 3). \\
+\hline
+\end{tabularx}
+
+\vspace{4pt}
+
+% ===== Tableau Capacités / Contenus (limité à la leçon) =====
+\begin{tabularx}{\textwidth}{|>{\raggedright\arraybackslash}p{0.24\textwidth}|X|}
+\hline
+\rowcolor{lightyellow}
+\multicolumn{1}{|c|}{\textbf{Capacités}} &
+\multicolumn{1}{c|}{\textbf{Contenus}} \\
+\hline
+Reconnaître / Identifier une configuration &
+Triangle rectangle : côté opposé à un angle, côté adjacent à un angle, hypoténuse ; rapports trigonométriques (cosinus, sinus, tangente) d'un angle aigu. \\
+\hline
+Calculer des grandeurs &
+Cosinus, sinus et tangente d'un angle aigu : définitions, propriétés ($\tan\alpha=\dfrac{\sin\alpha}{\cos\alpha}$ ; $\cos^2\alpha+\sin^2\alpha=1$) ; valeurs exactes pour $30^\circ$, $45^\circ$, $60^\circ$ ; longueur d'un segment ; mesure d'un angle connaissant un rapport (encadrement, valeur approchée) ; utilisation d'une table trigonométrique ou de la calculatrice. \\
+\hline
+Justifier &
+Valeurs des rapports trigonométriques et propriétés, par les définitions et le théorème de Pythagore (triangles particuliers $45^\circ$ et $30^\circ/60^\circ$). \\
+\hline
+\end{tabularx}
+
+\vspace{4pt}
+
+{\color{dkred}\textbf{\underline{Stratégie pédagogique}}} : Observation et manipulation en petits groupes ; Méthode démonstrative ; Faire faire (travail individuel) ; Faire distinguer les côtés par rapport à un angle dans un triangle rectangle ; Faire découvrir les rapports trigonométriques et la propriété $\cos^2\alpha+\sin^2\alpha=1$ à partir des définitions et du théorème de Pythagore ; Entraîner à l'utilisation de la calculatrice (encadrements et valeurs approchées).
+
+\vspace{3pt}
+
+% ===== Grand tableau didactique =====
+\fontsize{9}{11}\selectfont
+\renewcommand{\arraystretch}{1.13}
+\setlength{\LTpost}{0pt}
+\begin{longtable}{
+  |p{0.130\textwidth}
+  |p{0.200\textwidth}
+  |p{0.200\textwidth}
+  |p{0.425\textwidth}|}
+\hline
+\multicolumn{1}{|c|}{\cellcolor{lightgreen}{\textbf{\color{dkred}Moment didactique}}} &
+\multicolumn{1}{c|}{\cellcolor{lightgreen}{\textbf{\color{dkred}Activité de l'enseignant}}} &
+\multicolumn{1}{c|}{\cellcolor{lightgreen}{\textbf{\color{dkred}Activité de l'élève}}} &
+\multicolumn{1}{c|}{\cellcolor{lightgreen}{\textbf{\color{dkred}Trace écrite}}} \\
+\hline
+\endfirsthead
+\hline
+\multicolumn{1}{|c|}{\cellcolor{lightgreen}{\textbf{\color{dkred}Moment didactique}}} &
+\multicolumn{1}{c|}{\cellcolor{lightgreen}{\textbf{\color{dkred}Activité de l'enseignant}}} &
+\multicolumn{1}{c|}{\cellcolor{lightgreen}{\textbf{\color{dkred}Activité de l'élève}}} &
+\multicolumn{1}{c|}{\cellcolor{lightgreen}{\textbf{\color{dkred}Trace écrite}}} \\
+\hline
+\endhead
+
+% ---------- SÉANCE 1 ----------
+\seance{1}
+\moment{Prés requis (5 min)} &
+\exo{Exercice} : a) Un triangle rectangle a pour côtés de l'angle droit 3 cm et 4 cm : calculer la longueur de son hypoténuse. b) Les deux angles aigus de ce triangle sont-ils égaux ? Que vaut la somme de leurs mesures ? &
+\resol{Résolution} : a) Hypoténuse$^2=3^2+4^2=25$, donc hypoténuse $=5$ cm. b) Non, ils ne sont pas égaux (les côtés sont différents) ; leur somme vaut $90^\circ$ (la somme des trois angles d'un triangle vaut $180^\circ$, l'angle droit vaut $90^\circ$). &
+Rappel des classes antérieures : théorème de Pythagore ; angles aigus d'un triangle rectangle complémentaires (somme égale à $90^\circ$) ; fractions et quotients. \\
+\hline
+
+\moment{Présentation de la situation problème (5 min)} &
+Présenter la situation, puis la lire à haute voix en insistant sur l'angle $\alpha$ au pied de l'échelle. Consigne du guide : proposer des situations nécessitant le calcul de longueurs et d'angles dans un triangle rectangle. &
+Lire la situation et repérer les triangles rectangles, les angles aigus et les longueurs connues ou cherchées. &
+\tracetitle{Situation d'apprentissage}
+Le club maths contrôle l'installation du mât du drapeau et de l'échelle de service de la cour. Le mât est vertical et l'échelle est appuyée contre le mur (figure 1). On appelle $\alpha$ l'angle que fait l'échelle avec le sol, au pied de l'échelle.
+
+\figEchelle
+
+\textbf{Question 1.}
+\begin{enumerate}[label=\arabic*),leftmargin=*,nosep]
+\item Nommer l'hypoténuse, le côté opposé à $\alpha$ et le côté adjacent à $\alpha$.
+\item Écrire $\cos\alpha$, $\sin\alpha$ et $\tan\alpha$ sous forme de rapports de longueurs.
+\end{enumerate}
+
+\textbf{Question 2.} On construit un triangle rectangle isocèle dont les côtés de l'angle droit mesurent 1 unité. L'un de ses angles aigus mesure $45^\circ$.
+\begin{enumerate}[label=\arabic*),leftmargin=*,nosep]
+\item Calculer la longueur de l'hypoténuse.
+\item En déduire les valeurs exactes de $\cos45^\circ$, $\sin45^\circ$ et $\tan45^\circ$.
+\end{enumerate}
+
+\textbf{Question 3.} Depuis un point du sol situé à 12 m du pied d'un arbre, l'angle d'élévation de la cime mesure $60^\circ$.
+\begin{enumerate}[label=\arabic*),leftmargin=*,nosep]
+\item Calculer la hauteur de l'arbre (valeur exacte).
+\item Donner une valeur approchée à $0{,}1$ m près.
+\end{enumerate}
+
+\textbf{Question 4.} Une échelle de 5 m est appuyée contre un mur vertical ; son pied est à 3 m du mur.
+\begin{enumerate}[label=\arabic*),leftmargin=*,nosep]
+\item Calculer la hauteur du point touché sur le mur.
+\item Donner un encadrement à $1^\circ$ près de l'angle que fait l'échelle avec le sol, puis une valeur approchée au dixième de degré (calculatrice).
+\end{enumerate}
+
+\textbf{Question 5.} Un câble est tendu du sommet d'un mât vertical jusqu'à un point du sol situé à 9 m du pied du mât ; le câble fait un angle de $30^\circ$ avec le sol.
+\begin{enumerate}[label=\arabic*),leftmargin=*,nosep]
+\item Calculer la longueur du câble (valeur exacte).
+\item Donner une valeur approchée à $0{,}1$ m près.
+\end{enumerate}
+
+\textbf{Question 6.} Dans un triangle rectangle, l'hypoténuse mesure 14 m et l'un des angles aigus mesure $60^\circ$.
+\begin{enumerate}[label=\arabic*),leftmargin=*,nosep]
+\item Calculer le côté adjacent à cet angle de $60^\circ$.
+\item Calculer le côté opposé à cet angle (valeur exacte, puis valeur approchée à $0{,}1$ m près).
+\end{enumerate} \\
+\hline
+
+\moment{Appropriation et organisation du travail (5 min)} &
+Faire expliquer les mots : hypoténuse, opposé, adjacent, cosinus, sinus, tangente, angle d'élévation, encadrement ; puis répondre aux questions de compréhension. Consigne du guide : faire distinguer les différents côtés par rapport à un angle dans un triangle rectangle. &
+Poser des questions de compréhension ; repérer les tâches (identifier, calculer une longueur, calculer un angle). &
+Vocabulaire à construire : hypoténuse ; côté opposé et côté adjacent à un angle aigu ; cosinus, sinus, tangente ; angle d'élévation ; encadrement et valeur approchée d'un angle. \\
+\hline
+
+\moment{Travail individuel (5 min)} &
+Donner la situation aux élèves et les laisser chercher seuls, sans aide immédiate. La calculatrice est autorisée pour les valeurs approchées. &
+Chercher individuellement un début de résolution des six questions. &
+Recherches individuelles des élèves. \\
+\hline
+
+\moment{Travail en groupe (15 min)} &
+Circuler, observer les côtés nommés par rapport à $\alpha$, les rapports écrits, les longueurs et les angles calculés ou mesurés au rapporteur. &
+Chercher en petits groupes des réponses aux six questions et préparer une présentation. &
+Essais et productions des groupes. \\
+\hline
+
+\moment{Mise en commun des premières recherches (20 min)} &
+Faire présenter les premières recherches, relever les accords et les difficultés, puis organiser la suite : la question 1 sera résolue et institutionnalisée à la séance 2, la question 2 à la séance 3, la question 3 à la séance 4, la question 4 à la séance 5, la question 5 à la séance 6, la question 6 à la séance 7 ; la séance 8 sera consacrée à l'évaluation et à la remédiation. &
+Présenter côtés identifiés, rapports écrits, valeurs remarquables essayées, longueurs et angles calculés ; comparer les méthodes. &
+\textbf{Bilan provisoire}\par
+La manipulation des triangles rectangles fait émerger des rapports de longueurs qui semblent ne dépendre que de l'angle aigu, mais il reste à systématiser : nommer les côtés par rapport à un angle et définir les trois rapports, établir les propriétés ($\tan\alpha=\sin\alpha/\cos\alpha$, $\cos^2\alpha+\sin^2\alpha=1$) et les valeurs exactes pour $30^\circ$, $45^\circ$, $60^\circ$, calculer une longueur inconnue par le bon rapport, et déterminer la mesure d'un angle (encadrement, valeur approchée à la calculatrice).\par
+Organisation retenue : question 1 à la séance 2 ; question 2 à la séance 3 ; question 3 à la séance 4 ; question 4 à la séance 5 ; question 5 à la séance 6 ; question 6 à la séance 7 ; évaluation et remédiation à la séance 8. \\
+\hline
+
+% ---------- SÉANCE 2 ----------
+\seance{2}
+\moment{Synthèse : question 1} &
+Faire rappeler la courte situation. Faire nommer, par rapport à l'angle $\alpha$ au pied de l'échelle, l'hypoténuse, le côté opposé et le côté adjacent, puis écrire les trois rapports, avant de valider la synthèse de la question 1. &
+Présenter les côtés nommés et les rapports $\cos\alpha$, $\sin\alpha$, $\tan\alpha$. &
+\tracetitle{Synthèse : résolution de la question 1}
+\textbf{1a)} Le triangle rectangle est $BET$ (rectangle en $B$, au pied du mur). Pour l'angle $\alpha$ en $E$ :
+\begin{itemize}[leftmargin=*,nosep]
+\item l'\textbf{hypoténuse} est l'échelle $[ET]$, côté de l'angle droit ;
+\item le \textbf{côté opposé} à $\alpha$ est $[BT]$, le long du mur (il ne touche pas $\alpha$) ;
+\item le \textbf{côté adjacent} à $\alpha$ est $[BE]$, au sol (il touche $\alpha$ sans être l'hypoténuse).
+\end{itemize}
+
+\textbf{1b)} $\cos\alpha=\dfrac{BE}{ET}$, $\sin\alpha=\dfrac{BT}{ET}$, $\tan\alpha=\dfrac{BT}{BE}$. \\
+\hline
+
+\moment{Institutionnalisation} &
+Observation et manipulation en petits groupes. Consignes du guide : faire distinguer les différents côtés par rapport à un angle dans un triangle rectangle ; faire découvrir les rapports trigonométriques dans un triangle rectangle.
+
+\textbf{Évaluations visées (guide)} : identification d'une configuration (côté opposé, côté adjacent, hypoténuse) ; reconnaissance d'un rapport trigonométrique dans un triangle rectangle. &
+Nommer les côtés d'un triangle rectangle par rapport à un angle aigu et écrire les rapports trigonométriques. &
+\tracetitle{1) Triangle rectangle : vocabulaire et rapports trigonométriques}
+Considérons un triangle rectangle et l'un de ses angles aigus $\alpha$ :
+\begin{itemize}[leftmargin=*,nosep]
+\item l'\textbf{hypoténuse} est le côté opposé à l'angle droit ;
+\item le \textbf{côté adjacent} à $\alpha$ touche l'angle $\alpha$ sans être l'hypoténuse ;
+\item le \textbf{côté opposé} à $\alpha$ ne touche pas l'angle $\alpha$ (c'est l'autre côté de l'angle droit).
+\end{itemize}
+
+\textbf{Définitions des rapports trigonométriques de l'angle aigu $\alpha$ :}
+$$\cos\alpha=\frac{\text{adjacent}}{\text{hypoténuse}}\qquad \sin\alpha=\frac{\text{opposé}}{\text{hypoténuse}}\qquad \tan\alpha=\frac{\text{opposé}}{\text{adjacent}}.$$
+
+Attention : « opposé » et « adjacent » dépendent de l'angle aigu choisi ; dans le même triangle, ils sont échangés quand on passe d'un angle aigu à l'autre.
+
+\figEchelle \\
+\hline
+
+\moment{Exercice d'application} &
+Proposer le triangle codé et ses longueurs, circuler, vérifier la nomination des côtés et l'écriture des trois rapports, puis corriger collectivement. &
+Identifier les côtés par rapport à un angle donné et écrire ses rapports trigonométriques. &
+\exo{Exercice d'application}
+Le triangle $ABC$ est rectangle en $A$, avec $AB=3$ cm, $AC=4$ cm et $BC=5$ cm. Pour l'angle en $B$ : nommer l'hypoténuse, le côté opposé et le côté adjacent, puis écrire $\cos\widehat{B}$, $\sin\widehat{B}$ et $\tan\widehat{B}$ sous forme de rapports de longueurs, avec leurs valeurs.
+
+\resol{Résolution}
+Hypoténuse : $[BC]$ (5 cm). Côté opposé à l'angle en $B$ : $[AC]$ (4 cm). Côté adjacent : $[AB]$ (3 cm). Donc $\cos\widehat{B}=\dfrac{3}{5}$, $\sin\widehat{B}=\dfrac{4}{5}$, $\tan\widehat{B}=\dfrac{4}{3}$. \\
+\hline
+
+\moment{Exercice de maison} &
+Donner le même triangle à domicile et demander les rapports pour l'autre angle aigu. &
+Écrire les rapports trigonométriques pour l'autre angle aigu du même triangle. &
+\exo{Exercice de maison}
+Reprendre le triangle $ABC$ rectangle en $A$ ($AB=3$ cm, $AC=4$ cm, $BC=5$ cm) : écrire $\cos\widehat{C}$, $\sin\widehat{C}$ et $\tan\widehat{C}$ sous forme de rapports de longueurs, avec leurs valeurs.
+
+\resol{Résolution}
+Pour l'angle en $C$ : hypoténuse $[BC]$ (5 cm), opposé $[AB]$ (3 cm), adjacent $[AC]$ (4 cm). Donc $\cos\widehat{C}=\dfrac{4}{5}$, $\sin\widehat{C}=\dfrac{3}{5}$, $\tan\widehat{C}=\dfrac{3}{4}$. On remarque que $\cos\widehat{C}=\sin\widehat{B}$ et $\sin\widehat{C}=\cos\widehat{B}$ : les deux angles aigus sont complémentaires. \\
+\hline
+
+% ---------- SÉANCE 3 ----------
+\seance{3}
+\moment{Synthèse : question 2} &
+Faire rappeler la courte situation. Faire calculer l'hypoténuse du triangle isocèle rectangle par Pythagore, puis en déduire les trois rapports pour $45^\circ$, avant de valider la synthèse de la question 2. &
+Présenter le calcul de l'hypoténuse et les valeurs exactes pour $45^\circ$. &
+\tracetitle{Synthèse : résolution de la question 2}
+\textbf{2a)} Hypoténuse$^2=1^2+1^2=2$, donc l'hypoténuse vaut $\sqrt{2}$.
+
+\textbf{2b)} Pour l'angle de $45^\circ$ : adjacent $=1$, opposé $=1$, hypoténuse $=\sqrt{2}$. Donc :
+$$\cos45^\circ=\frac{1}{\sqrt{2}}=\frac{\sqrt{2}}{2},\qquad \sin45^\circ=\frac{\sqrt{2}}{2},\qquad \tan45^\circ=\frac{1}{1}=1.$$ \\
+\hline
+
+\moment{Institutionnalisation} &
+Méthode démonstrative ; faire faire (travail individuel). Consigne du guide : partir des définitions et du théorème de Pythagore pour faire découvrir la propriété $\cos^2\alpha+\sin^2\alpha=1$ et les valeurs exactes des angles particuliers.
+
+\textbf{Évaluations visées (guide)} : calculs du cosinus, du sinus, de la tangente d'un angle aigu ; valeurs exactes des rapports trigonométriques des angles particuliers ($30^\circ$, $45^\circ$, $60^\circ$). &
+Établir les propriétés des rapports et les valeurs exactes pour $30^\circ$, $45^\circ$, $60^\circ$. &
+\tracetitle{2) Propriétés et valeurs exactes : $30^\circ$, $45^\circ$, $60^\circ$}
+\textbf{Propriétés.} Pour tout angle aigu $\alpha$ :
+\begin{itemize}[leftmargin=*,nosep]
+\item $\tan\alpha=\dfrac{\sin\alpha}{\cos\alpha}$ (car $\dfrac{\text{opposé}/\text{hypoténuse}}{\text{adjacent}/\text{hypoténuse}}=\dfrac{\text{opposé}}{\text{adjacent}}$) ;
+\item $\cos^2\alpha+\sin^2\alpha=1$ : en effet $\cos^2\alpha+\sin^2\alpha=\dfrac{\text{adjacent}^2+\text{opposé}^2}{\text{hypoténuse}^2}=\dfrac{\text{hypoténuse}^2}{\text{hypoténuse}^2}=1$ par le théorème de Pythagore.
+\end{itemize}
+
+\textbf{Valeurs exactes.} Pour $45^\circ$ : triangle isocèle rectangle (question 2 ci-dessus). Pour $30^\circ$ et $60^\circ$ : la moitié d'un triangle équilatéral de côté 2, partagée par sa hauteur ; l'hypoténuse vaut 2, le côté opposé à $30^\circ$ vaut 1, et le côté adjacent vaut $\sqrt{2^2-1^2}=\sqrt{3}$.
+
+\figIsoRect
+
+\figDemiEq
+
+\begin{center}
+\begin{tabular}{|c|c|c|c|}
+\hline
+& $30^\circ$ & $45^\circ$ & $60^\circ$ \\
+\hline
+$\sin$ & $\dfrac12$ & $\dfrac{\sqrt{2}}{2}$ & $\dfrac{\sqrt{3}}{2}$ \\
+\hline
+$\cos$ & $\dfrac{\sqrt{3}}{2}$ & $\dfrac{\sqrt{2}}{2}$ & $\dfrac12$ \\
+\hline
+$\tan$ & $\dfrac{\sqrt{3}}{3}$ & $1$ & $\sqrt{3}$ \\
+\hline
+\end{tabular}
+\end{center} \\
+\hline
+
+\moment{Exercice d'application} &
+Proposer le demi-triangle équilatéral de côté 4, circuler, vérifier les longueurs (opposé, adjacent par Pythagore) et les trois rapports, puis corriger collectivement. &
+Calculer les rapports exacts d'un angle de $30^\circ$ dans un triangle construit. &
+\exo{Exercice d'application}
+Un triangle rectangle a pour hypoténuse 4 cm et un angle aigu de $30^\circ$ ; le côté opposé à cet angle mesure 2 cm. Calculer le côté adjacent, puis $\sin30^\circ$, $\cos30^\circ$ et $\tan30^\circ$.
+
+\resol{Résolution}
+Adjacent$^2=4^2-2^2=16-4=12$, donc adjacent $=\sqrt{12}=2\sqrt{3}$ cm. Alors $\sin30^\circ=\dfrac{2}{4}=\dfrac12$, $\cos30^\circ=\dfrac{2\sqrt{3}}{4}=\dfrac{\sqrt{3}}{2}$, $\tan30^\circ=\dfrac{2}{2\sqrt{3}}=\dfrac{\sqrt{3}}{3}$. \\
+\hline
+
+\moment{Exercice de maison} &
+Donner la figure à domicile et exiger les longueurs par les rapports exacts de $45^\circ$. &
+Utiliser les valeurs exactes de $45^\circ$ pour calculer des longueurs. &
+\exo{Exercice de maison}
+Un triangle rectangle a pour hypoténuse 10 cm et un angle aigu de $45^\circ$. Calculer la longueur des deux autres côtés.
+
+\resol{Résolution}
+Adjacent $=10\times\cos45^\circ=10\times\dfrac{\sqrt{2}}{2}=5\sqrt{2}$ cm ; opposé $=10\times\sin45^\circ=5\sqrt{2}$ cm. (Vérification par Pythagore : $(5\sqrt2)^2+(5\sqrt2)^2=50+50=100=10^2$.) \\
+\hline
+
+% ---------- SÉANCE 4 ----------
+\seance{4}
+\moment{Synthèse : question 3} &
+Faire rappeler la courte situation. Faire identifier le triangle rectangle formé par l'arbre, le sol et la visée, choisir la tangente de $60^\circ$, puis calculer la hauteur exacte et approchée, avant de valider la synthèse de la question 3. &
+Présenter le choix du rapport et le calcul de la hauteur de l'arbre. &
+\tracetitle{Synthèse : résolution de la question 3}
+L'arbre est vertical et le sol est horizontal : ils forment un triangle rectangle avec la visée. Pour l'angle d'élévation de $60^\circ$, le côté adjacent est la distance au pied (12 m) et le côté opposé est la hauteur $h$ cherchée. On utilise donc la tangente :
+$$\tan60^\circ=\frac{h}{12},\quad\text{soit}\quad h=12\times\sqrt{3}\ \text{m}\approx20{,}8\ \text{m}.$$ \\
+\hline
+
+\moment{Institutionnalisation} &
+Méthode démonstrative ; faire faire (travail individuel). Consigne du guide : proposer des situations nécessitant le calcul de la longueur d'un segment à l'aide des rapports trigonométriques.
+
+\textbf{Évaluation visée (guide)} : calcul de la longueur d'un segment. &
+Calculer une longueur inconnue dans un triangle rectangle à l'aide du cosinus, du sinus ou de la tangente d'un angle aigu connu. &
+\tracetitle{3) Calculer la longueur d'un segment}
+\textbf{Méthode.} 1) Repérer le triangle rectangle, l'angle aigu connu et les côtés (par rapport à cet angle) ; 2) choisir le rapport qui ne contient que l'angle connu, le côté connu et le côté inconnu ; 3) écrire l'égalité, isoler l'inconnue ; 4) donner la valeur exacte, puis une valeur approchée si elle est demandée.
+
+\textbf{Choix du rapport} (SOH — CAH — TOA) :
+\begin{itemize}[leftmargin=*,nosep]
+\item hypoténuse et opposé en jeu : $\sin\alpha=\dfrac{\text{opposé}}{\text{hypoténuse}}$ ;
+\item hypoténuse et adjacent en jeu : $\cos\alpha=\dfrac{\text{adjacent}}{\text{hypoténuse}}$ ;
+\item pas d'hypoténuse (les deux côtés de l'angle droit) : $\tan\alpha=\dfrac{\text{opposé}}{\text{adjacent}}$.
+\end{itemize} \\
+\hline
+
+\moment{Exercice d'application} &
+Proposer la situation d'observation, circuler, vérifier le choix du rapport et l'isolement de l'inconnue, puis corriger collectivement. &
+Calculer une hauteur à l'aide de la tangente d'un angle connu. &
+\exo{Exercice d'application}
+Depuis un point du sol situé à 8 m du pied d'un poteau vertical, l'angle d'élévation du sommet mesure $45^\circ$. Calculer la hauteur du poteau.
+
+\resol{Résolution}
+$\tan45^\circ=\dfrac{h}{8}$, soit $h=8\times1=8$ m. \\
+\hline
+
+\moment{Exercice de maison} &
+Donner la situation à domicile et exiger la valeur exacte puis la valeur approchée. &
+Calculer une hauteur à l'aide de la tangente de $30^\circ$. &
+\exo{Exercice de maison}
+Depuis un point du sol situé à 10 m du pied d'un arbre, l'angle d'élévation de la cime mesure $30^\circ$. Calculer la hauteur de l'arbre (valeur exacte, puis approchée à $0{,}1$ m près).
+
+\resol{Résolution}
+$\tan30^\circ=\dfrac{h}{10}$, soit $h=10\times\dfrac{\sqrt{3}}{3}=\dfrac{10\sqrt{3}}{3}$ m $\approx5{,}8$ m. \\
+\hline
+
+% ---------- SÉANCE 5 ----------
+\seance{5}
+\moment{Synthèse : question 4} &
+Faire rappeler la courte situation. Faire calculer la hauteur touchée par Pythagore, écrire $\cos\alpha=\dfrac35$, encadrer $\alpha$ à $1^\circ$ près avec la table, puis donner la valeur approchée à la calculatrice, avant de valider la synthèse de la question 4. &
+Présenter la hauteur calculée, l'encadrement de $\alpha$ et sa valeur approchée. &
+\tracetitle{Synthèse : résolution de la question 4}
+\textbf{4a)} Hauteur$^2=5^2-3^2=25-9=16$, donc l'échelle touche le mur à 4 m de hauteur.
+
+\textbf{4b)} Pour l'angle $\alpha$ au pied de l'échelle : $\cos\alpha=\dfrac{\text{adjacent}}{\text{hypoténuse}}=\dfrac35=0{,}6$. Dans la table des cosinus : $\cos53^\circ\approx0{,}602>0{,}6>0{,}588\approx\cos54^\circ$. Le cosinus diminue quand l'angle augmente, donc $53^\circ<\alpha<54^\circ$. À la calculatrice (touche $\cos^{-1}$) : $\alpha\approx53{,}1^\circ$. \\
+\hline
+
+\moment{Institutionnalisation} &
+Méthode démonstrative ; faire faire (travail individuel). Consigne du guide : entraîner les élèves à l'utilisation d'une table trigonométrique ou de la calculatrice pour déterminer un encadrement ou une valeur approchée de la mesure d'un angle.
+
+\textbf{Évaluation visée (guide)} : encadrement ou valeur approchée de la mesure d'un angle connaissant l'un de ses rapports trigonométriques. &
+Déterminer la mesure d'un angle aigu connaissant son cosinus, son sinus ou sa tangente (encadrement puis valeur approchée). &
+\tracetitle{4) Mesure d'un angle connaissant un rapport trigonométrique}
+\textbf{Méthode.} 1) Écrire le rapport valant le cosinus (ou le sinus, ou la tangente) de l'angle cherché, avec sa valeur décimale ; 2) encadrer cette valeur entre deux valeurs de la table trigonométrique (attention au sens : le cosinus diminue quand l'angle augmente, le sinus et la tangente augmentent) ; 3) lire la valeur approchée à la calculatrice avec la touche inverse ($\cos^{-1}$, $\sin^{-1}$, $\tan^{-1}$), en vérifiant que la calculatrice est en mode degrés.
+
+Exemple : $\sin\alpha=0{,}5$ donne $\alpha=30^\circ$ (valeur exacte du tableau). \\
+\hline
+
+\moment{Exercice d'application} &
+Proposer la situation d'échelle, circuler, vérifier le calcul de la hauteur, l'encadrement (table) et la valeur approchée, puis corriger collectivement. &
+Calculer une hauteur par Pythagore, puis la mesure d'un angle par sa tangente. &
+\exo{Exercice d'application}
+Une échelle de 10 m est appuyée contre un mur vertical ; son pied est à 8 m du mur.
+\begin{enumerate}[label=\arabic*),leftmargin=*,nosep]
+\item Calculer la hauteur du point touché sur le mur.
+\item Donner un encadrement à $1^\circ$ près de l'angle avec le sol, puis sa valeur approchée au dixième de degré.
+\end{enumerate}
+\resol{Résolution}
+1) Hauteur$^2=10^2-8^2=100-64=36$, donc hauteur $=6$ m.
+
+2) $\tan\alpha=\dfrac{6}{8}=0{,}75$. $\tan36^\circ\approx0{,}727<0{,}75<0{,}754\approx\tan37^\circ$, donc $36^\circ<\alpha<37^\circ$. À la calculatrice : $\alpha\approx36{,}9^\circ$. \\
+\hline
+
+\moment{Exercice de maison} &
+Donner la situation à domicile et exiger les trois étapes (hauteur, rapport, encadrement puis valeur approchée). &
+Calculer la mesure d'un angle par son sinus. &
+\exo{Exercice de maison}
+Une échelle de 13 m est appuyée contre un mur vertical ; son pied est à 12 m du mur.
+\begin{enumerate}[label=\arabic*),leftmargin=*,nosep]
+\item Calculer la hauteur du point touché sur le mur.
+\item Donner un encadrement à $1^\circ$ près de l'angle avec le sol, puis sa valeur approchée au dixième de degré.
+\end{enumerate}
+\resol{Résolution}
+1) Hauteur$^2=13^2-12^2=169-144=25$, donc hauteur $=5$ m.
+
+2) $\sin\alpha=\dfrac{5}{13}\approx0{,}385$. $\sin22^\circ\approx0{,}375<0{,}385<0{,}391\approx\sin23^\circ$, donc $22^\circ<\alpha<23^\circ$. À la calculatrice : $\alpha\approx22{,}6^\circ$. \\
+\hline
+
+% ---------- SÉANCE 6 ----------
+\seance{6}
+\moment{Synthèse : question 5} &
+Faire rappeler la courte situation. Faire identifier l'hypoténuse (le câble) et le côté adjacent (9 m), choisir le cosinus de $30^\circ$, puis calculer la longueur exacte et approchée, avant de valider la synthèse de la question 5. &
+Présenter le choix du cosinus et le calcul de la longueur du câble. &
+\tracetitle{Synthèse : résolution de la question 5}
+Le câble est l'hypoténuse ; le côté adjacent à l'angle de $30^\circ$ est la distance au pied du mât (9 m). On utilise le cosinus :
+$$\cos30^\circ=\frac{9}{L},\quad\text{soit}\quad L=\frac{9}{\sqrt{3}/2}=\frac{18}{\sqrt{3}}=6\sqrt{3}\ \text{m}\approx10{,}4\ \text{m}.$$ \\
+\hline
+
+\moment{Institutionnalisation} &
+Méthode démonstrative ; faire faire (travail individuel). Consigne du guide : proposer des situations nécessitant le calcul de la longueur d'un segment, en entraînant au choix du rapport adapté aux données.
+
+\textbf{Évaluation visée (guide)} : calcul de la longueur d'un segment (hypoténuse inconnue). &
+Calculer une hypoténuse inconnue à l'aide du sinus ou du cosinus d'un angle aigu connu. &
+\tracetitle{5) Choisir le bon rapport : hypoténuse inconnue}
+Quand l'inconnue est l'\textbf{hypoténuse}, on ne peut pas utiliser la tangente (elle ne contient pas l'hypoténuse) :
+\begin{itemize}[leftmargin=*,nosep]
+\item côté adjacent connu : $\text{hypoténuse}=\dfrac{\text{adjacent}}{\cos\alpha}$ ;
+\item côté opposé connu : $\text{hypoténuse}=\dfrac{\text{opposé}}{\sin\alpha}$.
+\end{itemize}
+On isole ensuite l'inconnue, on simplifie la valeur exacte (par exemple $\dfrac{18}{\sqrt{3}}=6\sqrt{3}$ en rendant rationnel le dénominateur), puis on donne la valeur approchée demandée. \\
+\hline
+
+\moment{Exercice d'application} &
+Proposer la situation de câble, circuler, vérifier le choix du cosinus et le calcul de l'hypoténuse, puis corriger collectivement. &
+Calculer une hypoténuse à l'aide du cosinus de $60^\circ$. &
+\exo{Exercice d'application}
+Un câble est tendu du sommet d'un poteau vertical jusqu'à un point du sol situé à 12 m du pied du poteau ; le câble fait un angle de $60^\circ$ avec le sol. Calculer la longueur du câble.
+
+\resol{Résolution}
+$\cos60^\circ=\dfrac{12}{L}$, soit $L=\dfrac{12}{1/2}=24$ m. \\
+\hline
+
+\moment{Exercice de maison} &
+Donner la situation à domicile et exiger le choix de la tangente et le calcul exact. &
+Calculer une hauteur à l'aide de la tangente de $30^\circ$ avec une distance en $\sqrt{3}$. &
+\exo{Exercice de maison}
+Depuis un point du sol situé à $9\sqrt{3}$ m du pied d'un arbre, l'angle d'élévation de la cime mesure $30^\circ$. Calculer la hauteur de l'arbre.
+
+\resol{Résolution}
+$\tan30^\circ=\dfrac{h}{9\sqrt{3}}$, soit $h=9\sqrt{3}\times\dfrac{\sqrt{3}}{3}=9\times\dfrac{3}{3}=9$ m. \\
+\hline
+
+% ---------- SÉANCE 7 ----------
+\seance{7}
+\moment{Synthèse : question 6} &
+Faire rappeler la courte situation. Faire calculer le côté adjacent par $\text{hypoténuse}\times\cos60^\circ$, puis le côté opposé par $\text{hypoténuse}\times\sin60^\circ$ (valeur exacte et approchée), avant de valider la synthèse de la question 6. &
+Présenter les deux calculs de longueurs à partir de l'hypoténuse et de l'angle. &
+\tracetitle{Synthèse : résolution de la question 6}
+\textbf{6a)} Adjacent $=14\times\cos60^\circ=14\times\dfrac12=7$ m.
+
+\textbf{6b)} Opposé $=14\times\sin60^\circ=14\times\dfrac{\sqrt{3}}{2}=7\sqrt{3}$ m $\approx12{,}1$ m. (Vérification par Pythagore : $7^2+(7\sqrt{3})^2=49+147=196=14^2$.) \\
+\hline
+
+\moment{Institutionnalisation} &
+Méthode démonstrative ; faire faire (travail individuel). Consigne du guide : proposer des situations nécessitant le calcul de la longueur d'un segment, en utilisant les valeurs exactes des angles particuliers.
+
+\textbf{Évaluation visée (guide)} : calcul de la longueur d'un segment (côtés inconnus, hypoténuse et angle connus). &
+Calculer les deux côtés de l'angle droit d'un triangle rectangle connaissant l'hypoténuse et un angle aigu. &
+\tracetitle{6) Hypoténuse et angle connus : les deux côtés}
+Quand l'\textbf{hypoténuse} et un angle aigu $\alpha$ sont connus, les deux autres côtés s'obtiennent directement :
+$$\text{adjacent}=\text{hypoténuse}\times\cos\alpha\qquad\text{opposé}=\text{hypoténuse}\times\sin\alpha.$$
+On contrôle le résultat par le théorème de Pythagore, puis on donne la valeur approchée demandée (valeur exacte en $\sqrt{\phantom{a}}$ conservée pour le calcul). \\
+\hline
+
+\moment{Exercice d'application} &
+Proposer le triangle et les données, circuler, vérifier les deux calculs et la valeur approchée, puis corriger collectivement. &
+Calculer les deux côtés à partir de l'hypoténuse et d'un angle de $30^\circ$. &
+\exo{Exercice d'application}
+Dans un triangle rectangle, l'hypoténuse mesure 20 m et l'un des angles aigus mesure $30^\circ$. Calculer le côté adjacent et le côté opposé à cet angle (valeurs exactes, puis approchées à $0{,}1$ m près).
+
+\resol{Résolution}
+Adjacent $=20\times\cos30^\circ=20\times\dfrac{\sqrt{3}}{2}=10\sqrt{3}$ m $\approx17{,}3$ m. Opposé $=20\times\sin30^\circ=20\times\dfrac12=10$ m. \\
+\hline
+
+\moment{Exercice de maison} &
+Donner le triangle à domicile et exiger les deux calculs avec la vérification par Pythagore. &
+Calculer les deux côtés à partir de l'hypoténuse et d'un angle de $60^\circ$. &
+\exo{Exercice de maison}
+Dans un triangle rectangle, l'hypoténuse mesure 12 m et l'un des angles aigus mesure $60^\circ$. Calculer le côté adjacent et le côté opposé à cet angle (valeurs exactes, puis approchées à $0{,}1$ m près pour le côté opposé).
+
+\resol{Résolution}
+Adjacent $=12\times\cos60^\circ=12\times\dfrac12=6$ m. Opposé $=12\times\sin60^\circ=12\times\dfrac{\sqrt{3}}{2}=6\sqrt{3}$ m $\approx10{,}4$ m. Vérification : $6^2+(6\sqrt3)^2=36+108=144=12^2$. \\
+\hline
+
+% ---------- SÉANCE 8 ----------
+\seance{8}
+\moment{Évaluation et remédiation} &
+Faire rappeler le vocabulaire (hypoténuse, opposé, adjacent selon l'angle choisi), les définitions des trois rapports, les propriétés ($\tan\alpha=\sin\alpha/\cos\alpha$ ; $\cos^2\alpha+\sin^2\alpha=1$), les valeurs exactes pour $30^\circ$, $45^\circ$, $60^\circ$, le choix du rapport pour calculer une longueur et la détermination d'un angle (encadrement, calculatrice). Soumettre l'évaluation ci-contre (35 min), ramasser les copies, corriger collectivement les points sensibles, puis proposer les exercices de remédiation (20 min) selon les difficultés observées. &
+Composer individuellement, puis travailler les remédiations nécessaires selon les difficultés rencontrées. &
+\tracetitle{Résolution de l'évaluation et des remédiations}
+
+\textbf{Exercice 1 :} Pour l'angle en $B$ : hypoténuse $[BC]$ (10 cm), opposé $[AC]$ (8 cm), adjacent $[AB]$ (6 cm). $\cos\widehat{B}=\dfrac{6}{10}=\dfrac35$, $\sin\widehat{B}=\dfrac{8}{10}=\dfrac45$, $\tan\widehat{B}=\dfrac86=\dfrac43$.
+
+\textbf{Exercice 2 :} Par $\cos^2\alpha+\sin^2\alpha=1$ : $\sin^2\alpha=1-\left(\dfrac35\right)^2=1-\dfrac{9}{25}=\dfrac{16}{25}$, donc $\sin\alpha=\dfrac45$ (positif, $\alpha$ aigu). Puis $\tan\alpha=\dfrac{\sin\alpha}{\cos\alpha}=\dfrac{4/5}{3/5}=\dfrac43$.
+
+\textbf{Exercice 3 :} Adjacent $=16\times\cos45^\circ=16\times\dfrac{\sqrt{2}}{2}=8\sqrt{2}$ m ; opposé $=16\times\sin45^\circ=8\sqrt{2}$ m.
+
+\textbf{Exercice 4 :} $\tan60^\circ=\dfrac{h}{15}$, soit $h=15\times\sqrt{3}$ m $\approx26{,}0$ m.
+
+\textbf{Exercice 5 :} 1) Hauteur$^2=13^2-12^2=169-144=25$, donc hauteur $=5$ m. 2) $\sin\alpha=\dfrac{5}{13}\approx0{,}385$ ; $\sin22^\circ\approx0{,}375<0{,}385<0{,}391\approx\sin23^\circ$, donc $22^\circ<\alpha<23^\circ$ ; à la calculatrice $\alpha\approx22{,}6^\circ$.
+
+\textbf{Remédiations :} 1) Hypoténuse $[BC]$ (13 cm) ; pour l'angle en $C$ : opposé $[AB]$ (5 cm), adjacent $[AC]$ (12 cm).
+
+2) $\sin^2\alpha=1-\left(\dfrac{12}{13}\right)^2=1-\dfrac{144}{169}=\dfrac{25}{169}$, donc $\sin\alpha=\dfrac{5}{13}$.
+
+3) Adjacent $=8\times\cos60^\circ=8\times\dfrac12=4$ cm.
+
+4) $\tan\alpha=\dfrac{\text{opposé}}{\text{adjacent}}=1$ : les côtés opposé et adjacent sont égaux ; le triangle est alors isocèle rectangle et $\alpha=45^\circ$.
+
+Remédiations attendues : toujours commencer par nommer les côtés par rapport à l'angle choisi (hypoténuse, opposé, adjacent) avant d'écrire un rapport ; choisir le rapport qui ne contient que des données connues et l'inconnue (pas de tangente si l'hypoténuse est en jeu) ; utiliser les valeurs exactes de $30^\circ$, $45^\circ$, $60^\circ$ avant de recourir à la calculatrice ; pour un angle, écrire d'abord le rapport décimal, encadrer avec la table (attention au sens du cosinus), puis seulement lire la valeur approchée à la calculatrice en mode degrés. \\
+\hline
+
+\moment{Évaluation (35 min) et remédiation (20 min)} &
+Surveiller l'évaluation, corriger les points sensibles et organiser ensuite le travail de remédiation en fonction des erreurs observées. &
+Traiter d'abord l'évaluation, puis les exercices de remédiation qui correspondent aux difficultés rencontrées. &
+\tracetitle{Évaluation (35 min)}
+
+\textbf{Exercice 1 (4 pts)}\par
+Le triangle $ABC$ est rectangle en $A$, avec $AB=6$ cm, $AC=8$ cm et $BC=10$ cm. Pour l'angle en $B$ : nommer l'hypoténuse, le côté opposé et le côté adjacent, puis écrire $\cos\widehat{B}$, $\sin\widehat{B}$ et $\tan\widehat{B}$ avec leurs valeurs.
+
+\textbf{Exercice 2 (4 pts)}\par
+Soit $\alpha$ un angle aigu tel que $\cos\alpha=\dfrac35$. Calculer $\sin\alpha$ puis $\tan\alpha$.
+
+\textbf{Exercice 3 (4 pts)}\par
+Dans un triangle rectangle, l'hypoténuse mesure 16 m et l'un des angles aigus mesure $45^\circ$. Calculer les deux autres côtés (valeurs exactes).
+
+\textbf{Exercice 4 (4 pts)}\par
+Depuis un point du sol situé à 15 m du pied d'un arbre, l'angle d'élévation de la cime mesure $60^\circ$. Calculer la hauteur de l'arbre (valeur exacte, puis approchée à $0{,}1$ m près).
+
+\textbf{Exercice 5 (4 pts)}\par
+Une échelle de 13 m est appuyée contre un mur vertical ; son pied est à 12 m du mur.
+\begin{enumerate}[label=\arabic*),leftmargin=*,nosep]
+\item Calculer la hauteur du point touché sur le mur.
+\item Donner un encadrement à $1^\circ$ près de l'angle avec le sol, puis sa valeur approchée au dixième de degré.
+\end{enumerate}
+
+\medskip
+\tracetitle{Exercices de remédiation (20 min)}
+\begin{enumerate}[label=\arabic*),leftmargin=*,nosep]
+\item Le triangle $ABC$ est rectangle en $A$, avec $AB=5$ cm, $AC=12$ cm et $BC=13$ cm. Pour l'angle en $C$ : nommer l'hypoténuse, le côté opposé et le côté adjacent.
+\item Soit $\alpha$ un angle aigu tel que $\cos\alpha=\dfrac{12}{13}$. Calculer $\sin\alpha$.
+\item Dans un triangle rectangle, l'hypoténuse mesure 8 cm et l'un des angles aigus mesure $60^\circ$. Calculer le côté adjacent à cet angle.
+\item Soit $\alpha$ un angle aigu d'un triangle rectangle tel que $\tan\alpha=1$. Que peut-on dire des côtés opposé et adjacent à $\alpha$ ? Que vaut $\alpha$ ?
+\end{enumerate}
+
+\medskip
+Observation : \dotfill
+
+\dotfill
+
+\dotfill \\
+\hline
+
+\end{longtable}
+\end{document}
