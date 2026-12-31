@@ -1,0 +1,822 @@
+% Fiche pédagogique de mathématiques — Classe de 3e
+% Leçon : Symétries orthogonales, symétries centrales, translations — FICHE N°13, LEÇON 13 (Applications du plan)
+% À coller / téléverser dans Overleaf (pdfLaTeX).
+% Tous les calculs des exercices, de l'évaluation et des remédiations ont été vérifiés.
+% Toutes les représentations demandées sont dessinées (TikZ).
+
+\documentclass[11pt]{article}
+
+\usepackage[a4paper,landscape,left=1cm,right=1cm,top=1.15cm,bottom=1.25cm,
+  headheight=0.65cm,headsep=0.35cm,footskip=0.85cm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage[french]{babel}
+\usepackage{mathptmx}
+\usepackage[table]{xcolor}
+\usepackage{array,tabularx,longtable}
+\usepackage{amsmath,amssymb}
+\usepackage{enumitem}
+\usepackage{fancyhdr}
+\usepackage{tikz}
+\usepackage{eso-pic}
+
+\definecolor{dkblue}{HTML}{1F4E78}
+\definecolor{dkred}{HTML}{C00000}
+\definecolor{lightgreen}{HTML}{E2EFDA}
+\definecolor{lightyellow}{HTML}{FFF2CC}
+\definecolor{cellgray}{HTML}{F2F2F2}
+\definecolor{peach}{HTML}{FCE4D6}
+\definecolor{seancefill}{HTML}{E6E6FF}
+\definecolor{watermark}{HTML}{E8E8E8}
+
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{2.5pt}
+\setlength{\tabcolsep}{4.5pt}
+\renewcommand{\arraystretch}{1.14}
+
+% Filigrane « Kodjone », comme sur la fiche témoin.
+\AddToShipoutPictureBG{%
+  \begin{tikzpicture}[remember picture,overlay]
+    \node[rotate=-32,text=watermark,opacity=0.65,
+      font=\fontsize{104}{104}\selectfont\bfseries]
+      at (current page.center) {Kodjone};
+  \end{tikzpicture}%
+}
+
+% En-tête et pied de page
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[C]{\textbf{\color{dkblue}\underline{FICHE PEDAGOGIQUE DE MATHEMATIQUES}}}
+\fancyfoot[R]{%
+  \begin{tikzpicture}[baseline=-0.75ex]
+    \node[draw=black,fill=peach,circle,inner sep=1.1pt]{\thepage};
+  \end{tikzpicture}\quad
+  \textit{\textbf{Maths 3\textsuperscript{e}}}%
+}
+\renewcommand{\headrulewidth}{0pt}
+\renewcommand{\footrulewidth}{0pt}
+
+% Commandes de mise en forme reprises de la fiche témoin
+\newcommand{\seance}[1]{%
+  \tikz[baseline=(n.base)]{%
+    \node[draw=dkblue,fill=seancefill,rounded corners=2pt,inner sep=2.5pt](n)
+      {\textbf{\color{dkblue}SEANCE #1}};}\par\vspace{2pt}%
+}
+\newcommand{\moment}[1]{{\color{dkblue}\textbf{#1}}\par}
+\newcommand{\tracetitle}[1]{{\color{dkred}\textbf{#1}}\par\vspace{1pt}}
+\newcommand{\exo}[1]{{\color{dkred}\textbf{\underline{#1}}}\par\vspace{1pt}}
+\newcommand{\resol}[1]{{\color{dkred}\textbf{#1}}\par\vspace{1pt}}
+\newcommand{\labelred}[1]{\textbf{\color{dkred}\underline{#1}}}
+\newcommand{\labelblack}[1]{\textbf{\underline{#1}}}
+\newcommand{\R}{$\mathbb{R}$}
+
+% --- Figures de la leçon Symétries orthogonales, symétries centrales, translations ---
+
+% Images calculées exactement par formules de réflexion et de translation.
+
+
+\newcommand{\figParSit}{%
+\begin{center}
+\begin{tikzpicture}[x=0.48cm,y=0.48cm,font=\footnotesize]
+\draw[gray!30,step=1] (0,0) grid (14,5);
+\draw[black!35] (0,0) rectangle (14,5);
+\draw[dashed,red!70!black,thick] (5,0) -- (5,5);
+\node[anchor=south] at (5,5.18) {$d_1$};
+\draw[dashed,red!70!black,thick] (10,0) -- (10,5);
+\node[anchor=south] at (10,5.18) {$d_2$};
+\draw[dotted,black!55] (1,1) -- (9,1) -- (11,1);
+\draw[dotted,black!55] (3,2) -- (7,2) -- (13,2);
+\draw[dotted,black!55] (1,4) -- (9,4) -- (11,4);
+\draw[fill=blue!18,draw=black!70,thick] (1,1) -- (3,2) -- (1,4) -- cycle;
+\fill (1,1) circle (1.7pt);
+\node at (0.78,0.55) {$A$};
+\fill (3,2) circle (1.7pt);
+\node at (3.49,1.88) {$B$};
+\fill (1,4) circle (1.7pt);
+\node at (0.81,4.46) {$C$};
+\draw[fill=white,draw=black!50,dashed,thick] (9,1) -- (7,2) -- (9,4) -- cycle;
+\fill (9,1) circle (1.7pt);
+\node at (9.22,0.55) {$A'$};
+\fill (7,2) circle (1.7pt);
+\node at (6.51,1.88) {$B'$};
+\fill (9,4) circle (1.7pt);
+\node at (9.19,4.46) {$C'$};
+\draw[fill=orange!28,draw=black!70,thick] (11,1) -- (13,2) -- (11,4) -- cycle;
+\fill (11,1) circle (1.7pt);
+\node at (10.78,0.55) {$A''$};
+\fill (13,2) circle (1.7pt);
+\node at (13.49,1.88) {$B''$};
+\fill (11,4) circle (1.7pt);
+\node at (10.81,4.46) {$C''$};
+\end{tikzpicture}
+\end{center}}
+
+\newcommand{\figAppPar}{%
+\begin{center}
+\begin{tikzpicture}[x=0.42cm,y=0.42cm,font=\footnotesize]
+\draw[gray!30,step=1] (0,0) grid (17,5);
+\draw[black!35] (0,0) rectangle (17,5);
+\draw[dashed,red!70!black,thick] (6,0) -- (6,5);
+\node[anchor=south] at (6,5.18) {$d_1$};
+\draw[dashed,red!70!black,thick] (12,0) -- (12,5);
+\node[anchor=south] at (12,5.18) {$d_2$};
+\draw[dotted,black!55] (1,1) -- (11,1) -- (13,1);
+\draw[dotted,black!55] (4,2) -- (8,2) -- (16,2);
+\draw[dotted,black!55] (1,4) -- (11,4) -- (13,4);
+\draw[fill=blue!18,draw=black!70,thick] (1,1) -- (4,2) -- (1,4) -- cycle;
+\fill (1,1) circle (1.7pt);
+\node at (0.70,0.60) {$A$};
+\fill (4,2) circle (1.7pt);
+\node at (4.49,1.92) {$B$};
+\fill (1,4) circle (1.7pt);
+\node at (0.74,4.43) {$C$};
+\draw[fill=white,draw=black!50,dashed,thick] (11,1) -- (8,2) -- (11,4) -- cycle;
+\fill (11,1) circle (1.7pt);
+\node at (11.30,0.60) {$A'$};
+\fill (8,2) circle (1.7pt);
+\node at (7.51,1.92) {$B'$};
+\fill (11,4) circle (1.7pt);
+\node at (11.26,4.43) {$C'$};
+\draw[fill=orange!28,draw=black!70,thick] (13,1) -- (16,2) -- (13,4) -- cycle;
+\fill (13,1) circle (1.7pt);
+\node at (12.70,0.60) {$A''$};
+\fill (16,2) circle (1.7pt);
+\node at (16.49,1.92) {$B''$};
+\fill (13,4) circle (1.7pt);
+\node at (12.74,4.43) {$C''$};
+\end{tikzpicture}
+\end{center}}
+
+\newcommand{\figPerpSit}{%
+\begin{center}
+\begin{tikzpicture}[x=0.52cm,y=0.52cm,font=\footnotesize]
+\draw[gray!30,step=1] (0,0) grid (12,12);
+\draw[black!35] (0,0) rectangle (12,12);
+\draw[dashed,red!70!black,thick] (0,6) -- (12,6);
+\node[anchor=west] at (12.18,6) {$d_3$};
+\draw[dashed,red!70!black,thick] (6,0) -- (6,12);
+\node[anchor=south] at (6,12.18) {$d_4$};
+\draw[dotted,black!55] (1,1) -- (1,11) -- (11,11);
+\draw[dotted,black!55] (3,2) -- (3,10) -- (9,10);
+\draw[dotted,black!55] (1,4) -- (1,8) -- (11,8);
+\draw[fill=blue!18,draw=black!70,thick] (1,1) -- (3,2) -- (1,4) -- cycle;
+\fill (1,1) circle (1.7pt);
+\node at (0.78,0.55) {$A$};
+\fill (3,2) circle (1.7pt);
+\node at (3.49,1.88) {$B$};
+\fill (1,4) circle (1.7pt);
+\node at (0.81,4.46) {$C$};
+\draw[fill=white,draw=black!50,dashed,thick] (1,11) -- (3,10) -- (1,8) -- cycle;
+\fill (1,11) circle (1.7pt);
+\node at (0.78,11.45) {$A'$};
+\fill (3,10) circle (1.7pt);
+\node at (3.49,10.12) {$B'$};
+\fill (1,8) circle (1.7pt);
+\node at (0.81,7.54) {$C'$};
+\draw[fill=orange!28,draw=black!70,thick] (11,11) -- (9,10) -- (11,8) -- cycle;
+\fill (11,11) circle (1.7pt);
+\node at (11.22,11.45) {$A''$};
+\fill (9,10) circle (1.7pt);
+\node at (8.51,10.12) {$B''$};
+\fill (11,8) circle (1.7pt);
+\node at (11.19,7.54) {$C''$};
+\fill (6,6) circle (1.9pt);
+\node at (6.45,6.4) {$O$};
+\end{tikzpicture}
+\end{center}}
+
+\newcommand{\figTransSit}{%
+\begin{center}
+\begin{tikzpicture}[x=0.52cm,y=0.52cm,font=\footnotesize]
+\draw[gray!30,step=1] (0,0) grid (9,11);
+\draw[black!35] (0,0) rectangle (9,11);
+\draw[dotted,black!55] (1,1) -- (5,2) -- (6,5);
+\draw[dotted,black!55] (3,2) -- (7,3) -- (8,6);
+\draw[dotted,black!55] (1,4) -- (5,5) -- (6,8);
+\draw[->,very thick,blue!70!black] (0,6) -- (4,7);
+\node at (2,7.55) {$u$};
+\draw[->,very thick,blue!70!black] (4,7) -- (5,10);
+\node at (4.65,8.6) {$v$};
+\draw[->,dashed,thick,red!70!black] (0,6) -- (5,10);
+\node at (1.55,8.35) {$u+v$};
+\draw[fill=blue!18,draw=black!70,thick] (1,1) -- (3,2) -- (1,4) -- cycle;
+\fill (1,1) circle (1.7pt);
+\node at (0.78,0.55) {$A$};
+\fill (3,2) circle (1.7pt);
+\node at (3.49,1.88) {$B$};
+\fill (1,4) circle (1.7pt);
+\node at (0.81,4.46) {$C$};
+\draw[fill=white,draw=black!50,dashed,thick] (5,2) -- (7,3) -- (5,5) -- cycle;
+\fill (5,2) circle (1.7pt);
+\node at (4.78,1.55) {$A'$};
+\fill (7,3) circle (1.7pt);
+\node at (7.49,2.88) {$B'$};
+\fill (5,5) circle (1.7pt);
+\node at (4.81,5.46) {$C'$};
+\draw[fill=orange!28,draw=black!70,thick] (6,5) -- (8,6) -- (6,8) -- cycle;
+\fill (6,5) circle (1.7pt);
+\node at (5.78,4.55) {$A''$};
+\fill (8,6) circle (1.7pt);
+\node at (8.49,5.88) {$B''$};
+\fill (6,8) circle (1.7pt);
+\node at (5.81,8.46) {$C''$};
+\end{tikzpicture}
+\end{center}}
+
+\newcommand{\figAppTrans}{%
+\begin{center}
+\begin{tikzpicture}[x=0.5cm,y=0.5cm,font=\footnotesize]
+\draw[gray!30,step=1] (0,0) grid (9,13);
+\draw[black!35] (0,0) rectangle (9,13);
+\draw[dotted,black!55] (1,1) -- (6,2) -- (5,5);
+\draw[dotted,black!55] (3,2) -- (8,3) -- (7,6);
+\draw[dotted,black!55] (1,3) -- (6,4) -- (5,7);
+\draw[->,very thick,blue!70!black] (0,8) -- (5,9);
+\node at (2.5,9.6) {$u$};
+\draw[->,very thick,blue!70!black] (5,9) -- (4,12);
+\node at (5.45,10.6) {$v$};
+\draw[->,dashed,thick,red!70!black] (0,8) -- (4,12);
+\node at (1.35,10.55) {$u+v$};
+\draw[fill=blue!18,draw=black!70,thick] (1,1) -- (3,2) -- (1,3) -- cycle;
+\fill (1,1) circle (1.7pt);
+\node at (0.72,0.58) {$D$};
+\fill (3,2) circle (1.7pt);
+\node at (3.50,2.00) {$E$};
+\fill (1,3) circle (1.7pt);
+\node at (0.72,3.42) {$F$};
+\draw[fill=white,draw=black!50,dashed,thick] (6,2) -- (8,3) -- (6,4) -- cycle;
+\fill (6,2) circle (1.7pt);
+\node at (5.72,1.58) {$D'$};
+\fill (8,3) circle (1.7pt);
+\node at (8.50,3.00) {$E'$};
+\fill (6,4) circle (1.7pt);
+\node at (5.72,4.42) {$F'$};
+\draw[fill=orange!28,draw=black!70,thick] (5,5) -- (7,6) -- (5,7) -- cycle;
+\fill (5,5) circle (1.7pt);
+\node at (4.72,4.58) {$D''$};
+\fill (7,6) circle (1.7pt);
+\node at (7.50,6.00) {$E''$};
+\fill (5,7) circle (1.7pt);
+\node at (4.72,7.42) {$F''$};
+\end{tikzpicture}
+\end{center}}
+
+\newcommand{\figMaisonPerp}{%
+\begin{center}
+\begin{tikzpicture}[x=0.42cm,y=0.42cm,font=\footnotesize]
+\draw[gray!30,step=1] (0,0) grid (16,14);
+\draw[black!35] (0,0) rectangle (16,14);
+\draw[dashed,red!70!black,thick] (0,7) -- (16,7);
+\node[anchor=west] at (16.18,7) {$d_1$};
+\draw[dashed,red!70!black,thick] (8,0) -- (8,14);
+\node[anchor=south] at (8,14.18) {$d_2$};
+\draw[dotted,black!55] (1,1) -- (1,13) -- (15,13);
+\draw[dotted,black!55] (4,2) -- (4,12) -- (12,12);
+\draw[dotted,black!55] (2,4) -- (2,10) -- (14,10);
+\draw[fill=blue!18,draw=black!70,thick] (1,1) -- (4,2) -- (2,4) -- cycle;
+\fill (1,1) circle (1.7pt);
+\node at (0.65,0.65) {$A$};
+\fill (4,2) circle (1.7pt);
+\node at (4.49,1.90) {$B$};
+\fill (2,4) circle (1.7pt);
+\node at (1.90,4.49) {$C$};
+\draw[fill=white,draw=black!50,dashed,thick] (1,13) -- (4,12) -- (2,10) -- cycle;
+\fill (1,13) circle (1.7pt);
+\node at (0.65,13.35) {$A'$};
+\fill (4,12) circle (1.7pt);
+\node at (4.49,12.10) {$B'$};
+\fill (2,10) circle (1.7pt);
+\node at (1.90,9.51) {$C'$};
+\draw[fill=orange!28,draw=black!70,thick] (15,13) -- (12,12) -- (14,10) -- cycle;
+\fill (15,13) circle (1.7pt);
+\node at (15.35,13.35) {$A''$};
+\fill (12,12) circle (1.7pt);
+\node at (11.51,12.10) {$B''$};
+\fill (14,10) circle (1.7pt);
+\node at (14.10,9.51) {$C''$};
+\fill (8,7) circle (1.9pt);
+\node at (8.45,7.4) {$O$};
+\end{tikzpicture}
+\end{center}}
+
+\newcommand{\figEvalPar}{%
+\begin{center}
+\begin{tikzpicture}[x=0.42cm,y=0.42cm,font=\footnotesize]
+\draw[gray!30,step=1] (0,0) grid (17,6);
+\draw[black!35] (0,0) rectangle (17,6);
+\draw[dashed,red!70!black,thick] (6,0) -- (6,6);
+\node[anchor=south] at (6,6.18) {$d_1$};
+\draw[dashed,red!70!black,thick] (12,0) -- (12,6);
+\node[anchor=south] at (12,6.18) {$d_2$};
+\draw[dotted,black!55] (1,2) -- (11,2) -- (13,2);
+\draw[dotted,black!55] (4,3) -- (8,3) -- (16,3);
+\draw[dotted,black!55] (2,5) -- (10,5) -- (14,5);
+\draw[fill=blue!18,draw=black!70,thick] (1,2) -- (4,3) -- (2,5) -- cycle;
+\fill (1,2) circle (1.7pt);
+\node at (0.65,1.65) {$A$};
+\fill (4,3) circle (1.7pt);
+\node at (4.49,2.90) {$B$};
+\fill (2,5) circle (1.7pt);
+\node at (1.90,5.49) {$C$};
+\draw[fill=white,draw=black!50,dashed,thick] (11,2) -- (8,3) -- (10,5) -- cycle;
+\fill (11,2) circle (1.7pt);
+\node at (11.35,1.65) {$A'$};
+\fill (8,3) circle (1.7pt);
+\node at (7.51,2.90) {$B'$};
+\fill (10,5) circle (1.7pt);
+\node at (10.10,5.49) {$C'$};
+\draw[fill=orange!28,draw=black!70,thick] (13,2) -- (16,3) -- (14,5) -- cycle;
+\fill (13,2) circle (1.7pt);
+\node at (12.65,1.65) {$A''$};
+\fill (16,3) circle (1.7pt);
+\node at (16.49,2.90) {$B''$};
+\fill (14,5) circle (1.7pt);
+\node at (13.90,5.49) {$C''$};
+\end{tikzpicture}
+\end{center}}
+
+\newcommand{\figEvalTrans}{%
+\begin{center}
+\begin{tikzpicture}[x=0.44cm,y=0.44cm,font=\footnotesize]
+\draw[gray!30,step=1] (0,0) grid (11,11);
+\draw[black!35] (0,0) rectangle (11,11);
+\draw[dotted,black!55] (1,1) -- (4,4) -- (8,3);
+\draw[dotted,black!55] (3,2) -- (6,5) -- (10,4);
+\draw[dotted,black!55] (1,4) -- (4,7) -- (8,6);
+\draw[->,very thick,blue!70!black] (0,7) -- (3,10);
+\node at (1.1,9.5) {$u$};
+\draw[->,very thick,blue!70!black] (3,10) -- (7,9);
+\node at (5.3,10.35) {$v$};
+\draw[->,dashed,thick,red!70!black] (0,7) -- (7,9);
+\node at (2.55,8.6) {$u+v$};
+\draw[fill=blue!18,draw=black!70,thick] (1,1) -- (3,2) -- (1,4) -- cycle;
+\fill (1,1) circle (1.7pt);
+\node at (0.78,0.55) {$A$};
+\fill (3,2) circle (1.7pt);
+\node at (3.49,1.88) {$B$};
+\fill (1,4) circle (1.7pt);
+\node at (0.81,4.46) {$C$};
+\draw[fill=white,draw=black!50,dashed,thick] (4,4) -- (6,5) -- (4,7) -- cycle;
+\fill (4,4) circle (1.7pt);
+\node at (3.78,3.55) {$A'$};
+\fill (6,5) circle (1.7pt);
+\node at (6.49,4.88) {$B'$};
+\fill (4,7) circle (1.7pt);
+\node at (3.81,7.46) {$C'$};
+\draw[fill=orange!28,draw=black!70,thick] (8,3) -- (10,4) -- (8,6) -- cycle;
+\fill (8,3) circle (1.7pt);
+\node at (7.78,2.55) {$A''$};
+\fill (10,4) circle (1.7pt);
+\node at (10.49,3.88) {$B''$};
+\fill (8,6) circle (1.7pt);
+\node at (7.81,6.46) {$C''$};
+\end{tikzpicture}
+\end{center}}
+
+\newcommand{\figRemPerp}{%
+\begin{center}
+\begin{tikzpicture}[x=0.42cm,y=0.42cm,font=\footnotesize]
+\draw[gray!30,step=1] (0,0) grid (10,12);
+\draw[black!35] (0,0) rectangle (10,12);
+\draw[dashed,red!70!black,thick] (5,0) -- (5,12);
+\node[anchor=south] at (5,12.18) {$d_1$};
+\draw[dashed,red!70!black,thick] (0,7) -- (10,7);
+\node[anchor=west] at (10.18,7) {$d_2$};
+\draw[dotted,black!55] (1,3) -- (9,3) -- (9,11);
+\draw[dotted,black!55] (3,4) -- (7,4) -- (7,10);
+\draw[dotted,black!55] (1,5) -- (9,5) -- (9,9);
+\draw[fill=blue!18,draw=black!70,thick] (1,3) -- (3,4) -- (1,5) -- cycle;
+\fill (1,3) circle (1.7pt);
+\node at (0.72,2.58) {$A$};
+\fill (3,4) circle (1.7pt);
+\node at (3.50,4.00) {$B$};
+\fill (1,5) circle (1.7pt);
+\node at (0.72,5.42) {$C$};
+\draw[fill=white,draw=black!50,dashed,thick] (9,3) -- (7,4) -- (9,5) -- cycle;
+\fill (9,3) circle (1.7pt);
+\node at (9.28,2.58) {$A'$};
+\fill (7,4) circle (1.7pt);
+\node at (6.50,4.00) {$B'$};
+\fill (9,5) circle (1.7pt);
+\node at (9.28,5.42) {$C'$};
+\draw[fill=orange!28,draw=black!70,thick] (9,11) -- (7,10) -- (9,9) -- cycle;
+\fill (9,11) circle (1.7pt);
+\node at (9.28,11.42) {$A''$};
+\fill (7,10) circle (1.7pt);
+\node at (6.50,10.00) {$B''$};
+\fill (9,9) circle (1.7pt);
+\node at (9.28,8.58) {$C''$};
+\fill (5,7) circle (1.9pt);
+\node at (5.45,7.4) {$O$};
+\end{tikzpicture}
+\end{center}}
+
+\begin{document}
+\fontsize{9}{11}\selectfont
+% ===== Tableau d'identification =====
+\begin{tabularx}{\textwidth}{|X|X|X|}
+\hline
+\rowcolor{cellgray}
+\labelred{NOM} : Kodjone \quad \labelred{GRADE} : PCEG &
+\labelred{DRE} : PLO &
+\labelred{FICHE N\textsuperscript{o}} : 13 \\
+\hline
+\rowcolor{cellgray}
+\labelred{PRENOM} : Kodjo &
+\labelred{IESG} : Kpalimé &
+\labelred{DISCIPLINE} : MATHS \\
+\hline
+\rowcolor{cellgray}
+\labelred{CONTACT} : 93 15 01 78 &
+\labelred{ETABLISSEMENT} : lycée Kpeta &
+\labelred{CLASSE} : 3\textsuperscript{e} \\
+\hline
+\rowcolor{cellgray}
+\labelred{EFFECTIF} : \quad \labelred{G} : ...... \qquad \labelred{F} : ...... \qquad \labelred{T} : ...... &
+\labelred{ANNEE SCOLAIRE} : 2026--2027 &
+\labelred{SEMAINE} : ...... \\
+\hline
+\end{tabularx}
+
+\vspace{3pt}
+
+% ===== Informations générales de la leçon =====
+\begin{tabularx}{\textwidth}{|X|}
+\hline
+\labelblack{COMPETENCE TERMINALE 1} : \textit{Résoudre des problèmes faisant appel aux configurations de l'espace et du plan, aux applications du plan, à l'outil vectoriel et à la géométrie analytique.} \\
+\hline
+\labelblack{THEME : APPLICATIONS DU PLAN} \\
+\hline
+\labelblack{LEÇON 13 :}
+\hfill
+\fcolorbox{black}{peach}{\textbf{SYMÉTRIES ORTHOGONALES, SYMÉTRIES CENTRALES, TRANSLATIONS}}
+\hfill{} \\
+\hline
+\labelblack{NOMBRE DE SEANCES} : 4 \qquad
+\labelblack{DUREE D'UNE SEANCE} : 55 min \\
+\hline
+\labelblack{SUPPORTS DIDACTIQUES PRINCIPAUX} : Énoncé de la situation d'apprentissage ; Programme et guide d'exécution de mathématiques 3\textsuperscript{e} ; CIAM ; CARGO \\
+\hline
+\labelblack{MATERIEL DIDACTIQUE ORDINAIRE} : Ardoise ; cahier d'exercices ; crayon ; gomme ; compas ; équerre ; règle graduée \\
+\hline
+\labelblack{MATERIEL DIDACTIQUE ADAPTE} : Papier quadrillé ; figures à compléter et à transformer ; compas, équerres et rapporteurs pour chaque groupe \\
+\hline
+\labelblack{CONSIGNE POUR LE PROFESSEUR DE SUIVI} : ........................................................................................................................ \\
+\hline
+\labelblack{PREREQUIS} : symétrie orthogonale (droite axe, médiatrice), symétrie centrale (point centre, milieu) et translation (vecteur, parallélogramme) de la classe de 4\textsuperscript{e} ; construction de l'image d'un point et d'une figure par chacune de ces applications ; droites parallèles et perpendiculaires ; utilisation de l'équerre, de la règle graduée et du compas. \\
+\hline
+\end{tabularx}
+
+\vspace{4pt}
+
+% ===== Tableau Capacités / Contenus (limité à la leçon) =====
+\begin{tabularx}{\textwidth}{|>{\raggedright\arraybackslash}p{0.24\textwidth}|X|}
+\hline
+\rowcolor{lightyellow}
+\multicolumn{1}{|c|}{\textbf{Capacités}} &
+\multicolumn{1}{c|}{\textbf{Contenus}} \\
+\hline
+Reconnaître/Identifier une application du plan &
+Composée de deux symétries orthogonales d'axes parallèles ou perpendiculaires ; composée de deux translations. \\
+\hline
+Construire &
+Image d'une figure par la composée : de deux symétries orthogonales d'axes parallèles ou perpendiculaires ; de deux translations. \\
+\hline
+Justifier &
+Propriété d'une configuration ; programme de construction simple. \\
+\hline
+\end{tabularx}
+
+\vspace{4pt}
+
+{\color{dkred}\textbf{\underline{Stratégie pédagogique}}} : Observation et manipulation en petits groupes ; Méthode démonstrative ; Faire faire (travail individuel) ; Recours aux ressources du cours (définitions, propriétés) ; Renforcer et clarifier les notions de symétries et de translation déjà installées en classe de 4\textsuperscript{e} ; Travailler à la maîtrise des instruments de géométrie par les apprenants ; Investir toute situation utile à l'entraînement des apprenants à la justification.
+
+\vspace{3pt}
+
+% ===== Grand tableau didactique =====
+\fontsize{9}{11}\selectfont
+\renewcommand{\arraystretch}{1.13}
+\setlength{\LTpost}{0pt}
+\begin{longtable}{
+  |p{0.130\textwidth}
+  |p{0.200\textwidth}
+  |p{0.200\textwidth}
+  |p{0.425\textwidth}|}
+\hline
+\multicolumn{1}{|c|}{\cellcolor{lightgreen}{\textbf{\color{dkred}Moment didactique}}} &
+\multicolumn{1}{c|}{\cellcolor{lightgreen}{\textbf{\color{dkred}Activité de l'enseignant}}} &
+\multicolumn{1}{c|}{\cellcolor{lightgreen}{\textbf{\color{dkred}Activité de l'élève}}} &
+\multicolumn{1}{c|}{\cellcolor{lightgreen}{\textbf{\color{dkred}Trace écrite}}} \\
+\hline
+\endfirsthead
+\hline
+\multicolumn{1}{|c|}{\cellcolor{lightgreen}{\textbf{\color{dkred}Moment didactique}}} &
+\multicolumn{1}{c|}{\cellcolor{lightgreen}{\textbf{\color{dkred}Activité de l'enseignant}}} &
+\multicolumn{1}{c|}{\cellcolor{lightgreen}{\textbf{\color{dkred}Activité de l'élève}}} &
+\multicolumn{1}{c|}{\cellcolor{lightgreen}{\textbf{\color{dkred}Trace écrite}}} \\
+\hline
+\endhead
+
+% ---------- SÉANCE 1 ----------
+\seance{1}
+\moment{Prés requis (5 min)} &
+\exo{Exercice} : a) $M$ est un point situé à 4 cm de la droite $(d)$. Construire $M'$, l'image de $M$ par la symétrie orthogonale d'axe $(d)$. Que vaut $MM'$ ? b) $O$ est un point tel que $OM=3$ cm. Construire $M'$, l'image de $M$ par la symétrie centrale de centre $O$. Que vaut $MM'$ ? c) $ABMM'$ est un parallélogramme avec $AB=5$ cm. Construire $M'$, l'image de $M$ par la translation de vecteur $\vec{AB}$. Que vaut $MM'$ ? &
+\resol{Résolution} : a) On élève la perpendiculaire à $(d)$ passant par $M$ (à l'équerre) et on reporte 4 cm de l'autre côté : $MM'=8$ cm. b) On prolonge $[OM)$ à la règle graduée et on reporte $OM'=OM=3$ cm : $MM'=6$ cm. c) $M'$ est l'image de $M$ par la translation de vecteur $\vec{AB}$, donc $MM'=AB=5$ cm. &
+Rappel des classes antérieures (4\textsuperscript{e}) : symétrie orthogonale (la droite axe est la médiatrice du segment joignant un point et son image) ; symétrie centrale (le centre est le milieu du segment joignant un point et son image) ; translation (un point et son image sont les sommets opposés d'un parallélogramme de vecteur $\vec{AB}$) ; construction à l'équerre, à la règle graduée et au compas. \\
+\hline
+
+\moment{Présentation de la situation problème (5 min)} &
+Présenter la frise à réaliser et lire la situation à haute voix. &
+Lire la situation et repérer les applications successives à effectuer sur le motif. &
+\tracetitle{Situation d'apprentissage}
+Pour décorer la fresque du couloir du collège, les élèves réalisent une frise sur papier quadrillé. Un même motif triangulaire est dessiné sur la figure, tracée au tableau (l'unité de longueur est le côté d'un carreau). On note $f$ une application du plan et $g$ une autre application : appliquer $f$ puis $g$ s'écrit $g\circ f$ (« $g$ rond $f$ », $f$ suivie de $g$).
+
+\textbf{Questions}
+
+Question 1. Les droites $d_1$ et $d_2$, parallèles et distinctes, sont tracées sur la figure. $f$ est la symétrie orthogonale d'axe $d_1$ et $g$ celle d'axe $d_2$. Construire l'image du motif par $f$, puis l'image de cette image par $g$. Quelle application simple produit le même effet que la composée $g\circ f$ ?
+
+Question 2. Les droites $d_3$ et $d_4$ sont perpendiculaires et se coupent en $O$. $f$ est la symétrie orthogonale d'axe $d_3$ et $g$ celle d'axe $d_4$. Appliquer successivement $f$ puis $g$ au motif. Quelle application simple produit le même effet que la composée $g\circ f$ ?
+
+Question 3. La frise se construit par translations : le motif est translaté par le vecteur $\vec{u}$ (flèche dessinée sur la figure), puis le motif obtenu est translaté par le vecteur $\vec{v}$. Construire les motifs successifs. Quelle translation unique donne directement le motif final ? \\
+\hline
+
+\moment{Appropriation et organisation du travail (5 min)} &
+Faire expliquer les mots « composée », « $f$ suivie de $g$ », « axes parallèles », « axes perpendiculaires » et « vecteur », puis répondre aux questions de compréhension. Consignes du guide : renforcer et clarifier les notions de symétries et de translation déjà installées en classe de 4\textsuperscript{e} ; utiliser le vocabulaire « une application $f$ suivie d'une application $g$ » pour traduire la composée $g\circ f$ ; faire observer l'effet des composées sur une figure simple et faire identifier par les élèves l'application qui produit le même effet (il ne s'agit pas de propriétés à retenir). &
+Poser des questions de compréhension ; repérer les tâches de construction successive et d'identification de l'application équivalente. &
+Vocabulaire à construire : composée de deux applications ($g\circ f$ : $f$ suivie de $g$) ; axes parallèles ou perpendiculaires ; vecteurs des translations. \\
+\hline
+
+\moment{Travail individuel (5 min)} &
+Donner la situation aux élèves et les laisser chercher seuls, sans aide immédiate. &
+Chercher individuellement un début de résolution des trois questions. &
+Recherches individuelles des élèves. \\
+\hline
+
+\moment{Travail en groupe (15 min)} &
+Circuler, observer les constructions successives (images intermédiaire et finale) et les identifications proposées, ainsi que la maîtrise des instruments. &
+Chercher en petits groupes des réponses aux trois questions et préparer une présentation. &
+Essais et productions des groupes. \\
+\hline
+
+\moment{Mise en commun des premières recherches (20 min)} &
+Faire présenter les premières recherches, relever les accords et les difficultés, puis organiser la suite : la question 1 sera résolue et validée au début de la séance 2 ; les questions 2 et 3 au début de la séance 3, avant le cours ; la séance 4 sera consacrée à l'évaluation et à la remédiation. &
+Présenter constructions successives et identifications ; comparer les méthodes. &
+\textbf{Bilan provisoire}\par
+Les constructions de la classe de 4\textsuperscript{e} (image d'un point ou d'une figure par une symétrie orthogonale, une symétrie centrale ou une translation) permettent de commencer, mais il reste à systématiser le vocabulaire de la composée ($f$ suivie de $g$, notée $g\circ f$), l'observation et l'identification des effets des composées (deux symétries d'axes parallèles ou perpendiculaires, deux translations), la construction de l'image d'une figure par une composée, ainsi que la justification d'une propriété d'une configuration et d'un programme de construction simple.\par
+Organisation retenue : question 1 à la séance 2, questions 2 et 3 à la séance 3 ; évaluation et remédiation à la séance 4. \\
+\hline
+
+% ---------- SÉANCE 2 ----------
+\seance{2}
+\moment{Synthèse : question 1} &
+Faire rappeler la courte situation. Faire construire successivement l'image du motif par $f$ (symétrie d'axe $d_1$) puis par $g$ (symétrie d'axe $d_2$), observer le motif final obtenu et identifier l'application simple qui produit le même effet avant de valider la résolution de la question 1. &
+Présenter les deux images construites et l'identification effectuée. &
+\tracetitle{Synthèse : résolution de la question 1}
+En appliquant successivement les deux symétries d'axes parallèles $d_1$ et $d_2$, on obtient un motif final qui est le \textbf{translaté} du motif initial : la composée $g\circ f$ produit le même effet qu'une translation de vecteur horizontal (perpendiculaire aux axes), de longueur égale au double de la distance entre les deux axes (ici 10 carreaux, $2\times5$). Voir la figure (les pointillés relient un point, son image intermédiaire et son image finale).
+
+\figParSit \\
+\hline
+
+\moment{Institutionnalisation} &
+Observation et manipulation en petits groupes. Consignes du guide : renforcer et clarifier les notions de symétries et de translation déjà installées en classe de 4\textsuperscript{e} ; utiliser le vocabulaire « une application $f$ suivie d'une application $g$ » pour traduire la composée $g\circ f$ ; faire observer l'effet de la composée de deux symétries orthogonales sur une figure simple ; faire identifier par les élèves l'application qui produit le même effet (il ne s'agit pas de propriétés à retenir).
+
+\textbf{Évaluation visée (guide)} : identification de la composée de deux symétries orthogonales d'axes parallèles. &
+Observer l'effet de la composée sur une figure simple et identifier l'application qui produit le même effet. &
+\tracetitle{1) Composée de deux symétries orthogonales d'axes parallèles}
+On appelle \textbf{composée} de $f$ suivie de $g$ l'application, notée $g\circ f$ (« $g$ rond $f$ »), qui consiste à appliquer d'abord $f$, puis $g$ au résultat.
+
+Faisons observer l'effet de la composée de deux symétries orthogonales dont les axes $d_1$ et $d_2$ sont \textbf{parallèles} sur une figure simple : le motif final est le translaté du motif initial. On identifie ainsi la composée $g\circ f$ à une \textbf{translation} (de vecteur perpendiculaire aux axes, de longueur égale au double de la distance entre les axes) : c'est l'application simple qui produit le même effet. \\
+\hline
+
+\moment{Institutionnalisation (suite)} &
+Méthode démonstrative ; faire faire (travail individuel). Consignes du guide : la construction de l'image d'une figure par chacune des applications (dont on prend la composée) constitue un pré-requis incontournable ; travailler à la maîtrise des instruments de géométrie par les apprenants.
+
+\textbf{Évaluation visée (guide)} : construction de l'image d'une figure par la composée de deux symétries orthogonales d'axes parallèles. &
+Construire l'image d'une figure par une composée en deux étapes successives, point par point, à l'équerre, à la règle graduée et au compas. &
+\tracetitle{2) Construction de l'image d'une figure par une composée}
+Pour construire l'image d'une figure par la composée $g\circ f$ :
+\begin{enumerate}[label=\arabic*),leftmargin=*,nosep]
+\item construire l'image intermédiaire de la figure par $f$ (construction de la classe de 4\textsuperscript{e}, point par point) ;
+\item construire l'image finale de l'image intermédiaire par $g$ (même construction, point par point).
+\end{enumerate}
+
+On vérifie à chaque étape la maîtrise des instruments : équerre pour les perpendiculaires, règle graduée et compas pour reporter les longueurs (milieux et distances aux axes). \\
+\hline
+
+\moment{Exercice d'application} &
+Proposer l'exercice, circuler, vérifier les constructions successives et l'identification, puis corriger collectivement. &
+Construire l'image d'un triangle par deux symétries orthogonales d'axes parallèles successives et identifier la composée. &
+\exo{Exercice d'application}
+Sur papier quadrillé, on place les points $A(1 ; 1)$, $B(4 ; 2)$ et $C(1 ; 4)$ (l'unité est le côté d'un carreau). Les droites $d_1$ et $d_2$ sont les droites verticales d'équations $x=6$ et $x=12$. On note $f$ la symétrie orthogonale d'axe $d_1$ et $g$ celle d'axe $d_2$.
+
+\begin{enumerate}[label=\arabic*),leftmargin=*,nosep]
+\item Construire l'image du triangle $ABC$ par $f$ : on la notera $A'B'C'$.
+\item Construire l'image de $A'B'C'$ par $g$ : on la notera $A''B''C''$.
+\item Identifier l'application simple qui produit le même effet que $g\circ f$ et préciser son vecteur.
+\end{enumerate}
+\resol{Résolution}
+1) Par la symétrie d'axe $d_1$ ($x=6$) : $A'(11 ; 1)$, $B'(8 ; 2)$, $C'(11 ; 4)$ (voir la figure).
+
+2) Par la symétrie d'axe $d_2$ ($x=12$) appliquée à $A'B'C'$ : $A''(13 ; 1)$, $B''(16 ; 2)$, $C''(13 ; 4)$.
+
+\figAppPar
+
+3) $A''B''C''$ est le translaté de $ABC$ : $g\circ f$ est la translation de vecteur horizontal de 12 carreaux vers la droite (la distance entre les axes est 6 carreaux, et $2\times6=12$). \\
+\hline
+
+\moment{Exercice de maison} &
+Donner l'exercice de construction à domicile et exiger des constructions soignées. &
+Construire l'image d'un segment par deux symétries orthogonales d'axes parallèles horizontaux successives et identifier la composée. &
+\exo{Exercice de maison}
+Sur papier quadrillé, on place les points $A(1 ; 2)$ et $B(5 ; 2)$. Les droites $d_1$ et $d_2$ sont les droites horizontales d'équations $y=5$ et $y=9$. On note $f$ la symétrie orthogonale d'axe $d_1$ et $g$ celle d'axe $d_2$. Construire l'image du segment $[AB]$ par $f$, puis son image par $g$. Identifier l'application simple qui produit le même effet que $g\circ f$.
+\resol{Résolution}
+Par $f$ (axe $y=5$) : $A'(1 ; 8)$ et $B'(5 ; 8)$. Par $g$ (axe $y=9$) appliquée à $A'B'$ : $A''(1 ; 10)$ et $B''(5 ; 10)$.
+
+$A''B''$ est le translaté de $AB$ : $g\circ f$ est la translation de vecteur vertical de 8 carreaux vers le haut (la distance entre les axes est 4 carreaux, et $2\times4=8$). \\
+\hline
+
+% ---------- SÉANCE 3 ----------
+\seance{3}
+\moment{Synthèse : questions 2 et 3} &
+Faire rappeler la situation. Faire appliquer successivement $f$ puis $g$ (axes perpendiculaires) au motif, observer le motif final et l'identifier ; puis faire appliquer successivement les deux translations $\vec{u}$ et $\vec{v}$ de la frise et identifier la translation unique qui donne le motif final avant de valider les synthèses des questions 2 et 3. &
+Présenter les motifs finaux obtenus et les identifications effectuées. &
+\tracetitle{Synthèse : résolution des questions 2 et 3}
+\textbf{Question 2.} Avec deux axes \textbf{perpendiculaires} $d_3$ et $d_4$ se coupant en $O$, le motif final est l'image du motif initial par la \textbf{symétrie centrale de centre $O$} (point d'intersection des axes) : la composée $g\circ f$ produit le même effet que cette symétrie centrale (voir la figure).
+
+\figPerpSit
+
+\textbf{Question 3.} En appliquant successivement les translations de vecteurs $\vec{u}$ et $\vec{v}$, le motif final est le translaté du motif initial par le vecteur $\vec{u}+\vec{v}$ (somme des deux vecteurs, construite par le bout de la flèche $\vec{u}$ puis $\vec{v}$) : la composée des deux translations est la translation de vecteur $\vec{u}+\vec{v}$ (voir la figure).
+
+\figTransSit \\
+\hline
+
+\moment{Institutionnalisation} &
+Observation et manipulation en petits groupes. Consignes du guide : renforcer et clarifier les notions de symétries et de translation déjà installées en classe de 4\textsuperscript{e} ; utiliser le vocabulaire « une application $f$ suivie d'une application $g$ » pour traduire la composée $g\circ f$ ; faire observer l'effet des composées sur une figure simple ; faire identifier par les élèves l'application qui produit le même effet (il ne s'agit pas de propriétés à retenir).
+
+\textbf{Évaluations visées (guide)} : identification de la composée de deux symétries orthogonales d'axes perpendiculaires ; identification de la composée de deux translations. &
+Observer les effets des composées sur une figure simple et identifier les applications qui produisent les mêmes effets. &
+\tracetitle{1) Composées : axes perpendiculaires et deux translations}
+\textbf{a) Deux symétries orthogonales d'axes perpendiculaires}
+
+Faisons observer l'effet de la composée de deux symétries orthogonales dont les axes $d_1$ et $d_2$ sont \textbf{perpendiculaires} et se coupent en $O$ sur une figure simple : le motif final est l'image du motif initial par la \textbf{symétrie centrale de centre $O$}. On identifie ainsi la composée $g\circ f$ à la symétrie centrale de centre $O$, point d'intersection des axes.
+
+\textbf{b) Composée de deux translations}
+
+Faisons observer l'effet de deux translations successives, de vecteurs $\vec{u}$ et $\vec{v}$, sur une figure simple : le motif final est le translaté du motif initial par le vecteur $\vec{u}+\vec{v}$. On identifie ainsi la composée des deux translations à la \textbf{translation de vecteur $\vec{u}+\vec{v}$} (somme des deux vecteurs). \\
+\hline
+
+\moment{Institutionnalisation (suite)} &
+Méthode démonstrative ; faire faire (travail individuel). Consignes du guide : recours aux ressources du cours (définitions, propriétés) ; investir toute situation utile à l'entraînement des apprenants à la justification ; la construction de l'image d'une figure par chacune des applications constitue un pré-requis incontournable.
+
+\textbf{Évaluations visées (guide)} : justification d'une propriété d'une configuration ; justification d'un programme de construction simple. &
+Justifier, à l'aide des définitions et des propriétés du cours, que la composée de deux symétries d'axes perpendiculaires est une symétrie centrale, et justifier le programme de construction d'une image par une composée. &
+\tracetitle{2) Justification}
+\textbf{a) Propriété d'une configuration : axes perpendiculaires}
+
+Soient $f$ la symétrie orthogonale d'axe $d_1$, $g$ celle d'axe $d_2$, avec $d_1$ et $d_2$ perpendiculaires en $O$. Pour un point $M$, notons $P$ son image par $f$ et $N$ l'image de $P$ par $g$.
+
+\begin{enumerate}[label=\arabic*),leftmargin=*,nosep]
+\item $d_1$ est la médiatrice de $[MP]$ et $O$ appartient à $d_1$, donc $OM=OP$. De même, $d_2$ est la médiatrice de $[PN]$ et $O$ appartient à $d_2$, donc $OP=ON$. Ainsi $OM=OP=ON$.
+\item $d_1$ est la bissectrice de l'angle $\widehat{MOP}$ et $d_2$ celle de l'angle $\widehat{PON}$ ; comme $d_1$ est perpendiculaire à $d_2$, on obtient $\widehat{MOP}+\widehat{PON}=2\times90^\circ=180^\circ$ : les points $M$, $O$ et $N$ sont alignés.
+\item $O$ est sur $[MN]$ et $OM=ON$ : $O$ est le milieu de $[MN]$. Donc $N$ est l'image de $M$ par la symétrie centrale de centre $O$ : la composée $g\circ f$ est cette symétrie centrale.
+\end{enumerate}
+
+\textbf{b) Programme de construction simple}
+
+Pour construire l'image d'un point $M$ par une composée $g\circ f$, on utilise le programme : 1) construire $P$, image de $M$ par $f$ ; 2) construire $N$, image de $P$ par $g$. Ce programme est justifié par la définition même de la composée : l'image de $M$ par $g\circ f$ est l'image de $P$ (image de $M$ par $f$) par $g$, c'est-à-dire $N$. \\
+\hline
+
+\moment{Exercice d'application} &
+Proposer l'exercice, circuler, vérifier les constructions successives (en deux étapes) et la résultante identifiée, puis corriger collectivement. &
+Construire l'image d'un triangle par deux translations successives et identifier la translation résultante. &
+\exo{Exercice d'application}
+Sur papier quadrillé, on place les points $D(1 ; 1)$, $E(3 ; 2)$ et $F(1 ; 3)$. Le vecteur $\vec{u}$ fait passer chaque point de 5 carreaux à droite et 1 carreau en haut ; le vecteur $\vec{v}$ fait passer chaque point de 1 carreau à gauche et 3 carreaux en haut.
+
+\begin{enumerate}[label=\arabic*),leftmargin=*,nosep]
+\item Construire l'image du triangle $DEF$ par la translation de vecteur $\vec{u}$ : on la notera $D'E'F'$.
+\item Construire l'image de $D'E'F'$ par la translation de vecteur $\vec{v}$ : on la notera $D''E''F''$.
+\item Identifier la translation unique qui donne $D''E''F''$ à partir de $DEF$.
+\end{enumerate}
+\resol{Résolution}
+1) Par la translation $\vec{u}$ : $D'(6 ; 2)$, $E'(8 ; 3)$, $F'(6 ; 4)$ (voir la figure).
+
+2) Par la translation $\vec{v}$ appliquée à $D'E'F'$ : $D''(5 ; 5)$, $E''(7 ; 6)$, $F''(5 ; 7)$.
+
+\figAppTrans
+
+3) $D''E''F''$ est le translaté de $DEF$ par le vecteur $\vec{u}+\vec{v}$ : 4 carreaux à droite et 4 carreaux en haut. \\
+\hline
+
+\moment{Exercice de maison} &
+Donner l'exercice de construction à domicile et exiger des constructions soignées en deux étapes. &
+Construire l'image d'un triangle par deux symétries orthogonales d'axes perpendiculaires successives et identifier la composée. &
+\exo{Exercice de maison}
+Sur papier quadrillé, on place les points $A(1 ; 1)$, $B(4 ; 2)$ et $C(2 ; 4)$. La droite $d_1$ est la droite horizontale d'équation $y=7$ et la droite $d_2$ est la droite verticale d'équation $x=8$ ; elles se coupent en $O$. On note $f$ la symétrie orthogonale d'axe $d_1$ et $g$ celle d'axe $d_2$. Construire l'image du triangle $ABC$ par $f$, puis son image par $g$. Identifier l'application simple qui produit le même effet que $g\circ f$.
+\resol{Résolution}
+Par $f$ (axe $y=7$) : $A'(1 ; 13)$, $B'(4 ; 12)$, $C'(2 ; 10)$. Par $g$ (axe $x=8$) appliquée à $A'B'C'$ : $A''(15 ; 13)$, $B''(12 ; 12)$, $C''(14 ; 10)$ (voir la figure).
+
+$A''B''C''$ est l'image de $ABC$ par la symétrie centrale de centre $O(8 ; 7)$, point d'intersection des axes.
+
+\figMaisonPerp \\
+\hline
+
+% ---------- SÉANCE 4 ----------
+\seance{4}
+\moment{Évaluation et remédiation} &
+Faire rappeler le vocabulaire de la composée ($f$ suivie de $g$ notée $g\circ f$), l'identification des composées (deux symétries d'axes parallèles : translation ; deux symétries d'axes perpendiculaires : symétrie centrale au point d'intersection ; deux translations : translation de vecteur somme), la construction d'une image par une composée en deux étapes, et la justification d'une propriété ou d'un programme de construction. Soumettre l'évaluation ci-contre (35 min), ramasser les copies, corriger collectivement les points sensibles, puis proposer les exercices de remédiation (20 min) selon les difficultés observées. &
+Composer individuellement, puis travailler les remédiations nécessaires selon les difficultés rencontrées. &
+\tracetitle{Résolution de l'évaluation et des remédiations}
+
+\textbf{Exercice 1 :} a) Les axes sont parallèles : la composée est une translation (de vecteur perpendiculaire aux axes). b) Les axes sont perpendiculaires : la composée est la symétrie centrale de centre $O$, point d'intersection des axes. c) La composée des deux translations est la translation de vecteur $\vec{u}+\vec{v}$. d) « $f$ suivie de $g$ » s'écrit $g\circ f$ (« $g$ rond $f$ »).
+
+\textbf{Exercice 2 :} 1) Par la symétrie d'axe $d_1$ ($x=6$) : $A'(11 ; 2)$, $B'(8 ; 3)$, $C'(10 ; 5)$ (voir les représentations graphiques ci-dessous). 2) Par la symétrie d'axe $d_2$ ($x=12$) : $A''(13 ; 2)$, $B''(16 ; 3)$, $C''(14 ; 5)$. 3) $A''B''C''$ est le translaté de $ABC$ : $g\circ f$ est la translation de vecteur horizontal de 12 carreaux vers la droite (la distance entre les axes est 6 carreaux, et $2\times6=12$).
+
+\textbf{Exercice 3 :} 1) Par la translation $\vec{u}$ (3 à droite, 3 en haut) : $A'(4 ; 4)$, $B'(6 ; 5)$, $C'(4 ; 7)$ (voir les représentations graphiques ci-dessous). 2) Par la translation $\vec{v}$ (4 à droite, 1 en bas) : $A''(8 ; 3)$, $B''(10 ; 4)$, $C''(8 ; 6)$. 3) La translation unique est celle de vecteur $\vec{u}+\vec{v}$ : 7 carreaux à droite et 2 carreaux en haut.
+
+\textbf{Exercice 4 :} Pour un point $M$, $P$ est son image par $f$ et $N$ l'image de $P$ par $g$. 1) $d_1$ est la médiatrice de $[MP]$ et $O\in d_1$, donc $OM=OP$. 2) $d_2$ est la médiatrice de $[PN]$ et $O\in d_2$, donc $OP=ON$ ; ainsi $OM=OP=ON$. 3) $d_1$ est la bissectrice de $\widehat{MOP}$ et $d_2$ celle de $\widehat{PON}$ ; comme $d_1\perp d_2$, on a $\widehat{MOP}+\widehat{PON}=2\times90^\circ=180^\circ$, donc $M$, $O$, $N$ sont alignés. 4) $O$ est sur $[MN]$ et $OM=ON$ : $O$ est le milieu de $[MN]$, donc $N$ est l'image de $M$ par la symétrie centrale de centre $O$ ; $g\circ f$ est cette symétrie centrale.
+
+\textbf{Remédiations :} 1) a) L'image de $M(2 ; 3)$ par la symétrie d'axe horizontal $y=6$ est $M'(2 ; 9)$. b) L'image de $M(2 ; 3)$ par la symétrie centrale de centre $O(5 ; 3)$ est $M'(8 ; 3)$ ($O$ est le milieu de $[MM']$). c) L'image de $M(2 ; 3)$ par la translation de 4 carreaux à droite et 2 carreaux en haut est $M'(6 ; 5)$.
+
+2) Les axes sont parallèles (distincts) : la composée des deux symétries orthogonales est une translation, de vecteur perpendiculaire aux axes (on identifie l'application qui produit le même effet).
+
+3) Par la symétrie d'axe $d_1$ ($x=5$) : $A'(9 ; 3)$, $B'(7 ; 4)$, $C'(9 ; 5)$. Par la symétrie d'axe $d_2$ ($y=7$) : $A''(9 ; 11)$, $B''(7 ; 10)$, $C''(9 ; 9)$ (voir les représentations graphiques ci-dessous). La composée est la symétrie centrale de centre $O(5 ; 7)$, point d'intersection des axes.
+
+4) Le programme donne bien l'image par la composée : par définition, $g\circ f$ signifie appliquer d'abord $f$, puis $g$ ; l'image de $M$ par $f$ est $P$, donc l'image de $M$ par $g\circ f$ est l'image de $P$ par $g$, c'est-à-dire $N$, obtenu à l'étape 2 du programme.
+
+Remédiations attendues : reconstruire l'image d'un point par chacune des applications simples de la classe de 4\textsuperscript{e} (symétrie orthogonale : médiatrice et perpendiculaire ; symétrie centrale : milieu et report de longueur ; translation : parallélogramme et vecteur) ; construire l'image d'une figure par une composée en deux étapes successives, point par point, avec maîtrise des instruments ; identifier l'application simple qui produit le même effet que la composée (translation pour deux axes parallèles ou deux translations, symétrie centrale pour deux axes perpendiculaires) ; rédiger une justification courte à l'aide des définitions et des propriétés du cours (médiatrices, bissectrices, milieu). \\
+\hline
+
+\moment{Résolution : représentations graphiques} &
+Faire présenter et commenter les constructions des exercices de construction de l'évaluation (exercices 2 et 3) et de la remédiation (exercice 3), en deux étapes (image intermédiaire puis image finale). &
+Lire les figures, vérifier les constructions effectuées et les identifications annoncées, puis suivre la correction. &
+\tracetitle{Représentations graphiques (évaluation exercices 2 et 3 ; remédiation exercice 3)}
+\textbf{Évaluation, exercice 2 :} deux symétries d'axes parallèles ($d_1$ : $x=6$, $d_2$ : $x=12$) ; composée identifiée à la translation de 12 carreaux à droite.
+
+\figEvalPar
+
+\textbf{Évaluation, exercice 3 :} deux translations ($\vec{u}$ puis $\vec{v}$) ; composée identifiée à la translation de vecteur $\vec{u}+\vec{v}$ (7 à droite, 2 en haut).
+
+\figEvalTrans
+
+\textbf{Remédiation, exercice 3 :} deux symétries d'axes perpendiculaires ($d_1$ : $x=5$, $d_2$ : $y=7$) ; composée identifiée à la symétrie centrale de centre $O(5 ; 7)$.
+
+\figRemPerp \\
+\hline
+
+\moment{Évaluation (35 min) et remédiation (20 min)} &
+Surveiller l'évaluation, corriger les points sensibles et organiser ensuite le travail de remédiation en fonction des erreurs observées. &
+Traiter d'abord l'évaluation, puis les exercices de remédiation qui correspondent aux difficultés rencontrées. &
+\tracetitle{Évaluation (35 min)}
+
+\textbf{Exercice 1 (4 pts)}
+\begin{enumerate}[label=\arabic*),leftmargin=*,nosep]
+\item $f$ et $g$ sont les symétries orthogonales d'axes $d$ et $d'$ parallèles distinctes. Identifier $g\circ f$.
+\item $f$ et $g$ sont les symétries orthogonales d'axes $d_1$ et $d_2$ perpendiculaires en $O$. Identifier $g\circ f$.
+\item Translations successives de vecteurs $\vec{u}$ et $\vec{v}$ : identifier la translation unique équivalente.
+\item Écrire « $f$ suivie de $g$ » avec la notation des composées.
+\end{enumerate}
+
+\textbf{Exercice 2 (6 pts)}\par
+Sur papier quadrillé : $A(1 ; 2)$, $B(4 ; 3)$, $C(2 ; 5)$ ; $d_1$ et $d_2$ verticales d'équations $x=6$ et $x=12$ ($f$ symétrie d'axe $d_1$, $g$ symétrie d'axe $d_2$).
+\begin{enumerate}[label=\arabic*),leftmargin=*,nosep]
+\item Construire l'image du triangle $ABC$ par $f$ (on la notera $A'B'C'$).
+\item Construire l'image de $A'B'C'$ par $g$ (on la notera $A''B''C''$).
+\item Identifier $g\circ f$ et préciser son vecteur.
+\end{enumerate}
+
+\textbf{Exercice 3 (5 pts)}\par
+Sur papier quadrillé : $A(1 ; 1)$, $B(3 ; 2)$, $C(1 ; 4)$ ; $\vec{u}$ : 3 à droite, 3 en haut ; $\vec{v}$ : 4 à droite, 1 en bas.
+\begin{enumerate}[label=\arabic*),leftmargin=*,nosep]
+\item Construire l'image du triangle $ABC$ par la translation de vecteur $\vec{u}$.
+\item Construire l'image obtenue par la translation de vecteur $\vec{v}$.
+\item Identifier la translation unique qui produit le même effet et préciser son vecteur.
+\end{enumerate}
+
+\textbf{Exercice 4 (5 pts)}\par
+$f$ symétrie d'axe $d_1$, $g$ symétrie d'axe $d_2$, $d_1$ et $d_2$ perpendiculaires en $O$. $P$ image de $M$ par $f$, $N$ image de $P$ par $g$ :
+\begin{enumerate}[label=\arabic*),leftmargin=*,nosep]
+\item Justifier que $OM=OP$.
+\item Justifier que $OP=ON$. En déduire que $OM=OP=ON$.
+\item Justifier que $M$, $O$, $N$ sont alignés (indication : $d_1$ bissectrice de $\widehat{MOP}$, $d_2$ bissectrice de $\widehat{PON}$).
+\item En déduire la nature de la composée $g\circ f$.
+\end{enumerate}
+
+\medskip
+\tracetitle{Exercices de remédiation (20 min)}
+\begin{enumerate}[label=\arabic*),leftmargin=*,nosep]
+\item Construire l'image du point $M(2 ; 3)$ : a) par la symétrie orthogonale d'axe la droite horizontale $y=6$ ; b) par la symétrie centrale de centre $O(5 ; 3)$ ; c) par la translation de 4 carreaux à droite et 2 carreaux en haut.
+\item Symétries d'axes $d_a$ et $d_b$ parallèles distinctes ($f$ puis $g$) : identifier $g\circ f$.
+\item Sur papier quadrillé : $A(1 ; 3)$, $B(3 ; 4)$, $C(1 ; 5)$ ; $d_1$ verticale ($x=5$), $d_2$ horizontale ($y=7$). Construire les images par $f$ (symétrie d'axe $d_1$) puis $g$ (symétrie d'axe $d_2$) et identifier la composée.
+\item Programme : 1) construire $P$, image de $M$ par $f$ ; 2) construire $N$, image de $P$ par $g$ ($f$, $g$ symétries d'axes parallèles $d_1$, $d_2$). Justifier que $N$ est l'image de $M$ par $g\circ f$.
+\end{enumerate}
+
+\medskip
+Observation : \dotfill
+
+\dotfill
+
+\dotfill \\
+\hline
+
+\end{longtable}
+\end{document}
