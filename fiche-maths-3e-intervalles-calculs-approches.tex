@@ -172,6 +172,38 @@
 \end{tikzpicture}
 \end{center}}
 
+
+\newcommand{\figIntervallesIllimites}{%
+\begin{center}
+\begin{tikzpicture}[x=0.62cm,y=0.85cm,font=\footnotesize]
+% ligne 1 : [2;+infini[
+\draw[gray!60] (-0.6,3.2) -- (10.2,3.2);
+\foreach \i in {0,...,10} {\draw[gray!60] (\i,3.12) -- (\i,3.28);}
+\draw[blue!55!black,very thick,->] (2,3.2) -- (9.2,3.2);
+\fill[blue!55!black] (2,3.2) circle (2.2pt);
+\node[anchor=west] at (10.35,3.2) {$[2\,;+\infty[$};
+% ligne 2 : ]2;+infini[
+\draw[gray!60] (-0.6,2.4) -- (10.2,2.4);
+\foreach \i in {0,...,10} {\draw[gray!60] (\i,2.32) -- (\i,2.48);}
+\draw[green!45!black,very thick,->] (2,2.4) -- (9.2,2.4);
+\draw[green!45!black,very thick,fill=white] (2,2.4) circle (2.2pt);
+\node[anchor=west] at (10.35,2.4) {$]2\,;+\infty[$};
+% ligne 3 : ]-infini;5]
+\draw[gray!60] (-0.6,1.6) -- (10.2,1.6);
+\foreach \i in {0,...,10} {\draw[gray!60] (\i,1.52) -- (\i,1.68);}
+\draw[red!70!black,very thick,->] (5,1.6) -- (-0.4,1.6);
+\fill[red!70!black] (5,1.6) circle (2.2pt);
+\node[anchor=west] at (10.35,1.6) {$]-\infty\,;5]$};
+% ligne 4 : ]-infini;5[
+\draw[gray!60] (-0.6,0.8) -- (10.2,0.8);
+\foreach \i in {0,...,10} {\draw[gray!60] (\i,0.72) -- (\i,0.88);}
+\draw[orange!75!black,very thick,->] (5,0.8) -- (-0.4,0.8);
+\draw[orange!75!black,very thick,fill=white] (5,0.8) circle (2.2pt);
+\node[anchor=west] at (10.35,0.8) {$]-\infty\,;5[$};
+\foreach \i in {0,...,10} {\node at (\i,0.3) {$\i$};}
+\end{tikzpicture}
+\end{center}}
+
 \begin{document}
 \fontsize{9}{11}\selectfont
 % ===== Tableau d'identification =====
@@ -238,7 +270,7 @@
 \multicolumn{1}{c|}{\textbf{Contenus}} \\
 \hline
 Reconnaître &
-Intervalles $[a;b]$, $]a;b[$, $[a;b[$, $]a;b]$ ($a<b$) : bornes incluses et bornes exclues ; intersection et réunion de deux intervalles. \\
+Intervalles $[a;b]$, $]a;b[$, $[a;b[$, $]a;b]$ ($a<b$) : bornes incluses et bornes exclues ; intersection et réunion de deux intervalles ; intervalles non bornés $[a;+\infty[$, $]a;+\infty[$, $]-\infty;b]$, $]-\infty;b[$. \\
 \hline
 Calculer &
 Comparaison de deux nombres réels ; encadrement d'une somme, d'une différence, d'un produit, d'un quotient ; valeur approchée par défaut, par excès, arrondie (usage de tables numériques et de calculatrices). \\
@@ -339,7 +371,7 @@ Essais et calculs des groupes. \\
 Faire présenter les premières recherches, relever les accords et les difficultés, puis organiser la suite : la question 1 sera résolue et institutionnalisée à la séance 2, la question 2 à la séance 3, la question 3 à la séance 4, la question 4 à la séance 5 ; la séance 6 sera consacrée à l'évaluation et à la remédiation. &
 Présenter intervalles écrits, valeurs compatibles retenues, encadrements du périmètre et de l'aire et encadrement de la diagonale ; comparer les méthodes. &
 \textbf{Bilan provisoire}\par
-Les recherches sur les inégalités doubles (bornes incluses) permettent d'écrire des intervalles fermés, mais il reste à systématiser : intervalles ouverts et mixtes, bornes incluses ou exclues et appartenance ; intersection et réunion ; encadrements d'une somme, d'une différence, d'un produit et d'un quotient ; valeur approchée par défaut, par excès et arrondie à l'aide des carrés encadrants, des tables et de la calculatrice.\par
+Les recherches sur les inégalités doubles (bornes incluses) permettent d'écrire des intervalles fermés, mais il reste à systématiser : intervalles ouverts et mixtes, bornes incluses ou exclues et appartenance ; intervalles non bornés (demi-droites) ; intersection et réunion ; encadrements d'une somme, d'une différence, d'un produit et d'un quotient ; valeur approchée par défaut, par excès et arrondie à l'aide des carrés encadrants, des tables et de la calculatrice.\par
 Organisation retenue : question 1 à la séance 2 ; question 2 à la séance 3 ; question 3 à la séance 4 ; question 4 à la séance 5 ; évaluation et remédiation à la séance 6. \\
 \hline
 
@@ -371,6 +403,35 @@ Sur une droite graduée, un intervalle se représente par un segment : un point 
 
 \figIntervalles
 
+\textbf{Intervalles non bornés.} Quand une borne est infinie, l'intervalle est une demi-droite : $[a;+\infty[$ est l'ensemble des nombres $\ge a$, $]a;+\infty[$ des nombres $>a$, $]-\infty;b]$ des nombres $\le b$ et $]-\infty;b[$ des nombres $<b$. Le symbole $\infty$ n'est jamais inclus : une borne infinie n'a pas de point sur la droite graduée, et la représentation se termine par une flèche.
+
+\figIntervallesIllimites
+
+\textbf{Tableau récapitulatif des intervalles.}
+
+{\footnotesize
+\begin{tabular}{|>{\centering\arraybackslash}p{1.9cm}|p{4.4cm}|p{3.2cm}|}
+\hline
+\textbf{Écriture} & \textbf{Lecture} & \textbf{Ensemble des $x$ tels que} \\
+\hline
+$[a;b]$ & fermé en $a$ et en $b$ & $a\le x\le b$ \\
+\hline
+$]a;b]$ & ouvert en $a$, fermé en $b$ & $a<x\le b$ \\
+\hline
+$[a;b[$ & fermé en $a$, ouvert en $b$ & $a\le x<b$ \\
+\hline
+$]a;b[$ & ouvert en $a$ et en $b$ & $a<x<b$ \\
+\hline
+$[a;+\infty[$ & nombres $\ge a$ & $x\ge a$ \\
+\hline
+$]a;+\infty[$ & nombres $>a$ & $x>a$ \\
+\hline
+$]-\infty;b]$ & nombres $\le b$ & $x\le b$ \\
+\hline
+$]-\infty;b[$ & nombres $<b$ & $x<b$ \\
+\hline
+\end{tabular}}
+
 \textbf{Comparaison de nombres réels.} Pour deux réels $a$ et $b$ : $a<b$ si et seulement si $b-a>0$. Si $0\le a<b$, alors $a^2<b^2$ : pour comparer deux nombres positifs, on compare leurs carrés. Exemple : $\sqrt{50}>7$ car $7^2=49<50$. \\
 \hline
 
@@ -382,11 +443,14 @@ Sur la figure des trois droites graduées :
 \begin{enumerate}[label=\arabic*),leftmargin=*,nosep]
 \item Écrire les trois intervalles représentés.
 \item Le nombre $5$ appartient-il à chacun d'eux ? Justifier.
+\item Sur la figure des intervalles non bornés de l'institutionnalisation, écrire les quatre intervalles représentés.
 \end{enumerate}
 \resol{Résolution}
 1) $[2;5]$, $]6;8[$ et $[3;7[$.
 
-2) $5\in[2;5]$ (borne incluse) ; $5\notin]6;8[$ ; $5\in[3;7[$ (car $3\le5<7$). \\
+2) $5\in[2;5]$ (borne incluse) ; $5\notin]6;8[$ ; $5\in[3;7[$ (car $3\le5<7$).
+
+3) $[2;+\infty[$, $]2;+\infty[$, $]-\infty;5]$ et $]-\infty;5[$. \\
 \hline
 
 \moment{Exercice de maison} &
@@ -397,13 +461,16 @@ Passer d'une double inégalité à un intervalle et tester une appartenance. &
 \item Écrire sous forme d'intervalle : $2<x\le 7$.
 \item Écrire sous forme d'inégalités doubles : $[4;9[$.
 \item Le nombre $7$ appartient-il à $[3;7[$ ? Justifier.
+\item Écrire sous forme d'intervalle : $x>3$.
 \end{enumerate}
 \resol{Résolution}
 1) $]2;7]$.
 
 2) $4\le x<9$.
 
-3) Non : la borne $7$ est exclue (point creux), et $7<7$ est faux. \\
+3) Non : la borne $7$ est exclue (point creux), et $7<7$ est faux.
+
+4) $]3;+\infty[$. \\
 \hline
 
 % ---------- SÉANCE 3 ----------
@@ -431,7 +498,7 @@ Sur la figure, les deux premières lignes donnent $I=[1;6]$ et $J=[4;9]$ ; la tr
 
 \figInterReunion
 
-Si deux intervalles sont disjoints, leur réunion n'est pas un intervalle (par exemple $[1;2]\cup[4;5]$ forme deux segments séparés). \\
+Si deux intervalles sont disjoints, leur réunion n'est pas un intervalle (par exemple $[1;2]\cup[4;5]$ forme deux segments séparés). On peut aussi intersecter ou réunir des intervalles non bornés : par exemple $[2;+\infty[\cap]-\infty;5]=[2;5]$. \\
 \hline
 
 \moment{Exercice d'application} &
@@ -590,7 +657,7 @@ Faire rappeler les intervalles (bornes incluses et exclues, appartenance), l'int
 Composer individuellement, puis travailler les remédiations nécessaires selon les difficultés rencontrées. &
 \tracetitle{Résolution de l'évaluation et des remédiations}
 
-\textbf{Exercice 1 :} a) $-2<x\le4$. b) $4\in]{}-2;4]$ : oui (borne incluse). ${}-2\notin]{}-2;4]$ : non (borne exclue).
+\textbf{Exercice 1 :} a) $-2<x\le4$. b) $4\in]{}-2;4]$ : oui (borne incluse). $5\in[3;+\infty[$ : oui, car $5\ge3$.
 
 \textbf{Exercice 2 :} a) $I\cap J=[5;7]$. b) $I\cup J=[1;10]$.
 
@@ -598,7 +665,7 @@ Composer individuellement, puis travailler les remédiations nécessaires selon 
 
 \textbf{Exercice 4 :} $2{,}64^2=6{,}9696<7<7{,}0225=2{,}65^2$, donc $2{,}64<\sqrt7<2{,}65$. Par défaut $2{,}64$ ; par excès $2{,}65$ ; arrondie au centième $2{,}65$ ($\sqrt7\approx2{,}646$).
 
-\textbf{Remédiations :} 1) Borne incluse : point plein sur la droite graduée ; borne exclue : point creux.
+\textbf{Remédiations :} 1) Borne incluse : point plein sur la droite graduée ; borne exclue : point creux. Une borne $+\infty$ ou $-\infty$ n'est jamais incluse : pas de point, la représentation se termine par une flèche.
 
 2) L'intersection est la partie commune des deux segments sur la droite graduée.
 
@@ -618,7 +685,7 @@ Traiter d'abord l'évaluation, puis les exercices de remédiation qui correspond
 On considère l'intervalle $]{}-2;4]$.
 \begin{enumerate}[label=\arabic*),leftmargin=*,nosep]
 \item Écrire les nombres de cet intervalle sous forme d'inégalités.
-\item Le nombre $4$ appartient-il à cet intervalle ? Le nombre $-2$ ? Justifier.
+\item Le nombre $4$ appartient-il à cet intervalle ? Le nombre $5$ appartient-il à $[3;+\infty[$ ? Justifier.
 \end{enumerate}
 
 \textbf{Exercice 2 (4 pts)}\par
@@ -637,7 +704,7 @@ Encadrer $\sqrt7$ à $0{,}01$ près. Donner sa valeur approchée par défaut, sa
 \medskip
 \tracetitle{Exercices de remédiation (20 min)}
 \begin{enumerate}[label=\arabic*),leftmargin=*,nosep]
-\item Comment reconnaître, sur une droite graduée, une borne incluse ou une borne exclue ?
+\item Comment reconnaître, sur une droite graduée, une borne incluse ou une borne exclue ? Que signifie une borne égale à $+\infty$ ou $-\infty$ ?
 \item Que représente l'intersection de deux intervalles sur une droite graduée ?
 \item On a $x\in]1{,}2;1{,}3[$ et $y\in]2{,}4;2{,}5[$. Encadrer $x+y$.
 \item Encadrer $\sqrt{10}$ à $0{,}1$ près et donner les valeurs approchées par défaut et par excès.
