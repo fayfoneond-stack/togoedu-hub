@@ -77,26 +77,26 @@
 \begin{tikzpicture}[x=0.62cm,y=0.85cm,font=\footnotesize]
 % ligne 1 : [2;5] fermé
 \draw[gray!60] (-0.6,2.4) -- (10.2,2.4);
-\foreach \i in {0,...,10} \draw[gray!60] (\i,2.32) -- (\i,2.48);
+\foreach \i in {0,...,10} {\draw[gray!60] (\i,2.32) -- (\i,2.48);}
 \draw[blue!55!black,very thick] (2,2.4) -- (5,2.4);
 \fill[blue!55!black] (2,2.4) circle (2.2pt);
 \fill[blue!55!black] (5,2.4) circle (2.2pt);
 \node[anchor=west] at (10.35,2.4) {$[2\,;5]$};
 % ligne 2 : ]6;8[ ouvert
 \draw[gray!60] (-0.6,1.6) -- (10.2,1.6);
-\foreach \i in {0,...,10} \draw[gray!60] (\i,1.52) -- (\i,1.68);
+\foreach \i in {0,...,10} {\draw[gray!60] (\i,1.52) -- (\i,1.68);}
 \draw[green!45!black,very thick] (6,1.6) -- (8,1.6);
 \draw[green!45!black,very thick,fill=white] (6,1.6) circle (2.2pt);
 \draw[green!45!black,very thick,fill=white] (8,1.6) circle (2.2pt);
 \node[anchor=west] at (10.35,1.6) {$]6\,;8[$};
 % ligne 3 : [3;7[ mixte
 \draw[gray!60] (-0.6,0.8) -- (10.2,0.8);
-\foreach \i in {0,...,10} \draw[gray!60] (\i,0.72) -- (\i,0.88);
+\foreach \i in {0,...,10} {\draw[gray!60] (\i,0.72) -- (\i,0.88);}
 \draw[red!70!black,very thick] (3,0.8) -- (7,0.8);
 \fill[red!70!black] (3,0.8) circle (2.2pt);
 \draw[red!70!black,very thick,fill=white] (7,0.8) circle (2.2pt);
 \node[anchor=west] at (10.35,0.8) {$[3\,;7[$};
-\foreach \i in {0,...,10} \node at (\i,0.32) {$\i$};
+\foreach \i in {0,...,10} {\node at (\i,0.32) {$\i$};}
 \end{tikzpicture}
 \end{center}}
 
@@ -105,33 +105,33 @@
 \begin{tikzpicture}[x=0.55cm,y=0.8cm,font=\footnotesize]
 % ligne 1 : [1;6]
 \draw[gray!60] (-0.6,3.2) -- (10.2,3.2);
-\foreach \i in {0,...,10} \draw[gray!60] (\i,3.12) -- (\i,3.28);
+\foreach \i in {0,...,10} {\draw[gray!60] (\i,3.12) -- (\i,3.28);}
 \draw[blue!55!black,very thick] (1,3.2) -- (6,3.2);
 \fill[blue!55!black] (1,3.2) circle (2pt);
 \fill[blue!55!black] (6,3.2) circle (2pt);
 \node[anchor=west] at (10.35,3.2) {$[1\,;6]$};
 % ligne 2 : [4;9]
 \draw[gray!60] (-0.6,2.4) -- (10.2,2.4);
-\foreach \i in {0,...,10} \draw[gray!60] (\i,2.32) -- (\i,2.48);
+\foreach \i in {0,...,10} {\draw[gray!60] (\i,2.32) -- (\i,2.48);}
 \draw[green!45!black,very thick] (4,2.4) -- (9,2.4);
 \fill[green!45!black] (4,2.4) circle (2pt);
 \fill[green!45!black] (9,2.4) circle (2pt);
 \node[anchor=west] at (10.35,2.4) {$[4\,;9]$};
 % ligne 3 : intersection [4;6]
 \draw[gray!60] (-0.6,1.6) -- (10.2,1.6);
-\foreach \i in {0,...,10} \draw[gray!60] (\i,1.52) -- (\i,1.68);
+\foreach \i in {0,...,10} {\draw[gray!60] (\i,1.52) -- (\i,1.68);}
 \draw[red!70!black,very thick] (4,1.6) -- (6,1.6);
 \fill[red!70!black] (4,1.6) circle (2pt);
 \fill[red!70!black] (6,1.6) circle (2pt);
 \node[anchor=west] at (10.35,1.6) {$[4\,;6]$};
 % ligne 4 : reunion [1;9]
 \draw[gray!60] (-0.6,0.8) -- (10.2,0.8);
-\foreach \i in {0,...,10} \draw[gray!60] (\i,0.72) -- (\i,0.88);
+\foreach \i in {0,...,10} {\draw[gray!60] (\i,0.72) -- (\i,0.88);}
 \draw[orange!75!black,very thick] (1,0.8) -- (9,0.8);
 \fill[orange!75!black] (1,0.8) circle (2pt);
 \fill[orange!75!black] (9,0.8) circle (2pt);
 \node[anchor=west] at (10.35,0.8) {$[1\,;9]$};
-\foreach \i in {0,...,10} \node at (\i,0.3) {$\i$};
+\foreach \i in {0,...,10} {\node at (\i,0.3) {$\i$};}
 \end{tikzpicture}
 \end{center}}
 
