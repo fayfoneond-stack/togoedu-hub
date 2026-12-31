@@ -1,0 +1,622 @@
+% Fiche pédagogique de mathématiques — Classe de 3e
+% Leçon : Homothéties — FICHE N°14, LEÇON 14 (Applications du plan)
+% À coller / téléverser dans Overleaf (pdfLaTeX).
+% Tous les calculs des exercices, de l'évaluation et des remédiations ont été vérifiés.
+% Toutes les représentations demandées sont dessinées (TikZ).
+
+\documentclass[11pt]{article}
+
+\usepackage[a4paper,landscape,left=1cm,right=1cm,top=1.15cm,bottom=1.25cm,
+  headheight=0.65cm,headsep=0.35cm,footskip=0.85cm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage[french]{babel}
+\usepackage{mathptmx}
+\usepackage[table]{xcolor}
+\usepackage{array,tabularx,longtable}
+\usepackage{amsmath,amssymb}
+\usepackage{enumitem}
+\usepackage{fancyhdr}
+\usepackage{tikz}
+\usepackage{eso-pic}
+
+\definecolor{dkblue}{HTML}{1F4E78}
+\definecolor{dkred}{HTML}{C00000}
+\definecolor{lightgreen}{HTML}{E2EFDA}
+\definecolor{lightyellow}{HTML}{FFF2CC}
+\definecolor{cellgray}{HTML}{F2F2F2}
+\definecolor{peach}{HTML}{FCE4D6}
+\definecolor{seancefill}{HTML}{E6E6FF}
+\definecolor{watermark}{HTML}{E8E8E8}
+
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{2.5pt}
+\setlength{\tabcolsep}{4.5pt}
+\renewcommand{\arraystretch}{1.14}
+
+% Filigrane « Kodjone », comme sur la fiche témoin.
+\AddToShipoutPictureBG{%
+  \begin{tikzpicture}[remember picture,overlay]
+    \node[rotate=-32,text=watermark,opacity=0.65,
+      font=\fontsize{104}{104}\selectfont\bfseries]
+      at (current page.center) {Kodjone};
+  \end{tikzpicture}%
+}
+
+% En-tête et pied de page
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[C]{\textbf{\color{dkblue}\underline{FICHE PEDAGOGIQUE DE MATHEMATIQUES}}}
+\fancyfoot[R]{%
+  \begin{tikzpicture}[baseline=-0.75ex]
+    \node[draw=black,fill=peach,circle,inner sep=1.1pt]{\thepage};
+  \end{tikzpicture}\quad
+  \textit{\textbf{Maths 3\textsuperscript{e}}}%
+}
+\renewcommand{\headrulewidth}{0pt}
+\renewcommand{\footrulewidth}{0pt}
+
+% Commandes de mise en forme reprises de la fiche témoin
+\newcommand{\seance}[1]{%
+  \tikz[baseline=(n.base)]{%
+    \node[draw=dkblue,fill=seancefill,rounded corners=2pt,inner sep=2.5pt](n)
+      {\textbf{\color{dkblue}SEANCE #1}};}\par\vspace{2pt}%
+}
+\newcommand{\moment}[1]{{\color{dkblue}\textbf{#1}}\par}
+\newcommand{\tracetitle}[1]{{\color{dkred}\textbf{#1}}\par\vspace{1pt}}
+\newcommand{\exo}[1]{{\color{dkred}\textbf{\underline{#1}}}\par\vspace{1pt}}
+\newcommand{\resol}[1]{{\color{dkred}\textbf{#1}}\par\vspace{1pt}}
+\newcommand{\labelred}[1]{\textbf{\color{dkred}\underline{#1}}}
+\newcommand{\labelblack}[1]{\textbf{\underline{#1}}}
+\newcommand{\R}{$\mathbb{R}$}
+
+% --- Figures de la leçon Homothéties ---
+
+% Images calculées exactement : M' sur la demi-droite [OM), OM' = k x OM (k > 0).
+
+
+\newcommand{\figReconnue}{%
+\begin{center}
+\begin{tikzpicture}[x=0.56cm,y=0.56cm,font=\footnotesize]
+\draw[gray!30,step=1] (-1.2,-1.2) grid (9,7);
+\draw[black!35] (-1.2,-1.2) rectangle (9,7);
+\draw[dotted,black!55] (0,0) -- (1,1) -- (2,2);
+\draw[dotted,black!55] (0,0) -- (4,1) -- (8,2);
+\draw[dotted,black!55] (0,0) -- (1,3) -- (2,6);
+\draw[fill=blue!18,draw=black!70,thick] (1,1) -- (4,1) -- (1,3) -- cycle;
+\fill (1,1) circle (1.7pt);
+\node at (0.58,0.72) {$A$};
+\fill (4,1) circle (1.7pt);
+\node at (4.47,0.84) {$B$};
+\fill (1,3) circle (1.7pt);
+\node at (0.70,3.40) {$C$};
+\draw[fill=orange!28,draw=black!70,thick] (2,2) -- (8,2) -- (2,6) -- cycle;
+\fill (2,2) circle (1.7pt);
+\node at (1.58,1.72) {$A'$};
+\fill (8,2) circle (1.7pt);
+\node at (8.47,1.84) {$B'$};
+\fill (2,6) circle (1.7pt);
+\node at (1.70,6.40) {$C'$};
+\fill (0,0) circle (1.9pt);
+\node at (-0.5,-0.5) {$O$};
+\node at (2.5,0.35) {$AB=3$ cm};
+\node at (5.4,1.55) {$A'B'=6$ cm};
+\end{tikzpicture}
+\end{center}}
+
+\newcommand{\figConstrPoint}{%
+\begin{center}
+\begin{tikzpicture}[x=0.5cm,y=0.5cm,font=\footnotesize]
+\draw[gray!30,step=1] (-1,-1) grid (13,7);
+\draw[black!35] (-1,-1) rectangle (13,7);
+\draw[dotted,black!55] (0,0) -- (2,1) -- (4,2) -- (12,6);
+\fill (0,0) circle (1.8pt);
+\node at (-0.50,-0.50) {$O$};
+\fill (2,1) circle (1.8pt);
+\node at (1.45,0.35) {$P''$};
+\fill (4,2) circle (1.8pt);
+\node at (4.15,2.65) {$P$};
+\fill (12,6) circle (1.8pt);
+\node at (12.45,6.45) {$P'$};
+\node at (11.1,5.1) {$k=3$};
+\node at (2.9,0.35) {$k=\frac{1}{2}$};
+\end{tikzpicture}
+\end{center}}
+
+\newcommand{\figAppTrois}{%
+\begin{center}
+\begin{tikzpicture}[x=0.55cm,y=0.55cm,font=\footnotesize]
+\draw[gray!30,step=1] (-1.2,-1.2) grid (10,7);
+\draw[black!35] (-1.2,-1.2) rectangle (10,7);
+\draw[dotted,black!55] (0,0) -- (1,1) -- (3,3);
+\draw[dotted,black!55] (0,0) -- (3,1) -- (9,3);
+\draw[dotted,black!55] (0,0) -- (1,2) -- (3,6);
+\draw[fill=blue!18,draw=black!70,thick] (1,1) -- (3,1) -- (1,2) -- cycle;
+\fill (1,1) circle (1.7pt);
+\node at (0.55,0.78) {$P$};
+\fill (3,1) circle (1.7pt);
+\node at (3.49,0.88) {$Q$};
+\fill (1,2) circle (1.7pt);
+\node at (0.65,2.35) {$R$};
+\draw[fill=orange!28,draw=black!70,thick] (3,3) -- (9,3) -- (3,6) -- cycle;
+\fill (3,3) circle (1.7pt);
+\node at (2.55,2.78) {$P'$};
+\fill (9,3) circle (1.7pt);
+\node at (9.49,2.88) {$Q'$};
+\fill (3,6) circle (1.7pt);
+\node at (2.65,6.35) {$R'$};
+\fill (0,0) circle (1.9pt);
+\node at (-0.5,-0.5) {$O$};
+\node at (2.3,0.3) {$PQ=2$ cm};
+\node at (6,3.5) {$P'Q'=6$ cm};
+\end{tikzpicture}
+\end{center}}
+
+\newcommand{\figMaisonRed}{%
+\begin{center}
+\begin{tikzpicture}[x=0.9cm,y=0.9cm,font=\footnotesize]
+\draw[gray!30,step=1] (-1.2,-1.2) grid (4,4);
+\draw[black!35] (-1.2,-1.2) rectangle (4,4);
+\draw[dotted,black!55] (0,0) -- (3,0) -- (1,0);
+\draw[dotted,black!55] (0,0) -- (3,3) -- (1,1);
+\draw[dotted,black!55] (0,0) -- (0,3) -- (0,1);
+\draw[fill=blue!18,draw=black!70,thick] (3,0) -- (3,3) -- (0,3) -- cycle;
+\fill (3,0) circle (1.7pt);
+\node at (3.22,-0.45) {$T$};
+\fill (3,3) circle (1.7pt);
+\node at (3.35,3.35) {$U$};
+\fill (0,3) circle (1.7pt);
+\node at (-0.45,3.22) {$V$};
+\draw[fill=orange!28,draw=black!70,thick] (1,0) -- (1,1) -- (0,1) -- cycle;
+\fill (1,0) circle (1.7pt);
+\node at (1.22,-0.45) {$T'$};
+\fill (1,1) circle (1.7pt);
+\node at (1.35,1.35) {$U'$};
+\fill (0,1) circle (1.7pt);
+\node at (-0.45,1.22) {$V'$};
+\fill (0,0) circle (1.9pt);
+\node at (-0.5,-0.5) {$O$};
+\node at (3.55,1.5) {$TU=3$ cm};
+\node at (1.55,0.5) {$T'U'=1$ cm};
+\end{tikzpicture}
+\end{center}}
+
+\newcommand{\figEvalDeux}{%
+\begin{center}
+\begin{tikzpicture}[x=0.46cm,y=0.46cm,font=\footnotesize]
+\draw[gray!30,step=1] (-1.2,-1.2) grid (9,9);
+\draw[black!35] (-1.2,-1.2) rectangle (9,9);
+\draw[dotted,black!55] (0,0) -- (1,2) -- (2,4);
+\draw[dotted,black!55] (0,0) -- (4,2) -- (8,4);
+\draw[dotted,black!55] (0,0) -- (1,4) -- (2,8);
+\draw[fill=blue!18,draw=black!70,thick] (1,2) -- (4,2) -- (1,4) -- cycle;
+\fill (1,2) circle (1.7pt);
+\node at (0.58,1.72) {$A$};
+\fill (4,2) circle (1.7pt);
+\node at (4.47,1.84) {$B$};
+\fill (1,4) circle (1.7pt);
+\node at (0.70,4.40) {$C$};
+\draw[fill=orange!28,draw=black!70,thick] (2,4) -- (8,4) -- (2,8) -- cycle;
+\fill (2,4) circle (1.7pt);
+\node at (1.58,3.72) {$A'$};
+\fill (8,4) circle (1.7pt);
+\node at (8.47,3.84) {$B'$};
+\fill (2,8) circle (1.7pt);
+\node at (1.70,8.40) {$C'$};
+\fill (0,0) circle (1.9pt);
+\node at (-0.5,-0.5) {$O$};
+\node at (2.6,1.3) {$AB=3$ cm};
+\node at (5.3,3.4) {$A'B'=6$ cm};
+\end{tikzpicture}
+\end{center}}
+
+\newcommand{\figEvalRect}{%
+\begin{center}
+\begin{tikzpicture}[x=0.46cm,y=0.46cm,font=\footnotesize]
+\draw[gray!30,step=1] (-1.2,-1.2) grid (11,9);
+\draw[black!35] (-1.2,-1.2) rectangle (11,9);
+\draw[dotted,black!55] (0,0) -- (2,2) -- (1,1);
+\draw[dotted,black!55] (0,0) -- (10,8) -- (5,4);
+\draw[fill=blue!18,draw=black!70,thick] (2,2) -- (10,2) -- (10,8) -- (2,8) -- cycle;
+\fill (2,2) circle (1.7pt);
+\node at (1.60,1.70) {$A$};
+\fill (10,2) circle (1.7pt);
+\node at (10.40,1.70) {$B$};
+\fill (10,8) circle (1.7pt);
+\node at (10.40,8.30) {$C$};
+\fill (2,8) circle (1.7pt);
+\node at (1.60,8.30) {$D$};
+\draw[fill=orange!28,draw=black!70,thick] (1,1) -- (5,1) -- (5,4) -- (1,4) -- cycle;
+\fill (1,1) circle (1.7pt);
+\node at (0.60,0.70) {$A'$};
+\fill (5,1) circle (1.7pt);
+\node at (5.40,0.70) {$B'$};
+\fill (5,4) circle (1.7pt);
+\node at (5.40,4.30) {$C'$};
+\fill (1,4) circle (1.7pt);
+\node at (0.60,4.30) {$D'$};
+\fill (0,0) circle (1.9pt);
+\node at (-0.5,-0.5) {$O$};
+\node at (6.8,1.45) {$AB=8$ cm};
+\node at (5.6,0.35) {$A'B'=4$ cm};
+\node at (10.55,5) {$BC=6$ cm};
+\node at (5.55,3.2) {$B'C'=3$ cm};
+\end{tikzpicture}
+\end{center}}
+
+\newcommand{\figRemRed}{%
+\begin{center}
+\begin{tikzpicture}[x=0.5cm,y=0.5cm,font=\footnotesize]
+\draw[gray!30,step=1] (-1.2,-1.2) grid (7,7);
+\draw[black!35] (-1.2,-1.2) rectangle (7,7);
+\draw[dotted,black!55] (0,0) -- (2,2) -- (1,1);
+\draw[dotted,black!55] (0,0) -- (6,2) -- (3,1);
+\draw[dotted,black!55] (0,0) -- (2,6) -- (1,3);
+\draw[fill=blue!18,draw=black!70,thick] (2,2) -- (6,2) -- (2,6) -- cycle;
+\fill (2,2) circle (1.7pt);
+\node at (1.65,1.65) {$A$};
+\fill (6,2) circle (1.7pt);
+\node at (6.45,1.78) {$B$};
+\fill (2,6) circle (1.7pt);
+\node at (1.78,6.45) {$C$};
+\draw[fill=orange!28,draw=black!70,thick] (1,1) -- (3,1) -- (1,3) -- cycle;
+\fill (1,1) circle (1.7pt);
+\node at (0.65,0.65) {$A'$};
+\fill (3,1) circle (1.7pt);
+\node at (3.45,0.78) {$B'$};
+\fill (1,3) circle (1.7pt);
+\node at (0.78,3.45) {$C'$};
+\fill (0,0) circle (1.9pt);
+\node at (-0.5,-0.5) {$O$};
+\end{tikzpicture}
+\end{center}}
+
+\begin{document}
+\fontsize{9}{11}\selectfont
+% ===== Tableau d'identification =====
+\begin{tabularx}{\textwidth}{|X|X|X|}
+\hline
+\rowcolor{cellgray}
+\labelred{NOM} : Kodjone \quad \labelred{GRADE} : PCEG &
+\labelred{DRE} : PLO &
+\labelred{FICHE N\textsuperscript{o}} : 14 \\
+\hline
+\rowcolor{cellgray}
+\labelred{PRENOM} : Kodjo &
+\labelred{IESG} : Kpalimé &
+\labelred{DISCIPLINE} : MATHS \\
+\hline
+\rowcolor{cellgray}
+\labelred{CONTACT} : 93 15 01 78 &
+\labelred{ETABLISSEMENT} : lycée Kpeta &
+\labelred{CLASSE} : 3\textsuperscript{e} \\
+\hline
+\rowcolor{cellgray}
+\labelred{EFFECTIF} : \quad \labelred{G} : ...... \qquad \labelred{F} : ...... \qquad \labelred{T} : ...... &
+\labelred{ANNEE SCOLAIRE} : 2026--2027 &
+\labelred{SEMAINE} : ...... \\
+\hline
+\end{tabularx}
+
+\vspace{3pt}
+
+% ===== Informations générales de la leçon =====
+\begin{tabularx}{\textwidth}{|X|}
+\hline
+\labelblack{COMPETENCE TERMINALE 1} : \textit{Résoudre des problèmes faisant appel aux configurations de l'espace et du plan, aux applications du plan, à l'outil vectoriel et à la géométrie analytique.} \\
+\hline
+\labelblack{THEME : APPLICATIONS DU PLAN} \\
+\hline
+\labelblack{LEÇON 14 :}
+\hfill
+\fcolorbox{black}{peach}{\textbf{HOMOTHÉTIES}}
+\hfill{} \\
+\hline
+\labelblack{NOMBRE DE SEANCES} : 3 \qquad
+\labelblack{DUREE D'UNE SEANCE} : 55 min \\
+\hline
+\labelblack{SUPPORTS DIDACTIQUES PRINCIPAUX} : Énoncé de la situation d'apprentissage ; Programme et guide d'exécution de mathématiques 3\textsuperscript{e} ; CIAM ; CARGO \\
+\hline
+\labelblack{MATERIEL DIDACTIQUE ORDINAIRE} : Ardoise ; cahier d'exercices ; crayon ; gomme ; compas ; équerre ; règle graduée \\
+\hline
+\labelblack{MATERIEL DIDACTIQUE ADAPTE} : Papier quadrillé ; pantographe ou figures à agrandir et à réduire ; compas et règles graduées pour chaque groupe \\
+\hline
+\labelblack{CONSIGNE POUR LE PROFESSEUR DE SUIVI} : ........................................................................................................................ \\
+\hline
+\labelblack{PREREQUIS} : mesure et report de longueurs à la règle graduée et au compas ; aire du rectangle et du triangle ; mesures d'angles ; notion intuitive d'agrandissement et de réduction d'une figure (photocopie, échelle d'une carte, pantographe). \\
+\hline
+\end{tabularx}
+
+\vspace{4pt}
+
+% ===== Tableau Capacités / Contenus (limité à la leçon) =====
+\begin{tabularx}{\textwidth}{|>{\raggedright\arraybackslash}p{0.24\textwidth}|X|}
+\hline
+\rowcolor{lightyellow}
+\multicolumn{1}{|c|}{\textbf{Capacités}} &
+\multicolumn{1}{c|}{\textbf{Contenus}} \\
+\hline
+Reconnaître/Identifier une application du plan &
+Homothétie : définition, centre, rapport. \\
+\hline
+Construire &
+Image d'un point, d'une figure par une homothétie de centre et de rapport donnés (rapport positif) ; agrandissement ou réduction d'une figure simple par une homothétie. \\
+\hline
+Calculer des grandeurs &
+Longueur d'un segment (utilisation du rapport de l'homothétie) ; aire d'une figure (utilisation du rapport de l'homothétie) ; mesure d'angle. \\
+\hline
+\end{tabularx}
+
+\vspace{4pt}
+
+{\color{dkred}\textbf{\underline{Stratégie pédagogique}}} : Observation et manipulation en petits groupes ; Méthode démonstrative ; Faire faire (travail individuel) ; Travail individuel ou en petits groupes ; S'appuyer sur des situations de réduction ou d'agrandissement d'une figure pour introduire la notion d'homothétie ; Travailler à la maîtrise des instruments de géométrie par les apprenants ; Proposer des situations faisant appel aux règles de calcul de longueur et d'aire.
+
+\vspace{3pt}
+
+% ===== Grand tableau didactique =====
+\fontsize{9}{11}\selectfont
+\renewcommand{\arraystretch}{1.13}
+\setlength{\LTpost}{0pt}
+\begin{longtable}{
+  |p{0.130\textwidth}
+  |p{0.200\textwidth}
+  |p{0.200\textwidth}
+  |p{0.425\textwidth}|}
+\hline
+\multicolumn{1}{|c|}{\cellcolor{lightgreen}{\textbf{\color{dkred}Moment didactique}}} &
+\multicolumn{1}{c|}{\cellcolor{lightgreen}{\textbf{\color{dkred}Activité de l'enseignant}}} &
+\multicolumn{1}{c|}{\cellcolor{lightgreen}{\textbf{\color{dkred}Activité de l'élève}}} &
+\multicolumn{1}{c|}{\cellcolor{lightgreen}{\textbf{\color{dkred}Trace écrite}}} \\
+\hline
+\endfirsthead
+\hline
+\multicolumn{1}{|c|}{\cellcolor{lightgreen}{\textbf{\color{dkred}Moment didactique}}} &
+\multicolumn{1}{c|}{\cellcolor{lightgreen}{\textbf{\color{dkred}Activité de l'enseignant}}} &
+\multicolumn{1}{c|}{\cellcolor{lightgreen}{\textbf{\color{dkred}Activité de l'élève}}} &
+\multicolumn{1}{c|}{\cellcolor{lightgreen}{\textbf{\color{dkred}Trace écrite}}} \\
+\hline
+\endhead
+
+% ---------- SÉANCE 1 ----------
+\seance{1}
+\moment{Prés requis (5 min)} &
+\exo{Exercice} : a) $OM=4$ cm. Construire le point $M'$ situé sur la demi-droite $[OM)$ tel que $OM'=2\times OM$. Que vaut $OM'$ ? b) Calculer l'aire d'un triangle rectangle dont les côtés de l'angle droit mesurent 3 cm et 4 cm. c) Un rectangle mesure 5 cm sur 2 cm. Si on double les deux côtés, quelle est la nouvelle aire ? &
+\resol{Résolution} : a) On reporte la longueur $OM$ deux fois sur $[OM)$ à la règle graduée ou au compas : $OM'=8$ cm. b) L'aire est $\dfrac{3\times4}{2}=6$ cm$^2$. c) Les nouveaux côtés mesurent 10 cm et 4 cm : l'aire devient $10\times4=40$ cm$^2$ (elle a été multipliée par 4). &
+Rappel des classes antérieures : mesure et report de longueurs (règle graduée, compas) ; aire du triangle rectangle et du rectangle ; effet d'un doublement des côtés sur l'aire. \\
+\hline
+
+\moment{Présentation de la situation problème (5 min)} &
+Présenter le pantographe et la figure à agrandir, puis lire la situation à haute voix. &
+Lire la situation et repérer les points, le centre et les rapports à identifier ou à utiliser. &
+\tracetitle{Situation d'apprentissage}
+Au centre de documentation, un élève agrandit un motif triangulaire à l'aide d'un pantographe. Sur papier quadrillé (l'unité est le côté d'un carreau, pris égal à 1 cm), le motif de départ est le triangle $ABC$ avec $A(1 ; 1)$, $B(4 ; 1)$ et $C(1 ; 3)$. Le point fixe du pantographe est noté $O(0 ; 0)$ : il est marqué sur la figure, tracée au tableau, ainsi que le motif agrandi $A'B'C'$ obtenu par l'élève.
+
+\textbf{Questions}
+
+Question 1. Les segments $AA'$, $BB'$ et $CC'$ passent tous par $O$. S'agit-il d'une homothétie ? Identifier son centre et son rapport en mesurant $OA$ et $OA'$ sur le quadrillé.
+
+Question 2. Un point $P(4 ; 2)$ est aussi marqué sur la figure. Construire son image par l'homothétie de centre $O$ et de rapport $\frac{1}{2}$, puis son image par l'homothétie de centre $O$ et de rapport $3$.
+
+Question 3. Dans la figure de la question 1, $AB=3$ cm et l'aire de $ABC$ vaut 3 cm$^2$. Calculer $A'B'$ et l'aire de $A'B'C'$. L'angle en $B$ du triangle agrandi est-il égal à celui du triangle de départ ? \\
+\hline
+
+\moment{Appropriation et organisation du travail (5 min)} &
+Faire expliquer les mots « homothétie », « centre », « rapport », « agrandissement » et « réduction », puis répondre aux questions de compréhension. Consignes du guide : s'appuyer sur des situations de réduction ou d'agrandissement d'une figure pour introduire la notion d'homothétie ; seules les homothéties à rapports positifs sont au programme de la classe de troisième. &
+Poser des questions de compréhension ; repérer les tâches de reconnaissance, de construction et de calcul. &
+Vocabulaire à construire : homothétie de centre $O$ et de rapport $k$ (positif) ; agrandissement ($k>1$) ; réduction ($0<k<1$). \\
+\hline
+
+\moment{Travail individuel (5 min)} &
+Donner la situation aux élèves et les laisser chercher seuls, sans aide immédiate. &
+Chercher individuellement un début de résolution des trois questions. &
+Recherches individuelles des élèves. \\
+\hline
+
+\moment{Travail en groupe (15 min)} &
+Circuler, observer les mesures des rapports, les constructions sur les demi-droites et les essais de calcul. &
+Chercher en petits groupes des réponses aux trois questions et préparer une présentation. &
+Essais et productions des groupes. \\
+\hline
+
+\moment{Mise en commun des premières recherches (20 min)} &
+Faire présenter les premières recherches, relever les accords et les difficultés, puis organiser la suite : les questions 1, 2 et 3 seront résolues et validées au début de la séance 2, avant le cours ; la séance 3 sera consacrée à l'évaluation et à la remédiation. &
+Présenter rapports mesurés, constructions et calculs ; comparer les méthodes. &
+\textbf{Bilan provisoire}\par
+La manipulation du pantographe et les acquis antérieurs (report de longueurs, aires) permettent de commencer, mais il reste à systématiser la définition de l'homothétie (centre et rapport positifs), la reconnaissance d'une homothétie et l'identification de ses éléments caractéristiques, la construction de l'image d'un point et d'une figure (agrandissement ou réduction), ainsi que le calcul des grandeurs (longueur, aire, mesure d'angle).\par
+Organisation retenue : questions 1, 2 et 3 à la séance 2 ; évaluation et remédiation à la séance 3. \\
+\hline
+
+% ---------- SÉANCE 2 ----------
+\seance{2}
+\moment{Synthèse : questions 1 à 3} &
+Faire rappeler la courte situation. Faire identifier le centre et le rapport de l'homothétie du pantographe en mesurant sur le quadrillé, faire construire les images du point $P$ pour les rapports $\frac{1}{2}$ et $3$, puis faire calculer $A'B'$, l'aire de $A'B'C'$ et comparer les angles avant de valider les synthèses des trois questions. &
+Présenter le centre et le rapport identifiés, les images construites et les calculs effectués. &
+\tracetitle{Synthèse : résolution des questions 1, 2 et 3}
+\textbf{Question 1.} Oui, c'est une homothétie : les points $A$, $A'$, etc. sont alignés avec $O$, et $OA'=2\times OA$ (on mesure $OA'=\sqrt{8}$ cm et $OA=\sqrt{2}$ cm sur le quadrillé). Son centre est $O$ et son rapport est $2$ : c'est un agrandissement (voir la figure).
+
+\figReconnue
+
+\textbf{Question 2.} L'image de $P(4 ; 2)$ par le rapport $\frac{1}{2}$ est le point $(2 ; 1)$, situé sur $[OP)$ à la moitié de $OP$ ; par le rapport $3$, c'est le point $(12 ; 6)$, situé sur $[OP)$ à trois fois la distance $OP$ de $O$.
+
+\textbf{Question 3.} $A'B'=2\times AB=2\times3=6$ cm ; l'aire de $A'B'C'$ vaut $2^2\times3=12$ cm$^2$ ; l'angle en $B'$ est égal à l'angle en $B$ (les deux triangles ont la même forme). \\
+\hline
+
+\moment{Institutionnalisation} &
+Observation et manipulation en petits groupes. Consignes du guide : s'appuyer sur des situations de réduction ou d'agrandissement d'une figure pour introduire la notion d'homothétie ; seules les homothéties à rapports positifs sont au programme de la classe de troisième.
+
+\textbf{Évaluations visées (guide)} : reconnaissance d'une homothétie ; identification des éléments caractéristiques (centre et rapport). &
+Reconnaître une homothétie sur une figure et identifier son centre et son rapport. &
+\tracetitle{1) Présentation, vocabulaire et notation : l'homothétie}
+Une \textbf{homothétie} de \textbf{centre} $O$ et de \textbf{rapport} $k$ ($k>0$) est une application du plan qui, à tout point $M$, associe le point $M'$ situé sur la demi-droite $[OM)$ tel que $OM'=k\times OM$.
+
+\begin{itemize}[leftmargin=*,nosep]
+\item si $k>1$, l'image est plus éloignée du centre : l'homothétie est un \textbf{agrandissement} ;
+\item si $0<k<1$, l'image est plus proche du centre : l'homothétie est une \textbf{réduction} ;
+\item si $k=1$, chaque point a pour image lui-même.
+\end{itemize}
+
+Le centre $O$ est invariant : son image est lui-même. L'image d'une droite passant par $O$ est la droite elle-même ; l'image d'une droite ne passant pas par $O$ est une droite parallèle. Pour reconnaître une homothétie sur une figure, on vérifie que les points et leurs images sont alignés avec un même centre $O$ et que le rapport $OM'/OM$ est constant (égal à $k$). \\
+\hline
+
+\moment{Institutionnalisation (suite)} &
+Méthode démonstrative ; faire faire (travail individuel) ; travail individuel ou en petits groupes. Consigne du guide : travailler à la maîtrise des instruments de géométrie par les apprenants.
+
+\textbf{Évaluations visées (guide)} : construction de l'image par une homothétie de configurations déjà étudiées ; agrandissement ou réduction d'une figure simple par une homothétie. &
+Construire l'image d'un point puis d'une figure par une homothétie de centre et de rapport donnés, à la règle graduée et au compas. &
+\tracetitle{2) Construction de l'image d'un point et d'une figure}
+\textbf{Image d'un point.} Pour construire $M'$, image de $M$ par l'homothétie de centre $O$ et de rapport $k$ :
+\begin{enumerate}[label=\arabic*),leftmargin=*,nosep]
+\item tracer la demi-droite $[OM)$ ;
+\item placer $M'$ sur $[OM)$ tel que $OM'=k\times OM$ : on reporte la longueur $OM$ à la règle graduée ou au compas ($k=2$ : deux fois ; $k=3$ : trois fois ; $k=\frac{1}{2}$ : le milieu de $[OM]$).
+\end{enumerate}
+
+\textbf{Image d'une figure.} On construit l'image de chaque point de la figure par la méthode précédente, puis on relie les images obtenues : on obtient un agrandissement si $k>1$, une réduction si $0<k<1$.
+
+\figConstrPoint \\
+\hline
+
+\moment{Institutionnalisation (suite)} &
+Méthode démonstrative ; faire faire (travail individuel). Consigne du guide : proposer des situations faisant appel aux règles de calcul de longueur et d'aire.
+
+\textbf{Évaluation visée (guide)} : calculs de longueur d'un segment, d'aire d'une figure et de mesure d'angle en lien avec le rapport d'une homothétie. &
+Calculer la longueur d'un segment image, l'aire d'une figure image et comparer les mesures d'angles. &
+\tracetitle{3) Calculs de grandeurs}
+Soient une figure et son image par une homothétie de rapport $k>0$ :
+\begin{itemize}[leftmargin=*,nosep]
+\item une longueur est multipliée par $k$ : si $A'B'=k\times AB$, alors le périmètre est aussi multiplié par $k$ ;
+\item une aire est multipliée par $k^2$ : $\text{aire}(A'B'C')=k^2\times\text{aire}(ABC)$ ;
+\item les mesures d'angles sont conservées : l'image d'une figure est une figure semblable, de mêmes angles.
+\end{itemize}
+
+Exemple : pour $k=2$, une longueur est doublée et une aire est multipliée par $4$. \\
+\hline
+
+\moment{Exercice d'application} &
+Proposer l'exercice, circuler, vérifier les reports de longueurs sur les demi-droites et les calculs, puis corriger collectivement. &
+Construire l'image d'un triangle par un agrandissement (rapport 3) et calculer une longueur et une aire images. &
+\exo{Exercice d'application}
+Sur papier quadrillé, on place les points $P(1 ; 1)$, $Q(3 ; 1)$ et $R(1 ; 2)$, et le point $O(0 ; 0)$.
+
+\begin{enumerate}[label=\arabic*),leftmargin=*,nosep]
+\item Construire l'image du triangle $PQR$ par l'homothétie de centre $O$ et de rapport $3$ : on la notera $P'Q'R'$.
+\item Calculer $P'Q'$ et l'aire de $P'Q'R'$.
+\end{enumerate}
+\resol{Résolution}
+1) On reporte trois fois chaque distance sur les demi-droites $[OP)$, $[OQ)$ et $[OR)$ : $P'(3 ; 3)$, $Q'(9 ; 3)$, $R'(3 ; 6)$ (voir la figure).
+
+2) $PQ=2$ cm, donc $P'Q'=3\times2=6$ cm. L'aire de $PQR$ est $\dfrac{2\times1}{2}=1$ cm$^2$, donc celle de $P'Q'R'$ est $3^2\times1=9$ cm$^2$.
+
+\figAppTrois \\
+\hline
+
+\moment{Exercice de maison} &
+Donner l'exercice de réduction à domicile et exiger des reports soignés au compas ou à la règle graduée. &
+Construire l'image d'un triangle par une réduction (rapport $\frac{1}{3}$) et calculer une longueur et une aire images. &
+\exo{Exercice de maison}
+Sur papier quadrillé, on place les points $T(3 ; 0)$, $U(3 ; 3)$ et $V(0 ; 3)$, et le point $O(0 ; 0)$.
+
+\begin{enumerate}[label=\arabic*),leftmargin=*,nosep]
+\item Construire l'image du triangle $TUV$ par l'homothétie de centre $O$ et de rapport $\frac{1}{3}$ : on la notera $T'U'V'$.
+\item Calculer $T'U'$ et l'aire de $T'U'V'$.
+\end{enumerate}
+\resol{Résolution}
+1) Sur chaque demi-droite $[OT)$, $[OU)$, $[OV)$ on place le point à la distance divisée par 3 : $T'(1 ; 0)$, $U'(1 ; 1)$, $V'(0 ; 1)$ (voir la figure).
+
+2) $TU=3$ cm, donc $T'U'=\frac{1}{3}\times3=1$ cm. L'aire de $TUV$ est $\dfrac{3\times3}{2}=4{,}5$ cm$^2$, donc celle de $T'U'V'$ est $\left(\frac{1}{3}\right)^2\times4{,}5=0{,}5$ cm$^2$.
+
+\figMaisonRed \\
+\hline
+
+% ---------- SÉANCE 3 ----------
+\seance{3}
+\moment{Évaluation et remédiation} &
+Faire rappeler la définition (centre $O$, rapport $k>0$, $M'$ sur $[OM)$ avec $OM'=k\times OM$), la construction de l'image d'un point et d'une figure (reports à la règle graduée et au compas), et les règles de calcul (longueur multipliée par $k$, aire multipliée par $k^2$, angles conservés). Soumettre l'évaluation ci-contre (35 min), ramasser les copies, corriger collectivement les points sensibles, puis proposer les exercices de remédiation (20 min) selon les difficultés observées. &
+Composer individuellement, puis travailler les remédiations nécessaires selon les difficultés rencontrées. &
+\tracetitle{Résolution de l'évaluation et des remédiations}
+
+\textbf{Exercice 1 :} a) Une homothétie de centre $O$ et de rapport $k>0$ envoie tout point $M$ sur le point $M'$ situé sur la demi-droite $[OM)$ tel que $OM'=k\times OM$. b) $M'$ est sur $[OM)$ et $OM'=2\times5=10$ cm. c) Le rapport $\frac{1}{3}$ est inférieur à 1 : c'est une réduction. d) Le centre $O$ est invariant (son image est lui-même).
+
+\textbf{Exercice 2 :} 1) Sur $[OA)$, $[OB)$, $[OC)$ on reporte deux fois les distances : $A'(2 ; 4)$, $B'(8 ; 4)$, $C'(2 ; 8)$ (voir les représentations graphiques ci-dessous). 2) $AB=3$ cm, donc $A'B'=2\times3=6$ cm.
+
+\textbf{Exercice 3 :} a) Côté horizontal : $8\times\frac{1}{2}=4$ cm ; côté vertical : $6\times\frac{1}{2}=3$ cm. b) L'aire du rectangle de départ est $8\times6=48$ cm$^2$ ; celle de l'image est $\left(\frac{1}{2}\right)^2\times48=12$ cm$^2$ (on vérifie : $4\times3=12$ cm$^2$). c) Oui, l'angle droit est conservé : les angles d'une figure et de son image par une homothétie sont égaux.
+
+\textbf{Exercice 4 :} Sur $[OA)$ et $[OB)$ on reporte trois fois les distances : $A'(6 ; 3)$ et $B'(15 ; 3)$ (l'image $A'B'$ est parallèle à $AB$). $AB=3$ cm, donc $A'B'=3\times3=9$ cm.
+
+\textbf{Remédiations :} 1) a) $OM'=k\times OM$. b) Le centre $O$.
+
+2) $M(3 ; 3)$ a pour image $(6 ; 6)$ par le rapport $2$ et $(1 ; 1)$ par le rapport $\frac{1}{3}$ (points situés sur $[OM)$).
+
+3) Segment : $7\times2=14$ cm. Triangle : $20\times\left(\frac{1}{2}\right)^2=20\times\frac{1}{4}=5$ cm$^2$.
+
+4) Sur $[OA)$, $[OB)$, $[OC)$ on place les points à la moitié des distances : $A'(1 ; 1)$, $B'(3 ; 1)$, $C'(1 ; 3)$ (voir les représentations graphiques ci-dessous) : c'est une réduction de rapport $\frac{1}{2}$.
+
+Remédiations attendues : placer l'image d'un point sur la demi-droite $[OM)$ (et non sur la droite entière) ; reporter correctement la longueur $OM'=k\times OM$ à la règle graduée ou au compas ($k=2$, $k=3$, $k=\frac{1}{2}$ : milieu de $[OM]$) ; reconnaître une homothétie et identifier son centre et son rapport ; appliquer les règles de calcul (longueur multipliée par $k$, aire multipliée par $k^2$, angles conservés) en distinguant agrandissement ($k>1$) et réduction ($0<k<1$). \\
+\hline
+
+\moment{Résolution : représentations graphiques} &
+Faire présenter et commenter les constructions de l'évaluation (exercices 2 et 3) et de la remédiation (exercice 4). &
+Lire les figures, vérifier les constructions effectuées et les valeurs annoncées, puis suivre la correction. &
+\tracetitle{Représentations graphiques (évaluation exercices 2 et 3 ; remédiation exercice 4)}
+\textbf{Évaluation, exercice 2 :} agrandissement de rapport $2$ (centre $O$) du triangle $ABC$.
+
+\figEvalDeux
+
+\textbf{Évaluation, exercice 3 :} réduction de rapport $\frac{1}{2}$ (centre $O$) du rectangle de côtés 8 cm et 6 cm.
+
+\figEvalRect
+
+\textbf{Remédiation, exercice 4 :} réduction de rapport $\frac{1}{2}$ (centre $O$) du triangle $ABC$.
+
+\figRemRed \\
+\hline
+
+\moment{Évaluation (35 min) et remédiation (20 min)} &
+Surveiller l'évaluation, corriger les points sensibles et organiser ensuite le travail de remédiation en fonction des erreurs observées. &
+Traiter d'abord l'évaluation, puis les exercices de remédiation qui correspondent aux difficultés rencontrées. &
+\tracetitle{Évaluation (35 min)}
+
+\textbf{Exercice 1 (4 pts)}
+\begin{enumerate}[label=\arabic*),leftmargin=*,nosep]
+\item Qu'est-ce qu'une homothétie de centre $O$ et de rapport $k$ ?
+\item $M'$ est l'image de $M$ ($OM=5$ cm) par l'homothétie de centre $O$ et de rapport $2$. Où se trouve $M'$ ? Que vaut $OM'$ ?
+\item Une homothétie de rapport $\frac{1}{3}$ est-elle un agrandissement ou une réduction ?
+\item Quel est le point invariant d'une homothétie de centre $O$ ?
+\end{enumerate}
+
+\textbf{Exercice 2 (6 pts)}\par
+Sur papier quadrillé : $A(1 ; 2)$, $B(4 ; 2)$, $C(1 ; 4)$ ; $O(0 ; 0)$.
+\begin{enumerate}[label=\arabic*),leftmargin=*,nosep]
+\item Construire l'image du triangle $ABC$ par l'homothétie de centre $O$ et de rapport $2$.
+\item Calculer $AB$ puis $A'B'$.
+\end{enumerate}
+
+\textbf{Exercice 3 (5 pts)}\par
+Un rectangle mesure 8 cm sur 6 cm. On construit son image par l'homothétie de centre $O$ (un sommet du quadrillé) et de rapport $\frac{1}{2}$.
+\begin{enumerate}[label=\arabic*),leftmargin=*,nosep]
+\item Calculer les côtés de l'image.
+\item Calculer l'aire de l'image (on donnera l'aire du rectangle de départ).
+\item L'angle droit du rectangle de départ est-il conservé sur l'image ? Justifier.
+\end{enumerate}
+
+\textbf{Exercice 4 (5 pts)}\par
+Sur papier quadrillé : $A(2 ; 1)$, $B(5 ; 1)$ ; $O(0 ; 0)$. Construire les images $A'$ et $B'$ du segment $[AB]$ par l'homothétie de centre $O$ et de rapport $3$. Calculer $A'B'$.
+
+\medskip
+\tracetitle{Exercices de remédiation (20 min)}
+\begin{enumerate}[label=\arabic*),leftmargin=*,nosep]
+\item Compléter les phrases : a) Une homothétie de centre $O$ et de rapport $k$ envoie tout point $M$ sur le point $M'$ situé sur la demi-droite $[OM)$ tel que ...... b) Le point ...... est invariant.
+\item Sur papier quadrillé, $O(0 ; 0)$ et $M(3 ; 3)$. Construire l'image de $M$ par l'homothétie de centre $O$ et de rapport $2$, puis par celle de rapport $\frac{1}{3}$.
+\item a) Un segment mesure 7 cm ; calculer la longueur de son image par une homothétie de rapport $2$. b) Un triangle a une aire de 20 cm$^2$ ; calculer l'aire de son image par une homothétie de rapport $\frac{1}{2}$.
+\item Sur papier quadrillé : $A(2 ; 2)$, $B(6 ; 2)$, $C(2 ; 6)$ ; $O(0 ; 0)$. Construire l'image du triangle $ABC$ par l'homothétie de centre $O$ et de rapport $\frac{1}{2}$.
+\end{enumerate}
+
+\medskip
+Observation : \dotfill
+
+\dotfill
+
+\dotfill \\
+\hline
+
+\end{longtable}
+\end{document}
