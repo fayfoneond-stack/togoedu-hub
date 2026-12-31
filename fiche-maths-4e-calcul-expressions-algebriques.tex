@@ -1,0 +1,552 @@
+% Fiche pédagogique de mathématiques — Classe de 3e
+% Leçon : Calcul sur les expressions algébriques — FICHE N°2, LEÇON 2 (Programme de calcul, calcul littéral, classe de 4e)
+% À coller / téléverser dans Overleaf (pdfLaTeX).
+% Tous les calculs des exercices, de l'évaluation et des remédiations ont été vérifiés.
+% Toutes les représentations demandées sont dessinées (TikZ).
+
+\documentclass[11pt]{article}
+
+\usepackage[a4paper,landscape,left=1cm,right=1cm,top=1.15cm,bottom=1.25cm,
+  headheight=0.65cm,headsep=0.35cm,footskip=0.85cm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage[french]{babel}
+\usepackage{mathptmx}
+\usepackage[table]{xcolor}
+\usepackage{array,tabularx,longtable}
+\usepackage{amsmath,amssymb}
+\usepackage{enumitem}
+\usepackage{fancyhdr}
+\usepackage{tikz}
+\usepackage{eso-pic}
+
+\definecolor{dkblue}{HTML}{1F4E78}
+\definecolor{dkred}{HTML}{C00000}
+\definecolor{lightgreen}{HTML}{E2EFDA}
+\definecolor{lightyellow}{HTML}{FFF2CC}
+\definecolor{cellgray}{HTML}{F2F2F2}
+\definecolor{peach}{HTML}{FCE4D6}
+\definecolor{seancefill}{HTML}{E6E6FF}
+\definecolor{watermark}{HTML}{E8E8E8}
+
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{2.5pt}
+\setlength{\tabcolsep}{4.5pt}
+\renewcommand{\arraystretch}{1.14}
+
+% Filigrane « KODJONE », comme sur la fiche témoin.
+\AddToShipoutPictureBG{%
+  \begin{tikzpicture}[remember picture,overlay]
+    \node[rotate=-32,text=watermark,opacity=0.65,
+      font=\fontsize{104}{104}\selectfont\bfseries]
+      at (current page.center) {KODJONE};
+  \end{tikzpicture}%
+}
+
+% En-tête et pied de page
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[C]{\textbf{\color{dkblue}\underline{FICHE PEDAGOGIQUE DE MATHEMATIQUES}}}
+\fancyfoot[R]{%
+  \begin{tikzpicture}[baseline=-0.75ex]
+    \node[draw=black,fill=peach,circle,inner sep=1.1pt]{\thepage};
+  \end{tikzpicture}\quad
+  \textit{\textbf{Maths 3\textsuperscript{e}}}%
+}
+\renewcommand{\headrulewidth}{0pt}
+\renewcommand{\footrulewidth}{0pt}
+
+% Commandes de mise en forme reprises de la fiche témoin
+\newcommand{\seance}[1]{%
+  \tikz[baseline=(n.base)]{%
+    \node[draw=dkblue,fill=seancefill,rounded corners=2pt,inner sep=2.5pt](n)
+      {\textbf{\color{dkblue}SEANCE #1}};}\par\vspace{2pt}%
+}
+\newcommand{\moment}[1]{{\color{dkblue}\textbf{#1}}\par}
+\newcommand{\tracetitle}[1]{{\color{dkred}\textbf{#1}}\par\vspace{1pt}}
+\newcommand{\exo}[1]{{\color{dkred}\textbf{\underline{#1}}}\par\vspace{1pt}}
+\newcommand{\resol}[1]{{\color{dkred}\textbf{#1}}\par\vspace{1pt}}
+\newcommand{\labelred}[1]{\textbf{\color{dkred}\underline{#1}}}
+\newcommand{\labelblack}[1]{\textbf{\underline{#1}}}
+\newcommand{\R}{$\mathbb{R}$}
+
+% --- Figures de la leçon Calcul sur les expressions algébriques (4e) ---
+\newcommand{\figCarreRemarquable}{%
+\begin{center}
+\begin{tikzpicture}[x=0.9cm,y=0.9cm,font=\footnotesize]
+\draw[very thick] (0,0) rectangle (3,3);
+\draw[very thick] (2,0) -- (2,3);
+\draw[very thick] (0,2) -- (3,2);
+\node at (1,1) {$a^2$};
+\node at (2.5,1) {$ab$};
+\node at (1,2.5) {$ab$};
+\node at (2.5,2.5) {$b^2$};
+\node[below] at (1,-0.08) {$a$};
+\node[below] at (2.5,-0.08) {$b$};
+\node[left] at (-0.08,1) {$a$};
+\node[left] at (-0.08,2.5) {$b$};
+\node[anchor=west] at (3.2,1.5) {$(a+b)^2=a^2+2ab+b^2$};
+\end{tikzpicture}
+\end{center}}
+
+\begin{document}
+\fontsize{9}{11}\selectfont
+% ===== Tableau d'identification =====
+\begin{tabularx}{\textwidth}{|X|X|X|}
+\hline
+\rowcolor{cellgray}
+\labelred{NOM} : KODJONE \quad \labelred{GRADE} : PCEG &
+\labelred{DRE} : PLO &
+\labelred{FICHE N\textsuperscript{o}} : 2 \\
+\hline
+\rowcolor{cellgray}
+\labelred{PRENOM} : Kodjo &
+\labelred{IESG} : Kpalimé &
+\labelred{DISCIPLINE} : MATHS \\
+\hline
+\rowcolor{cellgray}
+\labelred{CONTACT} : 93 15 01 78 &
+\labelred{ETABLISSEMENT} : lycée Kpeta &
+\labelred{CLASSE} : 4\textsuperscript{e} \\
+\hline
+\labelred{EFFECTIF} : \quad \labelred{G} : ...... \qquad \labelred{F} : ...... \qquad \labelred{T} : ...... &
+\labelred{ANNEE SCOLAIRE} : 2026--2027 &
+\labelred{SEMAINE} : ...... \\
+\hline
+\end{tabularx}
+
+\vspace{3pt}
+
+% ===== Informations générales de la leçon =====
+\begin{tabularx}{\textwidth}{|X|}
+\hline
+\labelblack{COMPETENCE TERMINALE 2} : \textit{Résoudre des problèmes faisant appel aux nombres, aux fractions, aux puissances, au calcul littéral.} \\
+\hline
+\labelblack{THEME 2 : PROGRAMME DE CALCUL – CALCUL LITTÉRAL} \\
+\hline
+\labelblack{LEÇON 2 :}
+\hfill
+\fcolorbox{black}{peach}{\textbf{CALCUL SUR LES EXPRESSIONS ALGÉBRIQUES}}
+\hfill{} \\
+\hline
+\labelblack{NOMBRE DE SEANCES} : 6 \qquad
+\labelblack{DUREE D'UNE SEANCE} : 55 min \\
+\hline
+\labelblack{SUPPORTS DIDACTIQUES PRINCIPAUX} : Énoncé de la situation d'apprentissage ; Programme et guide d'exécution de mathématiques 4\textsuperscript{e} ; CIAM ; CARGO \\
+\hline
+\labelblack{MATERIEL DIDACTIQUE ORDINAIRE} : Ardoise ; cahier d'exercices ; crayon ; gomme \\
+\hline
+\labelblack{MATERIEL DIDACTIQUE ADAPTE} : Règle graduée ; calculatrices \\
+\hline
+\labelblack{CONSIGNE POUR LE PROFESSEUR DE SUIVI} : ........................................................................................................................ \\
+\hline
+\labelblack{PREREQUIS} : distributivité simple et priorités de calcul (5\textsuperscript{e}) ; puissances d'exposant entier positif (5\textsuperscript{e}) ; périmètre et aire du rectangle et du carré (6\textsuperscript{e}/5\textsuperscript{e}) ; nombres relatifs et fractions (5\textsuperscript{e}). \\
+\hline
+\end{tabularx}
+
+\vspace{4pt}
+
+% ===== Tableau Capacités / Contenus (limité à la leçon) =====
+\begin{tabularx}{\textwidth}{|>{\raggedright\arraybackslash}p{0.24\textwidth}|X|}
+\hline
+\rowcolor{lightyellow}
+\multicolumn{1}{|c|}{\textbf{Capacités}} &
+\multicolumn{1}{c|}{\textbf{Contenus}} \\
+\hline
+Reconnaître &
+Expression algébrique (variable, monôme, polynôme, degré) ; produits remarquables $(a+b)^2$, $(a-b)^2$, $(a+b)(a-b)$. \\
+\hline
+Calculer &
+Développement, réduction, factorisation à l'aide des produits remarquables ; valeur numérique d'une expression algébrique pour une valeur donnée de la variable. \\
+\hline
+Justifier &
+Équivalence de deux programmes de calcul ; démonstration d'une propriété arithmétique. \\
+\hline
+\end{tabularx}
+
+\vspace{4pt}
+
+{\color{dkred}\textbf{\underline{Stratégie pédagogique}}} : Travail individuel ou en petits groupes ; Méthode démonstrative ; Faire faire (travail individuel) ; partir de situations simples (prix, aires, programmes de calcul) pour découvrir les produits remarquables.
+
+\vspace{3pt}
+
+% ===== Grand tableau didactique =====
+\fontsize{9}{11}\selectfont
+\renewcommand{\arraystretch}{1.13}
+\setlength{\LTpost}{0pt}
+\begin{longtable}{
+  |p{0.130\textwidth}
+  |p{0.200\textwidth}
+  |p{0.200\textwidth}
+  |p{0.425\textwidth}|}
+\hline
+\multicolumn{1}{|c|}{\cellcolor{lightgreen}{\textbf{\color{dkred}Moment didactique}}} &
+\multicolumn{1}{c|}{\cellcolor{lightgreen}{\textbf{\color{dkred}Activité de l'enseignant}}} &
+\multicolumn{1}{c|}{\cellcolor{lightgreen}{\textbf{\color{dkred}Activité de l'élève}}} &
+\multicolumn{1}{c|}{\cellcolor{lightgreen}{\textbf{\color{dkred}Trace écrite}}} \\
+\hline
+\endfirsthead
+\hline
+\multicolumn{1}{|c|}{\cellcolor{lightgreen}{\textbf{\color{dkred}Moment didactique}}} &
+\multicolumn{1}{c|}{\cellcolor{lightgreen}{\textbf{\color{dkred}Activité de l'enseignant}}} &
+\multicolumn{1}{c|}{\cellcolor{lightgreen}{\textbf{\color{dkred}Activité de l'élève}}} &
+\multicolumn{1}{c|}{\cellcolor{lightgreen}{\textbf{\color{dkred}Trace écrite}}} \\
+\hline
+\endhead
+
+% ---------- SÉANCE 1 ----------
+\seance{1}
+\moment{Prés requis (5 min)} &
+\exo{Exercice} : a) Développer $3(x+4)$. b) Calculer $2^2$, $3^2$ et $2^3$. c) Un rectangle mesure 5 cm sur 3 cm : calculer son périmètre et son aire. &
+\resol{Résolution} : a) $3x+12$. b) $2^2=4$, $3^2=9$, $2^3=8$. c) Périmètre $=2\times(5+3)=16$ cm ; aire $=5\times3=15$ cm\textsuperscript{2}. &
+Rappel des classes antérieures : distributivité simple et priorités (5\textsuperscript{e}) ; puissances (5\textsuperscript{e}) ; périmètre et aire du rectangle (6\textsuperscript{e}/5\textsuperscript{e}). \\
+\hline
+
+\moment{Présentation de la situation problème (5 min)} &
+Présenter la situation, puis la lire à haute voix en insistant sur le prix inconnu x d'un cahier. Consigne du guide : partir de situations pouvant déboucher sur les expressions algébriques. &
+Lire la situation et repérer les prix, le nombre d'articles achetés et la variable x. &
+\tracetitle{Situation d'apprentissage}
+La coopérative du lycée vend aux élèves des cahiers au prix de $x$ FCFA l'unité ($x$ désigne un prix inconnu) et des stylos à 250 FCFA l'unité.
+
+\textbf{Question 1.} Moussa achète 3 cahiers et 2 stylos. Écrire le prix total à payer en fonction de $x$.
+
+\textbf{Question 2.} Un cahier coûte 1500 FCFA. Calculer le prix payé par Moussa.
+
+\textbf{Question 3.} Aïcha achète 4 lots identiques : chaque lot contient un cahier à $x$ FCFA et un article à 300 FCFA.
+\begin{enumerate}[label=\arabic*),leftmargin=*,nosep]
+\item Écrire le prix d'un lot, puis le prix des 4 lots.
+\item Développer l'expression obtenue.
+\end{enumerate}
+
+\textbf{Question 4.} La coopérative fabrique des plaquettes carrées de confiture de côté $(x+2)$ cm ($x$ en cm).
+\begin{enumerate}[label=\arabic*),leftmargin=*,nosep]
+\item Écrire l'aire d'une plaquette en fonction de $x$, puis la développer.
+\item Pour $x=3$, calculer l'aire obtenue.
+\end{enumerate} \\
+\hline
+
+\moment{Appropriation et organisation du travail (5 min)} &
+Faire expliquer les mots : expression algébrique, variable, monôme, polynôme, degré, valeur numérique, développement, réduction, factorisation, programme de calcul ; puis répondre aux questions de compréhension. &
+Poser des questions de compréhension ; repérer les tâches (écrire une expression, la calculer, la développer). &
+Vocabulaire à construire : expression algébrique ; variable (lettre) ; monôme et polynôme ; degré ; valeur numérique ; développement et réduction ; factorisation ; programme de calcul. \\
+\hline
+
+\moment{Travail individuel (5 min)} &
+Donner la situation aux élèves et les laisser chercher seuls, sans aide immédiate. &
+Chercher individuellement un début de résolution des quatre questions. &
+Recherches individuelles des élèves. \\
+\hline
+
+\moment{Travail en groupe (15 min)} &
+Distribuer règles graduées et calculatrices. Circuler, observer les écritures tentées, les réductions et les premiers développements. &
+Manipuler en petits groupes ; chercher des réponses aux quatre questions et préparer une présentation. &
+Essais et calculs des groupes. \\
+\hline
+
+\moment{Mise en commun des premières recherches (20 min)} &
+Faire présenter les premières écritures et les premiers calculs, relever les accords et les difficultés, puis organiser la suite : la question 1 sera résolue et institutionnalisée à la séance 2, la question 2 à la séance 3, la question 3 à la séance 4, la question 4 à la séance 5 ; la séance 6 sera consacrée à l'évaluation et à la remédiation. &
+Présenter prix écrits en fonction de $x$, valeurs numériques tentées et expressions développées ; comparer les méthodes. &
+\textbf{Bilan provisoire}\par
+La distributivité simple (5\textsuperscript{e}) permet déjà d'écrire des prix en fonction de $x$, mais il reste à systématiser : reconnaître et classer les expressions algébriques (monômes, polynômes, degré) ; calculer une valeur numérique ; développer (distributivité simple et double) puis réduire ; découvrir et utiliser les produits remarquables, factoriser, et justifier l'équivalence de deux programmes de calcul.\par
+Organisation retenue : question 1 à la séance 2 ; question 2 à la séance 3 ; question 3 à la séance 4 ; question 4 à la séance 5 ; évaluation et remédiation à la séance 6. \\
+\hline
+
+% ---------- SÉANCE 2 ----------
+\seance{2}
+\moment{Synthèse : question 1} &
+Faire rappeler la courte situation. Faire écrire le prix des cahiers et celui des stylos en fonction de x, puis le prix total, avant de valider la synthèse de la question 1. &
+Présenter le prix total sous la forme $3x+500$. &
+\tracetitle{Synthèse : résolution de la question 1}
+Prix des cahiers : $3x$ FCFA. Prix des stylos : $2\times250=500$ FCFA.
+
+Prix total : $3x+500$ FCFA. C'est une expression algébrique de variable $x$. \\
+\hline
+
+\moment{Institutionnalisation} &
+Travail individuel ou en petits groupes ; méthode démonstrative. Consigne du guide : partir de situations simples débouchant sur les expressions algébriques et faire reconnaître le vocabulaire (variable, monôme, polynôme, degré).
+
+\textbf{Évaluations visées (guide)} : reconnaissance d'une expression algébrique (nature et degré). &
+Identifier une expression algébrique ; classer monômes et polynômes ; déterminer un degré. &
+\tracetitle{1) Expressions algébriques : vocabulaire}
+Une \textbf{expression algébrique} est une expression de calcul comportant une ou plusieurs lettres, appelées \textbf{variables}. On omet en général le signe « $\times$ » devant une variable ou une parenthèse : $3\times x$ s'écrit $3x$.
+
+Un \textbf{monôme} est un terme unique, par exemple $5x^2$ ou $-4x$. Un \textbf{polynôme} est une somme de monômes, par exemple $3x+500$ ou $5x^2-3x+7$. Le nombre écrit devant la variable est le \textbf{coefficient} ; le nombre sans variable est le \textbf{terme constant}.
+
+Le \textbf{degré} d'un polynôme est le plus grand des exposants de la variable dans ses termes. Exemples : $3x+500$ est un polynôme de degré 1 ; $5x^2-3x+7$ est un polynôme de degré 2 ; $-4x$ est un monôme de degré 1. \\
+\hline
+
+\moment{Exercice d'application} &
+Proposer les écritures, circuler, vérifier les coefficients, les degrés et les formes réduites, puis corriger collectivement. &
+Écrire des expressions algébriques (périmètre) ; classer monômes et polynômes avec leurs degrés. &
+\exo{Exercice d'application}
+\begin{enumerate}[label=\arabic*),leftmargin=*,nosep]
+\item Un rectangle a pour longueur $(x+4)$ cm et pour largeur $x$ cm. Écrire son périmètre en fonction de $x$, puis le réduire.
+\item Pour chaque expression, dire si elle est un monôme ou un polynôme et donner son degré : a) $5x^2-3x+7$ ; b) $-4x$.
+\end{enumerate}
+\resol{Résolution}
+1) $P=2(x+4)+2x=2x+8+2x=4x+8$ cm.
+
+2) a) Polynôme de degré 2. b) Monôme de degré 1. \\
+\hline
+
+\moment{Exercice de maison} &
+Donner les écritures à domicile et exiger les justifications de degré. &
+Écrire un prix en fonction de x ; déterminer un degré. &
+\exo{Exercice de maison}
+\begin{enumerate}[label=\arabic*),leftmargin=*,nosep]
+\item Un élève achète 5 cahiers à $x$ FCFA l'un et 3 stylos à 200 FCFA l'un. Écrire le prix total à payer.
+\item Donner le degré du polynôme $2x^3+x-5$ et son terme constant.
+\end{enumerate}
+\resol{Résolution}
+1) $5x+3\times200=5x+600$ FCFA.
+
+2) Degré 3 ; terme constant $-5$. \\
+\hline
+
+% ---------- SÉANCE 3 ----------
+\seance{3}
+\moment{Synthèse : question 2} &
+Faire rappeler la situation et l'expression obtenue à la séance 2. Faire remplacer x par 1500 et calculer en étapes, avant de valider la synthèse de la question 2. &
+Présenter le calcul de la valeur numérique de $3x+500$ pour $x=1500$ : 5000 FCFA. &
+\tracetitle{Synthèse : résolution de la question 2}
+Pour $x=1500$ : $3x+500=3\times1500+500=4500+500=5000$.
+
+Moussa paie 5000 FCFA. \\
+\hline
+
+\moment{Institutionnalisation} &
+Travail individuel ou en petits groupes ; méthode démonstrative. Consigne du guide : faire calculer la valeur numérique d'une expression algébrique pour une valeur donnée de la variable, en respectant les priorités.
+
+\textbf{Évaluations visées (guide)} : calcul de la valeur numérique d'une expression algébrique. &
+Substituer une valeur à la variable et calculer en respectant les priorités (parenthèses, puissances, multiplications, additions). &
+\tracetitle{2) Valeur numérique d'une expression algébrique}
+La \textbf{valeur numérique} d'une expression algébrique pour une valeur donnée de la variable s'obtient en remplaçant la variable par cette valeur, puis en effectuant le calcul numérique dans l'ordre des priorités : parenthèses d'abord, puissances ensuite, multiplications et divisions, enfin additions et soustractions.
+
+Exemple : $A=2x^2-3x+1$ pour $x=4$ : $A=2\times4^2-3\times4+1=2\times16-12+1=32-12+1=21$. \\
+\hline
+
+\moment{Exercice d'application} &
+Proposer les calculs, circuler, vérifier les remplacements et l'ordre des opérations, puis corriger collectivement (calculatrices autorisées après le remplacement). &
+Calculer des valeurs numériques. &
+\exo{Exercice d'application}
+\begin{enumerate}[label=\arabic*),leftmargin=*,nosep]
+\item Calculer la valeur numérique de $A=2x^2-3x+1$ pour $x=4$.
+\item Calculer la valeur numérique de $B=(x+1)(x-2)$ pour $x=5$.
+\end{enumerate}
+\resol{Résolution}
+1) $A=2\times16-12+1=21$.
+
+2) $B=(5+1)(5-2)=6\times3=18$. \\
+\hline
+
+\moment{Exercice de maison} &
+Donner les calculs à domicile et exiger les remplacements écrits avant le calcul. &
+Calculer deux valeurs numériques. &
+\exo{Exercice de maison}
+\begin{enumerate}[label=\arabic*),leftmargin=*,nosep]
+\item Calculer la valeur numérique de $C=x^2+2x+1$ pour $x=6$.
+\item Calculer la valeur numérique de $D=10-3x$ pour $x=2$.
+\end{enumerate}
+\resol{Résolution}
+1) $C=36+12+1=49$.
+
+2) $D=10-6=4$. \\
+\hline
+
+% ---------- SÉANCE 4 ----------
+\seance{4}
+\moment{Synthèse : question 3} &
+Faire rappeler la situation des lots d'Aïcha. Faire écrire le prix d'un lot, puis le prix des 4 lots, développer avec la distributivité simple, avant de valider la synthèse de la question 3. &
+Présenter $x+300$ (un lot) et $4(x+300)=4x+1200$ (quatre lots). &
+\tracetitle{Synthèse : résolution de la question 3}
+\textbf{3a)} Prix d'un lot : $x+300$ FCFA. Prix des 4 lots : $4(x+300)$ FCFA.
+
+\textbf{3b)} Développement : $4(x+300)=4x+1200$ FCFA. \\
+\hline
+
+\moment{Institutionnalisation} &
+Travail individuel ou en petits groupes ; méthode démonstrative. Consigne du guide : faire développer et réduire en utilisant la distributivité simple puis double, en regroupant les termes semblables.
+
+\textbf{Évaluations visées (guide)} : développement et réduction d'expressions algébriques. &
+Développer par distributivité simple et double ; réduire en rassemblant les termes semblables. &
+\tracetitle{1) Développement}
+\textbf{Distributivité simple :} $a(b+c)=ab+ac$ et $a(b-c)=ab-ac$ : on distribue le facteur devant la parenthèse à chaque terme.
+
+\textbf{Double distributivité :} $(a+b)(c+d)=ac+ad+bc+bd$ : on distribue chaque terme du premier facteur sur chaque terme du second. De même avec des signes $-$ : $(a+b)(c-d)=ac-ad+bc-bd$.
+
+Exemple : $(x+3)(x-4)=x\times x+x\times(-4)+3\times x+3\times(-4)=x^2-x-12$.
+
+\tracetitle{2) Réduction}
+Des termes sont \textbf{semblables} s'ils ont la même variable avec le même exposant. \textbf{Réduire} une expression, c'est rassembler les termes semblables pour obtenir l'écriture la plus simple.
+
+Exemple : $5(x-2)+3(x+1)=5x-10+3x+3=8x-7$. \\
+\hline
+
+\moment{Exercice d'application} &
+Proposer les développements, circuler, vérifier les signes dans les produits et le rassemblement des termes semblables, puis corriger collectivement. &
+Développer puis réduire deux expressions. &
+\exo{Exercice d'application}
+\begin{enumerate}[label=\arabic*),leftmargin=*,nosep]
+\item Développer et réduire : $5(x-2)+3(x+1)$.
+\item Développer et réduire : $(x+3)(x-4)$.
+\end{enumerate}
+\resol{Résolution}
+1) $5x-10+3x+3=8x-7$.
+
+2) $(x+3)(x-4)=x^2-4x+3x-12=x^2-x-12$. \\
+\hline
+
+\moment{Exercice de maison} &
+Donner les développements à domicile et exiger les étapes intermédiaires. &
+Développer puis réduire deux expressions. &
+\exo{Exercice de maison}
+\begin{enumerate}[label=\arabic*),leftmargin=*,nosep]
+\item Développer et réduire : $2(3x-1)-(x+5)$.
+\item Développer et réduire : $(2x+1)(x-3)$.
+\end{enumerate}
+\resol{Résolution}
+1) $6x-2-x-5=5x-7$.
+
+2) $(2x+1)(x-3)=2x^2-6x+x-3=2x^2-5x-3$. \\
+\hline
+
+% ---------- SÉANCE 5 ----------
+\seance{5}
+\moment{Synthèse : question 4} &
+Faire rappeler la situation des plaquettes carrées. Faire écrire l'aire (côté × côté), développer (double distributivité), puis calculer pour x=3 avec la forme développée, avant de valider la synthèse de la question 4. &
+Présenter $(x+2)^2=x^2+4x+4$ et l'aire 25 cm\textsuperscript{2} pour $x=3$. &
+\tracetitle{Synthèse : résolution de la question 4}
+\textbf{4a)} Aire : $(x+2)^2=(x+2)(x+2)=x^2+2x+2x+4=x^2+4x+4$ cm\textsuperscript{2}.
+
+\textbf{4b)} Pour $x=3$ : $3^2+4\times3+4=9+12+4=25$ cm\textsuperscript{2} (côté $5$ cm : $5^2=25$, cohérent). \\
+\hline
+
+\moment{Institutionnalisation} &
+Travail individuel ou en petits groupes ; méthode démonstrative. Consigne du guide : proposer des situations simples permettant de découvrir les produits remarquables (aire d'un carré) ; faire factoriser en reconnaissant les formes remarquables ; faire justifier l'équivalence de programmes de calcul.
+
+\textbf{Évaluations visées (guide)} : reconnaissance et utilisation des produits remarquables pour développer et factoriser ; justification d'équivalence de programmes de calcul. &
+Développer et factoriser avec les trois produits remarquables ; montrer que deux programmes de calcul sont équivalents. &
+\tracetitle{1) Produits remarquables}
+En développant, on obtient trois identités à connaître par cœur :
+
+$(a+b)^2=a^2+2ab+b^2$ ; $(a-b)^2=a^2-2ab+b^2$ ; $(a+b)(a-b)=a^2-b^2$.
+
+La première se lit sur l'aire d'un carré de côté $(a+b)$, partagé en un carré $a^2$, deux rectangles $ab$ et un carré $b^2$ :
+
+\figCarreRemarquable
+
+\tracetitle{2) Factorisation}
+\textbf{Factoriser}, c'est transformer une somme en un produit. En lisant les identités remarquables de droite à gauche, on reconnaît une forme remarquable : par exemple $x^2-25=x^2-5^2=(x-5)(x+5)$ et $x^2+6x+9=(x+3)^2$.
+
+\tracetitle{3) Programmes de calcul équivalents}
+Deux programmes de calcul sont \textbf{équivalents} s'ils conduisent à la même expression algébrique simplifiée. Exemple : « multiplier par 3, ajouter 2, multiplier par 2 » donne $(3x+2)\times2=6x+4$ ; « multiplier par 6, ajouter 4 » donne $6x+4$ : les deux programmes sont équivalents.
+
+On peut aussi démontrer une propriété arithmétique : la somme de deux entiers consécutifs est impaire, car $n+(n+1)=2n+1$ (un double plus 1). \\
+\hline
+
+\moment{Exercice d'application} &
+Proposer les développements, la factorisation et les programmes, circuler, vérifier la reconnaissance des formes remarquables, puis corriger collectivement. &
+Développer et factoriser avec un produit remarquable ; justifier l'équivalence de deux programmes de calcul. &
+\exo{Exercice d'application}
+\begin{enumerate}[label=\arabic*),leftmargin=*,nosep]
+\item Développer $(x+4)^2$ à l'aide d'un produit remarquable, puis factoriser $x^2-25$.
+\item Montrer que les deux programmes de calcul suivants sont équivalents : programme 1 : multiplier par 4, puis ajouter 1 ; programme 2 : ajouter 0,25, puis multiplier par 4.
+\end{enumerate}
+\resol{Résolution}
+1) $(x+4)^2=x^2+8x+16$ ; $x^2-25=(x-5)(x+5)$.
+
+2) Programme 1 : $4x+1$. Programme 2 : $(x+0{,}25)\times4=4x+1$. Mêmes expressions : programmes équivalents. \\
+\hline
+
+\moment{Exercice de maison} &
+Donner les tâches à domicile et exiger les identifications des formes remarquables. &
+Développer avec $(a-b)^2$ ; démontrer une propriété arithmétique. &
+\exo{Exercice de maison}
+\begin{enumerate}[label=\arabic*),leftmargin=*,nosep]
+\item Développer $(3x-2)^2$ à l'aide d'un produit remarquable.
+\item Démontrer que la somme de deux entiers consécutifs est impaire.
+\end{enumerate}
+\resol{Résolution}
+1) $(3x-2)^2=(3x)^2-2\times3x\times2+2^2=9x^2-12x+4$.
+
+2) Deux entiers consécutifs s'écrivent $n$ et $n+1$ ; leur somme vaut $n+(n+1)=2n+1$, donc elle est impaire. \\
+\hline
+
+% ---------- SÉANCE 6 ----------
+\seance{6}
+\moment{Évaluation et remédiation} &
+Faire rappeler les expressions algébriques (monôme, polynôme, degré), la valeur numérique, le développement (distributivité simple et double) et la réduction, les trois produits remarquables pour développer et factoriser, et l'équivalence de programmes de calcul. Soumettre l'évaluation ci-contre (35 min), ramasser les copies, corriger collectivement les points sensibles, puis proposer les exercices de remédiation (20 min) selon les difficultés observées. &
+Composer individuellement, puis travailler les remédiations nécessaires selon les difficultés rencontrées. &
+\tracetitle{Résolution de l'évaluation et des remédiations}
+
+\textbf{Exercice 1 :} a) $4x+3\times300=4x+900$ FCFA. b) $4\times1200+900=5700$ FCFA.
+
+\textbf{Exercice 2 :} a) $3\times2^2-2\times2+5=12-4+5=13$. b) $(4-1)(4+3)=3\times7=21$.
+
+\textbf{Exercice 3 :} a) $6x+12-2x+10=4x+22$. b) $(x+2)(x+7)=x^2+7x+2x+14=x^2+9x+14$. c) $(2x-3)(x+4)=2x^2+8x-3x-12=2x^2+5x-12$.
+
+\textbf{Exercice 4 :} a) $(x-3)^2=x^2-6x+9$. b) $x^2-16=(x-4)(x+4)$. c) Programme 1 : $4x+1$ ; programme 2 : $(x+0{,}25)\times4=4x+1$ : équivalents.
+
+\textbf{Remédiations :} 1) Une expression algébrique est une expression de calcul comportant une lettre (variable) ; le degré de $2x^2-3x+5$ est 2 (plus grand exposant de $x$).
+
+2) $2\times3^2+1=2\times9+1=19$.
+
+3) $3x-12+2x+4=5x-8$.
+
+4) $(x+5)^2=x^2+10x+25$ ; $x^2-49=(x-7)(x+7)$.
+
+Remédiations attendues : pour une valeur numérique, toujours remplacer la variable avant de calculer, en respectant les priorités (puissances avant multiplications) ; pour un développement, distribuer à chaque terme en surveillant les signes, puis rassembler les termes semblables ; pour un produit remarquable, d'abord identifier la forme ($(a+b)^2$, $(a-b)^2$ ou $(a+b)(a-b)$), puis appliquer l'identité ; pour deux programmes, simplifier chacun jusqu'à l'expression finale et comparer. \\
+\hline
+
+\moment{Évaluation (35 min) et remédiation (20 min)} &
+Surveiller l'évaluation, corriger les points sensibles et organiser ensuite le travail de remédiation en fonction des erreurs observées. &
+Traiter d'abord l'évaluation, puis les exercices de remédiation qui correspondent aux difficultés rencontrées. &
+\tracetitle{Évaluation (35 min)}
+
+\textbf{Exercice 1 (4 pts)}\par
+Un cahier coûte $x$ FCFA et un stylo coûte 300 FCFA.
+\begin{enumerate}[label=\arabic*),leftmargin=*,nosep]
+\item Écrire le prix de 4 cahiers et 3 stylos en fonction de $x$.
+\item Calculer ce prix pour $x=1200$ FCFA.
+\end{enumerate}
+
+\textbf{Exercice 2 (4 pts)}\par
+\begin{enumerate}[label=\arabic*),leftmargin=*,nosep]
+\item Calculer la valeur numérique de $A=3x^2-2x+5$ pour $x=2$.
+\item Calculer la valeur numérique de $B=(x-1)(x+3)$ pour $x=4$.
+\end{enumerate}
+
+\textbf{Exercice 3 (6 pts)}\par
+Développer et réduire :
+\begin{enumerate}[label=\arabic*),leftmargin=*,nosep]
+\item $6(x+2)-2(x-5)$.
+\item $(x+2)(x+7)$.
+\item $(2x-3)(x+4)$.
+\end{enumerate}
+
+\textbf{Exercice 4 (6 pts)}\par
+\begin{enumerate}[label=\arabic*),leftmargin=*,nosep]
+\item Développer $(x-3)^2$ à l'aide d'un produit remarquable.
+\item Factoriser $x^2-16$.
+\item Les deux programmes de calcul suivants sont-ils équivalents ? Justifier : programme 1 : multiplier par 4, puis ajouter 1 ; programme 2 : ajouter 0,25, puis multiplier par 4.
+\end{enumerate}
+
+\medskip
+\tracetitle{Exercices de remédiation (20 min)}
+\begin{enumerate}[label=\arabic*),leftmargin=*,nosep]
+\item Définir une expression algébrique et une variable. Quel est le degré du polynôme $2x^2-3x+5$ ?
+\item Calculer la valeur numérique de $2x^2+1$ pour $x=3$.
+\item Développer et réduire : $3(x-4)+2(x+2)$.
+\item Développer $(x+5)^2$ et factoriser $x^2-49$ à l'aide des produits remarquables.
+\end{enumerate}
+
+\medskip
+Observation : \dotfill
+
+\dotfill
+
+\dotfill \\
+\hline
+
+\end{longtable}
+\end{document}
