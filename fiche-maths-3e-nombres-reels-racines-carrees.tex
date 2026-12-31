@@ -1,0 +1,535 @@
+% Fiche pédagogique de mathématiques — Classe de 3e
+% Leçon : Nombres réels : racines carrées — FICHE N°16, LEÇON 3 (Calcul numérique)
+% À coller / téléverser dans Overleaf (pdfLaTeX).
+% Tous les calculs des exercices, de l'évaluation et des remédiations ont été vérifiés.
+% Toutes les représentations demandées sont dessinées (TikZ).
+
+\documentclass[11pt]{article}
+
+\usepackage[a4paper,landscape,left=1cm,right=1cm,top=1.15cm,bottom=1.25cm,
+  headheight=0.65cm,headsep=0.35cm,footskip=0.85cm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage[french]{babel}
+\usepackage{mathptmx}
+\usepackage[table]{xcolor}
+\usepackage{array,tabularx,longtable}
+\usepackage{amsmath,amssymb}
+\usepackage{enumitem}
+\usepackage{fancyhdr}
+\usepackage{tikz}
+\usepackage{eso-pic}
+
+\definecolor{dkblue}{HTML}{1F4E78}
+\definecolor{dkred}{HTML}{C00000}
+\definecolor{lightgreen}{HTML}{E2EFDA}
+\definecolor{lightyellow}{HTML}{FFF2CC}
+\definecolor{cellgray}{HTML}{F2F2F2}
+\definecolor{peach}{HTML}{FCE4D6}
+\definecolor{seancefill}{HTML}{E6E6FF}
+\definecolor{watermark}{HTML}{E8E8E8}
+
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{2.5pt}
+\setlength{\tabcolsep}{4.5pt}
+\renewcommand{\arraystretch}{1.14}
+
+% Filigrane « Kodjone », comme sur la fiche témoin.
+\AddToShipoutPictureBG{%
+  \begin{tikzpicture}[remember picture,overlay]
+    \node[rotate=-32,text=watermark,opacity=0.65,
+      font=\fontsize{104}{104}\selectfont\bfseries]
+      at (current page.center) {Kodjone};
+  \end{tikzpicture}%
+}
+
+% En-tête et pied de page
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[C]{\textbf{\color{dkblue}\underline{FICHE PEDAGOGIQUE DE MATHEMATIQUES}}}
+\fancyfoot[R]{%
+  \begin{tikzpicture}[baseline=-0.75ex]
+    \node[draw=black,fill=peach,circle,inner sep=1.1pt]{\thepage};
+  \end{tikzpicture}\quad
+  \textit{\textbf{Maths 3\textsuperscript{e}}}%
+}
+\renewcommand{\headrulewidth}{0pt}
+\renewcommand{\footrulewidth}{0pt}
+
+% Commandes de mise en forme reprises de la fiche témoin
+\newcommand{\seance}[1]{%
+  \tikz[baseline=(n.base)]{%
+    \node[draw=dkblue,fill=seancefill,rounded corners=2pt,inner sep=2.5pt](n)
+      {\textbf{\color{dkblue}SEANCE #1}};}\par\vspace{2pt}%
+}
+\newcommand{\moment}[1]{{\color{dkblue}\textbf{#1}}\par}
+\newcommand{\tracetitle}[1]{{\color{dkred}\textbf{#1}}\par\vspace{1pt}}
+\newcommand{\exo}[1]{{\color{dkred}\textbf{\underline{#1}}}\par\vspace{1pt}}
+\newcommand{\resol}[1]{{\color{dkred}\textbf{#1}}\par\vspace{1pt}}
+\newcommand{\labelred}[1]{\textbf{\color{dkred}\underline{#1}}}
+\newcommand{\labelblack}[1]{\textbf{\underline{#1}}}
+\newcommand{\R}{$\mathbb{R}$}
+
+% --- Figures de la leçon Nombres réels : racines carrées ---
+
+\newcommand{\figCarreDiag}{%
+\begin{center}
+\begin{tikzpicture}[font=\footnotesize]
+\coordinate (A) at (0,0);
+\coordinate (B) at (3,0);
+\coordinate (C) at (3,3);
+\coordinate (D) at (0,3);
+\draw[black!70,thick] (A) -- (B) -- (C) -- (D) -- cycle;
+\draw[blue!55!black,thick] (A) -- (C);
+\draw[black!70] (2.62,0) -- (2.62,0.38) -- (3,0.38);
+\node at (-0.28,-0.28) {$A$};
+\node at (3.3,-0.28) {$B$};
+\node at (3.32,3.12) {$C$};
+\node at (-0.3,3.12) {$D$};
+\node at (1.5,-0.42) {$5$ m};
+\node at (1.32,1.78) {$d$};
+\end{tikzpicture}
+\end{center}}
+
+\begin{document}
+\fontsize{9}{11}\selectfont
+% ===== Tableau d'identification =====
+\begin{tabularx}{\textwidth}{|X|X|X|}
+\hline
+\rowcolor{cellgray}
+\labelred{NOM} : Kodjone \quad \labelred{GRADE} : PCEG &
+\labelred{DRE} : PLO &
+\labelred{FICHE N\textsuperscript{o}} : 16 \\
+\hline
+\rowcolor{cellgray}
+\labelred{PRENOM} : Kodjo &
+\labelred{IESG} : Kpalimé &
+\labelred{DISCIPLINE} : MATHS \\
+\hline
+\rowcolor{cellgray}
+\labelred{CONTACT} : 93 15 01 78 &
+\labelred{ETABLISSEMENT} : lycée Kpeta &
+\labelred{CLASSE} : 3\textsuperscript{e} \\
+\hline
+\rowcolor{cellgray}
+\labelred{EFFECTIF} : \quad \labelred{G} : ...... \qquad \labelred{F} : ...... \qquad \labelred{T} : ...... &
+\labelred{ANNEE SCOLAIRE} : 2026--2027 &
+\labelred{SEMAINE} : ...... \\
+\hline
+\end{tabularx}
+
+\vspace{3pt}
+
+% ===== Informations générales de la leçon =====
+\begin{tabularx}{\textwidth}{|X|}
+\hline
+\labelblack{COMPETENCE TERMINALE 2} : \textit{Résoudre des problèmes faisant appel aux nombres, aux fractions, aux puissances, au calcul littéral.} \\
+\hline
+\labelblack{THEME 1 : CALCUL NUMÉRIQUE} \\
+\hline
+\labelblack{LEÇON 3 :}
+\hfill
+\fcolorbox{black}{peach}{\textbf{NOMBRES RÉELS -- RACINES CARRÉES}}
+\hfill{} \\
+\hline
+\labelblack{NOMBRE DE SEANCES} : 6 \qquad
+\labelblack{DUREE D'UNE SEANCE} : 55 min \\
+\hline
+\labelblack{SUPPORTS DIDACTIQUES PRINCIPAUX} : Énoncé de la situation d'apprentissage ; Programme et guide d'exécution de mathématiques 3\textsuperscript{e} ; CIAM ; CARGO \\
+\hline
+\labelblack{MATERIEL DIDACTIQUE ORDINAIRE} : Ardoise ; cahier d'exercices ; crayon ; gomme \\
+\hline
+\labelblack{MATERIEL DIDACTIQUE ADAPTE} : Papier quadrillé ; calculatrice ; règle graduée \\
+\hline
+\labelblack{CONSIGNE POUR LE PROFESSEUR DE SUIVI} : ........................................................................................................................ \\
+\hline
+\labelblack{PREREQUIS} : théorème de Pythagore (hypoténuse d'un triangle rectangle) ; carrés parfaits ($\sqrt{9}=3$, $\sqrt{16}=4$...) ; simplifications de fractions ; carré d'un nombre relatif (un carré est toujours positif ou nul). \\
+\hline
+\end{tabularx}
+
+\vspace{4pt}
+
+% ===== Tableau Capacités / Contenus (limité à la leçon) =====
+\begin{tabularx}{\textwidth}{|>{\raggedright\arraybackslash}p{0.24\textwidth}|X|}
+\hline
+\rowcolor{lightyellow}
+\multicolumn{1}{|c|}{\textbf{Capacités}} &
+\multicolumn{1}{c|}{\textbf{Contenus}} \\
+\hline
+Reconnaître un nombre &
+Racine carrée d'un nombre positif : définition, vocabulaire et notation ; ensemble $\mathbb{R}$ des nombres réels (introduction) ; valeur absolue d'un nombre réel. \\
+\hline
+Calculer &
+Calculs sur des expressions numériques contenant des radicaux : produit et quotient de racines carrées (propriétés) ; expression conjuguée ; racine carrée et valeur absolue $\sqrt{a^2}=|a|$ ; détermination de la racine carrée ou d'une valeur approchée (avec ou sans calculatrice). \\
+\hline
+Justifier &
+Égalité de nombres contenant des radicaux. \\
+\hline
+\end{tabularx}
+
+\vspace{4pt}
+
+{\color{dkred}\textbf{\underline{Stratégie pédagogique}}} : Travail individuel ou en petits groupes ; Méthode démonstrative ; Faire faire (travail individuel) ; Renforcer et clarifier les notions déjà installées en 4\textsuperscript{e} ; Partir de situations comme le calcul de l'hypoténuse d'un triangle rectangle pour introduire la racine carrée.
+
+\vspace{3pt}
+
+% ===== Grand tableau didactique =====
+\fontsize{9}{11}\selectfont
+\renewcommand{\arraystretch}{1.13}
+\setlength{\LTpost}{0pt}
+\begin{longtable}{
+  |p{0.130\textwidth}
+  |p{0.200\textwidth}
+  |p{0.200\textwidth}
+  |p{0.425\textwidth}|}
+\hline
+\multicolumn{1}{|c|}{\cellcolor{lightgreen}{\textbf{\color{dkred}Moment didactique}}} &
+\multicolumn{1}{c|}{\cellcolor{lightgreen}{\textbf{\color{dkred}Activité de l'enseignant}}} &
+\multicolumn{1}{c|}{\cellcolor{lightgreen}{\textbf{\color{dkred}Activité de l'élève}}} &
+\multicolumn{1}{c|}{\cellcolor{lightgreen}{\textbf{\color{dkred}Trace écrite}}} \\
+\hline
+\endfirsthead
+\hline
+\multicolumn{1}{|c|}{\cellcolor{lightgreen}{\textbf{\color{dkred}Moment didactique}}} &
+\multicolumn{1}{c|}{\cellcolor{lightgreen}{\textbf{\color{dkred}Activité de l'enseignant}}} &
+\multicolumn{1}{c|}{\cellcolor{lightgreen}{\textbf{\color{dkred}Activité de l'élève}}} &
+\multicolumn{1}{c|}{\cellcolor{lightgreen}{\textbf{\color{dkred}Trace écrite}}} \\
+\hline
+\endhead
+
+% ---------- SÉANCE 1 ----------
+\seance{1}
+\moment{Prés requis (5 min)} &
+\exo{Exercice} : a) Un triangle rectangle a pour côtés de l'angle droit 3 cm et 4 cm : calculer la longueur de son hypoténuse. b) Connais-tu un nombre dont le carré est 50 ? Encadrer 50 entre deux carrés parfaits consécutifs. &
+\resol{Résolution} : a) Hypoténuse$^2=3^2+4^2=9+16=25$, donc hypoténuse $=5$ cm. b) $7^2=49<50<64=8^2$ : aucun entier n'a pour carré 50. Le nombre cherché n'est pas un entier — on ne connaît pas encore son écriture. &
+Rappel des classes antérieures : théorème de Pythagore ; carrés parfaits ($5^2=25$ fait de 5 la racine carrée de 25) ; puissances et fractions. \\
+\hline
+
+\moment{Présentation de la situation problème (5 min)} &
+Présenter la situation, puis la lire à haute voix en insistant sur la diagonale et son carré. Consigne du guide : proposer des situations conduisant aux calculs sur des expressions numériques contenant des radicaux. &
+Lire la situation et repérer les longueurs connues et les nombres à calculer avec le symbole $\sqrt{\phantom{a}}$. &
+\tracetitle{Situation d'apprentissage}
+Le club maths doit tendre un câble en diagonale au-dessus d'une parcelle carrée de l'école, de 5 m de côté. On appelle $d$ la longueur de ce câble (figure 1).
+
+\figCarreDiag
+
+\textbf{Question 1.}
+\begin{enumerate}[label=\arabic*),leftmargin=*,nosep]
+\item Calculer $d^2$ à l'aide du théorème de Pythagore.
+\item Encadrer $d$ entre deux entiers consécutifs. On note ensuite $d=\sqrt{50}$ : que vaut $(\sqrt{50})^2$ ?
+\end{enumerate}
+
+\textbf{Question 2.} Calculer : a) $\sqrt{3}\times\sqrt{12}$ ; b) $\sqrt{50}\div\sqrt{2}$.
+
+\textbf{Question 3.}
+\begin{enumerate}[label=\arabic*),leftmargin=*,nosep]
+\item Écrire $\sqrt{75}$ sous la forme $a\sqrt{b}$ ($a$ entier positif, $b$ sans facteur carré supérieur à 1).
+\item Calculer $\sqrt{(-7)^2}$ et $\sqrt{(3-5)^2}$.
+\end{enumerate}
+
+\textbf{Question 4.} Rendre rationnel le dénominateur de chacune des fractions : a) $\dfrac{8}{\sqrt{2}}$ ; b) $\dfrac{3}{\sqrt{7}-2}$. \\
+\hline
+
+\moment{Appropriation et organisation du travail (5 min)} &
+Faire expliquer les mots : racine carrée, radicande, nombre réel, valeur absolue, conjuguée ; puis répondre aux questions de compréhension. Consigne du guide : partir de situations comme le calcul de l'hypoténuse pour introduire la racine carrée. &
+Poser des questions de compréhension ; repérer les tâches (reconnaître, calculer, justifier). &
+Vocabulaire à construire : racine carrée, radicande, notation $\sqrt{a}$ ; nombre réel ($\mathbb{R}$) ; valeur approchée ; écriture simplifiée $a\sqrt{b}$ ; valeur absolue ; expression conjuguée. \\
+\hline
+
+\moment{Travail individuel (5 min)} &
+Donner la situation aux élèves et les laisser chercher seuls, sans aide immédiate. La calculatrice est autorisée pour les valeurs approchées. &
+Chercher individuellement un début de résolution des quatre questions. &
+Recherches individuelles des élèves. \\
+\hline
+
+\moment{Travail en groupe (15 min)} &
+Circuler, observer les carrés calculés, les encadrements essayés et les calculs de radicaux tentés (avec ou sans calculatrice). &
+Chercher en petits groupes des réponses aux quatre questions et préparer une présentation. &
+Essais et productions des groupes. \\
+\hline
+
+\moment{Mise en commun des premières recherches (20 min)} &
+Faire présenter les premières recherches, relever les accords et les difficultés, puis organiser la suite : la question 1 sera résolue et institutionnalisée à la séance 2, la question 2 à la séance 3, la question 3 à la séance 4, la question 4 à la séance 5 ; la séance 6 sera consacrée à l'évaluation et à la remédiation. &
+Présenter diagonale calculée, encadrements, produits et quotients essayés, simplifications et dénominateurs rendus rationnels ; comparer les méthodes. &
+\textbf{Bilan provisoire}\par
+Le théorème de Pythagore donne le carré de la diagonale, mais le nombre lui-même n'a pas d'écriture décimale usuelle : il reste à définir la racine carrée et sa notation, à établir les propriétés du produit et du quotient de racines carrées, à simplifier les écritures ($a\sqrt{b}$, $\sqrt{a^2}=|a|$) et à rendre rationnel un dénominateur par l'expression conjuguée.\par
+Organisation retenue : question 1 à la séance 2 ; question 2 à la séance 3 ; question 3 à la séance 4 ; question 4 à la séance 5 ; évaluation et remédiation à la séance 6. \\
+\hline
+
+% ---------- SÉANCE 2 ----------
+\seance{2}
+\moment{Synthèse : question 1} &
+Faire rappeler la courte situation. Faire calculer $d^2$ par Pythagore, encadrer $d$ entre deux entiers, puis introduire la notation $\sqrt{50}$ et son carré, avant de valider la synthèse de la question 1. &
+Présenter le calcul de $d^2$, l'encadrement de $d$ et l'écriture $\sqrt{50}$. &
+\tracetitle{Synthèse : résolution de la question 1}
+\textbf{1a)} La diagonale $d$ est l'hypoténuse du triangle rectangle de côtés 5 m et 5 m. Par le théorème de Pythagore :
+$$d^2=5^2+5^2=25+25=50.$$
+
+\textbf{1b)} $7^2=49<50<64=8^2$, donc $7<d<8$ : la diagonale mesure entre 7 m et 8 m. On note ce nombre $d=\sqrt{50}$ (valeur approchée : $\sqrt{50}\approx7{,}07$ à la calculatrice). Par définition de cette notation, $(\sqrt{50})^2=50$. \\
+\hline
+
+\moment{Institutionnalisation} &
+Travail individuel ou en petits groupes. Consigne du guide : renforcer et clarifier les notions déjà installées en 4\textsuperscript{e} ; partir de situations comme le calcul de l'hypoténuse d'un triangle rectangle.
+
+\textbf{Évaluation visée (guide)} : détermination de la racine carrée (ou de la valeur approchée) d'un nombre avec ou sans calculatrice. &
+Définir la racine carrée d'un nombre positif, noter un radicande et déterminer des valeurs approchées. &
+\tracetitle{1) Racine carrée d'un nombre positif : définition et notation}
+\textbf{Définition.} Pour un nombre $a\geq0$, la \textbf{racine carrée} de $a$, notée $\sqrt{a}$, est l'unique nombre positif ou nul dont le carré est égal à $a$.
+
+\textbf{Vocabulaire et propriétés immédiates :}
+\begin{itemize}[leftmargin=*,nosep]
+\item $a$ est le \textbf{radicande} ; $(\sqrt{a})^2=a$ et $\sqrt{a}\geq0$ ;
+\item cas usuels : $\sqrt{49}=7$, $\sqrt{0}=0$, $\sqrt{1}=1$, $\sqrt{\dfrac{25}{16}}=\dfrac54$ ;
+\item sans calculatrice, on encadre $\sqrt{a}$ entre deux entiers (ou deux décimaux) en comparant les carrés ; avec la calculatrice, on obtient une valeur approchée (par exemple $\sqrt{50}\approx7{,}07$).
+\end{itemize}
+
+\textbf{Les nombres réels.} Les nombres comme $\sqrt{50}$ sont des \textbf{nombres réels} : l'ensemble $\mathbb{R}$ réunit les décimaux, les fractions et les radicaux. Un nombre réel peut ne pas avoir d'écriture décimale qui se termine (c'est le cas de $\sqrt{50}$). \\
+\hline
+
+\moment{Exercice d'application} &
+Proposer les questions, circuler, vérifier les encadrements par les carrés et l'usage de la définition, puis corriger collectivement. &
+Utiliser la définition de la racine carrée et encadrer un radicande sans calculatrice. &
+\exo{Exercice d'application}
+\begin{enumerate}[label=\arabic*),leftmargin=*,nosep]
+\item Un carré a pour aire 49 m$^2$. Calculer la longueur de son côté.
+\item Encadrer $\sqrt{20}$ entre deux entiers consécutifs, puis donner $(\sqrt{20})^2$.
+\end{enumerate}
+\resol{Résolution}
+1) Le côté $c$ vérifie $c^2=49$, avec $c\geq0$ : $c=\sqrt{49}=7$ m.
+
+2) $4^2=16<20<25=5^2$, donc $4<\sqrt{20}<5$ ; et $(\sqrt{20})^2=20$ par définition. \\
+\hline
+
+\moment{Exercice de maison} &
+Donner les questions à domicile et exiger les justifications par les carrés. &
+Utiliser la définition de la racine carrée et le théorème de Pythagore. &
+\exo{Exercice de maison}
+\begin{enumerate}[label=\arabic*),leftmargin=*,nosep]
+\item Un triangle rectangle a pour côtés de l'angle droit 6 cm et 8 cm. Calculer la longueur de son hypoténuse sous la forme $\sqrt{\phantom{a}}$, puis la valeur exacte.
+\item Encadrer $\sqrt{30}$ entre deux entiers consécutifs.
+\end{enumerate}
+\resol{Résolution}
+1) Hypoténuse$^2=6^2+8^2=36+64=100$ : l'hypoténuse vaut $\sqrt{100}=10$ cm.
+
+2) $5^2=25<30<36=6^2$, donc $5<\sqrt{30}<6$. \\
+\hline
+
+% ---------- SÉANCE 3 ----------
+\seance{3}
+\moment{Synthèse : question 2} &
+Faire rappeler la courte situation. Faire calculer le produit et le quotient en regroupant sous un seul radical, puis valider la synthèse de la question 2. &
+Présenter les deux calculs avec la propriété utilisée. &
+\tracetitle{Synthèse : résolution de la question 2}
+\textbf{a)} $\sqrt{3}\times\sqrt{12}=\sqrt{3\times12}=\sqrt{36}=6$.
+
+\textbf{b)} $\sqrt{50}\div\sqrt{2}=\sqrt{\dfrac{50}{2}}=\sqrt{25}=5$. \\
+\hline
+
+\moment{Institutionnalisation} &
+Méthode démonstrative ; faire faire (travail individuel). Consigne du guide : proposer des situations conduisant aux calculs sur des expressions numériques contenant des radicaux.
+
+\textbf{Évaluation visée (guide)} : calculs sur des expressions numériques contenant des radicaux (produit et quotient de racines carrées). &
+Calculer des produits et des quotients de racines carrées en utilisant les propriétés. &
+\tracetitle{2) Produit et quotient de racines carrées}
+\textbf{Propriétés.} Pour $a\geq0$, $b\geq0$ et $b>0$ :
+$$\sqrt{a\times b}=\sqrt{a}\times\sqrt{b}\qquad\text{et}\qquad\sqrt{\frac{a}{b}}=\frac{\sqrt{a}}{\sqrt{b}}.$$
+
+\textbf{Justification par le carré.} $(\sqrt{a}\times\sqrt{b})^2=(\sqrt{a})^2\times(\sqrt{b})^2=a\times b$, et $\sqrt{a}\times\sqrt{b}\geq0$ : c'est donc le nombre positif de carré $a\times b$, c'est-à-dire $\sqrt{a\times b}$. Le quotient se justifie de la même façon : $\left(\dfrac{\sqrt{a}}{\sqrt{b}}\right)^2=\dfrac{a}{b}$.
+
+En pratique, on regroupe les radicandes sous un seul radical, puis on calcule la racine lorsque le résultat est un carré parfait. \\
+\hline
+
+\moment{Exercice d'application} &
+Proposer les expressions, circuler, vérifier le regroupement sous un seul radical et les racines exactes, puis corriger collectivement. &
+Calculer un produit et un quotient de racines carrées. &
+\exo{Exercice d'application}
+Calculer : a) $\sqrt{5}\times\sqrt{20}$ ; b) $\sqrt{45}\div\sqrt{5}$.
+
+\resol{Résolution}
+a) $\sqrt{5}\times\sqrt{20}=\sqrt{5\times20}=\sqrt{100}=10$.
+
+b) $\sqrt{45}\div\sqrt{5}=\sqrt{\dfrac{45}{5}}=\sqrt{9}=3$. \\
+\hline
+
+\moment{Exercice de maison} &
+Donner les expressions à domicile et exiger les propriétés citées avant chaque calcul. &
+Calculer un produit et un quotient de racines carrées. &
+\exo{Exercice de maison}
+Calculer : a) $\sqrt{7}\times\sqrt{28}$ ; b) $\sqrt{98}\div\sqrt{2}$.
+
+\resol{Résolution}
+a) $\sqrt{7}\times\sqrt{28}=\sqrt{7\times28}=\sqrt{196}=14$.
+
+b) $\sqrt{98}\div\sqrt{2}=\sqrt{\dfrac{98}{2}}=\sqrt{49}=7$. \\
+\hline
+
+% ---------- SÉANCE 4 ----------
+\seance{4}
+\moment{Synthèse : question 3} &
+Faire rappeler la courte situation. Faire simplifier l'écriture de $\sqrt{75}$ en extrayant le facteur carré 25, puis calculer les deux racines de carrés, avant de valider la synthèse de la question 3. &
+Présenter la simplification de $\sqrt{75}$ et les valeurs de $\sqrt{(-7)^2}$ et $\sqrt{(3-5)^2}$. &
+\tracetitle{Synthèse : résolution de la question 3}
+\textbf{3a)} $75=25\times3$, donc $\sqrt{75}=\sqrt{25\times3}=\sqrt{25}\times\sqrt{3}=5\sqrt{3}$.
+
+\textbf{3b)} $\sqrt{(-7)^2}=|-7|=7$ et $\sqrt{(3-5)^2}=\sqrt{(-2)^2}=|-2|=2$. \\
+\hline
+
+\moment{Institutionnalisation} &
+Méthode démonstrative ; faire faire (travail individuel). Consignes du guide : proposer des situations conduisant aux calculs sur des expressions numériques contenant des radicaux ; recourir aux définitions et propriétés pour justifier l'égalité de nombres contenant des radicaux.
+
+\textbf{Évaluations visées (guide)} : calculs sur des expressions numériques contenant des radicaux ; racine carrée et valeur absolue $\sqrt{a^2}=|a|$ ; justification de l'égalité de nombres contenant des radicaux. &
+Simplifier l'écriture d'un radical sous la forme $a\sqrt{b}$ et utiliser $\sqrt{a^2}=|a|$. &
+\tracetitle{3) Simplification d'écriture et $\sqrt{a^2}=|a|$}
+\textbf{Forme simplifiée.} Un radical est écrit sous forme simplifiée $a\sqrt{b}$ lorsque $b$ ne contient plus de facteur carré supérieur à 1. Méthode : écrire le radicande comme un produit « carré parfait $\times$ reste », puis sortir la racine du facteur carré :
+$$\sqrt{75}=\sqrt{25\times3}=5\sqrt{3},\qquad\sqrt{48}=\sqrt{16\times3}=4\sqrt{3}.$$
+
+Dans l'autre sens, pour $a\geq0$ : $a\sqrt{b}=\sqrt{a^2\times b}$. Cela sert à \textbf{justifier une égalité} : par exemple $3\sqrt{8}=\sqrt{9\times8}=\sqrt{72}=6\sqrt{2}$.
+
+\textbf{Racine carrée d'un carré.} Pour tout nombre réel $a$ : $\sqrt{a^2}=|a|$. Si $a\geq0$, $\sqrt{a^2}=a$ ; si $a<0$, $\sqrt{a^2}=-a$ (le résultat est toujours positif ou nul). Exemples : $\sqrt{(-7)^2}=7$ (et non $-7$), $\sqrt{(3-5)^2}=\sqrt{(-2)^2}=2$. \\
+\hline
+
+\moment{Exercice d'application} &
+Proposer les expressions, circuler, vérifier l'extraction du facteur carré et l'usage de la valeur absolue, puis corriger collectivement. &
+Simplifier un radical et calculer une racine de carré. &
+\exo{Exercice d'application}
+\begin{enumerate}[label=\arabic*),leftmargin=*,nosep]
+\item Écrire $\sqrt{200}$ sous la forme $a\sqrt{b}$.
+\item Calculer $\sqrt{(-3)^2}$ et $\sqrt{(5-7)^2}$.
+\end{enumerate}
+\resol{Résolution}
+1) $200=100\times2$, donc $\sqrt{200}=\sqrt{100}\times\sqrt{2}=10\sqrt{2}$.
+
+2) $\sqrt{(-3)^2}=|-3|=3$ et $\sqrt{(5-7)^2}=\sqrt{(-2)^2}=2$. \\
+\hline
+
+\moment{Exercice de maison} &
+Donner les expressions à domicile et exiger la forme simplifiée et les valeurs absolues explicitées. &
+Simplifier un radical et calculer une racine de carré. &
+\exo{Exercice de maison}
+\begin{enumerate}[label=\arabic*),leftmargin=*,nosep]
+\item Écrire $\sqrt{125}$ sous la forme $a\sqrt{b}$.
+\item Calculer $\sqrt{(1-4)^2}$.
+\end{enumerate}
+\resol{Résolution}
+1) $125=25\times5$, donc $\sqrt{125}=\sqrt{25}\times\sqrt{5}=5\sqrt{5}$.
+
+2) $\sqrt{(1-4)^2}=\sqrt{(-3)^2}=|-3|=3$. \\
+\hline
+
+% ---------- SÉANCE 5 ----------
+\seance{5}
+\moment{Synthèse : question 4} &
+Faire rappeler la courte situation. Faire rendre rationnel chaque dénominateur (par $\sqrt{2}$ pour le premier, par le conjugué $\sqrt{7}+2$ pour le second), puis valider la synthèse de la question 4. &
+Présenter les deux dénominateurs rendus rationnels. &
+\tracetitle{Synthèse : résolution de la question 4}
+\textbf{a)} On multiplie le numérateur et le dénominateur par $\sqrt{2}$ :
+$$\frac{8}{\sqrt{2}}=\frac{8\times\sqrt{2}}{\sqrt{2}\times\sqrt{2}}=\frac{8\sqrt{2}}{2}=4\sqrt{2}.$$
+
+\textbf{b)} Le conjugué de $\sqrt{7}-2$ est $\sqrt{7}+2$, et $(\sqrt{7}-2)(\sqrt{7}+2)=7-4=3$. On multiplie le numérateur et le dénominateur par $\sqrt{7}+2$ :
+$$\frac{3}{\sqrt{7}-2}=\frac{3(\sqrt{7}+2)}{(\sqrt{7}-2)(\sqrt{7}+2)}=\frac{3(\sqrt{7}+2)}{3}=\sqrt{7}+2.$$ \\
+\hline
+
+\moment{Institutionnalisation} &
+Méthode démonstrative ; faire faire (travail individuel). Consigne du guide : proposer des situations conduisant aux calculs sur des expressions numériques contenant des radicaux.
+
+\textbf{Évaluation visée (guide)} : calculs sur des expressions numériques contenant des radicaux (expression conjuguée). &
+Rendre rationnel le dénominateur d'une fraction en utilisant l'expression conjuguée. &
+\tracetitle{4) Expression conjuguée : dénominateur rationnel}
+\textbf{Définition.} L'\textbf{expression conjuguée} de $a+\sqrt{b}$ est $a-\sqrt{b}$ (et réciproquement). Propriété clé, conséquence de l'identité remarquable $(a-\sqrt{b})(a+\sqrt{b})=a^2-b$ :
+$$(a-\sqrt{b})(a+\sqrt{b})=a^2-b,$$
+un nombre entier (donc rationnel) lorsque $a$ et $b$ sont entiers.
+
+\textbf{Méthode.} Pour rendre rationnel le dénominateur d'une fraction, on multiplie le numérateur et le dénominateur par l'expression conjuguée du dénominateur. Cas particulier : pour un dénominateur $\sqrt{b}$ seul, on multiplie numérateur et dénominateur par $\sqrt{b}$ (ainsi $(\sqrt{b})^2=b$). \\
+\hline
+
+\moment{Exercice d'application} &
+Proposer les fractions, circuler, vérifier la multiplication par le conjugué et la simplification finale, puis corriger collectivement. &
+Rendre rationnel un dénominateur simple et un dénominateur conjugué. &
+\exo{Exercice d'application}
+Rendre rationnel le dénominateur de chacune des fractions : a) $\dfrac{6}{\sqrt{3}}$ ; b) $\dfrac{4}{\sqrt{5}+1}$.
+
+\resol{Résolution}
+a) $\dfrac{6}{\sqrt{3}}=\dfrac{6\times\sqrt{3}}{\sqrt{3}\times\sqrt{3}}=\dfrac{6\sqrt{3}}{3}=2\sqrt{3}$.
+
+b) Le conjugué de $\sqrt{5}+1$ est $\sqrt{5}-1$, et $(\sqrt{5}+1)(\sqrt{5}-1)=5-1=4$. Donc $\dfrac{4}{\sqrt{5}+1}=\dfrac{4(\sqrt{5}-1)}{4}=\sqrt{5}-1$. \\
+\hline
+
+\moment{Exercice de maison} &
+Donner les fractions à domicile et exiger le conjugué explicité et le dénominateur final entier. &
+Rendre rationnel un dénominateur par l'expression conjuguée. &
+\exo{Exercice de maison}
+Rendre rationnel le dénominateur de chacune des fractions : a) $\dfrac{10}{\sqrt{5}}$ ; b) $\dfrac{5}{\sqrt{6}-1}$.
+
+\resol{Résolution}
+a) $\dfrac{10}{\sqrt{5}}=\dfrac{10\times\sqrt{5}}{\sqrt{5}\times\sqrt{5}}=\dfrac{10\sqrt{5}}{5}=2\sqrt{5}$.
+
+b) Le conjugué de $\sqrt{6}-1$ est $\sqrt{6}+1$, et $(\sqrt{6}-1)(\sqrt{6}+1)=6-1=5$. Donc $\dfrac{5}{\sqrt{6}-1}=\dfrac{5(\sqrt{6}+1)}{5}=\sqrt{6}+1$. \\
+\hline
+
+% ---------- SÉANCE 6 ----------
+\seance{6}
+\moment{Évaluation et remédiation} &
+Faire rappeler la définition de la racine carrée ($(\sqrt{a})^2=a$, $\sqrt{a}\geq0$), les propriétés du produit et du quotient, la simplification sous la forme $a\sqrt{b}$, la règle $\sqrt{a^2}=|a|$, la valeur approchée et l'expression conjuguée. Soumettre l'évaluation ci-contre (35 min), ramasser les copies, corriger collectivement les points sensibles, puis proposer les exercices de remédiation (20 min) selon les difficultés observées. &
+Composer individuellement, puis travailler les remédiations nécessaires selon les difficultés rencontrées. &
+\tracetitle{Résolution de l'évaluation et des remédiations}
+
+\textbf{Exercice 1 :} a) $\sqrt{81}=9$. b) $(\sqrt{13})^2=13$. c) $\sqrt{\dfrac{49}{25}}=\dfrac{\sqrt{49}}{\sqrt{25}}=\dfrac75$. d) $\sqrt{(-6)^2}=|-6|=6$.
+
+\textbf{Exercice 2 :} a) $\sqrt{6}\times\sqrt{24}=\sqrt{144}=12$. b) $\sqrt{72}\div\sqrt{8}=\sqrt{\dfrac{72}{8}}=\sqrt{9}=3$.
+
+\textbf{Exercice 3 :} a) $\sqrt{98}=\sqrt{49\times2}=7\sqrt{2}$. b) $\sqrt{52}=\sqrt{4\times13}=2\sqrt{13}$. c) $3\sqrt{8}=\sqrt{9\times8}=\sqrt{72}=\sqrt{36\times2}=6\sqrt{2}$.
+
+\textbf{Exercice 4 :} $\sqrt{(-4)^2}=|-4|=4$ et $\sqrt{(2-6)^2}=\sqrt{(-4)^2}=|-4|=4$, par la règle $\sqrt{a^2}=|a|$.
+
+\textbf{Exercice 5 :} a) $\dfrac{8}{\sqrt{2}}=\dfrac{8\sqrt{2}}{2}=4\sqrt{2}$. b) Conjugué de $\sqrt{7}-2$ : $\sqrt{7}+2$, avec $(\sqrt{7}-2)(\sqrt{7}+2)=7-4=3$, donc $\dfrac{3}{\sqrt{7}-2}=\dfrac{3(\sqrt{7}+2)}{3}=\sqrt{7}+2$.
+
+\textbf{Remédiations :} 1) $\sqrt{36}=6$ et $(\sqrt{5})^2=5$.
+
+2) $\sqrt{2}\times\sqrt{18}=\sqrt{36}=6$.
+
+3) $\sqrt{27}=\sqrt{9\times3}=3\sqrt{3}$.
+
+4) $\dfrac{5}{\sqrt{5}}=\dfrac{5\times\sqrt{5}}{5}=\sqrt{5}$.
+
+Remédiations attendues : toujours vérifier que le nombre sous le radical est positif ou nul et que le résultat d'une racine carrée est positif ou nul ; regrouper les radicandes avant de calculer un produit ou un quotient ; extraire tous les facteurs carrés pour écrire la forme simplifiée $a\sqrt{b}$ ; ne jamais écrire $\sqrt{(-7)^2}=-7$ (utiliser $\sqrt{a^2}=|a|$) ; pour un dénominateur, identifier le conjugué avant de multiplier, et vérifier que le dénominateur final est bien un entier. \\
+\hline
+
+\moment{Évaluation (35 min) et remédiation (20 min)} &
+Surveiller l'évaluation, corriger les points sensibles et organiser ensuite le travail de remédiation en fonction des erreurs observées. &
+Traiter d'abord l'évaluation, puis les exercices de remédiation qui correspondent aux difficultés rencontrées. &
+\tracetitle{Évaluation (35 min)}
+
+\textbf{Exercice 1 (4 pts)}\par
+Calculer : a) $\sqrt{81}$ ; b) $(\sqrt{13})^2$ ; c) $\sqrt{\dfrac{49}{25}}$ ; d) $\sqrt{(-6)^2}$.
+
+\textbf{Exercice 2 (5 pts)}\par
+Calculer : a) $\sqrt{6}\times\sqrt{24}$ ; b) $\sqrt{72}\div\sqrt{8}$.
+
+\textbf{Exercice 3 (5 pts)}\par
+Écrire chacun des nombres suivants sous la forme simplifiée $a\sqrt{b}$ : a) $\sqrt{98}$ ; b) $\sqrt{52}$ ; c) $3\sqrt{8}$.
+
+\textbf{Exercice 4 (3 pts)}\par
+Calculer $\sqrt{(-4)^2}$ et $\sqrt{(2-6)^2}$ en utilisant la règle $\sqrt{a^2}=|a|$.
+
+\textbf{Exercice 5 (3 pts)}\par
+Rendre rationnel le dénominateur de chacune des fractions : a) $\dfrac{8}{\sqrt{2}}$ ; b) $\dfrac{3}{\sqrt{7}-2}$.
+
+\medskip
+\tracetitle{Exercices de remédiation (20 min)}
+\begin{enumerate}[label=\arabic*),leftmargin=*,nosep]
+\item Calculer $\sqrt{36}$ et $(\sqrt{5})^2$.
+\item Calculer $\sqrt{2}\times\sqrt{18}$.
+\item Écrire $\sqrt{27}$ sous la forme $a\sqrt{b}$.
+\item Rendre rationnel le dénominateur de $\dfrac{5}{\sqrt{5}}$.
+\end{enumerate}
+
+\medskip
+Observation : \dotfill
+
+\dotfill
+
+\dotfill \\
+\hline
+
+\end{longtable}
+\end{document}
