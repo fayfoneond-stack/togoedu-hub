@@ -1,0 +1,562 @@
+% Fiche pédagogique de mathématiques — Classe de 3e
+% Leçon : Distance et droites — FICHE N°3, LEÇON 3 (Configurations du plan, classe de 4e)
+% À coller / téléverser dans Overleaf (pdfLaTeX).
+% Tous les calculs des exercices, de l'évaluation et des remédiations ont été vérifiés.
+% Toutes les représentations demandées sont dessinées (TikZ).
+
+\documentclass[11pt]{article}
+
+\usepackage[a4paper,landscape,left=1cm,right=1cm,top=1.15cm,bottom=1.25cm,
+  headheight=0.65cm,headsep=0.35cm,footskip=0.85cm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage[french]{babel}
+\usepackage{mathptmx}
+\usepackage[table]{xcolor}
+\usepackage{array,tabularx,longtable}
+\usepackage{amsmath,amssymb}
+\usepackage{enumitem}
+\usepackage{fancyhdr}
+\usepackage{tikz}
+\usepackage{eso-pic}
+
+\definecolor{dkblue}{HTML}{1F4E78}
+\definecolor{dkred}{HTML}{C00000}
+\definecolor{lightgreen}{HTML}{E2EFDA}
+\definecolor{lightyellow}{HTML}{FFF2CC}
+\definecolor{cellgray}{HTML}{F2F2F2}
+\definecolor{peach}{HTML}{FCE4D6}
+\definecolor{seancefill}{HTML}{E6E6FF}
+\definecolor{watermark}{HTML}{E8E8E8}
+
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{2.5pt}
+\setlength{\tabcolsep}{4.5pt}
+\renewcommand{\arraystretch}{1.14}
+
+% Filigrane « KODJONE », comme sur la fiche témoin.
+\AddToShipoutPictureBG{%
+  \begin{tikzpicture}[remember picture,overlay]
+    \node[rotate=-32,text=watermark,opacity=0.65,
+      font=\fontsize{104}{104}\selectfont\bfseries]
+      at (current page.center) {KODJONE};
+  \end{tikzpicture}%
+}
+
+% En-tête et pied de page
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[C]{\textbf{\color{dkblue}\underline{FICHE PEDAGOGIQUE DE MATHEMATIQUES}}}
+\fancyfoot[R]{%
+  \begin{tikzpicture}[baseline=-0.75ex]
+    \node[draw=black,fill=peach,circle,inner sep=1.1pt]{\thepage};
+  \end{tikzpicture}\quad
+  \textit{\textbf{Maths 3\textsuperscript{e}}}%
+}
+\renewcommand{\headrulewidth}{0pt}
+\renewcommand{\footrulewidth}{0pt}
+
+% Commandes de mise en forme reprises de la fiche témoin
+\newcommand{\seance}[1]{%
+  \tikz[baseline=(n.base)]{%
+    \node[draw=dkblue,fill=seancefill,rounded corners=2pt,inner sep=2.5pt](n)
+      {\textbf{\color{dkblue}SEANCE #1}};}\par\vspace{2pt}%
+}
+\newcommand{\moment}[1]{{\color{dkblue}\textbf{#1}}\par}
+\newcommand{\tracetitle}[1]{{\color{dkred}\textbf{#1}}\par\vspace{1pt}}
+\newcommand{\exo}[1]{{\color{dkred}\textbf{\underline{#1}}}\par\vspace{1pt}}
+\newcommand{\resol}[1]{{\color{dkred}\textbf{#1}}\par\vspace{1pt}}
+\newcommand{\labelred}[1]{\textbf{\color{dkred}\underline{#1}}}
+\newcommand{\labelblack}[1]{\textbf{\underline{#1}}}
+\newcommand{\R}{$\mathbb{R}$}
+
+% --- Figures de la leçon Distance et droites (4e) ---
+\newcommand{\figDistancePoint}{%
+\begin{center}
+\begin{tikzpicture}[x=0.75cm,y=0.75cm,font=\footnotesize]
+\foreach \i in {0,...,7} {\draw[gray!22] (\i,0) -- (\i,6);}
+\foreach \j in {0,...,6} {\draw[gray!22] (0,\j) -- (7,\j);}
+\draw[very thick,blue!55!black] (-0.4,1) -- (7.4,1);
+\node[anchor=west] at (7.45,1) {$(d)$};
+\draw[dashed,gray] (4,5) -- (1,1);
+\draw[very thick,red!70!black] (4,5) -- (4,1);
+\draw (4,1.35) -- (4.35,1.35) -- (4.35,1);
+\fill[blue!55!black] (4,5) circle (2.4pt);
+\fill[red!70!black] (4,1) circle (2.2pt);
+\fill[gray] (1,1) circle (2.2pt);
+\node[above] at (4,5.12) {$A$};
+\node[below] at (4,0.85) {$H$};
+\node[below] at (1,0.85) {$B$};
+\node[anchor=west] at (4.55,3) {$AH$};
+\node[anchor=east] at (2.15,3.3) {$AB$};
+\end{tikzpicture}
+\end{center}}
+
+\newcommand{\figAxeMedian}{%
+\begin{center}
+\begin{tikzpicture}[x=0.75cm,y=0.75cm,font=\footnotesize]
+\foreach \i in {0,...,7} {\draw[gray!22] (\i,0) -- (\i,6);}
+\foreach \j in {0,...,6} {\draw[gray!22] (0,\j) -- (7,\j);}
+\draw[very thick,blue!55!black] (-0.4,5) -- (7.4,5);
+\node[anchor=west] at (7.45,5) {$(d)$};
+\draw[very thick,green!45!black] (-0.4,1) -- (7.4,1);
+\node[anchor=west] at (7.45,1) {$(d')$};
+\draw[dashed,red!70!black,very thick] (-0.4,3) -- (7.4,3);
+\node[anchor=west] at (7.45,3) {axe médian};
+\draw[dashed,gray] (4,5.4) -- (4,0.6);
+\end{tikzpicture}
+\end{center}}
+
+\newcommand{\figLieuDistance}{%
+\begin{center}
+\begin{tikzpicture}[x=0.75cm,y=0.75cm,font=\footnotesize]
+\foreach \i in {0,...,7} {\draw[gray!22] (\i,0) -- (\i,6);}
+\foreach \j in {0,...,6} {\draw[gray!22] (0,\j) -- (7,\j);}
+\draw[very thick,blue!55!black] (-0.4,3) -- (7.4,3);
+\node[anchor=west] at (7.45,3) {$(d)$};
+\draw[dashed,red!70!black,very thick] (-0.4,5) -- (7.4,5);
+\draw[dashed,red!70!black,very thick] (-0.4,1) -- (7.4,1);
+\draw[dashed,gray] (4,5.4) -- (4,0.6);
+\node[anchor=west] at (4.18,4) {$r$};
+\node[anchor=west] at (4.18,2) {$r$};
+\node[anchor=west] at (7.45,5) {distance $r$};
+\node[anchor=west] at (7.45,1) {distance $r$};
+\end{tikzpicture}
+\end{center}}
+
+\newcommand{\figBissectrice}{%
+\begin{center}
+\begin{tikzpicture}[x=0.75cm,y=0.75cm,font=\footnotesize]
+\foreach \i in {0,...,7} {\draw[gray!22] (\i,0) -- (\i,7);}
+\foreach \j in {0,...,7} {\draw[gray!22] (0,\j) -- (7,\j);}
+\draw[very thick,blue!55!black] (1,1) -- (7,1);
+\draw[very thick,blue!55!black] (1,1) -- (1,7);
+\draw[dashed,red!70!black,very thick] (1,1) -- (6,6);
+\draw[dashed,gray] (4,4) -- (4,1);
+\draw[dashed,gray] (4,4) -- (1,4);
+\draw (3.82,2.5) -- (4.18,2.5);
+\draw (2.5,3.82) -- (2.5,4.18);
+\fill[blue!55!black] (1,1) circle (2.4pt);
+\fill[red!70!black] (4,4) circle (2.4pt);
+\node[below left] at (1,1) {$O$};
+\node[above right] at (4.05,4.05) {$M$};
+\node[anchor=west] at (6.15,6.1) {bissectrice};
+\node[anchor=south] at (7,1.1) {côté};
+\node[anchor=east] at (0.9,7) {côté};
+\end{tikzpicture}
+\end{center}}
+
+\begin{document}
+\fontsize{9}{11}\selectfont
+% ===== Tableau d'identification =====
+\begin{tabularx}{\textwidth}{|X|X|X|}
+\hline
+\rowcolor{cellgray}
+\labelred{NOM} : KODJONE \quad \labelred{GRADE} : PCEG &
+\labelred{DRE} : PLO &
+\labelred{FICHE N\textsuperscript{o}} : 3 \\
+\hline
+\rowcolor{cellgray}
+\labelred{PRENOM} : Kodjo &
+\labelred{IESG} : Kpalimé &
+\labelred{DISCIPLINE} : MATHS \\
+\hline
+\rowcolor{cellgray}
+\labelred{CONTACT} : 93 15 01 78 &
+\labelred{ETABLISSEMENT} : lycée Kpeta &
+\labelred{CLASSE} : 4\textsuperscript{e} \\
+\hline
+\labelred{EFFECTIF} : \quad \labelred{G} : ...... \qquad \labelred{F} : ...... \qquad \labelred{T} : ...... &
+\labelred{ANNEE SCOLAIRE} : 2026--2027 &
+\labelred{SEMAINE} : ...... \\
+\hline
+\end{tabularx}
+
+\vspace{3pt}
+
+% ===== Informations générales de la leçon =====
+\begin{tabularx}{\textwidth}{|X|}
+\hline
+\labelblack{COMPETENCE TERMINALE 1} : \textit{Résoudre des problèmes faisant appel aux configurations de l'espace et du plan, aux applications du plan, à l'outil vectoriel et à la géométrie analytique.} \\
+\hline
+\labelblack{THEME 2 : CONFIGURATIONS DU PLAN} \\
+\hline
+\labelblack{LEÇON 3 :}
+\hfill
+\fcolorbox{black}{peach}{\textbf{DISTANCE ET DROITES}}
+\hfill{} \\
+\hline
+\labelblack{NOMBRE DE SEANCES} : 6 \qquad
+\labelblack{DUREE D'UNE SEANCE} : 55 min \\
+\hline
+\labelblack{SUPPORTS DIDACTIQUES PRINCIPAUX} : Énoncé de la situation d'apprentissage ; Programme et guide d'exécution de mathématiques 4\textsuperscript{e} ; CIAM ; CARGO \\
+\hline
+\labelblack{MATERIEL DIDACTIQUE ORDINAIRE} : Ardoise ; cahier d'exercices ; crayon ; gomme \\
+\hline
+\labelblack{MATERIEL DIDACTIQUE ADAPTE} : Règle graduée ; équerre ; compas ; papier quadrillé \\
+\hline
+\labelblack{CONSIGNE POUR LE PROFESSEUR DE SUIVI} : ........................................................................................................................ \\
+\hline
+\labelblack{PREREQUIS} : perpendiculaire à une droite en un point et en un point hors de la droite, médiatrice d'un segment (5\textsuperscript{e}) ; programme de construction de la bissectrice d'un angle (5\textsuperscript{e}) ; droites parallèles et perpendiculaires ; distance entre deux points à la règle graduée ; symétrie orthogonale : les points de l'axe sont invariants (Leçon 1). \\
+\hline
+\end{tabularx}
+
+\vspace{4pt}
+
+% ===== Tableau Capacités / Contenus (limité à la leçon) =====
+\begin{tabularx}{\textwidth}{|>{\raggedright\arraybackslash}p{0.24\textwidth}|X|}
+\hline
+\rowcolor{lightyellow}
+\multicolumn{1}{|c|}{\textbf{Capacités}} &
+\multicolumn{1}{c|}{\textbf{Contenus}} \\
+\hline
+Déterminer &
+Distance d'un point à une droite (pied de la perpendiculaire, plus courte distance) ; distance de deux droites parallèles. \\
+\hline
+Construire &
+Ensemble des points à égale distance d'une droite donnée ; axe médian de deux droites parallèles ; bissectrice d'un angle (droites sécantes). \\
+\hline
+Justifier &
+Appartenance d'un point à l'axe médian ou à la bissectrice par l'égalité des distances ; nature d'une droite par l'égalité des distances. \\
+\hline
+\end{tabularx}
+
+\vspace{4pt}
+
+{\color{dkred}\textbf{\underline{Stratégie pédagogique}}} : Observation et manipulation en petits groupes ; Méthode démonstrative ; Faire faire (travail individuel) ; travailler la maîtrise des instruments de géométrie (programmes de construction).
+
+\vspace{3pt}
+
+% ===== Grand tableau didactique =====
+\fontsize{9}{11}\selectfont
+\renewcommand{\arraystretch}{1.13}
+\setlength{\LTpost}{0pt}
+\begin{longtable}{
+  |p{0.130\textwidth}
+  |p{0.200\textwidth}
+  |p{0.200\textwidth}
+  |p{0.425\textwidth}|}
+\hline
+\multicolumn{1}{|c|}{\cellcolor{lightgreen}{\textbf{\color{dkred}Moment didactique}}} &
+\multicolumn{1}{c|}{\cellcolor{lightgreen}{\textbf{\color{dkred}Activité de l'enseignant}}} &
+\multicolumn{1}{c|}{\cellcolor{lightgreen}{\textbf{\color{dkred}Activité de l'élève}}} &
+\multicolumn{1}{c|}{\cellcolor{lightgreen}{\textbf{\color{dkred}Trace écrite}}} \\
+\hline
+\endfirsthead
+\hline
+\multicolumn{1}{|c|}{\cellcolor{lightgreen}{\textbf{\color{dkred}Moment didactique}}} &
+\multicolumn{1}{c|}{\cellcolor{lightgreen}{\textbf{\color{dkred}Activité de l'enseignant}}} &
+\multicolumn{1}{c|}{\cellcolor{lightgreen}{\textbf{\color{dkred}Activité de l'élève}}} &
+\multicolumn{1}{c|}{\cellcolor{lightgreen}{\textbf{\color{dkred}Trace écrite}}} \\
+\hline
+\endhead
+
+% ---------- SÉANCE 1 ----------
+\seance{1}
+\moment{Prés requis (5 min)} &
+\exo{Exercice} : a) Énoncer le programme de construction de la perpendiculaire à une droite (d) passant par un point $A$ hors de (d). b) Rappeler la propriété des points de la médiatrice d'un segment $[AB]$. c) Deux droites parallèles sont tracées sur quadrillage à 3 carreaux l'une de l'autre : que mesure-t-on le long d'une perpendiculaire commune ? &
+\resol{Résolution} : a) Placer l'équerre le long de (d) et sur $A$, tracer la perpendiculaire ; elle coupe (d) en un point $H$. b) Tout point de la médiatrice est à égale distance de $A$ et de $B$. c) 3 carreaux, partout le long de la perpendiculaire : les parallèles sont partout à la même distance. &
+Rappel des classes antérieures : perpendiculaire et médiatrice, programmes de construction (5\textsuperscript{e}) ; droites parallèles ; symétrie orthogonale et points invariants de l'axe (Leçon 1). \\
+\hline
+
+\moment{Présentation de la situation problème (5 min)} &
+Présenter la situation, puis la lire à haute voix en insistant sur le chemin (d), le portail A et le carrefour. Consigne du guide : travailler la maîtrise des instruments de géométrie par les apprenants. &
+Lire la situation et repérer la droite (d), le point A, les deux allées parallèles et le carrefour. &
+\tracetitle{Situation d'apprentissage}
+Le lycée aménage son terrain, traversé par un chemin rectiligne représenté par la droite (d) sur le plan quadrillé du terrain (1 carreau $=10$ m). Le portail $A$ est situé d'un côté du chemin (figure ci-dessous). Deux allées parallèles $(d_1)$ et $(d_2)$ bordent la cour. Au carrefour de deux allées sécantes, on veut installer une fontaine.
+
+\figDistancePoint
+
+\textbf{Question 1.} Déterminer la distance du portail $A$ au chemin (d) et justifier que c'est la plus courte distance possible.
+
+\textbf{Question 2.} Construire l'axe médian des deux allées parallèles $(d_1)$ et $(d_2)$ et donner sa distance à chacune d'elles.
+
+\textbf{Question 3.} On veut planter des fleurs à exactement 20 m du chemin (d). Où peut-on les planter ?
+
+\textbf{Question 4.} On veut placer la fontaine à égale distance des deux allées sécantes du carrefour. Où la placer ? \\
+\hline
+
+\moment{Appropriation et organisation du travail (5 min)} &
+Faire expliquer les mots : distance d'un point à une droite, pied de la perpendiculaire, distance de deux droites, axe médian, ensemble de points, bissectrice, côté d'un angle ; puis répondre aux questions de compréhension. &
+Poser des questions de compréhension ; repérer les tâches (construire un pied, mesurer, tracer un axe médian, placer un point à distance donnée). &
+Vocabulaire à construire : distance d'un point à une droite ; pied de la perpendiculaire ; distance de deux droites parallèles ; axe médian ; ensemble des points à égale distance d'une droite ; bissectrice d'un angle. \\
+\hline
+
+\moment{Travail individuel (5 min)} &
+Donner la situation aux élèves et les laisser chercher seuls, sans aide immédiate. &
+Chercher individuellement un début de résolution des quatre questions (mesures sur quadrillage, constructions à main levée). &
+Recherches individuelles des élèves. \\
+\hline
+
+\moment{Travail en groupe (15 min)} &
+Distribuer papier quadrillé, règles graduées, équerres et compas. Circuler, observer les perpendiculaires tracées, les mesures effectuées et les premiers tracés d'axes. &
+Manipuler en petits groupes ; chercher des réponses aux quatre questions et préparer une présentation. &
+Essais et constructions des groupes. \\
+\hline
+
+\moment{Mise en commun des premières recherches (20 min)} &
+Faire présenter les premières constructions et mesures, relever les accords et les difficultés, puis organiser la suite : la question 1 sera résolue et institutionnalisée à la séance 2, la question 2 à la séance 3, la question 3 à la séance 4, la question 4 à la séance 5 ; la séance 6 sera consacrée à l'évaluation et à la remédiation. &
+Présenter pieds de perpendiculaires tracés, distances mesurées et axes tentés ; comparer les méthodes. &
+\textbf{Bilan provisoire}\par
+Les programmes de construction de la perpendiculaire et de la médiatrice (5\textsuperscript{e}) permettent de mesurer des distances sur quadrillage, mais il reste à systématiser : déterminer la distance d'un point à une droite et justifier qu'elle est la plus courte ; déterminer la distance de deux droites parallèles et construire leur axe médian ; décrire l'ensemble des points à égale distance d'une droite ; caractériser la bissectrice d'un angle par l'égalité des distances aux côtés.\par
+Organisation retenue : question 1 à la séance 2 ; question 2 à la séance 3 ; question 3 à la séance 4 ; question 4 à la séance 5 ; évaluation et remédiation à la séance 6. \\
+\hline
+
+% ---------- SÉANCE 2 ----------
+\seance{2}
+\moment{Synthèse : question 1} &
+Faire rappeler la courte situation et la figure du portail A et du chemin (d). Faire construire le pied H de la perpendiculaire abaissée de A sur (d), mesurer AH, comparer à un segment oblique AB, avant de valider la synthèse de la question 1. &
+Présenter le pied H construit, la mesure AH et la comparaison avec AB. &
+\tracetitle{Synthèse : résolution de la question 1}
+\textbf{1a)} Pied $H$ de la perpendiculaire abaissée de $A$ sur (d) : $AH=4$ carreaux, soit 40 m.
+
+\textbf{1b)} Pour tout autre point $B$ de (d), $AB>AH$ (segment oblique plus long que le segment perpendiculaire) : la distance du portail au chemin est 40 m. \\
+\hline
+
+\moment{Institutionnalisation} &
+Méthode démonstrative ; faire faire (travail individuel). Consigne du guide : travailler la maîtrise des instruments de géométrie ; faire déterminer la distance d'un point à une droite et justifier la propriété de la plus courte distance.
+
+\textbf{Évaluations visées (guide)} : détermination de la distance d'un point à une droite (construction du pied, mesure). &
+Construire le pied de la perpendiculaire abaissée d'un point sur une droite ; mesurer et justifier la plus courte distance. &
+\tracetitle{1) Distance d'un point à une droite}
+La \textbf{distance} d'un point $A$ à une droite (d) est la longueur du segment $[AH]$, où $H$ est le \textbf{pied de la perpendiculaire} abaissée de $A$ sur (d) : $(AH)\perp(d)$ en $H$. Si $A\in(d)$, la distance est nulle.
+
+\textbf{Propriété :} la distance d'un point à une droite est la \textbf{plus courte} des distances du point aux points de la droite : pour tout point $B$ de (d) distinct de $H$, $AB>AH$ (le segment oblique est plus long que le segment perpendiculaire).
+
+Construction du pied $H$ : placer l'équerre sur (d) et sur $A$, tracer la perpendiculaire à (d) passant par $A$ ; son intersection avec (d) est $H$. On mesure ensuite $AH$ à la règle graduée.
+
+\figDistancePoint \\
+\hline
+
+\moment{Exercice d'application} &
+Proposer les mesures et la comparaison sur la figure, circuler, vérifier les perpendiculaires tracées à l'équerre et les mesures, puis corriger collectivement. &
+Déterminer une distance point-droite sur quadrillage ; comparer avec une distance oblique. &
+\exo{Exercice d'application}
+\begin{enumerate}[label=\arabic*),leftmargin=*,nosep]
+\item Sur la figure, mesurer $AH$ et $AB$ (en carreaux). Lequel est le plus petit ? Conclure.
+\item Un point $M$ est situé à 4,5 cm de la droite (d) le long de la perpendiculaire. Quelle est la distance de $M$ à (d) ?
+\end{enumerate}
+\resol{Résolution}
+1) $AH=4$ carreaux ; $AB\approx5$ carreaux (mesuré). $AH<AB$ : la perpendiculaire donne la plus courte distance.
+
+2) 4,5 cm : la distance est la longueur du segment perpendiculaire joignant $M$ à (d). \\
+\hline
+
+\moment{Exercice de maison} &
+Donner le programme de construction à domicile et exiger la rédaction en étapes. &
+Énoncer le programme de construction du pied de la perpendiculaire. &
+\exo{Exercice de maison}
+Énoncer, en étapes numérotées, le programme de construction du pied $H$ de la perpendiculaire abaissée d'un point $A$ (hors de la droite) sur une droite (d), à l'équerre puis à la règle graduée.
+\resol{Résolution}
+1) Placer l'équerre le long de (d), un côté glissant jusqu'à $A$. 2) Tracer la perpendiculaire à (d) passant par $A$. 3) Marquer $H$, son intersection avec (d). 4) Mesurer $AH$ à la règle graduée : c'est la distance de $A$ à (d). \\
+\hline
+
+% ---------- SÉANCE 3 ----------
+\seance{3}
+\moment{Synthèse : question 2} &
+Faire rappeler les allées parallèles $(d_1)$ et $(d_2)$ de la situation. Faire mener une perpendiculaire commune, mesurer l'écart entre les allées, placer son milieu et tracer parallèlement l'axe médian, avant de valider la synthèse de la question 2. &
+Présenter la distance entre les allées, le tracé de l'axe médian et sa distance à chacune. &
+\tracetitle{Synthèse : résolution de la question 2}
+\textbf{2a)} Distance entre $(d_1)$ et $(d_2)$ : longueur d'une perpendiculaire commune (ici 4 carreaux, soit 40 m).
+
+\textbf{2b)} L'axe médian est la parallèle à $(d_1)$ et $(d_2)$ passant par le milieu d'une perpendiculaire commune ; il est à 2 carreaux (20 m) de chacune. \\
+\hline
+
+\moment{Institutionnalisation} &
+Méthode démonstrative ; faire faire (travail individuel). Consigne du guide : déterminer la distance de deux droites parallèles ; construire l'ensemble des points à égale distance de deux droites parallèles (axe médian) et justifier l'appartenance par l'égalité des distances.
+
+\textbf{Évaluations visées (guide)} : détermination de la distance de deux droites parallèles ; construction et caractérisation de l'axe médian. &
+Mesurer la distance de deux droites parallèles ; construire leur axe médian ; justifier qu'un point de l'axe médian est à égale distance des deux droites. &
+\tracetitle{2) Distance de deux droites parallèles et axe médian}
+La \textbf{distance de deux droites parallèles} est la longueur d'un segment perpendiculaire à toutes les deux (une perpendiculaire commune). Toutes les perpendiculaires communes ont la même longueur : la distance est constante le long des deux droites.
+
+L'\textbf{axe médian} de deux droites parallèles est la droite parallèle aux deux, située à égale distance de chacune : c'est l'ensemble des points à égale distance des deux droites. Construction : mener une perpendiculaire commune aux deux droites, placer son milieu, puis tracer la parallèle aux deux droites passant par ce milieu.
+
+\figAxeMedian \\
+\hline
+
+\moment{Exercice d'application} &
+Proposer la construction de l'axe médian, circuler, vérifier la perpendiculaire commune, le milieu et la parallèle tracée, puis corriger collectivement. &
+Construire l'axe médian de deux droites parallèles distantes de 6 cm et déterminer ses distances aux deux droites. &
+\exo{Exercice d'application}
+Deux droites parallèles sont distantes de 6 cm. Construire leur axe médian et donner sa distance à chacune des deux droites.
+\resol{Résolution}
+Mener une perpendiculaire commune (longueur 6 cm), placer son milieu, tracer la parallèle aux deux droites par ce point : c'est l'axe médian. Il est à $6\div2=3$ cm de chacune des deux droites. \\
+\hline
+
+\moment{Exercice de maison} &
+Donner le calcul à domicile et exiger la justification par l'axe médian. &
+Calculer la distance d'un point de l'axe médian aux deux droites parallèles. &
+\exo{Exercice de maison}
+Deux droites parallèles (d) et (d') sont distantes de 5 cm. Un point $P$ appartient à leur axe médian. À quelle distance de (d) et de (d') se trouve $P$ ? Justifier.
+\resol{Résolution}
+$P$ est à égale distance des deux droites : $5\div2=2{,}5$ cm de chacune de (d) et (d'). \\
+\hline
+
+% ---------- SÉANCE 4 ----------
+\seance{4}
+\moment{Synthèse : question 3} &
+Faire rappeler le chemin (d) de la situation et la distance r = 20 m = 2 carreaux. Faire chercher les points situés à exactement 2 carreaux de (d), de chaque côté, avant de valider la synthèse de la question 3. &
+Présenter les deux droites parallèles à (d) à 20 m de part et d'autre du chemin. &
+\tracetitle{Synthèse : résolution de la question 3}
+Les fleurs doivent être plantées sur l'une des deux droites parallèles à (d), à 20 m (2 carreaux) de (d), l'une de chaque côté du chemin. \\
+\hline
+
+\moment{Institutionnalisation} &
+Méthode démonstrative ; faire faire (travail individuel). Consigne du guide : construire l'ensemble des points situés à égale distance d'une droite donnée et justifier l'appartenance par la distance au pied de la perpendiculaire.
+
+\textbf{Évaluations visées (guide)} : construction et description de l'ensemble des points à une distance donnée d'une droite. &
+Décrire et construire l'ensemble des points situés à une distance donnée $r$ d'une droite. &
+\tracetitle{3) Ensemble des points à égale distance d'une droite}
+L'ensemble des points situés à une distance donnée $r$ ($r>0$) d'une droite (d) est la \textbf{réunion de deux droites parallèles à (d)}, situées à la distance $r$ de (d), l'une de chaque côté de (d) : ce sont les parallèles à (d) construites à la distance $r$ (par translation de (d) de $r$ dans chaque sens perpendiculaire).
+
+Construction : élever en un point de (d) la perpendiculaire à (d), reporter $r$ de chaque côté sur cette perpendiculaire, puis mener les parallèles à (d) par les deux points obtenus. Pour $r=0$, l'ensemble se réduit à la droite (d) elle-même.
+
+\figLieuDistance \\
+\hline
+
+\moment{Exercice d'application} &
+Proposer la description du lieu, circuler, vérifier le report de la distance de chaque côté et le parallélisme, puis corriger collectivement. &
+Décrire l'ensemble des points à 3 cm d'une droite ; décider de l'appartenance d'un point situé entre la droite et le lieu. &
+\exo{Exercice d'application}
+\begin{enumerate}[label=\arabic*),leftmargin=*,nosep]
+\item Décrire l'ensemble des points situés à exactement 3 cm d'une droite (d).
+\item Un point $P$ est situé entre (d) et l'une des droites du lieu, à moins de 3 cm de (d). $P$ appartient-il au lieu ? Justifier.
+\end{enumerate}
+\resol{Résolution}
+1) Deux droites parallèles à (d), à 3 cm de (d), l'une de chaque côté.
+
+2) Non : la distance de $P$ à (d) est inférieure à 3 cm, alors que tout point du lieu est à exactement 3 cm de (d). \\
+\hline
+
+\moment{Exercice de maison} &
+Donner la justification à domicile par l'axe médian construit en séance 3. &
+Justifier l'égale distance des points de l'axe médian aux deux droites parallèles. &
+\exo{Exercice de maison}
+Justifier que tout point de l'axe médian de deux droites parallèles (d) et (d') est à égale distance de (d) et de (d').
+\resol{Résolution}
+Par définition, l'axe médian est la parallèle aux deux droites située à égale distance de chacune (la moitié de la distance entre (d) et (d')) : tout point de l'axe médian est donc à la même distance de (d) et de (d'). \\
+\hline
+
+% ---------- SÉANCE 5 ----------
+\seance{5}
+\moment{Synthèse : question 4} &
+Faire rappeler le carrefour de la situation (deux allées sécantes formant un angle). Faire placer un point intérieur à égale distance des deux allées (sur la bissectrice), mesurer ses deux distances, avant de valider la synthèse de la question 4. &
+Présenter la fontaine placée sur la bissectrice de l'angle du carrefour, à égale distance des deux allées. &
+\tracetitle{Synthèse : résolution de la question 4}
+La fontaine doit être placée sur la \textbf{bissectrice} de l'angle formé par les deux allées : tout point de la bissectrice (à l'intérieur de l'angle) est à égale distance des deux côtés, donc des deux allées. \\
+\hline
+
+\moment{Institutionnalisation} &
+Méthode démonstrative ; faire faire (travail individuel). Consigne du guide : construire la bissectrice d'un angle ; justifier l'appartenance d'un point à la bissectrice par l'égalité des distances aux deux côtés.
+
+\textbf{Évaluations visées (guide)} : construction de la bissectrice d'un angle ; caractérisation de la bissectrice par l'égalité des distances. &
+Construire la bissectrice d'un angle au compas ; justifier qu'un point à égale distance des deux côtés appartient à la bissectrice. &
+\tracetitle{4) Bissectrice d'un angle : égalité des distances}
+La \textbf{bissectrice} d'un angle est la demi-droite issue du sommet qui partage l'angle en deux angles égaux. C'est aussi l'ensemble des points \textbf{intérieurs} à l'angle situés à \textbf{égale distance des deux côtés} : si $M$ est sur la bissectrice, ses distances aux deux côtés (pieds des perpendiculaires) sont égales ; réciproquement, un point intérieur à égale distance des deux côtés appartient à la bissectrice.
+
+Construction au compas (rappel) : tracer un arc de cercle de centre le sommet coupant les deux côtés ; depuis les deux points d'intersection, tracer deux arcs de même rayon se coupant en un point intérieur ; la demi-droite joignant ce point au sommet est la bissectrice.
+
+\figBissectrice \\
+\hline
+
+\moment{Exercice d'application} &
+Proposer les mesures sur la figure et le programme de construction, circuler, vérifier les perpendiculaires aux côtés et l'égalité des distances, puis corriger collectivement. &
+Mesurer les distances d'un point de la bissectrice aux deux côtés ; énoncer le programme de construction de la bissectrice. &
+\exo{Exercice d'application}
+\begin{enumerate}[label=\arabic*),leftmargin=*,nosep]
+\item Sur la figure, $M$ est un point de la bissectrice. Mesurer ses distances aux deux côtés de l'angle (en carreaux) et conclure.
+\item Énoncer le programme de construction de la bissectrice d'un angle au compas.
+\end{enumerate}
+\resol{Résolution}
+1) Distances mesurées : 3 carreaux de chaque côté. $M$ est à égale distance des deux côtés, donc sur la bissectrice.
+
+2) Arc de centre le sommet coupant les deux côtés ; deux arcs de même rayon depuis ces points se coupant à l'intérieur ; joindre le sommet à ce point d'intersection. \\
+\hline
+
+\moment{Exercice de maison} &
+Donner la justification réciproque à domicile par la caractérisation de la bissectrice. &
+Justifier qu'un point intérieur à égale distance des deux côtés appartient à la bissectrice. &
+\exo{Exercice de maison}
+Un point $P$, intérieur à un angle, est situé à 2 cm du premier côté et à 2 cm du second côté. $P$ appartient-il à la bissectrice de l'angle ? Justifier.
+\resol{Résolution}
+Oui : $P$ est intérieur à l'angle et à égale distance des deux côtés, donc $P$ appartient à la bissectrice (caractérisation par les distances). \\
+\hline
+
+% ---------- SÉANCE 6 ----------
+\seance{6}
+\moment{Évaluation et remédiation} &
+Faire rappeler la distance d'un point à une droite (pied de la perpendiculaire, plus courte distance), la distance de deux droites parallèles et leur axe médian, l'ensemble des points à égale distance d'une droite, et la caractérisation de la bissectrice par l'égalité des distances. Soumettre l'évaluation ci-contre (35 min), ramasser les copies, corriger collectivement les points sensibles, puis proposer les exercices de remédiation (20 min) selon les difficultés observées. &
+Composer individuellement, puis travailler les remédiations nécessaires selon les difficultés rencontrées. &
+\tracetitle{Résolution de l'évaluation et des remédiations}
+
+\textbf{Exercice 1 :} a) La distance d'un point $A$ à (d) est la longueur $[AH]$, où $H$ est le pied de la perpendiculaire abaissée de $A$ sur (d). b) Tracer à l'équerre la perpendiculaire à (d) passant par $A$ ; $H$ est son intersection avec (d) ; mesurer $AH$. c) Tout autre segment joignant $A$ à un point de (d) est oblique, donc plus long que le segment perpendiculaire $[AH]$.
+
+\textbf{Exercice 2 :} a) Longueur d'une perpendiculaire commune aux deux droites (constante). b) Parallèle aux deux droites située à égale distance de chacune (ensemble des points à égale distance). c) $7\div2=3{,}5$ cm de chacune.
+
+\textbf{Exercice 3 :} a) Deux droites parallèles à (d) à la distance $r$, l'une de chaque côté de (d). b) Non : sa distance à (d) est différente de $r$. c) $8\div2=4$ cm de chacune des deux droites.
+
+\textbf{Exercice 4 :} a) Les points intérieurs à l'angle situés à égale distance des deux côtés. b) Oui : intérieur et à égale distance des deux côtés, donc sur la bissectrice.
+
+\textbf{Remédiations :} 1) Longueur du segment perpendiculaire joignant le point à la droite (pied $H$) ; nulle si le point est sur la droite.
+
+2) Mener une perpendiculaire commune aux deux droites, placer son milieu, tracer la parallèle aux deux droites par ce point.
+
+3) Réunion de deux droites parallèles à (d), à la distance $r$ de (d), de part et d'autre.
+
+4) La bissectrice est l'ensemble des points intérieurs à l'angle à égale distance des deux côtés : le point, intérieur et à 2 cm de chaque côté, appartient donc à la bissectrice.
+
+Remédiations attendues : pour une distance point-droite, toujours construire le pied de la perpendiculaire avant de mesurer ; pour deux parallèles, mesurer le long d'une perpendiculaire commune et placer l'axe médian au milieu ; pour un lieu de points, décrire les deux droites parallèles obtenues ; pour la bissectrice, vérifier l'égalité des distances aux deux côtés (pieds perpendiculaires) avant de conclure. \\
+\hline
+
+\moment{Évaluation (35 min) et remédiation (20 min)} &
+Surveiller l'évaluation, corriger les points sensibles et organiser ensuite le travail de remédiation en fonction des erreurs observées. &
+Traiter d'abord l'évaluation, puis les exercices de remédiation qui correspondent aux difficultés rencontrées. &
+\tracetitle{Évaluation (35 min)}
+
+\textbf{Exercice 1 (5 pts)}\par
+\begin{enumerate}[label=\arabic*),leftmargin=*,nosep]
+\item Définir la distance d'un point $A$ à une droite (d).
+\item Décrire la construction du pied de la perpendiculaire abaissée de $A$ sur (d), puis comment on obtient la distance.
+\item Justifier que cette distance est la plus courte distance de $A$ aux points de (d).
+\end{enumerate}
+
+\textbf{Exercice 2 (5 pts)}\par
+\begin{enumerate}[label=\arabic*),leftmargin=*,nosep]
+\item Définir la distance de deux droites parallèles.
+\item Définir l'axe médian de deux droites parallèles.
+\item Deux droites parallèles sont distantes de 7 cm. À quelle distance de chacune se trouve leur axe médian ?
+\end{enumerate}
+
+\textbf{Exercice 3 (5 pts)}\par
+\begin{enumerate}[label=\arabic*),leftmargin=*,nosep]
+\item Décrire l'ensemble des points situés à une distance donnée $r$ d'une droite (d).
+\item Un point $P$ est situé à une distance inférieure à $r$ de (d). $P$ appartient-il à cet ensemble ? Justifier.
+\item (d) et (d') sont deux droites parallèles distantes de 8 cm. Un point $Q$ appartient à leur axe médian : à quelle distance de (d) et de (d') se trouve-t-il ?
+\end{enumerate}
+
+\textbf{Exercice 4 (5 pts)}\par
+\begin{enumerate}[label=\arabic*),leftmargin=*,nosep]
+\item Caractériser les points de la bissectrice d'un angle par les distances aux deux côtés.
+\item Un point $P$, intérieur à un angle, est à 2 cm du premier côté et à 2 cm du second côté. $P$ appartient-il à la bissectrice ? Justifier.
+\end{enumerate}
+
+\medskip
+\tracetitle{Exercices de remédiation (20 min)}
+\begin{enumerate}[label=\arabic*),leftmargin=*,nosep]
+\item Définir la distance d'un point à une droite (d). Que vaut-elle si le point appartient à (d) ?
+\item Construire l'axe médian de deux droites parallèles (d) et (d') : énoncer le programme en étapes.
+\item Décrire l'ensemble des points situés à une distance donnée $r$ d'une droite (d).
+\item Caractériser la bissectrice d'un angle par les distances aux côtés. Un point intérieur à 2 cm des deux côtés appartient-il à la bissectrice ? Justifier.
+\end{enumerate}
+
+\medskip
+Observation : \dotfill
+
+\dotfill
+
+\dotfill \\
+\hline
+
+\end{longtable}
+\end{document}
