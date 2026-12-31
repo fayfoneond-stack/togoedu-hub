@@ -1,0 +1,595 @@
+% Fiche pédagogique de mathématiques — Classe de 4e
+% Leçon : Nombres rationnels — FICHE N°4, LEÇON 4 (Calcul numérique, classe de 4e)
+% À coller / téléverser dans Overleaf (pdfLaTeX).
+% Tous les calculs des exercices, de l'évaluation et des remédiations ont été vérifiés.
+% Toutes les représentations demandées sont dessinées (TikZ).
+
+\documentclass[11pt]{article}
+
+\usepackage[a4paper,landscape,left=1cm,right=1cm,top=1.15cm,bottom=1.25cm,
+  headheight=0.65cm,headsep=0.35cm,footskip=0.85cm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage[french]{babel}
+\usepackage{mathptmx}
+\usepackage[table]{xcolor}
+\usepackage{array,tabularx,longtable}
+\usepackage{amsmath,amssymb}
+\usepackage{enumitem}
+\usepackage{fancyhdr}
+\usepackage{tikz}
+\usepackage{eso-pic}
+
+\definecolor{dkblue}{HTML}{1F4E78}
+\definecolor{dkred}{HTML}{C00000}
+\definecolor{lightgreen}{HTML}{E2EFDA}
+\definecolor{lightyellow}{HTML}{FFF2CC}
+\definecolor{cellgray}{HTML}{F2F2F2}
+\definecolor{peach}{HTML}{FCE4D6}
+\definecolor{seancefill}{HTML}{E6E6FF}
+\definecolor{watermark}{HTML}{E8E8E8}
+
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{2.5pt}
+\setlength{\tabcolsep}{4.5pt}
+\renewcommand{\arraystretch}{1.14}
+
+% Filigrane « KODJONE », comme sur la fiche témoin.
+\AddToShipoutPictureBG{%
+  \begin{tikzpicture}[remember picture,overlay]
+    \node[rotate=-32,text=watermark,opacity=0.65,
+      font=\fontsize{104}{104}\selectfont\bfseries]
+      at (current page.center) {KODJONE};
+  \end{tikzpicture}%
+}
+
+% En-tête et pied de page
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[C]{\textbf{\color{dkblue}\underline{FICHE PEDAGOGIQUE DE MATHEMATIQUES}}}
+\fancyfoot[R]{%
+  \begin{tikzpicture}[baseline=-0.75ex]
+    \node[draw=black,fill=peach,circle,inner sep=1.1pt]{\thepage};
+  \end{tikzpicture}\quad
+  \textit{\textbf{Maths 4\textsuperscript{e}}}%
+}
+\renewcommand{\headrulewidth}{0pt}
+\renewcommand{\footrulewidth}{0pt}
+
+% Commandes de mise en forme reprises de la fiche témoin
+\newcommand{\seance}[1]{%
+  \tikz[baseline=(n.base)]{%
+    \node[draw=dkblue,fill=seancefill,rounded corners=2pt,inner sep=2.5pt](n)
+      {\textbf{\color{dkblue}SEANCE #1}};}\par\vspace{2pt}%
+}
+\newcommand{\moment}[1]{{\color{dkblue}\textbf{#1}}\par}
+\newcommand{\tracetitle}[1]{{\color{dkred}\textbf{#1}}\par\vspace{1pt}}
+\newcommand{\exo}[1]{{\color{dkred}\textbf{\underline{#1}}}\par\vspace{1pt}}
+\newcommand{\resol}[1]{{\color{dkred}\textbf{#1}}\par\vspace{1pt}}
+\newcommand{\labelred}[1]{\textbf{\color{dkred}\underline{#1}}}
+\newcommand{\labelblack}[1]{\textbf{\underline{#1}}}
+\newcommand{\R}{$\mathbb{R}$}
+
+% --- Figures de la leçon Nombres rationnels (4e) ---
+\newcommand{\figDroiteRationnelle}{%
+\begin{center}
+\begin{tikzpicture}[x=1.35cm,y=0.9cm,font=\footnotesize]
+\draw[->,very thick] (-2.45,0) -- (3.45,0);
+\draw (-2,-0.12) -- (-2,0.12);
+\draw (-1,-0.12) -- (-1,0.12);
+\draw (0,-0.16) -- (0,0.16);
+\draw (1,-0.12) -- (1,0.12);
+\draw (2,-0.12) -- (2,0.12);
+\draw (3,-0.12) -- (3,0.12);
+\draw (-1.5,-0.09) -- (-1.5,0.09);
+\draw (-0.5,-0.09) -- (-0.5,0.09);
+\draw (0.5,-0.09) -- (0.5,0.09);
+\draw (1.5,-0.09) -- (1.5,0.09);
+\draw (2.5,-0.09) -- (2.5,0.09);
+\node[below] at (-2,-0.2) {$-2$};
+\node[below] at (-1,-0.2) {$-1$};
+\node[below] at (0,-0.24) {$0$};
+\node[below] at (1,-0.2) {$1$};
+\node[below] at (2,-0.2) {$2$};
+\node[below] at (3,-0.2) {$3$};
+\node[above] at (-0.14,0.1) {$O$};
+\fill[red!70!black] (1.5,0) circle (2.6pt);
+\fill[blue!55!black] (-1.5,0) circle (2.6pt);
+\node[above] at (1.5,0.14) {$M$};
+\node[above] at (-1.5,0.14) {$N$};
+\node[above] at (0.5,0.18) {unité};
+\end{tikzpicture}
+\end{center}}
+
+\newcommand{\figEcrituresEquivalentes}{%
+\begin{center}
+\begin{tikzpicture}[x=0.85cm,y=0.65cm,font=\footnotesize]
+\fill[blue!18] (0,2) rectangle (3,2.55);
+\draw[very thick,blue!55!black] (0,2) rectangle (6,2.55);
+\draw (3,2) -- (3,2.55);
+\node[anchor=west] at (6.15,2.27) {$\frac12$};
+\fill[blue!18] (0,1) rectangle (3,1.55);
+\draw[very thick,blue!55!black] (0,1) rectangle (6,1.55);
+\draw (1.5,1) -- (1.5,1.55);
+\draw (3,1) -- (3,1.55);
+\draw (4.5,1) -- (4.5,1.55);
+\node[anchor=west] at (6.15,1.27) {$\frac24$};
+\fill[blue!18] (0,0) rectangle (3,0.55);
+\draw[very thick,blue!55!black] (0,0) rectangle (6,0.55);
+\draw (1,0) -- (1,0.55);
+\draw (2,0) -- (2,0.55);
+\draw (3,0) -- (3,0.55);
+\draw (4,0) -- (4,0.55);
+\draw (5,0) -- (5,0.55);
+\node[anchor=west] at (6.15,0.27) {$\frac36$};
+\end{tikzpicture}
+\end{center}}
+
+\newcommand{\figComparaisonFractions}{%
+\begin{center}
+\begin{tikzpicture}[x=0.85cm,y=0.8cm,font=\footnotesize]
+\fill[red!18] (0,1.2) rectangle (3.5,1.75);
+\draw[very thick,red!70!black] (0,1.2) rectangle (6,1.75);
+\foreach \x in {0.5,1,1.5,2,2.5,3,3.5,4,4.5,5,5.5} {\draw (\x,1.2) -- (\x,1.75);}
+\node[anchor=west] at (6.15,1.47) {$\frac7{12}$};
+\fill[blue!18] (0,0) rectangle (3.75,0.55);
+\draw[very thick,blue!55!black] (0,0) rectangle (6,0.55);
+\draw (0.75,0) -- (0.75,0.55);
+\draw (1.5,0) -- (1.5,0.55);
+\draw (2.25,0) -- (2.25,0.55);
+\draw (3,0) -- (3,0.55);
+\draw (3.75,0) -- (3.75,0.55);
+\draw (4.5,0) -- (4.5,0.55);
+\draw (5.25,0) -- (5.25,0.55);
+\node[anchor=west] at (6.15,0.27) {$\frac58$};
+\end{tikzpicture}
+\end{center}}
+
+\begin{document}
+\fontsize{9}{11}\selectfont
+% ===== Tableau d'identification =====
+\begin{tabularx}{\textwidth}{|X|X|X|}
+\hline
+\rowcolor{cellgray}
+\labelred{NOM} : KODJONE \quad \labelred{GRADE} : PCEG &
+\labelred{DRE} : PLO &
+\labelred{FICHE N\textsuperscript{o}} : 4 \\
+\hline
+\rowcolor{cellgray}
+\labelred{PRENOM} : Kodjo &
+\labelred{IESG} : Kpalimé &
+\labelred{DISCIPLINE} : MATHS \\
+\hline
+\rowcolor{cellgray}
+\labelred{CONTACT} : 93 15 01 78 &
+\labelred{ETABLISSEMENT} : lycée Kpeta &
+\labelred{CLASSE} : 4\textsuperscript{e} \\
+\hline
+\labelred{EFFECTIF} : \quad \labelred{G} : ...... \qquad \labelred{F} : ...... \qquad \labelred{T} : ...... &
+\labelred{ANNEE SCOLAIRE} : 2026--2027 &
+\labelred{SEMAINE} : ...... \\
+\hline
+\end{tabularx}
+
+\vspace{3pt}
+
+% ===== Informations générales de la leçon =====
+\begin{tabularx}{\textwidth}{|X|}
+\hline
+\labelblack{COMPETENCE TERMINALE 2} : \textit{Résoudre des problèmes faisant appel aux nombres, aux fractions, aux puissances, au calcul littéral.} \\
+\hline
+\labelblack{THEME 1 : CALCUL NUMERIQUE} \\
+\hline
+\labelblack{LEÇON 4 :}
+\hfill
+\fcolorbox{black}{peach}{\textbf{NOMBRES RATIONNELS}}
+\hfill{} \\
+\hline
+\labelblack{NOMBRE DE SEANCES} : 6 \qquad
+\labelblack{DUREE D'UNE SEANCE} : 55 min \\
+\hline
+\labelblack{SUPPORTS DIDACTIQUES PRINCIPAUX} : Énoncé de la situation d'apprentissage ; Programme et guide d'exécution de mathématiques 4\textsuperscript{e} ; CIAM ; CARGO \\
+\hline
+\labelblack{MATERIEL DIDACTIQUE ORDINAIRE} : Ardoise ; cahier d'exercices ; crayon ; gomme \\
+\hline
+\labelblack{MATERIEL DIDACTIQUE ADAPTE} : Bandes de papier quadrillé pour figurer les parts égales ; règle graduée \\
+\hline
+\labelblack{CONSIGNE POUR LE PROFESSEUR DE SUIVI} : ........................................................................................................................ \\
+\hline
+\labelblack{PREREQUIS} : numérateur, dénominateur et fraction d'une quantité, fractions égales et simplification simple (5\textsuperscript{e}) ; addition et soustraction de fractions de même dénominateur, multiplication de deux fractions (5\textsuperscript{e}) ; multiples, diviseurs, critères de divisibilité, décomposition en facteurs premiers, PPCM et PGCD (5\textsuperscript{e}) ; opposé, comparaison et droite graduée des nombres relatifs (5\textsuperscript{e}) ; puissances d'un nombre décimal (5\textsuperscript{e}). \\
+\hline
+\end{tabularx}
+
+\vspace{4pt}
+
+% ===== Tableau Capacités / Contenus (limité à la leçon) =====
+\begin{tabularx}{\textwidth}{|>{\raggedright\arraybackslash}p{0.24\textwidth}|X|}
+\hline
+\rowcolor{lightyellow}
+\multicolumn{1}{|c|}{\textbf{Capacités}} &
+\multicolumn{1}{c|}{\textbf{Contenus}} \\
+\hline
+Reconnaître / Lire et écrire &
+Définition d'un nombre rationnel ; ensemble $\mathbb{Q}$ ; différentes écritures (fractions égales, entier, fraction décimale, opposé). \\
+\hline
+Calculer &
+Simplification (facteurs premiers, critères de divisibilité, diviseurs communs, PGCD) ; addition, soustraction, multiplication ; inverse et quotient ; puissances d'exposant entier naturel. \\
+\hline
+Comparer / Justifier &
+Mise au même dénominateur (multiples communs, PPCM) ; comparaison de rationnels ; irréductibilité d'une fraction ; encadrement d'un nombre rationnel. \\
+\hline
+\end{tabularx}
+
+\vspace{4pt}
+
+{\color{dkred}\textbf{\underline{Stratégie pédagogique}}} : Travail individuel ou en petits groupes ; Méthode démonstrative ; Faire faire (travail individuel) ; renforcer les notions de 5\textsuperscript{e} (multiples et diviseurs, critères de divisibilité, décomposition en facteurs premiers, PPCM et PGCD) ; partir de situations amenant à des comparaisons de nombres rationnels.
+
+\vspace{3pt}
+
+% ===== Grand tableau didactique =====
+\fontsize{9}{11}\selectfont
+\renewcommand{\arraystretch}{1.13}
+\setlength{\LTpost}{0pt}
+\begin{longtable}{
+  |p{0.130\textwidth}
+  |p{0.200\textwidth}
+  |p{0.200\textwidth}
+  |p{0.425\textwidth}|}
+\hline
+\multicolumn{1}{|c|}{\cellcolor{lightgreen}{\textbf{\color{dkred}Moment didactique}}} &
+\multicolumn{1}{c|}{\cellcolor{lightgreen}{\textbf{\color{dkred}Activité de l'enseignant}}} &
+\multicolumn{1}{c|}{\cellcolor{lightgreen}{\textbf{\color{dkred}Activité de l'élève}}} &
+\multicolumn{1}{c|}{\cellcolor{lightgreen}{\textbf{\color{dkred}Trace écrite}}} \\
+\hline
+\endfirsthead
+\hline
+\multicolumn{1}{|c|}{\cellcolor{lightgreen}{\textbf{\color{dkred}Moment didactique}}} &
+\multicolumn{1}{c|}{\cellcolor{lightgreen}{\textbf{\color{dkred}Activité de l'enseignant}}} &
+\multicolumn{1}{c|}{\cellcolor{lightgreen}{\textbf{\color{dkred}Activité de l'élève}}} &
+\multicolumn{1}{c|}{\cellcolor{lightgreen}{\textbf{\color{dkred}Trace écrite}}} \\
+\hline
+\endhead
+
+% ---------- SÉANCE 1 ----------
+\seance{1}
+\moment{Prérequis (5 min)} &
+\exo{Exercice} : a) Simplifier la fraction $\frac{18}{24}$. b) Ranger $\frac23$ et $\frac34$. c) Calculer $\frac5{12}+\frac7{12}$. &
+\resol{Résolution} : a) $\frac{18}{24}=\frac{18\div6}{24\div6}=\frac34$. b) Au dénominateur 12 : $\frac8{12}<\frac9{12}$, donc $\frac23<\frac34$. c) $\frac5{12}+\frac7{12}=\frac{12}{12}=1$. &
+Rappel des classes antérieures : numérateur et dénominateur ; fractions égales et simplification par un diviseur commun ; comparaison au même dénominateur ; nombres relatifs et opposé sur la droite graduée (5\textsuperscript{e}). \\
+\hline
+
+\moment{Présentation de la situation problème (5 min)} &
+Présenter la situation, puis la lire à haute voix en insistant sur la droite graduée, le panneau, le ruban et les bouteilles. Consignes du guide : utiliser les prérequis de 5\textsuperscript{e} sur les fractions ; proposer des situations amenant à des comparaisons de nombres rationnels. &
+Lire la situation et repérer les fractions qui apparaissent (abscisses, parts du panneau, longueurs de ruban, contenance des bouteilles, côté du panneau carré). &
+\tracetitle{Situation d'apprentissage}
+Le club des élèves prépare la fête de fin d'année : il aménage un panneau divisé entre classes, décore la salle avec du ruban, partage des boissons en bouteilles et installe un petit panneau carré. Les recherches portent sur les fractions qui apparaissent dans ces préparatifs.
+
+\figDroiteRationnelle
+
+\textbf{Question 1.} Sur la droite graduée ci-dessus, lire les abscisses des repères $M$ et $N$, puis donner l'opposé de l'abscisse de $M$.
+
+\textbf{Question 2.} La classe A expose sur les $\frac{14}{21}$ du panneau et la classe B sur les $\frac57$. Simplifier ces écritures et dire quelle classe occupe la plus grande part.
+
+\textbf{Question 3.} Pour décorer la salle, on utilise $\frac56$ m de ruban le matin et $\frac34$ m l'après-midi. Calculer la longueur totale de ruban utilisée.
+
+\textbf{Question 4.} On remplit des bouteilles de $\frac34$ de litre avec 6 litres de boisson. Combien de bouteilles obtient-on ? Un petit panneau carré de côté $\frac23$ m doit aussi être recouvert : calculer son aire. \\
+\hline
+
+\moment{Appropriation et organisation du travail (5 min)} &
+Faire expliquer les mots : numérateur, dénominateur, nombre rationnel, fraction égale, simplification, PGCD, PPCM, inverse, quotient, puissance ; puis répondre aux questions de compréhension. &
+Poser des questions de compréhension ; repérer les tâches (lire des abscisses, simplifier et comparer, additionner, diviser et calculer une aire). &
+Vocabulaire à construire : nombre rationnel et ensemble $\mathbb{Q}$ ; écritures équivalentes ; PGCD et fraction irréductible ; PPCM et comparaison ; inverse, quotient et puissance d'un rationnel. \\
+\hline
+
+\moment{Travail individuel (5 min)} &
+Donner la situation aux élèves et les laisser chercher seuls, sans aide immédiate. &
+Chercher individuellement un début de résolution des quatre questions (abscisses lues sur la droite, simplifications tentées, opérations à main levée). &
+Recherches individuelles des élèves. \\
+\hline
+
+\moment{Travail en groupe (15 min)} &
+Distribuer bandes de papier quadrillé et règles graduées. Circuler, observer les lectures d'abscisses, les simplifications et les premières comparaisons effectuées. &
+Manipuler en petits groupes ; chercher des réponses aux quatre questions et préparer une présentation. &
+Essais, partages en parts égales et calculs des groupes. \\
+\hline
+
+\moment{Mise en commun des premières recherches (20 min)} &
+Faire présenter les lectures d'abscisses, les simplifications et les opérations tentées, relever les accords et les difficultés, puis organiser la suite : la question 1 sera résolue et institutionnalisée à la séance 2, la question 2 à la séance 3, la question 3 à la séance 4, la question 4 à la séance 5 ; la séance 6 sera consacrée à l'évaluation et à la remédiation. &
+Présenter abscisses lues, fractions simplifiées ou comparées et résultats d'opérations ; comparer les méthodes. &
+\textbf{Bilan provisoire}\par
+La lecture sur la droite graduée et les partages en parts égales donnent un premier accès aux fractions, mais il reste à systématiser : reconnaître les nombres rationnels et leurs différentes écritures ; simplifier une fraction et comparer des rationnels ; additionner, soustraire et multiplier des rationnels ; calculer inverse, quotient et puissances.\par
+Organisation retenue : question 1 à la séance 2 ; question 2 à la séance 3 ; question 3 à la séance 4 ; question 4 à la séance 5 ; évaluation et remédiation à la séance 6. \\
+\hline
+
+% ---------- SÉANCE 2 ----------
+\seance{2}
+\moment{Synthèse : question 1} &
+Faire rappeler la droite graduée de la situation et les repères $M$ et $N$. Faire lire les abscisses à partir de l'origine et de l'unité, puis déterminer l'opposé de l'abscisse de $M$ par symétrie par rapport à $O$, avant de valider la synthèse de la question 1. &
+Présenter les abscisses de $M$ et $N$ et l'opposé de l'abscisse de $M$. &
+\tracetitle{Synthèse : résolution de la question 1}
+\textbf{1a)} Abscisse de $M$ : $\frac32$ ; abscisse de $N$ : $-\frac32$.
+
+\textbf{1b)} L'opposé de $\frac32$ est $-\frac32$ : $N$ est le symétrique de $M$ par rapport à l'origine $O$. \\
+\hline
+
+\moment{Institutionnalisation} &
+Méthode démonstrative ; faire faire (travail individuel). Consigne du guide : renforcer et clarifier les notions déjà installées en 5\textsuperscript{e} ; faire reconnaître un nombre rationnel et ses différentes écritures.
+
+\textbf{Évaluations visées (guide)} : reconnaissance d'un nombre rationnel ; écritures de nombres rationnels. &
+Reconnaître un nombre rationnel ; écrire un même rationnel sous plusieurs formes ; déterminer l'opposé d'un rationnel. &
+\tracetitle{1) Définition et écritures d'un nombre rationnel}
+Un \textbf{nombre rationnel} est un nombre qui peut s'écrire sous la forme $\frac{a}{b}$, où $a$ est un entier relatif et $b$ un entier naturel non nul. L'ensemble des nombres rationnels est noté $\mathbb{Q}$. Dans l'écriture $\frac{a}{b}$, $a$ est le \textbf{numérateur} et $b$ le \textbf{dénominateur} ; la fraction représente le quotient $a\div b$.
+
+\textbf{Écritures de même valeur :} pour tout entier relatif non nul $k$, $\frac{a}{b}=\frac{a\times k}{b\times k}$ ; si $d$ est un diviseur commun de $a$ et $b$, $\frac{a}{b}=\frac{a\div d}{b\div d}$ (simplification). Un entier $n$ s'écrit $\frac{n}{1}$ : par exemple $4=\frac41=\frac84$.
+
+\textbf{Fraction décimale :} une fraction dont le dénominateur est une puissance de 10, par exemple $-\frac74=-\frac{175}{100}=-1{,}75$.
+
+\textbf{Opposé :} l'opposé de $\frac{a}{b}$ est $-\frac{a}{b}=\frac{-a}{b}=\frac{a}{-b}$ ; son abscisse est le symétrique de celle de $\frac{a}{b}$ par rapport à l'origine.
+
+\figEcrituresEquivalentes \\
+\hline
+
+\moment{Exercice d'application} &
+Proposer les écritures équivalentes, circuler, vérifier les multiplications et divisions effectuées sur le numérateur et le dénominateur, puis corriger collectivement. &
+Donner d'autres écritures d'un rationnel, écrire un entier sous forme de fraction et déterminer un opposé. &
+\exo{Exercice d'application}
+\begin{enumerate}[label=\arabic*),leftmargin=*,nosep]
+\item Donner trois écritures de $\frac56$ différentes de $\frac56$.
+\item Écrire l'entier 4 sous la forme d'une fraction de dénominateur 7.
+\item Donner l'opposé de $-\frac{11}{8}$ et une écriture de $-\frac{11}{8}$ avec un dénominateur négatif.
+\end{enumerate}
+\resol{Résolution}
+1) En multipliant numérateur et dénominateur par 2, 3 ou 4 : $\frac{10}{12}$, $\frac{15}{18}$, $\frac{20}{24}$.
+
+2) $4=\frac{4\times7}{7}=\frac{28}{7}$.
+
+3) L'opposé de $-\frac{11}{8}$ est $\frac{11}{8}$ ; $-\frac{11}{8}=\frac{11}{-8}$. \\
+\hline
+
+\moment{Exercice de maison} &
+Donner le changement d'écriture à domicile et exiger la justification par le passage au dénominateur 100. &
+Écrire $-\frac{13}{20}$ sous forme décimale et donner son opposé. &
+\exo{Exercice de maison}
+Écrire $-\frac{13}{20}$ sous forme de fraction décimale, puis sous forme décimale ; donner ensuite son opposé.
+\resol{Résolution}
+$-\frac{13}{20}=-\frac{65}{100}=-0{,}65$ ; l'opposé est $\frac{13}{20}=0{,}65$. \\
+\hline
+
+% ---------- SÉANCE 3 ----------
+\seance{3}
+\moment{Synthèse : question 2} &
+Faire rappeler les parts du panneau (classe A : $\frac{14}{21}$ ; classe B : $\frac57$). Faire simplifier la première écriture, réduire la seconde au dénominateur 21 et comparer, avant de valider la synthèse de la question 2. &
+Présenter les écritures simplifiées et la comparaison des deux parts du panneau. &
+\tracetitle{Synthèse : résolution de la question 2}
+\textbf{2a)} $\frac{14}{21}=\frac{14\div7}{21\div7}=\frac23$ ; $\frac57$ est déjà irréductible.
+
+\textbf{2b)} Au dénominateur 21 : $\frac23=\frac{14}{21}$ et $\frac57=\frac{15}{21}$, avec $\frac{14}{21}<\frac{15}{21}$ : la classe B occupe la plus grande part du panneau. \\
+\hline
+
+\moment{Institutionnalisation} &
+Travail individuel ou en petits groupes ; méthode démonstrative ; faire faire (travail individuel). Consignes du guide : faire découvrir par les élèves la règle de calcul du PGCD ; proposer des situations amenant à des comparaisons de nombres rationnels ; investir toute situation utile à l'entraînement à la justification (irréductibilité, encadrement).
+
+\textbf{Évaluations visées (guide)} : simplification et comparaison de fractions ; justification de l'irréductibilité d'une fraction et de l'encadrement d'un nombre rationnel. &
+Simplifier une fraction par le PGCD du numérateur et du dénominateur ; comparer deux rationnels au même dénominateur (PPCM) ; justifier une irréductibilité et un encadrement. &
+\tracetitle{2) Simplification, comparaison et encadrement}
+
+\textbf{a) Simplification et PGCD.} Simplifier une fraction, c'est diviser son numérateur et son dénominateur par un même diviseur commun. Le \textbf{PGCD} de deux entiers est leur plus grand diviseur commun. Une fraction est \textbf{irréductible} si le PGCD de son numérateur et de son dénominateur (en valeur absolue) vaut 1.
+
+Pour calculer un PGCD, on peut décomposer en produit de facteurs premiers et garder les facteurs communs avec le plus petit exposant. Exemple : $48=2^4\times3$ et $60=2^2\times3\times5$, donc $\mathrm{PGCD}(48;60)=2^2\times3=12$ et $\frac{48}{60}=\frac{48\div12}{60\div12}=\frac45$.
+
+Critères de divisibilité (rappel) : divisible par 2 si le dernier chiffre est pair ; par 3 si la somme des chiffres est divisible par 3 ; par 5 si le nombre se termine par 0 ou 5 ; par 9 si la somme des chiffres est divisible par 9.
+
+\textbf{b) Comparaison.} Pour comparer deux rationnels, on les réduit au même dénominateur, de préférence le \textbf{PPCM} des dénominateurs (plus petit multiple commun), puis on compare les numérateurs lorsque le dénominateur commun est positif. Sur la droite graduée, le plus grand des deux nombres est le plus à droite.
+
+\textbf{c) Encadrement.} Pour encadrer un rationnel entre deux entiers consécutifs, on écrit ces entiers avec le même dénominateur et on compare les numérateurs : par exemple $2=\frac63<\frac73<\frac93=3$, donc $2<\frac73<3$.
+
+\figComparaisonFractions \\
+\hline
+
+\moment{Exercice d'application} &
+Proposer la simplification et la comparaison, circuler, vérifier le calcul du PGCD, le choix du PPCM et la comparaison des numérateurs, puis corriger collectivement. &
+Simplifier une fraction par son PGCD ; comparer deux fractions au dénominateur commun 24. &
+\exo{Exercice d'application}
+\begin{enumerate}[label=\arabic*),leftmargin=*,nosep]
+\item Calculer le PGCD de 36 et 48, puis simplifier $\frac{36}{48}$.
+\item Comparer $\frac7{12}$ et $\frac58$ en les réduisant au dénominateur 24.
+\end{enumerate}
+\resol{Résolution}
+1) $\mathrm{PGCD}(36;48)=12$ (facteurs communs : $2^2\times3$), donc $\frac{36}{48}=\frac{36\div12}{48\div12}=\frac34$.
+
+2) $\frac7{12}=\frac{14}{24}$ et $\frac58=\frac{15}{24}$ ; comme $14<15$, $\frac7{12}<\frac58$. \\
+\hline
+
+\moment{Exercice de maison} &
+Donner la justification à domicile par le PGCD et l'encadrement au même dénominateur. &
+Justifier qu'une fraction est irréductible ; encadrer un rationnel entre deux entiers consécutifs. &
+\exo{Exercice de maison}
+\begin{enumerate}[label=\arabic*),leftmargin=*,nosep]
+\item Justifier que $\frac{14}{25}$ est irréductible.
+\item Encadrer $\frac{17}{6}$ entre deux entiers consécutifs en justifiant.
+\end{enumerate}
+\resol{Résolution}
+1) $\mathrm{PGCD}(14;25)=1$ (aucun diviseur commun autre que 1), donc $\frac{14}{25}$ est irréductible.
+
+2) $2=\frac{12}{6}<\frac{17}{6}<\frac{18}{6}=3$, donc $2<\frac{17}{6}<3$. \\
+\hline
+
+% ---------- SÉANCE 4 ----------
+\seance{4}
+\moment{Synthèse : question 3} &
+Faire rappeler les longueurs de ruban de la situation ($\frac56$ m le matin, $\frac34$ m l'après-midi). Faire réduire les deux fractions au dénominateur 12 et additionner, avant de valider la synthèse de la question 3. &
+Présenter la longueur totale de ruban utilisée en la réduisant au même dénominateur. &
+\tracetitle{Synthèse : résolution de la question 3}
+Dénominateur commun 12 : $\frac56+\frac34=\frac{10}{12}+\frac9{12}=\frac{19}{12}$ m de ruban au total. \\
+\hline
+
+\moment{Institutionnalisation} &
+Travail individuel ; méthode démonstrative ; faire faire (travail individuel). Consigne du guide : utiliser les prérequis de 5\textsuperscript{e} sur les opérations sur les fractions ; calcul de somme, de différence, de produit et de somme algébrique de fractions.
+
+\textbf{Évaluations visées (guide)} : somme, différence et produit de deux nombres rationnels ; somme algébrique de fractions. &
+Additionner et soustraire des rationnels au même dénominateur (PPCM) ; multiplier deux rationnels ; calculer une somme algébrique en tenant compte des signes. &
+\tracetitle{3) Addition, soustraction et multiplication de rationnels}
+
+\textbf{Addition et soustraction.} De même dénominateur : $\frac{a}{b}+\frac{c}{b}=\frac{a+c}{b}$ et $\frac{a}{b}-\frac{c}{b}=\frac{a-c}{b}$. De dénominateurs différents : réduire d'abord au même dénominateur (un multiple commun, de préférence le PPCM), puis additionner ou soustraire les numérateurs. Soustraire un rationnel, c'est additionner son opposé.
+
+\textbf{Multiplication.} $\frac{a}{b}\times\frac{c}{d}=\frac{a\times c}{b\times d}$ ; on simplifie le résultat lorsque c'est possible.
+
+\textbf{Somme algébrique.} On supprime les parenthèses en changeant le signe des termes qui suivent un « $-$ », puis on réduit au même dénominateur : par exemple $\frac35-\frac7{10}+\frac14=\frac{12}{20}-\frac{14}{20}+\frac5{20}=\frac3{20}$.
+
+Exemples : $\frac56-\frac29=\frac{15}{18}-\frac4{18}=\frac{11}{18}$ ; $-\frac34\times\frac89=-\frac{24}{36}=-\frac23$. \\
+\hline
+
+\moment{Exercice d'application} &
+Proposer une différence et un produit, circuler, vérifier les réductions au même dénominateur et les simplifications, puis corriger collectivement. &
+Calculer une différence de fractions et un produit de fractions signées. &
+\exo{Exercice d'application}
+\begin{enumerate}[label=\arabic*),leftmargin=*,nosep]
+\item Calculer $\frac78-\frac13$.
+\item Calculer $-\frac56\times\frac3{10}$.
+\end{enumerate}
+\resol{Résolution}
+1) Au dénominateur 24 : $\frac78-\frac13=\frac{21}{24}-\frac8{24}=\frac{13}{24}$.
+
+2) $-\frac56\times\frac3{10}=-\frac{15}{60}=-\frac14$. \\
+\hline
+
+\moment{Exercice de maison} &
+Donner la somme algébrique à domicile et exiger la réduction au même dénominateur avant le calcul. &
+Calculer une somme algébrique de trois fractions. &
+\exo{Exercice de maison}
+Calculer $\frac49+\frac56-\frac23$.
+\resol{Résolution}
+Au dénominateur 18 : $\frac49+\frac56-\frac23=\frac8{18}+\frac{15}{18}-\frac{12}{18}=\frac{11}{18}$. \\
+\hline
+
+% ---------- SÉANCE 5 ----------
+\seance{5}
+\moment{Synthèse : question 4} &
+Faire rappeler les bouteilles de $\frac34$ de litre remplies avec 6 litres et le panneau carré de côté $\frac23$ m. Faire calculer le nombre de bouteilles par un quotient, puis l'aire du carré, avant de valider la synthèse de la question 4. &
+Présenter le nombre de bouteilles obtenues et l'aire du panneau carré. &
+\tracetitle{Synthèse : résolution de la question 4}
+\textbf{4a)} Nombre de bouteilles : $6\div\frac34=6\times\frac43=8$ bouteilles.
+
+\textbf{4b)} Aire du panneau carré : $\left(\frac23\right)^2=\frac{2^2}{3^2}=\frac49$ m\textsuperscript{2}. \\
+\hline
+
+\moment{Institutionnalisation} &
+Travail en petits groupes ; méthode démonstrative ; faire faire (travail individuel). Consigne du guide : la somme, la soustraction et le produit de deux nombres rationnels se ramènent aux mêmes opérations sur les fractions ; traiter inverse, quotient et puissances d'exposant entier naturel.
+
+\textbf{Évaluations visées (guide)} : inverse d'un nombre rationnel et quotient de deux nombres rationnels ; calculs sur les puissances de nombres rationnels. &
+Déterminer l'inverse d'un rationnel ; diviser deux rationnels en multipliant par l'inverse ; calculer des puissances d'un rationnel d'exposant entier naturel. &
+\tracetitle{4) Inverse, quotient et puissances d'un rationnel}
+
+\textbf{Inverse.} L'inverse de $\frac{a}{b}$ (avec $a\neq0$) est $\frac{b}{a}$ : leur produit vaut 1. L'inverse de $-\frac{a}{b}$ est $-\frac{b}{a}$.
+
+\textbf{Quotient.} Diviser par un rationnel, c'est multiplier par son inverse : $\frac{a}{b}\div\frac{c}{d}=\frac{a}{b}\times\frac{d}{c}=\frac{a\times d}{b\times c}$ (avec $c\neq0$).
+
+\textbf{Puissances.} Pour tout entier naturel $n$ : $\left(\frac{a}{b}\right)^n=\frac{a^n}{b^n}$. Propriétés : $\left(\frac{a}{b}\right)^m\times\left(\frac{a}{b}\right)^n=\left(\frac{a}{b}\right)^{m+n}$ ; $\left[\left(\frac{a}{b}\right)^m\right]^n=\left(\frac{a}{b}\right)^{mn}$ ; $\left(\frac{a}{b}\right)^0=1$ si $a\neq0$. Une puissance d'exposant pair est positive ; une puissance d'exposant impair garde le signe de la base. \\
+\hline
+
+\moment{Exercice d'application} &
+Proposer un inverse, un quotient et une puissance, circuler, vérifier les inverses utilisés, les signes et les puissances du numérateur et du dénominateur, puis corriger collectivement. &
+Calculer l'inverse d'un rationnel signé, un quotient de deux fractions et une puissance cubique. &
+\exo{Exercice d'application}
+\begin{enumerate}[label=\arabic*),leftmargin=*,nosep]
+\item Donner l'inverse de $-\frac75$.
+\item Calculer $\frac49\div\frac8{15}$.
+\item Calculer $\left(-\frac34\right)^3$.
+\end{enumerate}
+\resol{Résolution}
+1) $-\frac57$, car $\left(-\frac75\right)\times\left(-\frac57\right)=1$.
+
+2) $\frac49\div\frac8{15}=\frac49\times\frac{15}8=\frac{60}{72}=\frac56$.
+
+3) $\left(-\frac34\right)^3=-\frac{27}{64}$ (exposant impair : signe négatif). \\
+\hline
+
+\moment{Exercice de maison} &
+Donner le calcul combiné à domicile et exiger l'enchaînement puissance puis quotient. &
+Calculer le quotient d'une puissance de rationnel par une fraction. &
+\exo{Exercice de maison}
+Calculer $\left(\frac23\right)^2\div\frac59$.
+\resol{Résolution}
+$\left(\frac23\right)^2\div\frac59=\frac49\times\frac95=\frac45$. \\
+\hline
+
+% ---------- SÉANCE 6 ----------
+\seance{6}
+\moment{Évaluation et remédiation} &
+Faire rappeler la définition d'un nombre rationnel et ses écritures, la simplification par le PGCD, la comparaison au PPCM, les opérations, l'inverse, le quotient et les puissances. Soumettre l'évaluation ci-contre (35 min), ramasser les copies, corriger collectivement les points sensibles, puis proposer les exercices de remédiation (20 min) selon les difficultés observées. &
+Composer individuellement, puis travailler les remédiations nécessaires selon les difficultés rencontrées. &
+\tracetitle{Résolution de l'évaluation et des remédiations}
+
+\textbf{Exercice 1 :} a) Un nombre rationnel peut s'écrire $\frac{a}{b}$ avec $a\in\mathbb{Z}$ et $b$ entier naturel non nul ; $\mathbb{Q}$ est l'ensemble de ces nombres. b) $-\frac74=-\frac{14}8=-\frac{175}{100}=-1{,}75$ ; son opposé est $\frac74$. c) $5=\frac{45}{9}$.
+
+\textbf{Exercice 2 :} a) $\mathrm{PGCD}(36;54)=18=2\times3^2$, donc $\frac{36}{54}=\frac{36\div18}{54\div18}=\frac23$. b) Au dénominateur 24 : $\frac{11}{12}=\frac{22}{24}>\frac{21}{24}=\frac78$. c) $2=\frac{14}7<\frac{16}7<\frac{21}7=3$, donc $2<\frac{16}7<3$.
+
+\textbf{Exercice 3 :} a) $\frac58+\frac7{12}=\frac{15}{24}+\frac{14}{24}=\frac{29}{24}$. b) $\frac45-\frac23=\frac{12}{15}-\frac{10}{15}=\frac2{15}$. c) $-\frac37\times\frac{14}9=-\frac{42}{63}=-\frac23$. d) $\frac23-\frac56+\frac14=\frac8{12}-\frac{10}{12}+\frac3{12}=\frac1{12}$.
+
+\textbf{Exercice 4 :} a) $-\frac49$. b) $\frac7{10}\div\frac{14}{15}=\frac7{10}\times\frac{15}{14}=\frac{105}{140}=\frac34$. c) $\left(-\frac25\right)^3=-\frac8{125}$. d) $\left(\frac56\right)^2\div\frac{25}{18}=\frac{25}{36}\times\frac{18}{25}=\frac12$.
+
+\textbf{Remédiations :} 1) Un rationnel s'écrit $\frac{a}{b}$ ($a\in\mathbb{Z}$, $b\neq0$) ; $\frac38=\frac6{16}$ en multipliant par 2 ; l'opposé de $\frac38$ est $-\frac38$ ; $7=\frac{35}5$.
+
+2) $\mathrm{PGCD}(24;36)=12$, donc $\frac{24}{36}=\frac23$ ; au dénominateur 8, $\frac58<\frac68=\frac34$.
+
+3) $\frac23+\frac59=\frac{11}9$ ; $\frac7{10}-\frac34=\frac{14}{20}-\frac{15}{20}=-\frac1{20}$ ; $-\frac25\times\frac{15}{14}=-\frac{30}{70}=-\frac37$.
+
+4) L'inverse de $\frac67$ est $\frac76$ ; $\frac9{10}\div\frac35=\frac9{10}\times\frac53=\frac32$ ; $\left(-\frac13\right)^4=\frac1{81}$.
+
+Remédiations attendues : pour reconnaître un rationnel, toujours l'écrire sous la forme $\frac{a}{b}$ ; pour simplifier, diviser numérateur et dénominateur par le PGCD avant de comparer au PPCM ; pour additionner ou soustraire, réduire au même dénominateur ; pour diviser, multiplier par l'inverse du diviseur ; pour une puissance, élever numérateur et dénominateur séparément en tenant compte du signe. \\
+\hline
+
+\moment{Évaluation (35 min) et remédiation (20 min)} &
+Surveiller l'évaluation, corriger les points sensibles et organiser ensuite le travail de remédiation en fonction des erreurs observées. &
+Traiter d'abord l'évaluation, puis les exercices de remédiation qui correspondent aux difficultés rencontrées. &
+\tracetitle{Évaluation (35 min)}
+
+\textbf{Exercice 1 (5 pts)}\par
+\begin{enumerate}[label=\arabic*),leftmargin=*,nosep]
+\item Définir un nombre rationnel et l'ensemble $\mathbb{Q}$.
+\item Donner deux écritures de $-\frac74$, puis son opposé.
+\item Écrire l'entier 5 sous la forme d'une fraction de dénominateur 9.
+\end{enumerate}
+
+\textbf{Exercice 2 (5 pts)}\par
+\begin{enumerate}[label=\arabic*),leftmargin=*,nosep]
+\item Calculer le PGCD de 36 et 54, puis simplifier $\frac{36}{54}$.
+\item Comparer $\frac{11}{12}$ et $\frac78$ en les réduisant au même dénominateur.
+\item Encadrer $\frac{16}7$ entre deux entiers consécutifs en justifiant.
+\end{enumerate}
+
+\textbf{Exercice 3 (5 pts)}\par
+\begin{enumerate}[label=\arabic*),leftmargin=*,nosep]
+\item Calculer $\frac58+\frac7{12}$.
+\item Calculer $\frac45-\frac23$.
+\item Calculer $-\frac37\times\frac{14}9$.
+\item Calculer la somme algébrique $\frac23-\frac56+\frac14$.
+\end{enumerate}
+
+\textbf{Exercice 4 (5 pts)}\par
+\begin{enumerate}[label=\arabic*),leftmargin=*,nosep]
+\item Donner l'inverse de $-\frac94$.
+\item Calculer $\frac7{10}\div\frac{14}{15}$.
+\item Calculer $\left(-\frac25\right)^3$.
+\item Calculer $\left(\frac56\right)^2\div\frac{25}{18}$.
+\end{enumerate}
+
+\medskip
+\tracetitle{Exercices de remédiation (20 min)}
+\begin{enumerate}[label=\arabic*),leftmargin=*,nosep]
+\item a) Définir un nombre rationnel. b) Donner une écriture de $\frac38$ obtenue en multipliant numérateur et dénominateur par 2, l'opposé de $\frac38$, et l'entier 7 sous la forme d'une fraction de dénominateur 5.
+\item Calculer le PGCD de 24 et 36, simplifier $\frac{24}{36}$, puis comparer $\frac58$ et $\frac34$.
+\item Calculer $\frac23+\frac59$ ; $\frac7{10}-\frac34$ ; $-\frac25\times\frac{15}{14}$.
+\item Donner l'inverse de $\frac67$, calculer $\frac9{10}\div\frac35$ puis $\left(-\frac13\right)^4$.
+\end{enumerate}
+
+\medskip
+Observation : \dotfill
+
+\dotfill
+
+\dotfill \\
+\hline
+
+\end{longtable}
+\end{document}
