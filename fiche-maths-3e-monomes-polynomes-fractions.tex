@@ -1,0 +1,655 @@
+% Fiche pédagogique de mathématiques — Classe de 3e
+% Leçon : Monômes, polynômes, fractions rationnelles — FICHE N°1, LEÇON 1 (Programme de calcul – calcul littéral)
+% À coller / téléverser dans Overleaf (pdfLaTeX).
+% Tous les calculs des exercices, de l'évaluation et des remédiations ont été vérifiés.
+% Toutes les représentations demandées sont dessinées (TikZ).
+
+\documentclass[11pt]{article}
+
+\usepackage[a4paper,landscape,left=1cm,right=1cm,top=1.15cm,bottom=1.25cm,
+  headheight=0.65cm,headsep=0.35cm,footskip=0.85cm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage[french]{babel}
+\usepackage{mathptmx}
+\usepackage[table]{xcolor}
+\usepackage{array,tabularx,longtable}
+\usepackage{amsmath,amssymb}
+\usepackage{enumitem}
+\usepackage{fancyhdr}
+\usepackage{tikz}
+\usepackage{eso-pic}
+
+\definecolor{dkblue}{HTML}{1F4E78}
+\definecolor{dkred}{HTML}{C00000}
+\definecolor{lightgreen}{HTML}{E2EFDA}
+\definecolor{lightyellow}{HTML}{FFF2CC}
+\definecolor{cellgray}{HTML}{F2F2F2}
+\definecolor{peach}{HTML}{FCE4D6}
+\definecolor{seancefill}{HTML}{E6E6FF}
+\definecolor{watermark}{HTML}{E8E8E8}
+
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{2.5pt}
+\setlength{\tabcolsep}{4.5pt}
+\renewcommand{\arraystretch}{1.14}
+
+% Filigrane « Kodjone », comme sur la fiche témoin.
+\AddToShipoutPictureBG{%
+  \begin{tikzpicture}[remember picture,overlay]
+    \node[rotate=-32,text=watermark,opacity=0.65,
+      font=\fontsize{104}{104}\selectfont\bfseries]
+      at (current page.center) {Kodjone};
+  \end{tikzpicture}%
+}
+
+% En-tête et pied de page
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[C]{\textbf{\color{dkblue}\underline{FICHE PEDAGOGIQUE DE MATHEMATIQUES}}}
+\fancyfoot[R]{%
+  \begin{tikzpicture}[baseline=-0.75ex]
+    \node[draw=black,fill=peach,circle,inner sep=1.1pt]{\thepage};
+  \end{tikzpicture}\quad
+  \textit{\textbf{Maths 3\textsuperscript{e}}}%
+}
+\renewcommand{\headrulewidth}{0pt}
+\renewcommand{\footrulewidth}{0pt}
+
+% Commandes de mise en forme reprises de la fiche témoin
+\newcommand{\seance}[1]{%
+  \tikz[baseline=(n.base)]{%
+    \node[draw=dkblue,fill=seancefill,rounded corners=2pt,inner sep=2.5pt](n)
+      {\textbf{\color{dkblue}SEANCE #1}};}\par\vspace{2pt}%
+}
+\newcommand{\moment}[1]{{\color{dkblue}\textbf{#1}}\par}
+\newcommand{\tracetitle}[1]{{\color{dkred}\textbf{#1}}\par\vspace{1pt}}
+\newcommand{\exo}[1]{{\color{dkred}\textbf{\underline{#1}}}\par\vspace{1pt}}
+\newcommand{\resol}[1]{{\color{dkred}\textbf{#1}}\par\vspace{1pt}}
+\newcommand{\labelred}[1]{\textbf{\color{dkred}\underline{#1}}}
+\newcommand{\labelblack}[1]{\textbf{\underline{#1}}}
+\newcommand{\R}{$\mathbb{R}$}
+
+% --- Figures de la leçon Monômes, polynômes, fractions rationnelles ---
+
+\newcommand{\figCarreAire}{%
+\begin{center}
+\begin{tikzpicture}[font=\footnotesize]
+\fill[blue!18] (0,0) rectangle (3.4,3.4);
+\fill[orange!28] (3.4,0) rectangle (5.3,3.4);
+\fill[orange!28] (0,3.4) rectangle (3.4,5.3);
+\fill[green!18] (3.4,3.4) rectangle (5.3,5.3);
+\draw[black!70,thick] (0,0) rectangle (5.3,5.3);
+\draw[black!70,thick] (3.4,0) -- (3.4,5.3);
+\draw[black!70,thick] (0,3.4) -- (5.3,3.4);
+\node at (1.7,1.7) {$x^2$};
+\node at (4.35,1.7) {$3x$};
+\node at (1.7,4.35) {$3x$};
+\node at (4.35,4.35) {$9$};
+\node at (1.7,-0.45) {$x$};
+\node at (4.35,-0.45) {$3$};
+\node at (-0.45,1.7) {$x$};
+\node at (-0.45,4.35) {$3$};
+\node at (2.65,5.8) {$(x+3)^2$};
+\end{tikzpicture}
+\end{center}}
+
+\newcommand{\figRectAire}{%
+\begin{center}
+\begin{tikzpicture}[font=\footnotesize]
+\fill[blue!18] (0,0) rectangle (3.2,3.2);
+\fill[orange!28] (3.2,0) rectangle (5.4,3.2);
+\fill[orange!28] (0,3.2) rectangle (3.2,4.5);
+\fill[green!18] (3.2,3.2) rectangle (5.4,4.5);
+\draw[black!70,thick] (0,0) rectangle (5.4,4.5);
+\draw[black!70,thick] (3.2,0) -- (3.2,4.5);
+\draw[black!70,thick] (0,3.2) -- (5.4,3.2);
+\node at (1.6,1.6) {$x^2$};
+\node at (4.3,1.6) {$5x$};
+\node at (1.6,3.85) {$2x$};
+\node at (4.3,3.85) {$10$};
+\node at (1.6,-0.45) {$x$};
+\node at (4.3,-0.45) {$5$};
+\node at (-0.45,1.6) {$x$};
+\node at (-0.45,3.85) {$2$};
+\node at (2.7,4.95) {$(x+5)(x+2)$};
+\end{tikzpicture}
+\end{center}}
+
+\newcommand{\figDroiteTrouee}{%
+\begin{center}
+\begin{tikzpicture}[x=0.8cm,y=0.8cm,font=\footnotesize]
+\draw[gray!30,step=1] (-2,-1.5) grid (4.5,4.5);
+\draw[black!35] (-2,-1.5) rectangle (4.5,4.5);
+\draw[->,black!55] (-2,0) -- (4.5,0);
+\draw[->,black!55] (0,-1.5) -- (0,4.5);
+\node at (4.25,0.55) {$x$};
+\node at (0.55,4.25) {$y$};
+\draw[blue!55!black,thick] (-2,-1) -- (0.82,1.82);
+\draw[blue!55!black,thick] (1.18,2.18) -- (3.5,4.5);
+\draw[black!70,thick,fill=white] (1,2) circle (3pt);
+\fill (-1,0) circle (1.8pt);
+\node at (-1.0,-0.65) {$(-1;0)$};
+\fill (0,1) circle (1.8pt);
+\node at (-0.85,1.35) {$(0;1)$};
+\fill (2,3) circle (1.8pt);
+\fill (3,4) circle (1.8pt);
+\node at (2.65,1.35) {interdit en $x=1$};
+\node at (2.1,4.35) {$y=x+1$};
+\end{tikzpicture}
+\end{center}}
+
+\begin{document}
+\fontsize{9}{11}\selectfont
+% ===== Tableau d'identification =====
+\begin{tabularx}{\textwidth}{|X|X|X|}
+\hline
+\rowcolor{cellgray}
+\labelred{NOM} : Kodjone \quad \labelred{GRADE} : PCEG &
+\labelred{DRE} : PLO &
+\labelred{FICHE N\textsuperscript{o}} : 1 \\
+\hline
+\rowcolor{cellgray}
+\labelred{PRENOM} : Kodjo &
+\labelred{IESG} : Kpalimé &
+\labelred{DISCIPLINE} : MATHS \\
+\hline
+\rowcolor{cellgray}
+\labelred{CONTACT} : 93 15 01 78 &
+\labelred{ETABLISSEMENT} : lycée Kpeta &
+\labelred{CLASSE} : 3\textsuperscript{e} \\
+\hline
+\rowcolor{cellgray}
+\labelred{EFFECTIF} : \quad \labelred{G} : ...... \qquad \labelred{F} : ...... \qquad \labelred{T} : ...... &
+\labelred{ANNEE SCOLAIRE} : 2026--2027 &
+\labelred{SEMAINE} : ...... \\
+\hline
+\end{tabularx}
+
+\vspace{3pt}
+
+% ===== Informations générales de la leçon =====
+\begin{tabularx}{\textwidth}{|X|}
+\hline
+\labelblack{COMPETENCE TERMINALE 2} : \textit{Résoudre des problèmes faisant appel aux nombres, aux fractions, aux puissances, au calcul littéral.} \\
+\hline
+\labelblack{THEME : PROGRAMME DE CALCUL -- CALCUL LITTÉRAL} \\
+\hline
+\labelblack{LEÇON 1 :}
+\hfill
+\fcolorbox{black}{peach}{\textbf{MONÔMES, POLYNÔMES, FRACTIONS RATIONNELLES}}
+\hfill{} \\
+\hline
+\labelblack{NOMBRE DE SEANCES} : 6 \qquad
+\labelblack{DUREE D'UNE SEANCE} : 55 min \\
+\hline
+\labelblack{SUPPORTS DIDACTIQUES PRINCIPAUX} : Énoncé de la situation d'apprentissage ; Programme et guide d'exécution de mathématiques 3\textsuperscript{e} ; CIAM ; CARGO \\
+\hline
+\labelblack{MATERIEL DIDACTIQUE ORDINAIRE} : Ardoise ; cahier d'exercices ; crayon ; gomme \\
+\hline
+\labelblack{MATERIEL DIDACTIQUE ADAPTE} : Papier quadrillé ; fiches d'identités remarquables illustrées par les aires ; tableau de valeurs numériques \\
+\hline
+\labelblack{CONSIGNE POUR LE PROFESSEUR DE SUIVI} : ........................................................................................................................ \\
+\hline
+\labelblack{PREREQUIS} : calcul littéral de 4\textsuperscript{e} (distributivité simple, puissances d'une variable, écriture littérale d'une mesure, périmètres et aires usuelles) ; fractions de nombres (quotients, simplifications) ; notion de valeur vérifiant une égalité. \\
+\hline
+\end{tabularx}
+
+\vspace{4pt}
+
+% ===== Tableau Capacités / Contenus (limité à la leçon) =====
+\begin{tabularx}{\textwidth}{|>{\raggedright\arraybackslash}p{0.24\textwidth}|X|}
+\hline
+\rowcolor{lightyellow}
+\multicolumn{1}{|c|}{\textbf{Capacités}} &
+\multicolumn{1}{c|}{\textbf{Contenus}} \\
+\hline
+Reconnaître &
+Monômes et polynômes : définition et écriture (degré, coefficients, variable) ; fraction rationnelle. \\
+\hline
+Calculer &
+Développement, réduction, factorisation d'un polynôme (utiliser les produits remarquables et les propriétés sur les nombres réels) ; calcul d'une valeur numérique d'une fraction rationnelle ; simplification d'une fraction rationnelle (cas simples). \\
+\hline
+Justifier &
+Existence d'une valeur numérique d'une fraction rationnelle ; égalité de deux polynômes. \\
+\hline
+\end{tabularx}
+
+\vspace{4pt}
+
+{\color{dkred}\textbf{\underline{Stratégie pédagogique}}} : Travail individuel ou en petits groupes ; Méthode démonstrative ; Faire faire (travail individuel) ; Renforcer et clarifier les notions sur les expressions algébriques déjà installées en classe de 4\textsuperscript{e} ; Proposer des situations reposant sur des programmes de calcul faisant appel aux calculs sur les expressions algébriques.
+
+\vspace{3pt}
+
+% ===== Grand tableau didactique =====
+\fontsize{9}{11}\selectfont
+\renewcommand{\arraystretch}{1.13}
+\setlength{\LTpost}{0pt}
+\begin{longtable}{
+  |p{0.130\textwidth}
+  |p{0.200\textwidth}
+  |p{0.200\textwidth}
+  |p{0.425\textwidth}|}
+\hline
+\multicolumn{1}{|c|}{\cellcolor{lightgreen}{\textbf{\color{dkred}Moment didactique}}} &
+\multicolumn{1}{c|}{\cellcolor{lightgreen}{\textbf{\color{dkred}Activité de l'enseignant}}} &
+\multicolumn{1}{c|}{\cellcolor{lightgreen}{\textbf{\color{dkred}Activité de l'élève}}} &
+\multicolumn{1}{c|}{\cellcolor{lightgreen}{\textbf{\color{dkred}Trace écrite}}} \\
+\hline
+\endfirsthead
+\hline
+\multicolumn{1}{|c|}{\cellcolor{lightgreen}{\textbf{\color{dkred}Moment didactique}}} &
+\multicolumn{1}{c|}{\cellcolor{lightgreen}{\textbf{\color{dkred}Activité de l'enseignant}}} &
+\multicolumn{1}{c|}{\cellcolor{lightgreen}{\textbf{\color{dkred}Activité de l'élève}}} &
+\multicolumn{1}{c|}{\cellcolor{lightgreen}{\textbf{\color{dkred}Trace écrite}}} \\
+\hline
+\endhead
+
+% ---------- SÉANCE 1 ----------
+\seance{1}
+\moment{Prés requis (5 min)} &
+\exo{Exercice} : a) Développer : $3(x+2)$. b) Réduire : $5x-2+3x$. c) Calculer la valeur de $2x+1$ pour $x=4$. &
+\resol{Résolution} : a) $3(x+2)=3x+6$. b) $5x+3x-2=8x-2$. c) Pour $x=4$ : $2\times4+1=9$. &
+Rappel des classes antérieures : distributivité simple ; réduction des termes semblables ; valeur numérique d'une expression littérale. \\
+\hline
+
+\moment{Présentation de la situation problème (5 min)} &
+Présenter la situation, puis la lire à haute voix en insistant sur le rôle de $x$. Consigne du guide : proposer des situations reposant sur des programmes de calcul faisant appel aux calculs sur les expressions algébriques. &
+Lire la situation et repérer les expressions littérales à reconnaître, développer, factoriser et simplifier. &
+\tracetitle{Situation d'apprentissage}
+Pour la rentrée scolaire, la coopérative du collège achète des cahiers et des stylos. On appelle $x$ le nombre de cahiers achetés. Le nombre de stylos achetés est $(x+2)$. Un cahier coûte 300 F et un stylo coûte 100 F.
+
+\textbf{Question 1.}
+\begin{enumerate}[label=\arabic*),leftmargin=*,nosep]
+\item Écrire, en fonction de $x$, le prix total des cahiers et des stylos.
+\item Dans les expressions $300x$, $100(x+2)$, $400x+200$, $3x^2-2x+1$ et $7$, repérer les monômes et les polynômes ; préciser le degré et les coefficients de $400x+200$.
+\item Les polynômes $400x+200$ et $200+400x$ sont-ils égaux ? Justifier.
+\end{enumerate}
+
+\textbf{Question 2.} Un présentoir rectangulaire de rangement a pour côtés $(x+4)$ cm et $(x+3)$ cm.
+\begin{enumerate}[label=\arabic*),leftmargin=*,nosep]
+\item Calculer son aire en fonction de $x$ : développer et réduire.
+\item Le présentoir est maintenant un carré de côté $(2x+1)$ cm. Calculer son aire en fonction de $x$.
+\item Calculer $(3x-2)(3x+2)$ en utilisant un produit remarquable.
+\end{enumerate}
+
+\textbf{Question 3.} Factoriser les expressions suivantes (on précisera la méthode utilisée pour chacune) : a) $9x^2-4$ ; b) $x^2+6x+9$ ; c) $4x^2+8x$.
+
+\textbf{Question 4.} La coopérative répartit une dépense de $(x^2-1)$ centaines de francs entre $(x-1)$ classes participantes.
+\begin{enumerate}[label=\arabic*),leftmargin=*,nosep]
+\item Pour quelles valeurs de $x$ le quotient $\dfrac{x^2-1}{x-1}$ a-t-il une valeur numérique ?
+\item Calculer ce quotient pour $x=3$.
+\item Simplifier la fraction rationnelle $\dfrac{x^2-1}{x-1}$ (cas simple) et retrouver le résultat du 2).
+\end{enumerate} \\
+\hline
+
+\moment{Appropriation et organisation du travail (5 min)} &
+Faire expliquer les mots « monôme », « polynôme », « degré », « coefficient », « développer », « factoriser », « fraction rationnelle », puis répondre aux questions de compréhension. Consigne du guide : renforcer et clarifier les notions sur les expressions algébriques déjà installées en classe de 4\textsuperscript{e}. &
+Poser des questions de compréhension ; repérer les tâches (reconnaître, calculer, justifier). &
+Vocabulaire à construire : monôme, polynôme, terme, degré, coefficient, variable ; forme réduite et forme ordonnée ; développement, réduction, factorisation, produit remarquable ; fraction rationnelle, valeur interdite. \\
+\hline
+
+\moment{Travail individuel (5 min)} &
+Donner la situation aux élèves et les laisser chercher seuls, sans aide immédiate. &
+Chercher individuellement un début de résolution des quatre questions. &
+Recherches individuelles des élèves. \\
+\hline
+
+\moment{Travail en groupe (15 min)} &
+Circuler, observer les prix écrits en fonction de $x$, les reconnaissances de monômes et polynômes, les développements essayés et les fractions simplifiées. &
+Chercher en petits groupes des réponses aux quatre questions et préparer une présentation. &
+Essais et productions des groupes. \\
+\hline
+
+\moment{Mise en commun des premières recherches (20 min)} &
+Faire présenter les premières recherches, relever les accords et les difficultés, puis organiser la suite : la question 1 sera résolue et institutionnalisée à la séance 2, la question 2 à la séance 3, la question 3 à la séance 4, la question 4 à la séance 5 ; la séance 6 sera consacrée à l'évaluation et à la remédiation. &
+Présenter prix littéral, classifications, développements, factorisations et simplifications essayés ; comparer les méthodes. &
+\textbf{Bilan provisoire}\par
+Les acquis de 4\textsuperscript{e} (distributivité simple, réduction, valeurs numériques) permettent de commencer, mais il reste à systématiser : la reconnaissance des monômes et polynômes avec degré et coefficients et la justification de l'égalité de deux polynômes, le développement et la réduction avec les produits remarquables, la factorisation, et le calcul et la simplification des fractions rationnelles avec la condition d'existence de la valeur numérique.\par
+Organisation retenue : question 1 à la séance 2 ; question 2 à la séance 3 ; question 3 à la séance 4 ; question 4 à la séance 5 ; évaluation et remédiation à la séance 6. \\
+\hline
+
+% ---------- SÉANCE 2 ----------
+\seance{2}
+\moment{Synthèse : question 1} &
+Faire rappeler la courte situation. Faire écrire le prix total en fonction de $x$, repérer monômes et polynômes avec degrés et coefficients, puis justifier l'égalité des deux polynômes avant de valider la synthèse de la question 1. &
+Présenter le prix littéral, la classification des expressions et la justification de l'égalité. &
+\tracetitle{Synthèse : résolution de la question 1}
+\textbf{1a)} Les cahiers coûtent $300x$ F et les stylos $100(x+2)$ F. Le prix total est donc :
+$$300x+100(x+2)=300x+100x+200=400x+200\ \text{(en francs).}$$
+
+\textbf{1b)} $300x$ est un \textbf{monôme} (degré 1, coefficient 300) ; $7$ est un \textbf{monôme constant} (degré 0, coefficient 7). $400x+200$ est un \textbf{polynôme} de degré 1, de coefficients 400 (pour $x$) et 200 (terme constant) ; $3x^2-2x+1$ est un polynôme de degré 2, de coefficients 3, $-2$ et 1. L'expression $100(x+2)$ se développe en $100x+200$ : c'est aussi un polynôme de degré 1.
+
+\textbf{1c)} Oui, les polynômes $400x+200$ et $200+400x$ sont \textbf{égaux} : après réduction, ils ont le même degré (1) et les mêmes coefficients (400 pour $x$, 200 pour le terme constant) ; seul l'ordre des termes a changé. \\
+\hline
+
+\moment{Institutionnalisation} &
+Travail individuel ou en petits groupes. Consigne du guide : renforcer et clarifier les notions sur les expressions algébriques déjà installées en classe de 4\textsuperscript{e}.
+
+\textbf{Évaluation visée (guide)} : reconnaissance d'un monôme, d'un polynôme, d'une fraction rationnelle ; écriture (degré, coefficients, variable). &
+Reconnaître un monôme ou un polynôme et donner son degré et ses coefficients. &
+\tracetitle{1) Monômes et polynômes : définitions et écriture}
+Un \textbf{monôme} est le produit d'un nombre réel, appelé \textbf{coefficient}, et d'une puissance de la \textbf{variable} $x$ : par exemple $3x^2$ (coefficient 3, degré 2), $-5x$ (coefficient $-5$, degré 1) ou $7$ (monôme constant, degré 0). Le \textbf{degré} d'un monôme est l'exposant de $x$.
+
+Un \textbf{polynôme} est une somme de monômes, ou \textbf{termes} : par exemple $400x+200$ ou $3x^2-2x+1$. Son \textbf{degré} est le plus grand des degrés de ses termes non nuls. Un polynôme est écrit sous \textbf{forme réduite} lorsque les termes semblables (même degré) sont regroupés, et sous \textbf{forme ordonnée} lorsque les termes sont rangés par degrés décroissants.
+
+Deux polynômes sont \textbf{égaux} lorsque, après réduction, ils ont le même degré et des coefficients correspondants égaux (terme de même degré contre terme de même degré). Par exemple $2x+3$ et $3+2x$ sont égaux, mais $x^2+2x+1$ et $x^2+1$ ne le sont pas (le coefficient de $x$ vaut 2 dans le premier, 0 dans le second). \\
+\hline
+
+\moment{Exercice d'application} &
+Proposer les questions, circuler, vérifier l'écriture des expressions issues du programme de calcul et les réductions, puis corriger collectivement. &
+Traduire un programme de calcul par une expression littérale, reconnaître le polynôme obtenu et réduire un polynôme. &
+\exo{Exercice d'application}
+\begin{enumerate}[label=\arabic*),leftmargin=*,nosep]
+\item Programme de calcul : choisir un nombre $x$, le multiplier par 3, ajouter 5 au résultat, puis multiplier le tout par $x$. Écrire l'expression obtenue ; est-ce un polynôme ? Préciser son degré et ses coefficients.
+\item Réduire et ordonner le polynôme $5x^2-3x+2x^2+7-4x$.
+\end{enumerate}
+\resol{Résolution}
+1) Les étapes donnent $3x$, puis $3x+5$, puis $x(3x+5)=3x^2+5x$. C'est un polynôme de degré 2, de coefficients 3 (pour $x^2$), 5 (pour $x$) et 0 (terme constant absent).
+
+2) On regroupe les termes semblables : $(5x^2+2x^2)+(-3x-4x)+7=7x^2-7x+7$, écrit sous forme ordonnée. \\
+\hline
+
+\moment{Exercice de maison} &
+Donner les questions à domicile et exiger des réductions soignées. &
+Traduire un programme de calcul, développer et réduire un polynôme. &
+\exo{Exercice de maison}
+\begin{enumerate}[label=\arabic*),leftmargin=*,nosep]
+\item Programme de calcul : ajouter 4 au nombre $x$, puis multiplier le résultat par $(x-1)$. Écrire et développer l'expression obtenue.
+\item Réduire et ordonner le polynôme $2x^2+5-3x+x^2-1$.
+\end{enumerate}
+\resol{Résolution}
+1) L'expression est $(x+4)(x-1)$. En développant : $x^2-x+4x-4=x^2+3x-4$, polynôme de degré 2 de coefficients 1, 3 et $-4$.
+
+2) $(2x^2+x^2)-3x+(5-1)=3x^2-3x+4$. \\
+\hline
+
+% ---------- SÉANCE 3 ----------
+\seance{3}
+\moment{Synthèse : question 2} &
+Faire rappeler la courte situation. Faire calculer les aires demandées en développant et réduisant, et $(3x-2)(3x+2)$ au moyen d'un produit remarquable, puis valider la synthèse de la question 2. &
+Présenter les expressions développées et réduites des aires et du produit remarquable. &
+\tracetitle{Synthèse : résolution de la question 2}
+\textbf{2a)} L'aire du rectangle est le produit de ses côtés. En développant puis en réduisant :
+$$(x+4)(x+3)=x^2+3x+4x+12=x^2+7x+12\ \text{cm}^2.$$
+
+\textbf{2b)} L'aire du carré de côté $(2x+1)$ cm est :
+$$(2x+1)^2=(2x)^2+2\times2x\times1+1^2=4x^2+4x+1\ \text{cm}^2.$$
+
+\textbf{2c)} Avec le produit remarquable $(a-b)(a+b)=a^2-b^2$, appliqué à $a=3x$ et $b=2$ :
+$$(3x-2)(3x+2)=(3x)^2-2^2=9x^2-4.$$ \\
+\hline
+
+\moment{Institutionnalisation} &
+Méthode démonstrative ; faire faire (travail individuel). Consigne du guide : proposer des situations reposant sur des programmes de calcul faisant appel aux calculs sur les expressions algébriques.
+
+\textbf{Évaluation visée (guide)} : développement et réduction d'un polynôme en utilisant les produits remarquables. &
+Développer et réduire des expressions algébriques, en particulier avec les identités remarquables. &
+\tracetitle{2) Développement, réduction et produits remarquables}
+\textbf{Développer} consiste à transformer un produit en somme, grâce à la distributivité :
+\begin{itemize}[leftmargin=*,nosep]
+\item distributivité simple : $k(a+b)=ka+kb$ ;
+\item double distributivité : $(a+b)(c+d)=ac+ad+bc+bd$ (quatre produits).
+\end{itemize}
+
+\textbf{Réduire} consiste ensuite à regrouper les termes semblables.
+
+Trois \textbf{produits remarquables} (ou identités remarquables) sont à connaître par cœur, où $a$ et $b$ désignent des nombres ou des expressions littérales :
+$$(a+b)^2=a^2+2ab+b^2 \qquad (a-b)^2=a^2-2ab+b^2 \qquad (a+b)(a-b)=a^2-b^2.$$
+
+Géométriquement, l'aire d'un carré de côté $(x+3)$ se décompose en $x^2+3x+3x+9$, ce qui illustre la première identité :
+
+\figCarreAire
+
+De même, l'aire d'un rectangle de côtés $(x+5)$ et $(x+2)$ vaut $x^2+2x+5x+10=x^2+7x+10$ :
+
+\figRectAire \\
+\hline
+
+\moment{Exercice d'application} &
+Proposer les expressions, circuler, vérifier les développements (produits terme à terme, puis réduction), puis corriger collectivement. &
+Développer en utilisant la double distributivité et un produit remarquable. &
+\exo{Exercice d'application}
+Développer et réduire : a) $(x+3)(x-2)$ ; b) $(2x-1)^2$.
+
+\resol{Résolution}
+a) Par la double distributivité : $(x+3)(x-2)=x^2-2x+3x-6=x^2+x-6$.
+
+b) Par l'identité remarquable $(a-b)^2=a^2-2ab+b^2$ avec $a=2x$ et $b=1$ : $(2x-1)^2=(2x)^2-2\times2x\times1+1^2=4x^2-4x+1$. \\
+\hline
+
+\moment{Exercice de maison} &
+Donner les expressions à domicile et exiger des développements soignés avec réduction. &
+Développer un produit de binômes et un carré avec un produit remarquable. &
+\exo{Exercice de maison}
+Développer et réduire : a) $(x-5)(x+4)$ ; b) $(x+3)^2$.
+
+\resol{Résolution}
+a) $(x-5)(x+4)=x^2+4x-5x-20=x^2-x-20$.
+
+b) $(x+3)^2=x^2+2\times x\times3+3^2=x^2+6x+9$. \\
+\hline
+
+% ---------- SÉANCE 4 ----------
+\seance{4}
+\moment{Synthèse : question 3} &
+Faire rappeler la courte situation. Faire factoriser les trois expressions en nommant la méthode pour chacune, puis valider la synthèse de la question 3. &
+Présenter les factorisations et les méthodes utilisées (facteur commun, produits remarquables). &
+\tracetitle{Synthèse : résolution de la question 3}
+\textbf{a)} $9x^2-4=(3x)^2-2^2$ : c'est une différence de deux carrés, donc (produit remarquable lu dans l'autre sens) :
+$$9x^2-4=(3x-2)(3x+2).$$
+
+\textbf{b)} $x^2+6x+9$ est de la forme $a^2+2ab+b^2$ avec $a=x$ et $b=3$ (car $2ab=6x$ et $b^2=9$) :
+$$x^2+6x+9=(x+3)^2.$$
+
+\textbf{c)} Les deux termes ont un facteur commun $4x$ (distributivité dans l'autre sens) :
+$$4x^2+8x=4x(x+2).$$
+
+Dans chaque cas, on vérifie en redéveloppant : on retrouve l'expression de départ. \\
+\hline
+
+\moment{Institutionnalisation} &
+Méthode démonstrative ; faire faire (travail individuel). Consigne du guide : utiliser les produits remarquables et les propriétés sur les nombres réels pour factoriser.
+
+\textbf{Évaluation visée (guide)} : factorisation d'un polynôme en utilisant les produits remarquables. &
+Factoriser des polynômes par facteur commun et par les identités remarquables. &
+\tracetitle{3) Factorisation d'un polynôme}
+\textbf{Factoriser} une expression consiste à la transformer d'une somme en un produit : c'est l'opération inverse du développement. On utilise principalement deux méthodes :
+\begin{enumerate}[label=\arabic*),leftmargin=*,nosep]
+\item \textbf{Le facteur commun} (inverse de la distributivité simple) : chaque terme contient le même facteur, que l'on met en facteur. Exemple : $6x^2-18x=6x(x-3)$.
+\item \textbf{Les produits remarquables} (identités lues dans l'autre sens) : $a^2-b^2=(a-b)(a+b)$ ; $a^2+2ab+b^2=(a+b)^2$ ; $a^2-2ab+b^2=(a-b)^2$. On reconnaît alors la forme de l'expression : différence de deux carrés, ou carré d'une somme, ou carré d'une différence.
+\end{enumerate}
+
+On vérifie toujours la factorisation en redéveloppant le produit obtenu. \\
+\hline
+
+\moment{Exercice d'application} &
+Proposer les expressions, circuler, vérifier la reconnaissance des formes (différence de carrés, facteur commun) et les factorisations, puis corriger collectivement. &
+Factoriser par un produit remarquable et par un facteur commun. &
+\exo{Exercice d'application}
+Factoriser : a) $16x^2-25$ ; b) $6x^2-18x$.
+
+\resol{Résolution}
+a) $16x^2-25=(4x)^2-5^2$, différence de deux carrés : $16x^2-25=(4x-5)(4x+5)$.
+
+b) Le facteur commun est $6x$ : $6x^2-18x=6x(x-3)$. \\
+\hline
+
+\moment{Exercice de maison} &
+Donner les expressions à domicile et exiger les factorisations avec vérification par développement. &
+Factoriser par un produit remarquable et par un facteur commun. &
+\exo{Exercice de maison}
+Factoriser : a) $x^2-49$ ; b) $2x^2+6x$.
+
+\resol{Résolution}
+a) $x^2-49=x^2-7^2=(x-7)(x+7)$.
+
+b) $2x^2+6x=2x(x+3)$. \\
+\hline
+
+% ---------- SÉANCE 5 ----------
+\seance{5}
+\moment{Synthèse : question 4} &
+Faire rappeler la courte situation. Faire déterminer les valeurs admissibles du quotient, calculer sa valeur pour $x=3$, le simplifier et retrouver ce résultat, puis valider la synthèse de la question 4. &
+Présenter la condition d'existence, la valeur numérique calculée et la simplification. &
+\tracetitle{Synthèse : résolution de la question 4}
+\textbf{4a)} Le quotient $\dfrac{x^2-1}{x-1}$ a une valeur numérique seulement si son dénominateur n'est pas nul, c'est-à-dire si $x-1\neq0$, soit $x\neq1$. La fraction a donc une valeur pour toutes les valeurs réelles sauf $x=1$ (valeur interdite).
+
+\textbf{4b)} Pour $x=3$ : $\dfrac{3^2-1}{3-1}=\dfrac{9-1}{2}=\dfrac{8}{2}=4$.
+
+\textbf{4c)} En factorisant le numérateur ($x^2-1=(x-1)(x+1)$) puis en supprimant le facteur commun $(x-1)$ (non nul puisque $x\neq1$) :
+$$\frac{x^2-1}{x-1}=\frac{(x-1)(x+1)}{x-1}=x+1\quad(x\neq1).$$
+Pour $x=3$, la forme simplifiée donne bien $3+1=4$, résultat retrouvé. \\
+\hline
+
+\moment{Institutionnalisation} &
+Méthode démonstrative ; faire faire (travail individuel). Consignes du guide : recourir aux ressources du cours (définitions, propriétés, utilisation d'égalités) pour justifier l'existence d'une valeur numérique d'une fraction rationnelle ; investir toute situation utile à l'entraînement des apprenants à la justification.
+
+\textbf{Évaluations visées (guide)} : calcul d'une valeur numérique d'une fraction rationnelle ; simplification d'une fraction rationnelle (cas simples) ; justification de l'existence d'une valeur numérique. &
+Calculer la valeur numérique d'une fraction rationnelle, déterminer ses valeurs interdites et la simplifier dans les cas simples. &
+\tracetitle{4) Fractions rationnelles : valeur numérique et simplification}
+Une \textbf{fraction rationnelle} est le quotient $\dfrac{P}{Q}$ de deux polynômes $P$ et $Q$, le dénominateur $Q$ n'étant pas le polynôme nul.
+
+La \textbf{valeur numérique} de la fraction pour une valeur donnée de $x$ s'obtient en remplaçant $x$ par cette valeur dans $P$ et dans $Q$, puis en effectuant le quotient. Cette valeur \textbf{existe} seulement si la valeur du dénominateur n'est pas nulle : au sinon, la division par zéro est impossible et la fraction n'a pas de valeur numérique. Les valeurs de $x$ qui annulent le dénominateur sont les \textbf{valeurs interdites}.
+
+\textbf{Simplification (cas simples).} On factorise le numérateur et le dénominateur, puis on supprime les facteurs communs (non nuls pour les valeurs admises). Exemple : $\dfrac{x^2-4}{x-2}=\dfrac{(x-2)(x+2)}{x-2}=x+2$ pour $x\neq2$. Attention : en $x=2$, la fraction de départ n'a pas de valeur numérique, alors que la forme simplifiée $x+2$ vaudrait 4 : il faut toujours garder en tête les valeurs interdites. \\
+\hline
+
+\moment{Exercice d'application} &
+Proposer la fraction, circuler, vérifier la détermination de la valeur interdite, la simplification (factorisation du numérateur) et la valeur numérique, puis corriger collectivement. &
+Déterminer la valeur interdite, simplifier une fraction rationnelle et calculer sa valeur numérique. &
+\exo{Exercice d'application}
+On considère la fraction rationnelle $\dfrac{x^2-9}{x+3}$.
+
+\begin{enumerate}[label=\arabic*),leftmargin=*,nosep]
+\item Pour quelle valeur de $x$ cette fraction n'a-t-elle pas de valeur numérique ?
+\item Simplifier cette fraction rationnelle.
+\item Calculer sa valeur numérique pour $x=1$ (par les deux formes).
+\end{enumerate}
+\resol{Résolution}
+1) Le dénominateur $x+3$ s'annule pour $x=-3$ : la valeur interdite est $-3$.
+
+2) $x^2-9$ se factorise en $(x-3)(x+3)$ (différence de deux carrés), donc $\dfrac{x^2-9}{x+3}=\dfrac{(x-3)(x+3)}{x+3}=x-3$ pour $x\neq-3$.
+
+3) Pour $x=1$ : $\dfrac{1-9}{1+3}=\dfrac{-8}{4}=-2$, et la forme simplifiée donne $1-3=-2$. \\
+\hline
+
+\moment{Exercice de maison} &
+Donner la fraction à domicile et exiger la valeur interdite, la valeur numérique et la simplification avec la mention de la valeur interdite. &
+Déterminer la valeur interdite, calculer une valeur numérique et simplifier une fraction rationnelle. &
+\exo{Exercice de maison}
+On considère la fraction rationnelle $\dfrac{4x^2-1}{2x+1}$.
+
+\begin{enumerate}[label=\arabic*),leftmargin=*,nosep]
+\item Pour quelle valeur de $x$ cette fraction n'a-t-elle pas de valeur numérique ?
+\item Calculer sa valeur numérique pour $x=2$.
+\item Simplifier cette fraction rationnelle.
+\end{enumerate}
+\resol{Résolution}
+1) $2x+1=0$ pour $x=-\dfrac{1}{2}$ : la valeur interdite est $-\dfrac{1}{2}$.
+
+2) Pour $x=2$ : $\dfrac{4\times2^2-1}{2\times2+1}=\dfrac{16-1}{5}=\dfrac{15}{5}=3$.
+
+3) $4x^2-1=(2x-1)(2x+1)$ (différence de deux carrés), donc $\dfrac{4x^2-1}{2x+1}=\dfrac{(2x-1)(2x+1)}{2x+1}=2x-1$ pour $x\neq-\dfrac{1}{2}$ ; on retrouve $2\times2-1=3$. \\
+\hline
+
+% ---------- SÉANCE 6 ----------
+\seance{6}
+\moment{Évaluation et remédiation} &
+Faire rappeler les définitions (monôme, polynôme, degré, coefficients, forme réduite, égalité de polynômes), les méthodes de calcul (développement, réduction, produits remarquables, factorisation) et les fractions rationnelles (valeur numérique, existence, valeurs interdites, simplification). Soumettre l'évaluation ci-contre (35 min), ramasser les copies, corriger collectivement les points sensibles, puis proposer les exercices de remédiation (20 min) selon les difficultés observées. &
+Composer individuellement, puis travailler les remédiations nécessaires selon les difficultés rencontrées. &
+\tracetitle{Résolution de l'évaluation et des remédiations}
+
+\textbf{Exercice 1 :} $5x^3$ : monôme, degré 3, coefficient 5. $-2x+7$ : polynôme de degré 1, coefficients $-2$ et 7. $x^2-1$ : polynôme de degré 2, coefficients 1 (pour $x^2$), 0 (pour $x$, terme absent) et $-1$. $\dfrac{4}{x}$ : ni monôme ni polynôme en $x$ (fraction rationnelle). $8$ : monôme constant, degré 0, coefficient 8.
+
+\textbf{Exercice 2 :} a) $(x+2)(x-5)=x^2-5x+2x-10=x^2-3x-10$. b) $(3x+1)^2=(3x)^2+2\times3x\times1+1^2=9x^2+6x+1$.
+
+\textbf{Exercice 3 :} a) $16x^2-25=(4x-5)(4x+5)$ (différence de deux carrés). b) $x^2-10x+25=(x-5)^2$ (carré d'une différence : $2\times5=10$). c) $6x^2-18x=6x(x-3)$ (facteur commun $6x$).
+
+\textbf{Exercice 4 :} a) Le dénominateur $x+5$ s'annule pour $x=-5$ : valeur interdite $-5$. b) Pour $x=3$ : $\dfrac{9-25}{3+5}=\dfrac{-16}{8}=-2$. c) $x^2-25=(x-5)(x+5)$, donc $\dfrac{x^2-25}{x+5}=x-5$ pour $x\neq-5$ (on vérifie : $3-5=-2$).
+
+\textbf{Exercice 5 :} a) En développant $(x+1)^2$ : $x^2+2x+1$ : les deux polynômes ont la même forme réduite (même degré 2, mêmes coefficients 1, 2, 1), donc ils sont égaux. b) $x^2+2x+1$ et $x^2+1$ ne sont pas égaux : le coefficient de $x$ vaut 2 dans le premier et 0 dans le second. c) Pour $x=3$, le dénominateur $x-3$ vaut 0 : la division est impossible, $\dfrac{2x-1}{x-3}$ n'a pas de valeur numérique en $x=3$.
+
+\textbf{Remédiations :} 1) $7x^2$ : monôme de degré 2, coefficient 7. $3x-2$ : polynôme de degré 1, coefficients 3 et $-2$.
+
+2) $(x+4)(x-1)=x^2-x+4x-4=x^2+3x-4$.
+
+3) $x^2-16=(x-4)(x+4)$ (différence de deux carrés) ; $5x+15=5(x+3)$ (facteur commun 5).
+
+4) Le dénominateur $x+2$ s'annule pour $x=-2$ : valeur interdite $-2$. Comme $x^2-4=(x-2)(x+2)$, la fraction se simplifie en $x-2$ pour $x\neq-2$. Pour $x=1$ : $\dfrac{1-4}{1+2}=\dfrac{-3}{3}=-1$ (on vérifie : $1-2=-1$).
+
+Remédiations attendues : ne pas confondre monôme (un seul terme) et polynôme (somme de monômes), et donner le degré et les coefficients après réduction ; en développement, ne pas oublier les quatre produits puis réduire les termes semblables, et appliquer les identités remarquables dans le bon sens (attention au double produit $2ab$ et aux signes) ; en factorisation, reconnaître d'abord un facteur commun, sinon une différence de carrés ou un carré, et toujours vérifier en redéveloppant ; pour une fraction rationnelle, déterminer d'abord la valeur interdite (dénominateur nul), ne simplifier qu'après factorisation complète, et garder la mention de la valeur interdite. \\
+\hline
+
+\moment{Résolution : représentations graphiques} &
+Faire présenter et commenter le tableau de valeurs de la fraction de la question 4 et sa représentation graphique (droite trouée), ainsi que les valeurs numériques de l'évaluation. &
+Lire le tableau et la figure, vérifier les valeurs calculées et l'absence de valeur en $x=1$, puis suivre la correction. &
+\tracetitle{Représentations graphiques (fraction de la question 4)}
+Valeurs numériques de $\dfrac{x^2-1}{x-1}$ (égales à $x+1$ dès que $x\neq1$) :
+
+\begin{center}
+\begin{tabular}{|c|c|c|c|c|c|c|}
+\hline
+$x$ & $-1$ & $0$ & $1$ & $2$ & $3$ & $4$ \\
+\hline
+$\dfrac{x^2-1}{x-1}$ & $0$ & $1$ & interdit & $3$ & $4$ & $5$ \\
+\hline
+\end{tabular}
+\end{center}
+
+Graphiquement, la forme simplifiée $y=x+1$ est une droite, mais la fraction de départ n'a pas de valeur en $x=1$ : la droite est \textbf{trouée} au point $(1 ; 2)$ (cercle vide), alors que les autres points calculés sont sur la droite.
+
+\figDroiteTrouee \\
+\hline
+
+\moment{Évaluation (35 min) et remédiation (20 min)} &
+Surveiller l'évaluation, corriger les points sensibles et organiser ensuite le travail de remédiation en fonction des erreurs observées. &
+Traiter d'abord l'évaluation, puis les exercices de remédiation qui correspondent aux difficultés rencontrées. &
+\tracetitle{Évaluation (35 min)}
+
+\textbf{Exercice 1 (4 pts)}\par
+Parmi les expressions suivantes : $5x^3$ ; $-2x+7$ ; $x^2-1$ ; $\dfrac{4}{x}$ ; $8$. Indiquer pour chacune s'il s'agit d'un monôme, d'un polynôme (ou ni l'un ni l'autre), son degré et ses coefficients.
+
+\textbf{Exercice 2 (4 pts)}
+\begin{enumerate}[label=\arabic*),leftmargin=*,nosep]
+\item Développer et réduire : $(x+2)(x-5)$.
+\item Développer et réduire : $(3x+1)^2$.
+\end{enumerate}
+
+\textbf{Exercice 3 (5 pts)}\par
+Factoriser : a) $16x^2-25$ ; b) $x^2-10x+25$ ; c) $6x^2-18x$.
+
+\textbf{Exercice 4 (4 pts)}\par
+On considère la fraction rationnelle $\dfrac{x^2-25}{x+5}$.
+\begin{enumerate}[label=\arabic*),leftmargin=*,nosep]
+\item Pour quelle valeur de $x$ cette fraction n'a-t-elle pas de valeur numérique ?
+\item Calculer sa valeur numérique pour $x=3$.
+\item Simplifier cette fraction rationnelle.
+\end{enumerate}
+
+\textbf{Exercice 5 (3 pts)}
+\begin{enumerate}[label=\arabic*),leftmargin=*,nosep]
+\item Les polynômes $(x+1)^2$ et $x^2+2x+1$ sont-ils égaux ? Justifier.
+\item Les polynômes $x^2+2x+1$ et $x^2+1$ sont-ils égaux ? Justifier.
+\item La fraction rationnelle $\dfrac{2x-1}{x-3}$ a-t-elle une valeur numérique pour $x=3$ ? Justifier.
+\end{enumerate}
+
+\medskip
+\tracetitle{Exercices de remédiation (20 min)}
+\begin{enumerate}[label=\arabic*),leftmargin=*,nosep]
+\item $7x^2$ est-il un monôme ou un polynôme ? Préciser son degré et son coefficient. Même question pour $3x-2$.
+\item Développer et réduire : $(x+4)(x-1)$.
+\item Factoriser : a) $x^2-16$ ; b) $5x+15$.
+\item On considère la fraction rationnelle $\dfrac{x^2-4}{x+2}$. Déterminer sa valeur interdite, la simplifier et calculer sa valeur numérique pour $x=1$.
+\end{enumerate}
+
+\medskip
+Observation : \dotfill
+
+\dotfill
+
+\dotfill \\
+\hline
+
+\end{longtable}
+\end{document}
