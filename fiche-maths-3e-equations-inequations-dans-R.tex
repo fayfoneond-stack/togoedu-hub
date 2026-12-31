@@ -1,0 +1,591 @@
+% Fiche pédagogique de mathématiques — Classe de 3e
+% Leçon : Équations – Inéquations dans R — FICHE N°21, LEÇON 8 (Programme de calcul, calcul littéral)
+% À coller / téléverser dans Overleaf (pdfLaTeX).
+% Tous les calculs des exercices, de l'évaluation et des remédiations ont été vérifiés.
+% Toutes les représentations demandées sont dessinées (TikZ).
+
+\documentclass[11pt]{article}
+
+\usepackage[a4paper,landscape,left=1cm,right=1cm,top=1.15cm,bottom=1.25cm,
+  headheight=0.65cm,headsep=0.35cm,footskip=0.85cm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage[french]{babel}
+\usepackage{mathptmx}
+\usepackage[table]{xcolor}
+\usepackage{array,tabularx,longtable}
+\usepackage{amsmath,amssymb}
+\usepackage{enumitem}
+\usepackage{fancyhdr}
+\usepackage{tikz}
+\usepackage{eso-pic}
+
+\definecolor{dkblue}{HTML}{1F4E78}
+\definecolor{dkred}{HTML}{C00000}
+\definecolor{lightgreen}{HTML}{E2EFDA}
+\definecolor{lightyellow}{HTML}{FFF2CC}
+\definecolor{cellgray}{HTML}{F2F2F2}
+\definecolor{peach}{HTML}{FCE4D6}
+\definecolor{seancefill}{HTML}{E6E6FF}
+\definecolor{watermark}{HTML}{E8E8E8}
+
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{2.5pt}
+\setlength{\tabcolsep}{4.5pt}
+\renewcommand{\arraystretch}{1.14}
+
+% Filigrane « Kodjone », comme sur la fiche témoin.
+\AddToShipoutPictureBG{%
+  \begin{tikzpicture}[remember picture,overlay]
+    \node[rotate=-32,text=watermark,opacity=0.65,
+      font=\fontsize{104}{104}\selectfont\bfseries]
+      at (current page.center) {Kodjone};
+  \end{tikzpicture}%
+}
+
+% En-tête et pied de page
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[C]{\textbf{\color{dkblue}\underline{FICHE PEDAGOGIQUE DE MATHEMATIQUES}}}
+\fancyfoot[R]{%
+  \begin{tikzpicture}[baseline=-0.75ex]
+    \node[draw=black,fill=peach,circle,inner sep=1.1pt]{\thepage};
+  \end{tikzpicture}\quad
+  \textit{\textbf{Maths 3\textsuperscript{e}}}%
+}
+\renewcommand{\headrulewidth}{0pt}
+\renewcommand{\footrulewidth}{0pt}
+
+% Commandes de mise en forme reprises de la fiche témoin
+\newcommand{\seance}[1]{%
+  \tikz[baseline=(n.base)]{%
+    \node[draw=dkblue,fill=seancefill,rounded corners=2pt,inner sep=2.5pt](n)
+      {\textbf{\color{dkblue}SEANCE #1}};}\par\vspace{2pt}%
+}
+\newcommand{\moment}[1]{{\color{dkblue}\textbf{#1}}\par}
+\newcommand{\tracetitle}[1]{{\color{dkred}\textbf{#1}}\par\vspace{1pt}}
+\newcommand{\exo}[1]{{\color{dkred}\textbf{\underline{#1}}}\par\vspace{1pt}}
+\newcommand{\resol}[1]{{\color{dkred}\textbf{#1}}\par\vspace{1pt}}
+\newcommand{\labelred}[1]{\textbf{\color{dkred}\underline{#1}}}
+\newcommand{\labelblack}[1]{\textbf{\underline{#1}}}
+\newcommand{\R}{$\mathbb{R}$}
+
+% --- Figures de la leçon Équations – Inéquations dans R ---
+\newcommand{\figSolInequation}{%
+\begin{center}
+\begin{tikzpicture}[x=0.6cm,y=0.9cm,font=\footnotesize]
+% ligne 1 : x > 3
+\draw[gray!60] (-2.6,2.4) -- (10.2,2.4);
+\foreach \i in {-2,...,10} {\draw[gray!60] (\i,2.31) -- (\i,2.49);}
+\draw[blue!55!black,very thick,->] (3,2.4) -- (9.6,2.4);
+\draw[blue!55!black,very thick,fill=white] (3,2.4) circle (2.2pt);
+\node[anchor=west] at (10.35,2.4) {$]3;\rightarrow[$};
+% ligne 2 : x <= -1
+\draw[gray!60] (-2.6,1.6) -- (10.2,1.6);
+\foreach \i in {-2,...,10} {\draw[gray!60] (\i,1.51) -- (\i,1.69);}
+\draw[red!70!black,very thick,->] (-1,1.6) -- (-2.45,1.6);
+\fill[red!70!black] (-1,1.6) circle (2.2pt);
+\node[anchor=west] at (10.35,1.6) {$]\leftarrow;-1]$};
+\foreach \i in {-2,...,10} {\node at (\i,1.05) {$\i$};}
+\end{tikzpicture}
+\end{center}}
+
+\newcommand{\figSystemeInequations}{%
+\begin{center}
+\begin{tikzpicture}[x=0.62cm,y=0.85cm,font=\footnotesize]
+% ligne 1 : x > 2
+\draw[gray!60] (-0.6,3.2) -- (10.2,3.2);
+\foreach \i in {0,...,10} {\draw[gray!60] (\i,3.12) -- (\i,3.28);}
+\draw[green!45!black,very thick,->] (2,3.2) -- (9.5,3.2);
+\draw[green!45!black,very thick,fill=white] (2,3.2) circle (2.2pt);
+\node[anchor=west] at (10.35,3.2) {$x>2$};
+% ligne 2 : x <= 5
+\draw[gray!60] (-0.6,2.4) -- (10.2,2.4);
+\foreach \i in {0,...,10} {\draw[gray!60] (\i,2.32) -- (\i,2.48);}
+\draw[orange!75!black,very thick,->] (5,2.4) -- (-0.45,2.4);
+\fill[orange!75!black] (5,2.4) circle (2.2pt);
+\node[anchor=west] at (10.35,2.4) {$x\le5$};
+% ligne 3 : intersection ]2;5]
+\draw[gray!60] (-0.6,1.6) -- (10.2,1.6);
+\foreach \i in {0,...,10} {\draw[gray!60] (\i,1.52) -- (\i,1.68);}
+\draw[red!70!black,very thick] (2,1.6) -- (5,1.6);
+\draw[red!70!black,very thick,fill=white] (2,1.6) circle (2.2pt);
+\fill[red!70!black] (5,1.6) circle (2.2pt);
+\node[anchor=west] at (10.35,1.6) {$]2;5]$};
+\foreach \i in {0,...,10} {\node at (\i,1.05) {$\i$};}
+\end{tikzpicture}
+\end{center}}
+
+\begin{document}
+\fontsize{9}{11}\selectfont
+% ===== Tableau d'identification =====
+\begin{tabularx}{\textwidth}{|X|X|X|}
+\hline
+\rowcolor{cellgray}
+\labelred{NOM} : Kodjone \quad \labelred{GRADE} : PCEG &
+\labelred{DRE} : PLO &
+\labelred{FICHE N\textsuperscript{o}} : 21 \\
+\hline
+\rowcolor{cellgray}
+\labelred{PRENOM} : Kodjo &
+\labelred{IESG} : Kpalimé &
+\labelred{DISCIPLINE} : MATHS \\
+\hline
+\rowcolor{cellgray}
+\labelred{CONTACT} : 93 15 01 78 &
+\labelred{ETABLISSEMENT} : lycée Kpeta &
+\labelred{CLASSE} : 3\textsuperscript{e} \\
+\hline
+\labelred{EFFECTIF} : \quad \labelred{G} : ...... \qquad \labelred{F} : ...... \qquad \labelred{T} : ...... &
+\labelred{ANNEE SCOLAIRE} : 2026--2027 &
+\labelred{SEMAINE} : ...... \\
+\hline
+\end{tabularx}
+
+\vspace{3pt}
+
+% ===== Informations générales de la leçon =====
+\begin{tabularx}{\textwidth}{|X|}
+\hline
+\labelblack{COMPETENCE TERMINALE 2} : \textit{Résoudre des problèmes faisant appel aux nombres entiers naturels, aux fractions, aux nombres décimaux relatifs, aux puissances, et au calcul littéral.} \\
+\hline
+\labelblack{THEME 2 : PROGRAMME DE CALCUL – CALCUL LITTÉRAL} \\
+\hline
+\labelblack{LEÇON 8 :}
+\hfill
+\fcolorbox{black}{peach}{\textbf{ÉQUATIONS – INÉQUATIONS DANS $\mathbb{R}$}}
+\hfill{} \\
+\hline
+\labelblack{NOMBRE DE SEANCES} : 6 \qquad
+\labelblack{DUREE D'UNE SEANCE} : 55 min \\
+\hline
+\labelblack{SUPPORTS DIDACTIQUES PRINCIPAUX} : Énoncé de la situation d'apprentissage ; Programme et guide d'exécution de mathématiques 3\textsuperscript{e} ; CIAM ; CARGO \\
+\hline
+\labelblack{MATERIEL DIDACTIQUE ORDINAIRE} : Ardoise ; cahier d'exercices ; crayon ; gomme \\
+\hline
+\labelblack{MATERIEL DIDACTIQUE ADAPTE} : Règle graduée ; calculatrices \\
+\hline
+\labelblack{CONSIGNE POUR LE PROFESSEUR DE SUIVI} : ........................................................................................................................ \\
+\hline
+\labelblack{PREREQUIS} : calcul littéral : réduction d'expressions, distributivité, développement (Leçon 1) ; nombres relatifs et fractions ; intervalles, intersection et réunion (Leçon 6) ; racine carrée d'un nombre positif (Leçon 3). \\
+\hline
+\end{tabularx}
+
+\vspace{4pt}
+
+% ===== Tableau Capacités / Contenus (limité à la leçon) =====
+\begin{tabularx}{\textwidth}{|>{\raggedright\arraybackslash}p{0.24\textwidth}|X|}
+\hline
+\rowcolor{lightyellow}
+\multicolumn{1}{|c|}{\textbf{Capacités}} &
+\multicolumn{1}{c|}{\textbf{Contenus}} \\
+\hline
+Reconnaître &
+Équation, inéquation du premier degré dans $\mathbb{R}$ ; système de deux inéquations du premier degré dans $\mathbb{R}$ : vocabulaire (inconnue, membre, solution). \\
+\hline
+Résoudre &
+Équations du premier degré à une inconnue $ax+b=cx+d$ ; équations se ramenant au premier degré : $(ax+b)(cx+d)=0$, $x^2=a$ ; inéquations du premier degré $ax+b<cx+d$ ; systèmes de deux inéquations du premier degré dans $\mathbb{R}$ (intersection des ensembles de solutions). \\
+\hline
+Modéliser &
+Problèmes conduisant à la résolution d'une équation ou d'une inéquation du premier degré dans $\mathbb{R}$, ou d'un système de deux inéquations dans $\mathbb{R}$. \\
+\hline
+\end{tabularx}
+
+\vspace{4pt}
+
+{\color{dkred}\textbf{\underline{Stratégie pédagogique}}} : Travail individuel ou en petits groupes ; proposer des situations simples de mise en équation et en inéquation et faire résoudre en utilisant les propriétés (guide) ; faire écrire les ensembles de solutions sous forme d'intervalles.
+
+\vspace{3pt}
+
+% ===== Grand tableau didactique =====
+\fontsize{9}{11}\selectfont
+\renewcommand{\arraystretch}{1.13}
+\setlength{\LTpost}{0pt}
+\begin{longtable}{
+  |p{0.130\textwidth}
+  |p{0.200\textwidth}
+  |p{0.200\textwidth}
+  |p{0.425\textwidth}|}
+\hline
+\multicolumn{1}{|c|}{\cellcolor{lightgreen}{\textbf{\color{dkred}Moment didactique}}} &
+\multicolumn{1}{c|}{\cellcolor{lightgreen}{\textbf{\color{dkred}Activité de l'enseignant}}} &
+\multicolumn{1}{c|}{\cellcolor{lightgreen}{\textbf{\color{dkred}Activité de l'élève}}} &
+\multicolumn{1}{c|}{\cellcolor{lightgreen}{\textbf{\color{dkred}Trace écrite}}} \\
+\hline
+\endfirsthead
+\hline
+\multicolumn{1}{|c|}{\cellcolor{lightgreen}{\textbf{\color{dkred}Moment didactique}}} &
+\multicolumn{1}{c|}{\cellcolor{lightgreen}{\textbf{\color{dkred}Activité de l'enseignant}}} &
+\multicolumn{1}{c|}{\cellcolor{lightgreen}{\textbf{\color{dkred}Activité de l'élève}}} &
+\multicolumn{1}{c|}{\cellcolor{lightgreen}{\textbf{\color{dkred}Trace écrite}}} \\
+\hline
+\endhead
+
+% ---------- SÉANCE 1 ----------
+\seance{1}
+\moment{Prés requis (5 min)} &
+\exo{Exercice} : a) Réduire $3x+2x-5+7$. b) Développer $2(x+3)$. c) Écrire sous forme d'intervalle : $4<x<9$ ; $x\ge-2$. &
+\resol{Résolution} : a) $5x+2$. b) $2x+6$. c) $]4;9[$ ; $[-2;\rightarrow[$. &
+Rappel des classes antérieures : calcul littéral (Leçon 1) ; distributivité ; intervalles (Leçon 6) ; racine carrée (Leçon 3). \\
+\hline
+
+\moment{Présentation de la situation problème (5 min)} &
+Présenter la situation, puis la lire à haute voix en insistant sur les frais, le prix de vente et la capacité du local. Consigne du guide : proposer des situations simples de mise en équation, de mise en inéquation et de systèmes, en renforçant les notions sur les expressions algébriques déjà installées en 4\textsuperscript{e}. &
+Lire la situation et repérer l'inconnue $x$, les frais, les ventes, la parcelle et la capacité du local. &
+\tracetitle{Situation d'apprentissage}
+La coopérative du lycée fabrique des pots de confiture. La fabrication coûte 1000 FCFA par pot, plus 20000 FCFA de frais fixes ; chaque pot est vendu 1500 FCFA. Le local de stockage peut contenir au plus 55 pots.
+
+\textbf{Question 1.} Pour quel nombre $x$ de pots les frais de fabrication sont-ils égaux au montant des ventes ?
+
+\textbf{Question 2.} La coopérative aménage aussi une parcelle carrée.
+\begin{enumerate}[label=\arabic*),leftmargin=*,nosep]
+\item La parcelle a une aire de 625 m\textsuperscript{2} : déterminer la longueur de son côté.
+\item Le bénéfice, en milliers de FCFA, pour $x$ pots vendus s'écrit $B(x)=(x-40)(2x+1)$. Pour quel nombre de pots le bénéfice est-il nul ?
+\end{enumerate}
+
+\textbf{Question 3.}
+\begin{enumerate}[label=\arabic*),leftmargin=*,nosep]
+\item La coopérative veut un bénéfice strictement positif, c'est-à-dire des ventes supérieures aux frais : pour quels nombres $x$ de pots est-ce le cas ?
+\item Écrire l'ensemble des solutions sous forme d'intervalle.
+\end{enumerate}
+
+\textbf{Question 4.}
+\begin{enumerate}[label=\arabic*),leftmargin=*,nosep]
+\item En tenant compte aussi de la capacité du local (au plus 55 pots), écrire le système d'inéquations vérifié par $x$.
+\item Déterminer l'ensemble des solutions de ce système, sous forme d'intervalle.
+\end{enumerate} \\
+\hline
+
+\moment{Appropriation et organisation du travail (5 min)} &
+Faire expliquer les mots : inconnue, équation, inéquation, membre, solution, ensemble des solutions, produit nul, système d'inéquations ; puis répondre aux questions de compréhension. Consigne du guide : renforcer les notions sur les expressions algébriques déjà installées en 4\textsuperscript{e}. &
+Poser des questions de compréhension ; repérer les tâches (mettre en équation, résoudre, discuter le nombre de pots). &
+Vocabulaire à construire : inconnue $x$ ; équation et inéquation du premier degré ; membre de gauche et membre de droite ; solution et ensemble des solutions ; intersection de deux ensembles ; système de deux inéquations. \\
+\hline
+
+\moment{Travail individuel (5 min)} &
+Donner la situation aux élèves et les laisser chercher seuls, sans aide immédiate. &
+Chercher individuellement un début de résolution des quatre questions. &
+Recherches individuelles des élèves. \\
+\hline
+
+\moment{Travail en groupe (15 min)} &
+Distribuer règles graduées et calculatrices. Circuler, observer les mises en équation tentées, les essais de valeurs de $x$ et les premières résolutions. &
+Manipuler en petits groupes ; chercher des réponses aux quatre questions et préparer une présentation. &
+Essais et calculs des groupes. \\
+\hline
+
+\moment{Mise en commun des premières recherches (20 min)} &
+Faire présenter les premières recherches, relever les accords et les difficultés, puis organiser la suite : la question 1 sera résolue et institutionnalisée à la séance 2, la question 2 à la séance 3, la question 3 à la séance 4, la question 4 à la séance 5 ; la séance 6 sera consacrée à l'évaluation et à la remédiation. &
+Présenter mises en équation, essais et valeurs compatibles de $x$ ; comparer les méthodes. &
+\textbf{Bilan provisoire}\par
+La réduction d'expressions (Leçon 1) permet d'écrire les égalités et les inégalités de la situation, mais il reste à systématiser : résoudre une équation $ax+b=cx+d$ ; résoudre $(ax+b)(cx+d)=0$ et $x^2=a$ ; résoudre une inéquation $ax+b<cx+d$ en gardant le sens selon le signe du coefficient, et écrire ses solutions en intervalle ; résoudre un système de deux inéquations par intersection des ensembles de solutions.\par
+Organisation retenue : question 1 à la séance 2 ; question 2 à la séance 3 ; question 3 à la séance 4 ; question 4 à la séance 5 ; évaluation et remédiation à la séance 6. \\
+\hline
+
+% ---------- SÉANCE 2 ----------
+\seance{2}
+\moment{Synthèse : question 1} &
+Faire rappeler la courte situation. Faire écrire les frais et les ventes en fonction de $x$, poser l'égalité, puis résoudre pas à pas avant de valider la synthèse de la question 1. &
+Présenter l'équation, sa résolution et la vérification pour $x=40$. &
+\tracetitle{Synthèse : résolution de la question 1}
+Frais : $1000x+20000$. Ventes : $1500x$. Égalité : $1000x+20000=1500x$.
+
+$1000x+20000=1500x \iff 20000=500x \iff x=40$. Vérification : $1000\times40+20000=60000$ et $1500\times40=60000$.
+
+Pour 40 pots, les frais égalent les ventes. \\
+\hline
+
+\moment{Institutionnalisation} &
+Travail individuel ou en petits groupes ; méthode démonstrative. Consigne du guide : proposer des situations simples de mise en équation et demander aux élèves de les résoudre en utilisant les propriétés de l'égalité.
+
+\textbf{Évaluations visées (guide)} : identification d'une équation du premier degré dans $\mathbb{R}$ ; résolution d'une équation $ax+b=cx+d$. &
+Résoudre une équation du premier degré en regroupant les termes en $x$ d'un côté et les nombres de l'autre. &
+\tracetitle{1) Équations du premier degré à une inconnue : $ax+b=cx+d$}
+Une \textbf{équation} est une égalité comportant une inconnue $x$. Le résoudre, c'est trouver toutes les valeurs de $x$ qui la rendent vraie : ce sont ses \textbf{solutions}. Les deux expressions encadrant le signe $=$ sont les \textbf{membres} de l'équation.
+
+Propriétés utilisées : on peut ajouter (ou retrancher) le même nombre aux deux membres ; on peut multiplier (ou diviser) les deux membres par le même nombre non nul. L'équation garde les mêmes solutions.
+
+Méthode pour $ax+b=cx+d$ : regrouper les termes en $x$ d'un côté et les nombres de l'autre, puis diviser par le coefficient de $x$.
+
+Exemple : $3x+5=2x+12 \iff x+5=12 \iff x=7$. Vérification : $3\times7+5=26$ et $2\times7+12=26$. \\
+\hline
+
+\moment{Exercice d'application} &
+Proposer les résolutions, circuler, vérifier le regroupement des termes et la division finale, puis corriger collectivement. &
+Résoudre deux équations du premier degré. &
+\exo{Exercice d'application}
+\begin{enumerate}[label=\arabic*),leftmargin=*,nosep]
+\item Résoudre dans $\mathbb{R}$ : $3x+4=7x-8$.
+\item Résoudre dans $\mathbb{R}$ : $5(x-2)=3x+7$.
+\end{enumerate}
+\resol{Résolution}
+1) $3x+4=7x-8 \iff 4+8=7x-3x \iff 12=4x \iff x=3$.
+
+2) $5x-10=3x+7 \iff 5x-3x=7+10 \iff 2x=17 \iff x=8{,}5$. \\
+\hline
+
+\moment{Exercice de maison} &
+Donner les résolutions à domicile et exiger les vérifications. &
+Résoudre deux équations du premier degré. &
+\exo{Exercice de maison}
+\begin{enumerate}[label=\arabic*),leftmargin=*,nosep]
+\item Résoudre dans $\mathbb{R}$ : $2x-5=9$.
+\item Résoudre dans $\mathbb{R}$ : $4x+3=2x+11$.
+\end{enumerate}
+\resol{Résolution}
+1) $2x=9+5=14$, donc $x=7$.
+
+2) $4x-2x=11-3$, soit $2x=8$, donc $x=4$. \\
+\hline
+
+% ---------- SÉANCE 3 ----------
+\seance{3}
+\moment{Synthèse : question 2} &
+Faire rappeler la situation et les deux problèmes de la question 2. Faire déterminer le côté de la parcelle par $x^2=625$, puis les nombres de pots annulant le bénéfice, avant de valider la synthèse de la question 2. &
+Présenter le côté de la parcelle (25 m) et le nombre de pots de bénéfice nul (40), avec le rejet des valeurs impossibles. &
+\tracetitle{Synthèse : résolution de la question 2}
+\textbf{2a)} Côté $x$ de la parcelle carrée : $x^2=625$, avec $x>0$ (longueur), donc $x=25$ m.
+
+\textbf{2b)} $B(x)=(x-40)(2x+1)=0 \iff x-40=0$ ou $2x+1=0 \iff x=40$ ou $x=-0{,}5$. Un nombre de pots négatif est impossible : bénéfice nul pour 40 pots. \\
+\hline
+
+\moment{Institutionnalisation} &
+Travail individuel ou en petits groupes ; méthode démonstrative. Consigne du guide : proposer des situations simples de mise en équation se ramenant au premier degré et faire résoudre en utilisant les propriétés.
+
+\textbf{Évaluations visées (guide)} : résolution des équations $(ax+b)(cx+d)=0$ et $x^2=a$ dans $\mathbb{R}$. &
+Résoudre une équation-produit nul et une équation $x^2=a$ ; discuter les solutions selon le contexte. &
+\tracetitle{1) Équation-produit nul : $(ax+b)(cx+d)=0$}
+\textbf{Propriété :} un produit est nul si et seulement si au moins un de ses facteurs est nul.
+
+Donc $(ax+b)(cx+d)=0 \iff ax+b=0$ ou $cx+d=0$ : on résout deux équations du premier degré et on réunit leurs solutions.
+
+Exemple : $(x-3)(2x+5)=0 \iff x=3$ ou $x=-2{,}5$.
+
+\tracetitle{2) Équation $x^2=a$}
+Dans $\mathbb{R}$ :
+\begin{itemize}[leftmargin=*,nosep]
+\item si $a<0$ : aucune solution ;
+\item si $a=0$ : une solution, $x=0$ ;
+\item si $a>0$ : deux solutions, $x=\sqrt{a}$ et $x=-\sqrt{a}$.
+\end{itemize}
+
+Exemple : $x^2=20 \iff x=\sqrt{20}$ ou $x=-\sqrt{20}$ (dans $\mathbb{R}$). Dans un problème de longueur, on ne retient que la valeur positive. \\
+\hline
+
+\moment{Exercice d'application} &
+Proposer les résolutions, circuler, vérifier l'application de la propriété du produit nul et la discussion du signe de $a$, puis corriger collectivement. &
+Résoudre une équation-produit nul et des équations $x^2=a$. &
+\exo{Exercice d'application}
+\begin{enumerate}[label=\arabic*),leftmargin=*,nosep]
+\item Résoudre dans $\mathbb{R}$ : $(x-3)(2x+5)=0$.
+\item Résoudre dans $\mathbb{R}$ : a) $x^2=49$ ; b) $x^2=2$ ; c) $x^2=-9$.
+\end{enumerate}
+\resol{Résolution}
+1) $x-3=0$ ou $2x+5=0$, soit $x=3$ ou $x=-2{,}5$.
+
+2) a) $x=7$ ou $x=-7$. b) $x=\sqrt2$ ou $x=-\sqrt2$. c) Aucune solution dans $\mathbb{R}$ ($-9<0$). \\
+\hline
+
+\moment{Exercice de maison} &
+Donner les résolutions à domicile et exiger la rédaction des deux cas. &
+Résoudre une équation-produit nul et une équation $x^2=a$. &
+\exo{Exercice de maison}
+\begin{enumerate}[label=\arabic*),leftmargin=*,nosep]
+\item Résoudre dans $\mathbb{R}$ : $(3x-1)(x+4)=0$.
+\item Résoudre dans $\mathbb{R}$ : $x^2=81$.
+\end{enumerate}
+\resol{Résolution}
+1) $3x-1=0$ ou $x+4=0$, soit $x=\frac13$ ou $x=-4$.
+
+2) $x=9$ ou $x=-9$. \\
+\hline
+
+% ---------- SÉANCE 4 ----------
+\seance{4}
+\moment{Synthèse : question 3} &
+Faire rappeler la situation : ventes et frais en fonction de $x$. Faire traduire « bénéfice strictement positif » par une inéquation, la résoudre, puis écrire ses solutions en intervalle, avant de valider la synthèse de la question 3. &
+Présenter l'inéquation des ventes supérieures aux frais, sa résolution ($x>40$) et son ensemble de solutions $]40;\rightarrow[$. &
+\tracetitle{Synthèse : résolution de la question 3}
+\textbf{3a)} Ventes $>$ frais : $1500x>1000x+20000 \iff 500x>20000 \iff x>40$.
+
+\textbf{3b)} Ensemble des solutions : $]40;\rightarrow[$ (tous les nombres $>40$). \\
+\hline
+
+\moment{Institutionnalisation} &
+Travail individuel ou en petits groupes ; méthode démonstrative. Consigne du guide : proposer des situations simples de mise en inéquation et faire résoudre en utilisant les propriétés, en discutant le signe du coefficient.
+
+\textbf{Évaluations visées (guide)} : résolution d'une inéquation $ax+b<cx+d$ ; écriture de l'ensemble des solutions sous forme d'intervalle. &
+Résoudre une inéquation du premier degré ; écrire ses solutions en intervalle. &
+\tracetitle{1) Inéquations du premier degré : $ax+b<cx+d$}
+Une \textbf{inéquation} est une inégalité comportant une inconnue $x$. On résout comme une équation : regrouper les termes en $x$ d'un côté et les nombres de l'autre, puis diviser par le coefficient de $x$.
+
+\textbf{Attention :} si l'on multiplie ou divise les deux membres par un nombre \textbf{négatif}, le sens de l'inégalité change.
+
+Exemple : $-2x+3\ge11 \iff -2x\ge8 \iff x\le-4$ (division par $-2$ : le sens $\ge$ devient $\le$).
+
+\tracetitle{2) Ensemble des solutions en intervalle}
+L'ensemble des solutions d'une inéquation du premier degré à une inconnue est un intervalle (borné ou non borné, Leçon 6). Exemples : $x>3$ : $]3;\rightarrow[$ ; $x\le-1$ : $]\leftarrow;-1]$.
+
+\figSolInequation \\
+\hline
+
+\moment{Exercice d'application} &
+Proposer les résolutions, circuler, vérifier le changement de sens éventuel et l'écriture en intervalle, puis corriger collectivement. &
+Résoudre deux inéquations ; écrire les ensembles de solutions en intervalles. &
+\exo{Exercice d'application}
+\begin{enumerate}[label=\arabic*),leftmargin=*,nosep]
+\item Résoudre dans $\mathbb{R}$ : $2x-3<x+4$. Écrire l'ensemble des solutions sous forme d'intervalle.
+\item Résoudre dans $\mathbb{R}$ : $-3x+1\ge7$. Écrire l'ensemble des solutions sous forme d'intervalle.
+\end{enumerate}
+\resol{Résolution}
+1) $2x-3<x+4 \iff 2x-x<4+3 \iff x<7$ : ensemble $]\leftarrow;7[$.
+
+2) $-3x+1\ge7 \iff -3x\ge6 \iff x\le-2$ (division par $-3$, sens changé) : ensemble $]\leftarrow;-2]$. \\
+\hline
+
+\moment{Exercice de maison} &
+Donner les résolutions à domicile et exiger l'écriture en intervalle. &
+Résoudre deux inéquations. &
+\exo{Exercice de maison}
+\begin{enumerate}[label=\arabic*),leftmargin=*,nosep]
+\item Résoudre dans $\mathbb{R}$ : $5x+2>3x-4$.
+\item Résoudre dans $\mathbb{R}$ : $4-2x\le10$.
+\end{enumerate}
+\resol{Résolution}
+1) $5x+2>3x-4 \iff 2x>-6 \iff x>-3$ : ensemble $]-3;\rightarrow[$.
+
+2) $4-2x\le10 \iff -2x\le6 \iff x\ge-3$ (division par $-2$, sens changé) : ensemble $[-3;\rightarrow[$. \\
+\hline
+
+% ---------- SÉANCE 5 ----------
+\seance{5}
+\moment{Synthèse : question 4} &
+Faire rappeler la situation et la condition de bénéfice ($x>40$). Faire ajouter la condition de capacité du local ($x\le55$), écrire le système, puis déterminer ses solutions par intersection, avant de valider la synthèse de la question 4. &
+Présenter le système $\{x>40\,;x\le55\}$ et son ensemble de solutions $]40;55]$. &
+\tracetitle{Synthèse : résolution de la question 4}
+\textbf{4a)} Bénéfice $>0$ et capacité respectée : $\begin{cases} x>40 \\ x\le55 \end{cases}$.
+
+\textbf{4b)} Valeurs vérifiant les deux conditions à la fois (intersection) : $]40;\rightarrow[\;\cap\;]\leftarrow;55]=]40;55]$. \\
+\hline
+
+\moment{Institutionnalisation} &
+Travail individuel ou en petits groupes ; méthode démonstrative. Consigne du guide : partir de situations pouvant déboucher sur les systèmes d'inéquations dans $\mathbb{R}$ et faire résoudre chaque inéquation avant de combiner.
+
+\textbf{Évaluations visées (guide)} : résolution d'un système de deux inéquations du premier degré dans $\mathbb{R}$ ; modélisation d'un problème conduisant à un tel système. &
+Résoudre chaque inéquation, puis prendre l'intersection des ensembles de solutions. &
+\tracetitle{Systèmes de deux inéquations du premier degré dans $\mathbb{R}$}
+Un \textbf{système} de deux inéquations a pour solutions les nombres qui vérifient les deux inéquations à la fois.
+
+Méthode : résoudre chaque inéquation séparément, écrire chaque ensemble de solutions en intervalle, puis prendre leur \textbf{intersection} (partie commune, Leçon 6).
+
+\figSystemeInequations
+
+Exemple : $\begin{cases} x>2 \\ x\le5 \end{cases}$ : solutions $]2;\rightarrow[$ et $]\leftarrow;5]$, intersection $]2;5]$. Si l'intersection est vide, le système n'a aucune solution. \\
+\hline
+
+\moment{Exercice d'application} &
+Proposer les systèmes, circuler, vérifier la résolution de chaque inéquation puis l'intersection, puis corriger collectivement. &
+Résoudre deux systèmes de deux inéquations. &
+\exo{Exercice d'application}
+\begin{enumerate}[label=\arabic*),leftmargin=*,nosep]
+\item Résoudre le système $\begin{cases} x-1>3 \\ 2x\le10 \end{cases}$.
+\item Résoudre le système $\begin{cases} 3x\ge-6 \\ x+2<7 \end{cases}$.
+\end{enumerate}
+\resol{Résolution}
+1) $x-1>3 \iff x>4$ : $]4;\rightarrow[$. $2x\le10 \iff x\le5$ : $]\leftarrow;5]$. Intersection : $]4;5]$.
+
+2) $3x\ge-6 \iff x\ge-2$ : $[-2;\rightarrow[$. $x+2<7 \iff x<5$ : $]\leftarrow;5[$. Intersection : $[-2;5[$. \\
+\hline
+
+\moment{Exercice de maison} &
+Donner les résolutions à domicile, dont une modélisation par un nombre entier de tours. &
+Résoudre un système ; modéliser un problème par une double inégalité. &
+\exo{Exercice de maison}
+\begin{enumerate}[label=\arabic*),leftmargin=*,nosep]
+\item Résoudre le système $\begin{cases} 2x+3>7 \\ x-4\le2 \end{cases}$.
+\item Un cycliste veut parcourir au moins 30 km et au plus 45 km, en tours de 5 km. Si $x$ est le nombre de tours, écrire la double inégalité vérifiée par $x$ et déterminer les valeurs possibles de $x$.
+\end{enumerate}
+\resol{Résolution}
+1) $2x+3>7 \iff x>2$ : $]2;\rightarrow[$. $x-4\le2 \iff x\le6$ : $]\leftarrow;6]$. Intersection : $]2;6]$.
+
+2) $30\le5x\le45$, donc $6\le x\le9$ : $x$ peut prendre les valeurs entières 6, 7, 8, 9. \\
+\hline
+
+% ---------- SÉANCE 6 ----------
+\seance{6}
+\moment{Évaluation et remédiation} &
+Faire rappeler les équations $ax+b=cx+d$, les équations-produits nuls et $x^2=a$, les inéquations $ax+b<cx+d$ (avec le changement de sens par un coefficient négatif), l'écriture des solutions en intervalle et les systèmes de deux inéquations par intersection. Soumettre l'évaluation ci-contre (35 min), ramasser les copies, corriger collectivement les points sensibles, puis proposer les exercices de remédiation (20 min) selon les difficultés observées. &
+Composer individuellement, puis travailler les remédiations nécessaires selon les difficultés rencontrées. &
+\tracetitle{Résolution de l'évaluation et des remédiations}
+
+\textbf{Exercice 1 :} a) $4x-3=2x+9 \iff 2x=12$, donc $x=6$. b) $3x-3=x+7 \iff 2x=10$, donc $x=5$.
+
+\textbf{Exercice 2 :} a) $(x+2)(3x-4)=0$ : $x=-2$ ou $x=\frac43$. b) $x^2=20$ : $x=\sqrt{20}$ ou $x=-\sqrt{20}$.
+
+\textbf{Exercice 3 :} a) $5x-2<3x+8 \iff 2x<10 \iff x<5$ : $]\leftarrow;5[$. b) $-2x+3\ge11 \iff -2x\ge8 \iff x\le-4$ : $]\leftarrow;-4]$. c) $3(x-2)>2x+1 \iff 3x-6>2x+1 \iff x>7$ : $]7;\rightarrow[$.
+
+\textbf{Exercice 4 :} a) $x+3\ge5 \iff x\ge2$ ; $2x-1<7 \iff x<4$. Intersection : $[2;4[$. b) $500x+1000\le11000 \iff 500x\le10000 \iff x\le20$. Avec $x\ge0$ entier : $0\le x\le20$, soit 0 à 20 cahiers.
+
+\textbf{Remédiations :} 1) Regrouper les termes en $x$ d'un côté et les nombres de l'autre (en ajoutant le même nombre aux deux membres), puis diviser par le coefficient de $x$. Pour une inéquation, changer le sens si ce coefficient est négatif.
+
+2) $6x-1=4x+7 \iff 2x=8$, donc $x=4$. $(x-5)(x+1)=0$ : $x=5$ ou $x=-1$.
+
+3) $-4x+2>10 \iff -4x>8 \iff x<-2$ (division par $-4$, sens changé) : $]\leftarrow;-2[$.
+
+4) $x-2\le3 \iff x\le5$ : $]\leftarrow;5]$. $3x>6 \iff x>2$ : $]2;\rightarrow[$. Intersection : $]2;5]$.
+
+Remédiations attendues : pour une équation ou une inéquation, toujours écrire l'étape de regroupement avant de diviser, et vérifier le changement de sens quand le coefficient de $x$ est négatif ; pour un produit nul, traiter chaque facteur séparément ; pour $x^2=a$, discuter le signe de $a$ ; pour un système, résoudre chaque inéquation, écrire les deux intervalles, puis ne garder que la partie commune. \\
+\hline
+
+\moment{Évaluation (35 min) et remédiation (20 min)} &
+Surveiller l'évaluation, corriger les points sensibles et organiser ensuite le travail de remédiation en fonction des erreurs observées. &
+Traiter d'abord l'évaluation, puis les exercices de remédiation qui correspondent aux difficultés rencontrées. &
+\tracetitle{Évaluation (35 min)}
+
+\textbf{Exercice 1 (4 pts)}\par
+Résoudre dans $\mathbb{R}$ :
+\begin{enumerate}[label=\arabic*),leftmargin=*,nosep]
+\item $4x-3=2x+9$.
+\item $3(x-1)=x+7$.
+\end{enumerate}
+
+\textbf{Exercice 2 (4 pts)}\par
+Résoudre dans $\mathbb{R}$ :
+\begin{enumerate}[label=\arabic*),leftmargin=*,nosep]
+\item $(x+2)(3x-4)=0$.
+\item $x^2=20$.
+\end{enumerate}
+
+\textbf{Exercice 3 (6 pts)}\par
+Résoudre dans $\mathbb{R}$ et écrire l'ensemble des solutions sous forme d'intervalle :
+\begin{enumerate}[label=\arabic*),leftmargin=*,nosep]
+\item $5x-2<3x+8$.
+\item $-2x+3\ge11$.
+\item $3(x-2)>2x+1$.
+\end{enumerate}
+
+\textbf{Exercice 4 (6 pts)}\par
+\begin{enumerate}[label=\arabic*),leftmargin=*,nosep]
+\item Résoudre le système $\begin{cases} x+3\ge5 \\ 2x-1<7 \end{cases}$.
+\item Moussa achète $x$ cahiers à 500 FCFA pièce, avec 1000 FCFA de transport. Il dispose de 11000 FCFA au plus. Écrire l'inéquation correspondante et déterminer les nombres possibles de cahiers ($x$ entier naturel).
+\end{enumerate}
+
+\medskip
+\tracetitle{Exercices de remédiation (20 min)}
+\begin{enumerate}[label=\arabic*),leftmargin=*,nosep]
+\item Quelles sont les étapes pour résoudre une équation $ax+b=cx+d$ ? Que change le signe du coefficient de $x$ dans une inéquation ?
+\item Résoudre dans $\mathbb{R}$ : a) $6x-1=4x+7$ ; b) $(x-5)(x+1)=0$.
+\item Résoudre dans $\mathbb{R}$ : $-4x+2>10$. Écrire l'ensemble des solutions sous forme d'intervalle.
+\item Résoudre le système $\begin{cases} x-2\le3 \\ 3x>6 \end{cases}$.
+\end{enumerate}
+
+\medskip
+Observation : \dotfill
+
+\dotfill
+
+\dotfill \\
+\hline
+
+\end{longtable}
+\end{document}
