@@ -1,0 +1,758 @@
+% Fiche pédagogique de mathématiques — Classe de 3e
+% Leçon : Statistiques — FICHE N°12, LEÇON 12 (Organisation des données et fonctions)
+% À coller / téléverser dans Overleaf (pdfLaTeX).
+% Tous les calculs des exercices, de l'évaluation et des remédiations ont été vérifiés.
+% Toutes les représentations demandées sont dessinées (TikZ).
+
+\documentclass[11pt]{article}
+
+\usepackage[a4paper,landscape,left=1cm,right=1cm,top=1.15cm,bottom=1.25cm,
+  headheight=0.65cm,headsep=0.35cm,footskip=0.85cm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage[french]{babel}
+\usepackage{mathptmx}
+\usepackage[table]{xcolor}
+\usepackage{array,tabularx,longtable}
+\usepackage{amsmath,amssymb}
+\usepackage{enumitem}
+\usepackage{fancyhdr}
+\usepackage{tikz}
+\usepackage{eso-pic}
+
+\definecolor{dkblue}{HTML}{1F4E78}
+\definecolor{dkred}{HTML}{C00000}
+\definecolor{lightgreen}{HTML}{E2EFDA}
+\definecolor{lightyellow}{HTML}{FFF2CC}
+\definecolor{cellgray}{HTML}{F2F2F2}
+\definecolor{peach}{HTML}{FCE4D6}
+\definecolor{seancefill}{HTML}{E6E6FF}
+\definecolor{watermark}{HTML}{E8E8E8}
+
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{2.5pt}
+\setlength{\tabcolsep}{4.5pt}
+\renewcommand{\arraystretch}{1.14}
+
+% Filigrane « Kodjone », comme sur la fiche témoin.
+\AddToShipoutPictureBG{%
+  \begin{tikzpicture}[remember picture,overlay]
+    \node[rotate=-32,text=watermark,opacity=0.65,
+      font=\fontsize{104}{104}\selectfont\bfseries]
+      at (current page.center) {Kodjone};
+  \end{tikzpicture}%
+}
+
+% En-tête et pied de page
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[C]{\textbf{\color{dkblue}\underline{FICHE PEDAGOGIQUE DE MATHEMATIQUES}}}
+\fancyfoot[R]{%
+  \begin{tikzpicture}[baseline=-0.75ex]
+    \node[draw=black,fill=peach,circle,inner sep=1.1pt]{\thepage};
+  \end{tikzpicture}\quad
+  \textit{\textbf{Maths 3\textsuperscript{e}}}%
+}
+\renewcommand{\headrulewidth}{0pt}
+\renewcommand{\footrulewidth}{0pt}
+
+% Commandes de mise en forme reprises de la fiche témoin
+\newcommand{\seance}[1]{%
+  \tikz[baseline=(n.base)]{%
+    \node[draw=dkblue,fill=seancefill,rounded corners=2pt,inner sep=2.5pt](n)
+      {\textbf{\color{dkblue}SEANCE #1}};}\par\vspace{2pt}%
+}
+\newcommand{\moment}[1]{{\color{dkblue}\textbf{#1}}\par}
+\newcommand{\tracetitle}[1]{{\color{dkred}\textbf{#1}}\par\vspace{1pt}}
+\newcommand{\exo}[1]{{\color{dkred}\textbf{\underline{#1}}}\par\vspace{1pt}}
+\newcommand{\resol}[1]{{\color{dkred}\textbf{#1}}\par\vspace{1pt}}
+\newcommand{\labelred}[1]{\textbf{\color{dkred}\underline{#1}}}
+\newcommand{\labelblack}[1]{\textbf{\underline{#1}}}
+\newcommand{\R}{$\mathbb{R}$}
+
+% --- Figures de la leçon Statistiques ---
+
+% Diagrammes calculés exactement (fréquences x 360 degrés).
+
+\newcommand{\figClasses}{%
+\begin{center}
+\begin{tikzpicture}[x=0.92cm,font=\footnotesize]
+\node[anchor=west] at (-0.55,1.45) {Distances (relevées en km) : répartition par classe};
+\draw[->,thick] (-0.55,0) -- (6.55,0);
+\draw[line width=3.5pt,red!70!black] (0,0.30) -- (1,0.30);
+\node at (0.5,0.66) {$[0;1[$};
+\node at (0.5,1.05) {\textbf{6}};
+\draw (0,0.09) -- (0,-0.09);
+\node[below] at (0,-0.12) {0};
+\draw[line width=3.5pt,blue!70!black] (1,0.30) -- (2,0.30);
+\node at (1.5,0.66) {$[1;2[$};
+\node at (1.5,1.05) {\textbf{10}};
+\draw (1,0.09) -- (1,-0.09);
+\node[below] at (1,-0.12) {1};
+\draw[line width=3.5pt,green!55!black] (2,0.30) -- (3,0.30);
+\node at (2.5,0.66) {$[2;3[$};
+\node at (2.5,1.05) {\textbf{10}};
+\draw (2,0.09) -- (2,-0.09);
+\node[below] at (2,-0.12) {2};
+\draw[line width=3.5pt,orange!80!black] (3,0.30) -- (4,0.30);
+\node at (3.5,0.66) {$[3;4[$};
+\node at (3.5,1.05) {\textbf{8}};
+\draw (3,0.09) -- (3,-0.09);
+\node[below] at (3,-0.12) {3};
+\draw[line width=3.5pt,violet!70!black] (4,0.30) -- (5,0.30);
+\node at (4.5,0.66) {$[4;5[$};
+\node at (4.5,1.05) {\textbf{4}};
+\draw (4,0.09) -- (4,-0.09);
+\node[below] at (4,-0.12) {4};
+\draw[line width=3.5pt,black!60] (5,0.30) -- (6,0.30);
+\node at (5.5,0.66) {$[5;6[$};
+\node at (5.5,1.05) {\textbf{2}};
+\draw (5,0.09) -- (5,-0.09);
+\node[below] at (5,-0.12) {5};
+\draw (6,0.09) -- (6,-0.09);
+\node[below] at (6,-0.12) {6};
+\end{tikzpicture}
+\end{center}}
+
+\newcommand{\figCircSit}{%
+\begin{center}
+\begin{tikzpicture}[font=\footnotesize]
+\draw[fill=red!18,draw=black] (0,0) -- (90:1.75) arc (90:144:1.75) -- cycle;
+\node[align=center] at (-1.07,2.09) {$[0;1[$\\$54^\circ$};
+\draw[fill=blue!18,draw=black] (0,0) -- (144:1.75) arc (144:234:1.75) -- cycle;
+\node[align=center] at (-2.32,-0.37) {$[1;2[$\\$90^\circ$};
+\draw[fill=green!18,draw=black] (0,0) -- (234:1.75) arc (234:324:1.75) -- cycle;
+\node[align=center] at (0.37,-2.32) {$[2;3[$\\$90^\circ$};
+\draw[fill=orange!22,draw=black] (0,0) -- (324:1.75) arc (324:396:1.75) -- cycle;
+\node[align=center] at (2.35,-0.00) {$[3;4[$\\$72^\circ$};
+\draw[fill=purple!16,draw=black] (0,0) -- (396:1.75) arc (396:432:1.75) -- cycle;
+\node[align=center] at (1.38,1.90) {$[4;5[$\\$36^\circ$};
+\draw[fill=gray!22,draw=black] (0,0) -- (432:1.75) arc (432:450:1.75) -- cycle;
+\node[align=center] at (0.37,2.32) {$[5;6[$\\$18^\circ$};
+\end{tikzpicture}
+\end{center}}
+
+\newcommand{\figHist}{%
+\begin{center}
+\begin{tikzpicture}[font=\footnotesize]
+\draw[->] (-0.55,0) -- (6.62,0);
+\draw[->] (-0.55,0) -- (-0.55,3.70);
+\node[left] at (-0.6,1.85) {Effectif};
+\node[below] at (3.06,-0.58) {Distance (km)};
+\draw[fill=green!25,draw=black] (0.00,0) rectangle (0.98,1.80);
+\node[above] at (0.49,1.86) {6};
+\node[below] at (0.49,-0.08) {$[0;1[$};
+\draw[fill=green!25,draw=black] (1.02,0) rectangle (2.00,3.00);
+\node[above] at (1.51,3.06) {10};
+\node[below] at (1.51,-0.08) {$[1;2[$};
+\draw[fill=green!25,draw=black] (2.04,0) rectangle (3.02,3.00);
+\node[above] at (2.53,3.06) {10};
+\node[below] at (2.53,-0.08) {$[2;3[$};
+\draw[fill=green!25,draw=black] (3.06,0) rectangle (4.04,2.40);
+\node[above] at (3.55,2.46) {8};
+\node[below] at (3.55,-0.08) {$[3;4[$};
+\draw[fill=green!25,draw=black] (4.08,0) rectangle (5.06,1.20);
+\node[above] at (4.57,1.26) {4};
+\node[below] at (4.57,-0.08) {$[4;5[$};
+\draw[fill=green!25,draw=black] (5.10,0) rectangle (6.08,0.60);
+\node[above] at (5.59,0.66) {2};
+\node[below] at (5.59,-0.08) {$[5;6[$};
+\end{tikzpicture}
+\end{center}}
+
+\newcommand{\figBatonsApp}{%
+\begin{center}
+\begin{tikzpicture}[font=\footnotesize]
+\draw[->] (-0.55,0) -- (5.90,0);
+\draw[->] (-0.55,0) -- (-0.55,2.98);
+\node[left] at (-0.6,1.49) {Effectif};
+\node[below] at (2.50,-0.45) {Note sur 10};
+\draw[fill=blue!25,draw=black] (-0.22,0) rectangle (0.22,1.14);
+\node[above] at (0.0,1.20) {3};
+\node[below] at (0.0,-0.08) {4};
+\draw (0.0,0.07) -- (0.0,-0.07);
+\draw[fill=blue!25,draw=black] (0.78,0) rectangle (1.22,1.90);
+\node[above] at (1.0,1.96) {5};
+\node[below] at (1.0,-0.08) {5};
+\draw (1.0,0.07) -- (1.0,-0.07);
+\draw[fill=blue!25,draw=black] (1.78,0) rectangle (2.22,2.28);
+\node[above] at (2.0,2.34) {6};
+\node[below] at (2.0,-0.08) {6};
+\draw (2.0,0.07) -- (2.0,-0.07);
+\draw[fill=blue!25,draw=black] (2.78,0) rectangle (3.22,1.90);
+\node[above] at (3.0,1.96) {5};
+\node[below] at (3.0,-0.08) {7};
+\draw (3.0,0.07) -- (3.0,-0.07);
+\draw[fill=blue!25,draw=black] (3.78,0) rectangle (4.22,1.52);
+\node[above] at (4.0,1.58) {4};
+\node[below] at (4.0,-0.08) {8};
+\draw (4.0,0.07) -- (4.0,-0.07);
+\draw[fill=blue!25,draw=black] (4.78,0) rectangle (5.22,0.76);
+\node[above] at (5.0,0.82) {2};
+\node[below] at (5.0,-0.08) {9};
+\draw (5.0,0.07) -- (5.0,-0.07);
+\end{tikzpicture}
+\end{center}}
+
+\newcommand{\figCircMaison}{%
+\begin{center}
+\begin{tikzpicture}[font=\footnotesize]
+\draw[fill=red!18,draw=black] (0,0) -- (90:1.75) arc (90:288:1.75) -- cycle;
+\node[align=center] at (-2.32,-0.37) {à pied\\$198^\circ$};
+\draw[fill=blue!18,draw=black] (0,0) -- (288:1.75) arc (288:342:1.75) -- cycle;
+\node[align=center] at (1.66,-1.66) {vélo\\$54^\circ$};
+\draw[fill=green!18,draw=black] (0,0) -- (342:1.75) arc (342:414:1.75) -- cycle;
+\node[align=center] at (2.23,0.73) {taxi\\$72^\circ$};
+\draw[fill=orange!22,draw=black] (0,0) -- (414:1.75) arc (414:450:1.75) -- cycle;
+\node[align=center] at (0.73,2.23) {moto\\$36^\circ$};
+\end{tikzpicture}
+\end{center}}
+
+\newcommand{\figEvalCirc}{%
+\begin{center}
+\begin{tikzpicture}[font=\footnotesize]
+\draw[fill=red!18,draw=black] (0,0) -- (90:1.75) arc (90:234:1.75) -- cycle;
+\node[align=center] at (-2.23,0.73) {football\\$144^\circ$};
+\draw[fill=blue!18,draw=black] (0,0) -- (234:1.75) arc (234:324:1.75) -- cycle;
+\node[align=center] at (0.37,-2.32) {basketball\\$90^\circ$};
+\draw[fill=green!18,draw=black] (0,0) -- (324:1.75) arc (324:396:1.75) -- cycle;
+\node[align=center] at (2.35,-0.00) {volleyball\\$72^\circ$};
+\draw[fill=orange!22,draw=black] (0,0) -- (396:1.75) arc (396:450:1.75) -- cycle;
+\node[align=center] at (1.07,2.09) {autres\\$54^\circ$};
+\end{tikzpicture}
+\end{center}}
+
+\newcommand{\figEvalBatons}{%
+\begin{center}
+\begin{tikzpicture}[font=\footnotesize]
+\draw[->] (-0.55,0) -- (4.90,0);
+\draw[->] (-0.55,0) -- (-0.55,3.42);
+\node[left] at (-0.6,1.71) {Effectif};
+\node[below] at (2.00,-0.45) {Nombre de frères et sœurs};
+\draw[fill=blue!25,draw=black] (-0.22,0) rectangle (0.22,1.02);
+\node[above] at (0.0,1.08) {3};
+\node[below] at (0.0,-0.08) {0};
+\draw (0.0,0.07) -- (0.0,-0.07);
+\draw[fill=blue!25,draw=black] (0.78,0) rectangle (1.22,2.38);
+\node[above] at (1.0,2.44) {7};
+\node[below] at (1.0,-0.08) {1};
+\draw (1.0,0.07) -- (1.0,-0.07);
+\draw[fill=blue!25,draw=black] (1.78,0) rectangle (2.22,2.72);
+\node[above] at (2.0,2.78) {8};
+\node[below] at (2.0,-0.08) {2};
+\draw (2.0,0.07) -- (2.0,-0.07);
+\draw[fill=blue!25,draw=black] (2.78,0) rectangle (3.22,1.70);
+\node[above] at (3.0,1.76) {5};
+\node[below] at (3.0,-0.08) {3};
+\draw (3.0,0.07) -- (3.0,-0.07);
+\draw[fill=blue!25,draw=black] (3.78,0) rectangle (4.22,0.68);
+\node[above] at (4.0,0.74) {2};
+\node[below] at (4.0,-0.08) {4};
+\draw (4.0,0.07) -- (4.0,-0.07);
+\end{tikzpicture}
+\end{center}}
+
+\newcommand{\figRemBatons}{%
+\begin{center}
+\begin{tikzpicture}[font=\footnotesize]
+\draw[->] (-0.55,0) -- (4.90,0);
+\draw[->] (-0.55,0) -- (-0.55,3.70);
+\node[left] at (-0.6,1.85) {Effectif};
+\node[below] at (2.00,-0.45) {Note sur 10};
+\draw[fill=blue!25,draw=black] (-0.22,0) rectangle (0.22,2.00);
+\node[above] at (0.0,2.06) {8};
+\node[below] at (0.0,-0.08) {5};
+\draw (0.0,0.07) -- (0.0,-0.07);
+\draw[fill=blue!25,draw=black] (0.78,0) rectangle (1.22,2.50);
+\node[above] at (1.0,2.56) {10};
+\node[below] at (1.0,-0.08) {6};
+\draw (1.0,0.07) -- (1.0,-0.07);
+\draw[fill=blue!25,draw=black] (1.78,0) rectangle (2.22,3.00);
+\node[above] at (2.0,3.06) {12};
+\node[below] at (2.0,-0.08) {7};
+\draw (2.0,0.07) -- (2.0,-0.07);
+\draw[fill=blue!25,draw=black] (2.78,0) rectangle (3.22,1.50);
+\node[above] at (3.0,1.56) {6};
+\node[below] at (3.0,-0.08) {8};
+\draw (3.0,0.07) -- (3.0,-0.07);
+\draw[fill=blue!25,draw=black] (3.78,0) rectangle (4.22,1.00);
+\node[above] at (4.0,1.06) {4};
+\node[below] at (4.0,-0.08) {9};
+\draw (4.0,0.07) -- (4.0,-0.07);
+\end{tikzpicture}
+\end{center}}
+
+\begin{document}
+\fontsize{9}{11}\selectfont
+% ===== Tableau d'identification =====
+\begin{tabularx}{\textwidth}{|X|X|X|}
+\hline
+\rowcolor{cellgray}
+\labelred{NOM} : Kodjone \quad \labelred{GRADE} : PCEG &
+\labelred{DRE} : PLO &
+\labelred{FICHE N\textsuperscript{o}} : 12 \\
+\hline
+\rowcolor{cellgray}
+\labelred{PRENOM} : Kodjo &
+\labelred{IESG} : Kpalimé &
+\labelred{DISCIPLINE} : MATHS \\
+\hline
+\rowcolor{cellgray}
+\labelred{CONTACT} : 93 15 01 78 &
+\labelred{ETABLISSEMENT} : lycée Kpeta &
+\labelred{CLASSE} : 3\textsuperscript{e} \\
+\hline
+\rowcolor{cellgray}
+\labelred{EFFECTIF} : \quad \labelred{G} : ...... \qquad \labelred{F} : ...... \qquad \labelred{T} : ...... &
+\labelred{ANNEE SCOLAIRE} : 2026--2027 &
+\labelred{SEMAINE} : ...... \\
+\hline
+\end{tabularx}
+
+\vspace{3pt}
+
+% ===== Informations générales de la leçon =====
+\begin{tabularx}{\textwidth}{|X|}
+\hline
+\labelblack{COMPETENCE TERMINALE 3} : \textit{Résoudre des problèmes faisant appel à l'organisation des données et aux fonctions.} \\
+\hline
+\labelblack{THEME : ORGANISATION DES DONNÉES ET FONCTIONS} \\
+\hline
+\labelblack{LEÇON 12 :}
+\hfill
+\fcolorbox{black}{peach}{\textbf{STATISTIQUES}}
+\hfill{} \\
+\hline
+\labelblack{NOMBRE DE SEANCES} : 4 \qquad
+\labelblack{DUREE D'UNE SEANCE} : 55 min \\
+\hline
+\labelblack{SUPPORTS DIDACTIQUES PRINCIPAUX} : Énoncé de la situation d'apprentissage ; Programme et guide d'exécution de mathématiques 3\textsuperscript{e} ; CIAM ; CARGO \\
+\hline
+\labelblack{MATERIEL DIDACTIQUE ORDINAIRE} : Ardoise ; cahier d'exercices ; crayon ; gomme ; compas ; rapporteur ; règle graduée \\
+\hline
+\labelblack{MATERIEL DIDACTIQUE ADAPTE} : Fiches d'enquêtes à dépouiller ; tableaux à compléter ; papier millimétré ; rapporteurs supplémentaires pour les diagrammes circulaires \\
+\hline
+\labelblack{CONSIGNE POUR LE PROFESSEUR DE SUIVI} : ........................................................................................................................ \\
+\hline
+\labelblack{PREREQUIS} : fractions d'un total et écriture décimale d'une fraction ; moyenne d'une série de nombres (classe de 4\textsuperscript{e}) ; lecture et construction de tableaux ; angles et utilisation du rapporteur. \\
+\hline
+\end{tabularx}
+
+\vspace{4pt}
+
+% ===== Tableau Capacités / Contenus (limité à la leçon) =====
+\begin{tabularx}{\textwidth}{|>{\raggedright\arraybackslash}p{0.24\textwidth}|X|}
+\hline
+\rowcolor{lightyellow}
+\multicolumn{1}{|c|}{\textbf{Capacités}} &
+\multicolumn{1}{c|}{\textbf{Contenus}} \\
+\hline
+Présenter et organiser des données &
+Vocabulaire de la statistique ; caractère quantitatif, qualitatif ; dépouillement d'enquête ; tableau des effectifs, des effectifs cumulés croissants ; tableau des fréquences, des fréquences cumulées croissantes ; exemples de regroupement en classes (d'égales amplitudes). \\
+\hline
+Calculer des grandeurs &
+Effectifs, effectifs cumulés croissants, fréquences, fréquences cumulées croissantes, moyenne. \\
+\hline
+Construire des diagrammes &
+Diagrammes à bandes (histogramme), en bâtons, circulaire. \\
+\hline
+\end{tabularx}
+
+\vspace{4pt}
+
+{\color{dkred}\textbf{\underline{Stratégie pédagogique}}} : Travail en petits groupes ; Méthode démonstrative ; Travail individuel ; Renforcer les acquis de la classe de 4\textsuperscript{e} à travers diverses situations ; Faire travailler les élèves sur les programmes de construction de diagrammes (à bandes, en bâtons, circulaire).
+
+\vspace{3pt}
+
+% ===== Grand tableau didactique =====
+\fontsize{9}{11}\selectfont
+\renewcommand{\arraystretch}{1.13}
+\begin{longtable}{
+  |p{0.130\textwidth}
+  |p{0.200\textwidth}
+  |p{0.200\textwidth}
+  |p{0.425\textwidth}|}
+\hline
+\multicolumn{1}{|c|}{\cellcolor{lightgreen}{\textbf{\color{dkred}Moment didactique}}} &
+\multicolumn{1}{c|}{\cellcolor{lightgreen}{\textbf{\color{dkred}Activité de l'enseignant}}} &
+\multicolumn{1}{c|}{\cellcolor{lightgreen}{\textbf{\color{dkred}Activité de l'élève}}} &
+\multicolumn{1}{c|}{\cellcolor{lightgreen}{\textbf{\color{dkred}Trace écrite}}} \\
+\hline
+\endfirsthead
+\hline
+\multicolumn{1}{|c|}{\cellcolor{lightgreen}{\textbf{\color{dkred}Moment didactique}}} &
+\multicolumn{1}{c|}{\cellcolor{lightgreen}{\textbf{\color{dkred}Activité de l'enseignant}}} &
+\multicolumn{1}{c|}{\cellcolor{lightgreen}{\textbf{\color{dkred}Activité de l'élève}}} &
+\multicolumn{1}{c|}{\cellcolor{lightgreen}{\textbf{\color{dkred}Trace écrite}}} \\
+\hline
+\endhead
+
+% ---------- SÉANCE 1 ----------
+\seance{1}
+\moment{Prés requis (5 min)} &
+\exo{Exercice} : a) Dans une classe de 40 élèves, 10 élèves viennent en taxi. Quelle fraction des élèves représentent-ils ? Écrire cette fraction sous forme décimale. b) Calculer la moyenne des nombres 8 ; 12 ; 14 ; 16 ; 10. &
+\resol{Résolution} : a) $\dfrac{10}{40}=\dfrac{1}{4}=0{,}25$ des élèves viennent en taxi. b) La moyenne est $\dfrac{8+12+14+16+10}{5}=\dfrac{60}{5}=12$. &
+Rappel des classes antérieures : fraction d'un effectif total ($n_i/N$) et écriture décimale d'une fraction ; moyenne d'une série de nombres (somme des valeurs divisée par leur nombre). \\
+\hline
+
+\moment{Présentation de la situation problème (5 min)} &
+Présenter l'enquête et lire la situation à haute voix. &
+Lire la situation et repérer les informations à extraire des données brutes. &
+\tracetitle{Situation d'apprentissage}
+Au collège, on veut mieux connaître les conditions de déplacement des élèves. Le professeur principal a relevé, pour chacun des 40 élèves de la classe de 3\textsuperscript{e}, la distance en kilomètres entre le domicile de l'élève et le collège. Voici les résultats de l'enquête, dans l'ordre des élèves interrogés :
+
+0,5 ; 1,2 ; 2,0 ; 0,8 ; 3,4 ; 1,5 ; 2,3 ; 3,9 ; 0,6 ; 1,8 ; 2,7 ; 3,0 ; 1,1 ; 5,2 ; 2,2 ; 0,9 ; 3,8 ; 1,6 ; 2,4 ; 4,6 ; 1,3 ; 2,9 ; 0,7 ; 3,2 ; 1,9 ; 2,6 ; 4,4 ; 1,4 ; 3,6 ; 2,1 ; 5,0 ; 0,4 ; 2,8 ; 3,3 ; 1,7 ; 4,9 ; 2,5 ; 3,1 ; 1,0 ; 4,2.
+
+\textbf{Questions}
+
+Question 1. Quelle est la population étudiée ? Quel est le caractère étudié et quelle est sa nature ? Dépouiller l'enquête : regrouper les distances en classes d'égale amplitude 1 km (de $[0;1[$ à $[5;6[$) et donner l'effectif de chaque classe.
+
+Question 2. Compléter le tableau par les fréquences et les fréquences cumulées croissantes. Calculer la distance moyenne domicile-collège des élèves de la classe.
+
+Question 3. Représenter la répartition des élèves suivant les classes par un diagramme circulaire. Calculer d'abord l'angle de chaque secteur. \\
+\hline
+
+\moment{Appropriation et organisation du travail (5 min)} &
+Faire expliquer les mots « population », « caractère », « dépouillement », « classes », « effectifs cumulés », « fréquences », « moyenne » et « diagramme circulaire », puis répondre aux questions de compréhension. Consignes du guide : renforcer les acquis de la classe de 4\textsuperscript{e} à travers diverses situations ; faire appel à des situations conduisant au regroupement des données statistiques en classes d'égale amplitude. &
+Poser des questions de compréhension ; repérer les tâches d'identification, de dépouillement, de calcul et de représentation. &
+Vocabulaire à construire : population, individu, caractère, série statistique ; dépouillement d'enquête ; classes d'égale amplitude ; effectifs et effectifs cumulés croissants ; fréquences et fréquences cumulées croissantes ; moyenne ; diagrammes. \\
+\hline
+
+\moment{Travail individuel (5 min)} &
+Donner la situation aux élèves et les laisser chercher seuls, sans aide immédiate. &
+Chercher individuellement un début de résolution des trois questions. &
+Recherches individuelles des élèves. \\
+\hline
+
+\moment{Travail en groupe (15 min)} &
+Circuler, observer les dépouillages, les essais de regroupement en classes et les représentations tentées. &
+Chercher en petits groupes des réponses aux trois questions et préparer une présentation. &
+Essais et productions des groupes. \\
+\hline
+
+\moment{Mise en commun des premières recherches (20 min)} &
+Faire présenter les premières recherches, relever les accords et les difficultés, puis organiser la suite : la question 1 sera résolue et validée au début de la séance 2 ; les questions 2 et 3 au début de la séance 3, avant le cours ; la séance 4 sera consacrée à l'évaluation et à la remédiation. &
+Présenter dépouillages, regroupements et essais de représentation ; comparer les méthodes. &
+\textbf{Bilan provisoire}\par
+Les acquis de la classe de 4\textsuperscript{e} (fractions, moyenne) permettent de commencer, mais il reste à systématiser le vocabulaire (population, caractère quantitatif ou qualitatif), le dépouillement d'une enquête, le regroupement en classes d'égale amplitude, la construction des tableaux (effectifs, effectifs cumulés croissants, fréquences, fréquences cumulées croissantes), le calcul de la moyenne et la construction de diagrammes (à bandes, en bâtons, circulaire).\par
+Organisation retenue : question 1 à la séance 2, questions 2 et 3 à la séance 3 ; évaluation et remédiation à la séance 4. \\
+\hline
+
+% ---------- SÉANCE 2 ----------
+\seance{2}
+\moment{Synthèse : question 1} &
+Faire rappeler la courte situation. Faire identifier la population, le caractère et sa nature, puis présenter le dépouillement par classes d'égale amplitude 1 km avant de valider la résolution de la question 1. &
+Présenter l'identification et le comptage des élèves par classe. &
+\tracetitle{Synthèse : résolution de la question 1}
+La \textbf{population} étudiée est l'ensemble des 40 élèves de la classe de 3\textsuperscript{e}. Le \textbf{caractère} étudié est la distance entre le domicile et le collège, en kilomètres : c'est un caractère \textbf{quantitatif continu} (on le mesure).
+
+Le \textbf{dépouillement} conduit à regrouper les 40 distances en classes d'égale amplitude 1 km :
+
+$[0;1[$ : 6 élèves ; $[1;2[$ : 10 élèves ; $[2;3[$ : 10 élèves ; $[3;4[$ : 8 élèves ; $[4;5[$ : 4 élèves ; $[5;6[$ : 2 élèves. Le total est bien $6+10+10+8+4+2=40$ élèves (voir la figure).
+
+\figClasses \\
+\hline
+
+\moment{Institutionnalisation} &
+Travail en petits groupes. Consignes du guide : renforcer les acquis de la classe de 4\textsuperscript{e} à travers diverses situations ; faire appel à des situations conduisant au regroupement des données statistiques en classes d'égale amplitude.
+
+\textbf{Évaluations visées (guide)} : reconnaissance d'une série statistique ; regroupement en classes d'égale amplitude. &
+Identifier la population, le caractère et sa nature ; dépouiller une enquête ; regrouper des données en classes d'égale amplitude. &
+\tracetitle{1) Présentation et organisation des données}
+\textbf{a) Vocabulaire de la statistique}
+
+La statistique étudie un ensemble appelé \textbf{population} (ici les 40 élèves de la classe). Chaque élément de la population est un \textbf{individu} (un élève). La propriété étudiée s'appelle le \textbf{caractère}. L'ensemble des valeurs relevées pour ce caractère forme une \textbf{série statistique}.
+
+\textbf{b) Caractère quantitatif et caractère qualitatif}
+
+Un caractère est \textbf{quantitatif} lorsqu'on peut le mesurer ou le compter :
+\begin{itemize}[leftmargin=*,nosep]
+\item caractère quantitatif \textbf{discret} : les valeurs sont isolées (nombre de frères et sœurs, nombre de livres lus) ;
+\item caractère quantitatif \textbf{continu} : les valeurs se situent dans des intervalles (la taille, la masse, la distance domicile-collège).
+\end{itemize}
+
+Un caractère est \textbf{qualitatif} lorsqu'on ne peut que le décrire par des modalités (couleur des yeux, moyen de transport utilisé).
+
+\textbf{c) Dépouillement d'enquête et regroupement en classes}
+
+Le \textbf{dépouillement d'une enquête} consiste à compter les réponses obtenues pour chaque valeur ou chaque classe. Lorsque le caractère est continu, on regroupe les données en \textbf{classes d'égales amplitudes} : des intervalles de même largeur (l'\textbf{amplitude}). Une classe s'écrit $[a;b[$ : elle contient les valeurs supérieures ou égales à $a$ et strictement inférieures à $b$. Le \textbf{centre} de la classe est le nombre $\dfrac{a+b}{2}$ (par exemple, le centre de $[1;2[$ est 1,5). \\
+\hline
+
+\moment{Institutionnalisation (suite)} &
+Méthode démonstrative ; faire faire (travail individuel). Consigne du guide : faire construire divers tableaux (effectifs, effectifs cumulés croissants).
+
+\textbf{Évaluation visée (guide)} : construction des tableaux des effectifs et des effectifs cumulés croissants. &
+Construire le tableau des effectifs et des effectifs cumulés croissants d'une série regroupée en classes. &
+\tracetitle{2) Tableaux des effectifs et des effectifs cumulés croissants}
+L'\textbf{effectif} d'une classe $n_i$ est le nombre d'individus de la population dont la valeur du caractère appartient à cette classe. L'\textbf{effectif cumulé croissant} associé à une classe est la somme des effectifs de cette classe et de toutes les classes précédentes.
+
+\begin{center}
+\footnotesize
+\begin{tabular}{|c|c|c|c|}
+\hline
+Classe & Centre & Effectif & Effectif cumulé croissant \\
+\hline
+$[0;1[$ & 0,5 & 6 & 6 \\
+\hline
+$[1;2[$ & 1,5 & 10 & 16 \\
+\hline
+$[2;3[$ & 2,5 & 10 & 26 \\
+\hline
+$[3;4[$ & 3,5 & 8 & 34 \\
+\hline
+$[4;5[$ & 4,5 & 4 & 38 \\
+\hline
+$[5;6[$ & 5,5 & 2 & 40 \\
+\hline
+\end{tabular}
+\end{center}
+
+On vérifie que la somme des effectifs est l'effectif total de la population, et que le dernier effectif cumulé croissant lui est égal (ici 40). \\
+\hline
+
+\moment{Exercice d'application} &
+Proposer l'exercice, circuler, vérifier le dépouillement et les tableaux construits, puis corriger collectivement. &
+Dépouiller une petite enquête (caractère quantitatif discret) et construire le tableau des effectifs et des effectifs cumulés croissants. &
+\exo{Exercice d'application}
+On a demandé à 30 élèves d'une classe le nombre de livres qu'ils ont lus pendant le trimestre. Voici les réponses obtenues, dans l'ordre des élèves interrogés :
+
+2 ; 1 ; 3 ; 0 ; 2 ; 4 ; 1 ; 2 ; 3 ; 1 ; 0 ; 2 ; 1 ; 4 ; 3 ; 2 ; 1 ; 0 ; 2 ; 3 ; 1 ; 2 ; 4 ; 0 ; 3 ; 2 ; 1 ; 3 ; 2 ; 1.
+
+\begin{enumerate}[label=\arabic*),leftmargin=*,nosep]
+\item Quelle est la nature du caractère étudié ?
+\item Dépouiller l'enquête et donner l'effectif de chaque valeur.
+\item Construire le tableau des effectifs cumulés croissants.
+\end{enumerate}
+\resol{Résolution}
+1) Le caractère « nombre de livres lus » est un caractère quantitatif discret.
+
+2) En comptant les réponses, on obtient : 0 livre : 4 élèves ; 1 livre : 8 élèves ; 2 livres : 9 élèves ; 3 livres : 6 élèves ; 4 livres : 3 élèves. Le total est bien $4+8+9+6+3=30$ élèves.
+
+3) Effectifs cumulés croissants : 4 ; 12 ; 21 ; 27 ; 30. \\
+\hline
+
+\moment{Exercice de maison} &
+Donner l'exercice de regroupement à domicile et exiger un dépouillement soigné. &
+Regrouper les tailles en classes d'égale amplitude 5 cm, puis construire les tableaux des effectifs et des effectifs cumulés croissants. &
+\exo{Exercice de maison}
+On a relevé la taille, en centimètres, de 20 élèves d'une classe :
+
+139 ; 142 ; 141 ; 143 ; 144 ; 148 ; 147 ; 149 ; 146 ; 145 ; 151 ; 152 ; 150 ; 153 ; 154 ; 150 ; 155 ; 157 ; 158 ; 162.
+
+Regrouper ces tailles en classes d'égale amplitude 5 cm (en commençant par $[135;140[$) et construire le tableau des effectifs et des effectifs cumulés croissants.
+\resol{Résolution}
+Classes et effectifs : $[135;140[$ : 1 ; $[140;145[$ : 4 ; $[145;150[$ : 5 ; $[150;155[$ : 6 ; $[155;160[$ : 3 ; $[160;165[$ : 1. Le total est bien 20 élèves.
+
+Effectifs cumulés croissants : 1 ; 5 ; 10 ; 16 ; 19 ; 20. \\
+\hline
+
+% ---------- SÉANCE 3 ----------
+\seance{3}
+\moment{Synthèse : questions 2 et 3} &
+Faire rappeler la situation. Faire compléter le tableau par les fréquences et les fréquences cumulées croissantes, calculer la distance moyenne, puis déterminer les angles des secteurs du diagramme circulaire avant de valider les synthèses des questions 2 et 3. &
+Présenter le tableau complété, la moyenne obtenue et les angles des secteurs. &
+\tracetitle{Synthèse : résolution des questions 2 et 3}
+\textbf{Question 2.} Les fréquences des classes sont $\dfrac{6}{40}=0{,}15$, $\dfrac{10}{40}=0{,}25$, $\dfrac{10}{40}=0{,}25$, $\dfrac{8}{40}=0{,}20$, $\dfrac{4}{40}=0{,}10$ et $\dfrac{2}{40}=0{,}05$. Les fréquences cumulées croissantes sont 0,15 ; 0,40 ; 0,65 ; 0,85 ; 0,95 ; 1.
+
+\begin{center}
+\footnotesize
+\begin{tabular}{|c|c|c|c|}
+\hline
+Classe & Effectif & Fréquence & Fréquence cumulée croissante \\
+\hline
+$[0;1[$ & 6 & 0,15 & 0,15 \\
+\hline
+$[1;2[$ & 10 & 0,25 & 0,40 \\
+\hline
+$[2;3[$ & 10 & 0,25 & 0,65 \\
+\hline
+$[3;4[$ & 8 & 0,20 & 0,85 \\
+\hline
+$[4;5[$ & 4 & 0,10 & 0,95 \\
+\hline
+$[5;6[$ & 2 & 0,05 & 1 \\
+\hline
+\end{tabular}
+\end{center}
+
+Avec les centres des classes (0,5 ; 1,5 ; 2,5 ; 3,5 ; 4,5 ; 5,5), la distance moyenne est :
+$\dfrac{6\times0{,}5+10\times1{,}5+10\times2{,}5+8\times3{,}5+4\times4{,}5+2\times5{,}5}{40}=\dfrac{100}{40}=2{,}5$ km.
+
+\textbf{Question 3.} Les angles des secteurs du diagramme circulaire sont les fréquences multipliées par $360^\circ$ : $54^\circ$, $90^\circ$, $90^\circ$, $72^\circ$, $36^\circ$, $18^\circ$ (leur somme est $360^\circ$). Voir la figure.
+
+\figCircSit \\
+\hline
+
+\moment{Institutionnalisation} &
+Méthode démonstrative ; faire faire (travail individuel). Consignes du guide : proposer des situations faisant appel au calcul des effectifs, des fréquences et de la moyenne sur des regroupements en classes d'égale amplitude.
+
+\textbf{Évaluation visée (guide)} : calculs des effectifs, des fréquences et de la moyenne. &
+Calculer des fréquences, des fréquences cumulées croissantes et une moyenne (série discrète ou série regroupée en classes). &
+\tracetitle{1) Calculs de grandeurs : fréquences et moyenne}
+La \textbf{fréquence} d'une classe ou d'une valeur est le quotient de son effectif par l'effectif total $N$ de la population :
+\[
+f_i=\frac{n_i}{N}
+\]
+La somme des fréquences est égale à 1. La \textbf{fréquence cumulée croissante} associée à une classe est la somme des fréquences de cette classe et de toutes les classes précédentes.
+
+La \textbf{moyenne} $\bar{x}$ d'une série statistique est :
+\begin{itemize}[leftmargin=*,nosep]
+\item pour une série de valeurs $x_i$ d'effectifs $n_i$ : $\displaystyle\bar{x}=\frac{n_1x_1+n_2x_2+\cdots+n_kx_k}{N}$ ;
+\item pour une série regroupée en classes : on calcule dans chaque classe avec le \textbf{centre} de la classe, puis on divise par $N$ (effectif total).
+\end{itemize} \\
+\hline
+
+\moment{Institutionnalisation (suite)} &
+Méthode démonstrative ; faire faire (travail individuel). Consignes du guide : faire travailler les élèves sur les programmes de construction de diagrammes (à bandes, en bâtons, circulaire).
+
+\textbf{Évaluation visée (guide)} : construction de diagrammes (à bandes, en bâtons, circulaire). &
+Construire, au compas, à la règle et au rapporteur, un diagramme en bâtons, un diagramme à bandes (histogramme) et un diagramme circulaire. &
+\tracetitle{2) Construction de diagrammes}
+\begin{itemize}[leftmargin=*,nosep]
+\item \textbf{Diagramme en bâtons} : pour un caractère discret ou qualitatif. Chaque valeur (ou modalité) est représentée par un bâton séparé, dont la hauteur est proportionnelle à l'effectif.
+\item \textbf{Diagramme à bandes (histogramme)} : pour des données regroupées en classes. Chaque classe est représentée par une bande adjacente aux autres, dont la hauteur est proportionnelle à l'effectif.
+\item \textbf{Diagramme circulaire} : chaque valeur ou classe est représentée par un secteur du cercle. L'angle du secteur est égal à $360^\circ$ multiplié par la fréquence correspondante.
+\end{itemize}
+
+Construction du diagramme circulaire :
+\begin{enumerate}[label=\arabic*),leftmargin=*,nosep]
+\item calculer la fréquence de chaque valeur ou classe, puis l'angle du secteur correspondant ($360^\circ\times f_i$) ;
+\item tracer un cercle au compas et un premier rayon ;
+\item construire chaque secteur au rapporteur, en reportant les angles successivement ;
+\item indiquer sur chaque secteur la valeur ou la classe correspondante (légende).
+\end{enumerate}
+
+Exemple (histogramme de la situation) : les hauteurs des bandes sont proportionnelles aux effectifs 6, 10, 10, 8, 4, 2.
+
+\figHist \\
+\hline
+
+\moment{Exercice d'application} &
+Proposer l'exercice, circuler, vérifier les échelles, les axes et les hauteurs des bâtons, puis corriger collectivement. &
+Construire le diagramme en bâtons d'une série discrète. &
+\exo{Exercice d'application}
+Le tableau ci-dessous donne les notes sur 10 obtenues par les 25 élèves d'une classe à un devoir de mathématiques :
+
+Note : 4 ; 5 ; 6 ; 7 ; 8 ; 9 \qquad Effectif : 3 ; 5 ; 6 ; 5 ; 4 ; 2.
+
+Construire le diagramme en bâtons de cette série statistique.
+\resol{Résolution}
+On trace deux axes perpendiculaires : en abscisse les notes, en ordonnée les effectifs. Pour chaque note, on élève un bâton séparé dont la hauteur est proportionnelle à l'effectif (voir la figure).
+
+\figBatonsApp \\
+\hline
+
+\moment{Exercice de maison} &
+Donner l'exercice de diagramme circulaire à domicile et exiger une construction soignée au rapporteur. &
+Identifier la nature du caractère, calculer les angles des secteurs et construire le diagramme circulaire. &
+\exo{Exercice de maison}
+Une enquête auprès des 40 élèves de la classe donne les moyens de transport utilisés pour venir au collège : à pied : 22 élèves ; vélo : 6 élèves ; taxi : 8 élèves ; moto : 4 élèves.
+
+\begin{enumerate}[label=\arabic*),leftmargin=*,nosep]
+\item Quelle est la nature du caractère étudié ?
+\item Calculer les angles des secteurs du diagramme circulaire.
+\item Construire le diagramme circulaire de cette répartition.
+\end{enumerate}
+\resol{Résolution}
+1) Le moyen de transport est un caractère qualitatif.
+
+2) Les fréquences sont $\dfrac{22}{40}$, $\dfrac{6}{40}$, $\dfrac{8}{40}$ et $\dfrac{4}{40}$, d'où les angles : $0{,}55\times360^\circ=198^\circ$ (à pied) ; $0{,}15\times360^\circ=54^\circ$ (vélo) ; $0{,}20\times360^\circ=72^\circ$ (taxi) ; $0{,}10\times360^\circ=36^\circ$ (moto). Leur somme est $360^\circ$.
+
+3) Voir la figure ci-dessous.
+
+\figCircMaison \\
+\hline
+
+% ---------- SÉANCE 4 ----------
+\seance{4}
+\moment{Évaluation et remédiation} &
+Faire rappeler le vocabulaire (population, individu, caractère quantitatif ou qualitatif, série statistique), le dépouillement, le regroupement en classes d'égale amplitude, les tableaux (effectifs, effectifs cumulés croissants, fréquences, fréquences cumulées croissantes), la moyenne et la construction des diagrammes (à bandes, en bâtons, circulaire). Soumettre l'évaluation ci-contre (35 min), ramasser les copies, corriger collectivement les points sensibles, puis proposer les exercices de remédiation (20 min) selon les difficultés observées. &
+Composer individuellement, puis travailler les remédiations nécessaires selon les difficultés rencontrées. &
+\tracetitle{Résolution de l'évaluation et des remédiations}
+
+\textbf{Exercice 1 :} a) La population est l'ensemble des 30 élèves de la classe ; le caractère étudié est la note sur 20 obtenue au devoir. b) C'est un caractère quantitatif discret (les notes sont des valeurs isolées). c) L'effectif total est $4+6+9+7+4=30$ élèves. d) L'effectif cumulé croissant associé à la valeur 12 est $4+6+9=19$.
+
+\textbf{Exercice 2 :} a) Les fréquences sont $\dfrac{6}{40}=0{,}15$ ; $\dfrac{12}{40}=0{,}30$ ; $\dfrac{14}{40}=0{,}35$ ; $\dfrac{8}{40}=0{,}20$. b) La fréquence cumulée croissante associée à $[50;55[$ est $0{,}15+0{,}30+0{,}35=0{,}80$. c) Les centres des classes sont 42,5 ; 47,5 ; 52,5 ; 57,5. La masse moyenne est $\dfrac{6\times42{,}5+12\times47{,}5+14\times52{,}5+8\times57{,}5}{40}=\dfrac{2020}{40}=50{,}5$ kg.
+
+\textbf{Exercice 3 :} Les angles des secteurs sont : football : $0{,}40\times360^\circ=144^\circ$ ; basketball : $0{,}25\times360^\circ=90^\circ$ ; volleyball : $0{,}20\times360^\circ=72^\circ$ ; autres sports : $0{,}15\times360^\circ=54^\circ$. On construit le diagramme circulaire au rapporteur (voir les représentations graphiques ci-dessous).
+
+\textbf{Exercice 4 :} On trace deux axes perpendiculaires : en abscisse le nombre d'enfants, en ordonnée les effectifs. Pour chaque valeur (0, 1, 2, 3, 4), on élève un bâton séparé dont la hauteur est proportionnelle à l'effectif (voir les représentations graphiques ci-dessous).
+
+\textbf{Remédiations :} 1) a) Population : les 35 élèves de la classe ; caractère : la couleur des yeux ; caractère qualitatif. b) Population : les élèves de la classe (ayant emprunté des livres) ; caractère : le nombre de pages des livres empruntés ; caractère quantitatif discret.
+
+2) Les fréquences sont $\dfrac{8}{40}=0{,}20$ ; $\dfrac{10}{40}=0{,}25$ ; $\dfrac{12}{40}=0{,}30$ ; $\dfrac{6}{40}=0{,}15$ ; $\dfrac{4}{40}=0{,}10$. La note moyenne est $\dfrac{5\times8+6\times10+7\times12+8\times6+9\times4}{40}=\dfrac{268}{40}=6{,}7$.
+
+3) Voir le diagramme en bâtons ci-dessous.
+
+4) Classes et effectifs : $[14;15[$ : 7 élèves ; $[15;16[$ : 8 élèves ; $[16;17[$ : 6 élèves ; $[17;18[$ : 3 élèves. Le total est bien 24 élèves. Effectifs cumulés croissants : 7 ; 15 ; 21 ; 24.
+
+Remédiations attendues : identifier la population, le caractère et sa nature (quantitatif discret, quantitatif continu ou qualitatif) ; dépouiller une enquête en comptant les réponses ; regrouper des données en classes d'égale amplitude et repérer les centres des classes ; construire les tableaux des effectifs, des effectifs cumulés croissants, des fréquences et des fréquences cumulées croissantes en vérifiant les totaux ; calculer une moyenne (série discrète ou série en classes) ; construire un diagramme en bâtons, un histogramme et un diagramme circulaire (angles des secteurs égaux à $360^\circ$ multiplié par la fréquence). \\
+\hline
+
+\moment{Résolution : représentations graphiques} &
+Faire présenter et commenter les diagrammes construits pour l'évaluation (exercices 3 et 4) et pour la remédiation (exercice 3). &
+Lire les diagrammes, vérifier les constructions effectuées et les valeurs annoncées, puis suivre la correction. &
+\tracetitle{Représentations graphiques (évaluation exercices 3 et 4 ; remédiation exercice 3)}
+\textbf{Évaluation, exercice 3 :} diagramme circulaire des sports préférés (football $144^\circ$, basketball $90^\circ$, volleyball $72^\circ$, autres $54^\circ$).
+
+\figEvalCirc
+
+\textbf{Évaluation, exercice 4 :} diagramme en bâtons du nombre d'enfants par famille (25 familles).
+
+\figEvalBatons
+
+\textbf{Remédiation, exercice 3 :} diagramme en bâtons des notes sur 10 (40 élèves).
+
+\figRemBatons \\
+\hline
+
+\moment{Évaluation (35 min) et remédiation (20 min)} &
+Surveiller l'évaluation, corriger les points sensibles et organiser ensuite le travail de remédiation en fonction des erreurs observées. &
+Traiter d'abord l'évaluation, puis les exercices de remédiation qui correspondent aux difficultés rencontrées. &
+\tracetitle{Évaluation (35 min)}
+
+\textbf{Exercice 1 (4 pts)}\par
+On donne les notes sur 20 obtenues par les 30 élèves d'une classe à un devoir de mathématiques :
+
+Note sur 20 : 8 ; 10 ; 12 ; 14 ; 16 \qquad Effectif : 4 ; 6 ; 9 ; 7 ; 4.
+\begin{enumerate}[label=\arabic*),leftmargin=*,nosep]
+\item Quelle est la population étudiée ? Quel est le caractère étudié ?
+\item Quelle est la nature de ce caractère ?
+\item Quel est l'effectif total de la série ?
+\item Calculer l'effectif cumulé croissant associé à la valeur 12.
+\end{enumerate}
+
+\textbf{Exercice 2 (6 pts)}\par
+Les masses, en kilogrammes, des 40 élèves d'une classe ont été regroupées en classes d'égale amplitude 5 kg : $[40;45[$ : 6 élèves ; $[45;50[$ : 12 élèves ; $[50;55[$ : 14 élèves ; $[55;60[$ : 8 élèves.
+\begin{enumerate}[label=\arabic*),leftmargin=*,nosep]
+\item Calculer la fréquence de chaque classe.
+\item Calculer la fréquence cumulée croissante associée à la classe $[50;55[$.
+\item Calculer la masse moyenne des élèves de la classe (on utilisera les centres des classes).
+\end{enumerate}
+
+\textbf{Exercice 3 (5 pts)}\par
+Une enquête auprès des élèves d'un collège a donné les sports préférés suivants : football (fréquence 0,40) ; basketball (fréquence 0,25) ; volleyball (fréquence 0,20) ; autres sports (fréquence 0,15). Calculer les angles des secteurs et construire le diagramme circulaire de cette répartition.
+
+\textbf{Exercice 4 (5 pts)}\par
+On a relevé, dans 25 familles, le nombre d'enfants : 0 enfant : 3 familles ; 1 enfant : 7 familles ; 2 enfants : 8 familles ; 3 enfants : 5 familles ; 4 enfants : 2 familles. Construire le diagramme en bâtons de cette série statistique.
+
+\medskip
+\tracetitle{Exercices de remédiation (20 min)}
+\begin{enumerate}[label=\arabic*),leftmargin=*,nosep]
+\item Identifier la population, le caractère et sa nature pour chacune des situations suivantes : a) les couleurs des yeux des 35 élèves d'une classe ; b) le nombre de pages des livres empruntés par les élèves d'une classe pendant un trimestre.
+\item Les notes sur 10 obtenues par 40 élèves à un devoir sont regroupées dans le tableau suivant : Note : 5 ; 6 ; 7 ; 8 ; 9 \qquad Effectif : 8 ; 10 ; 12 ; 6 ; 4. Calculer les fréquences de chaque note, puis la note moyenne de la classe.
+\item Construire le diagramme en bâtons de la série de l'exercice 2.
+\item On a relevé l'âge, en années, des 24 élèves d'une classe : 14 ; 15 ; 16 ; 14 ; 15 ; 17 ; 14 ; 16 ; 15 ; 14 ; 16 ; 15 ; 17 ; 15 ; 14 ; 16 ; 15 ; 14 ; 17 ; 16 ; 15 ; 14 ; 16 ; 15. Regrouper ces âges en classes d'égale amplitude 1 an ([14;15[, [15;16[, [16;17[, [17;18[) et donner les effectifs et les effectifs cumulés croissants.
+\end{enumerate}
+
+\medskip
+Observation : \dotfill
+
+\dotfill
+
+\dotfill \\
+\hline
+
+\end{longtable}
+
+\end{document}
