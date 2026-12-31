@@ -1,0 +1,625 @@
+% Fiche pédagogique de mathématiques — Classe de 3e
+% Leçon : Coordonnées et calculs dans un repère — FICHE N°20, LEÇON 7 (Outil vectoriel, géométrie analytique)
+% À coller / téléverser dans Overleaf (pdfLaTeX).
+% Tous les calculs des exercices, de l'évaluation et des remédiations ont été vérifiés.
+% Toutes les représentations demandées sont dessinées (TikZ).
+
+\documentclass[11pt]{article}
+
+\usepackage[a4paper,landscape,left=1cm,right=1cm,top=1.15cm,bottom=1.25cm,
+  headheight=0.65cm,headsep=0.35cm,footskip=0.85cm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage[french]{babel}
+\usepackage{mathptmx}
+\usepackage[table]{xcolor}
+\usepackage{array,tabularx,longtable}
+\usepackage{amsmath,amssymb}
+\usepackage{enumitem}
+\usepackage{fancyhdr}
+\usepackage{tikz}
+\usepackage{eso-pic}
+
+\definecolor{dkblue}{HTML}{1F4E78}
+\definecolor{dkred}{HTML}{C00000}
+\definecolor{lightgreen}{HTML}{E2EFDA}
+\definecolor{lightyellow}{HTML}{FFF2CC}
+\definecolor{cellgray}{HTML}{F2F2F2}
+\definecolor{peach}{HTML}{FCE4D6}
+\definecolor{seancefill}{HTML}{E6E6FF}
+\definecolor{watermark}{HTML}{E8E8E8}
+
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{2.5pt}
+\setlength{\tabcolsep}{4.5pt}
+\renewcommand{\arraystretch}{1.14}
+
+% Filigrane « Kodjone », comme sur la fiche témoin.
+\AddToShipoutPictureBG{%
+  \begin{tikzpicture}[remember picture,overlay]
+    \node[rotate=-32,text=watermark,opacity=0.65,
+      font=\fontsize{104}{104}\selectfont\bfseries]
+      at (current page.center) {Kodjone};
+  \end{tikzpicture}%
+}
+
+% En-tête et pied de page
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[C]{\textbf{\color{dkblue}\underline{FICHE PEDAGOGIQUE DE MATHEMATIQUES}}}
+\fancyfoot[R]{%
+  \begin{tikzpicture}[baseline=-0.75ex]
+    \node[draw=black,fill=peach,circle,inner sep=1.1pt]{\thepage};
+  \end{tikzpicture}\quad
+  \textit{\textbf{Maths 3\textsuperscript{e}}}%
+}
+\renewcommand{\headrulewidth}{0pt}
+\renewcommand{\footrulewidth}{0pt}
+
+% Commandes de mise en forme reprises de la fiche témoin
+\newcommand{\seance}[1]{%
+  \tikz[baseline=(n.base)]{%
+    \node[draw=dkblue,fill=seancefill,rounded corners=2pt,inner sep=2.5pt](n)
+      {\textbf{\color{dkblue}SEANCE #1}};}\par\vspace{2pt}%
+}
+\newcommand{\moment}[1]{{\color{dkblue}\textbf{#1}}\par}
+\newcommand{\tracetitle}[1]{{\color{dkred}\textbf{#1}}\par\vspace{1pt}}
+\newcommand{\exo}[1]{{\color{dkred}\textbf{\underline{#1}}}\par\vspace{1pt}}
+\newcommand{\resol}[1]{{\color{dkred}\textbf{#1}}\par\vspace{1pt}}
+\newcommand{\labelred}[1]{\textbf{\color{dkred}\underline{#1}}}
+\newcommand{\labelblack}[1]{\textbf{\underline{#1}}}
+\newcommand{\R}{$\mathbb{R}$}
+
+% --- Figures de la leçon Coordonnées et calculs dans un repère ---
+\newcommand{\figPlanRepere}{%
+\begin{center}
+\begin{tikzpicture}[x=0.8cm,y=0.8cm,font=\footnotesize]
+% quadrillage
+\foreach \i in {0,...,7} {\draw[gray!22] (\i,0) -- (\i,5.6);}
+\foreach \j in {0,...,5} {\draw[gray!22] (0,\j) -- (7,\j);}
+% axes
+\draw[->,thick] (-0.7,0) -- (7.6,0);
+\draw[->,thick] (0,-0.7) -- (0,6.0);
+\node[below left] at (0,0) {$O$};
+\foreach \i in {1,...,7} {\node[below] at (\i,-0.1) {$\i$};}
+\foreach \j in {1,...,5} {\node[left] at (-0.1,\j) {$\j$};}
+% points I et J du repere
+\fill (1,0) circle (1.8pt);
+\fill (0,1) circle (1.8pt);
+\node[above] at (1,0.12) {$I$};
+\node[right] at (0.12,1) {$J$};
+% lieux du plan
+\fill[blue!55!black] (2,1) circle (2.4pt);
+\node[anchor=west] at (2.18,1) {$A$};
+\fill[red!70!black] (6,4) circle (2.4pt);
+\node[anchor=west] at (6.18,4) {$B$};
+\fill[green!45!black] (1,5) circle (2.4pt);
+\node[anchor=west] at (1.18,5) {$C$};
+\fill[orange!75!black] (5,3) circle (2.4pt);
+\node[anchor=west] at (5.18,3) {$D$};
+\end{tikzpicture}
+\end{center}}
+
+\newcommand{\figCoordPoint}{%
+\begin{center}
+\begin{tikzpicture}[x=0.85cm,y=0.85cm,font=\footnotesize]
+\draw[->,thick] (-0.7,0) -- (5.6,0);
+\draw[->,thick] (0,-0.7) -- (0,4.6);
+\foreach \i in {1,...,5} {\draw (\i,0.09) -- (\i,-0.09);}
+\foreach \j in {1,...,4} {\draw (0.09,\j) -- (-0.09,\j);}
+\node[below left] at (0,0) {$O$};
+% vecteurs unitaires
+\draw[->,very thick,blue!55!black] (0,0) -- (1,0);
+\node[above] at (1,0.1) {$\vec{i}$};
+\draw[->,very thick,blue!55!black] (0,0) -- (0,1);
+\node[right] at (0.1,1) {$\vec{j}$};
+% point M et projections
+\fill[red!70!black] (4,3) circle (2.4pt);
+\draw[dashed,gray] (4,3) -- (4,0);
+\draw[dashed,gray] (4,3) -- (0,3);
+\node[anchor=west] at (4.18,3) {$M(x\,;y)$};
+\node[below] at (4,-0.12) {$x$};
+\node[left] at (-0.12,3) {$y$};
+\end{tikzpicture}
+\end{center}}
+
+\newcommand{\figCoordVecteur}{%
+\begin{center}
+\begin{tikzpicture}[x=0.85cm,y=0.85cm,font=\footnotesize]
+\foreach \i in {0,...,5} {\draw[gray!22] (\i,0) -- (\i,4);}
+\foreach \j in {0,...,4} {\draw[gray!22] (0,\j) -- (5,\j);}
+\draw[->,thick] (-0.7,0) -- (5.5,0);
+\draw[->,thick] (0,-0.7) -- (0,4.4);
+\node[below left] at (0,0) {$O$};
+\foreach \i in {1,...,5} {\node[below] at (\i,-0.1) {$\i$};}
+\foreach \j in {1,...,4} {\node[left] at (-0.1,\j) {$\j$};}
+\draw[dashed,gray] (1,1) -- (4,1);
+\draw[dashed,gray] (4,1) -- (4,3);
+\draw[->,very thick,blue!55!black] (1,1) -- (4,3);
+\fill[blue!55!black] (1,1) circle (2.4pt);
+\fill[blue!55!black] (4,3) circle (2.4pt);
+\node[below left] at (1,1) {$A$};
+\node[above right] at (4,3) {$B$};
+\node at (2.5,0.6) {$+3$};
+\node at (4.4,2) {$+2$};
+\node[anchor=west] at (0.15,4.15) {$\overrightarrow{AB}=(3\,;2)$};
+\end{tikzpicture}
+\end{center}}
+
+\newcommand{\figMilieu}{%
+\begin{center}
+\begin{tikzpicture}[x=0.85cm,y=0.85cm,font=\footnotesize]
+\draw[->,thick] (-0.7,0) -- (6.2,0);
+\draw[->,thick] (0,-0.7) -- (0,5.2);
+\node[below left] at (0,0) {$O$};
+\foreach \i in {1,...,6} {\node[below] at (\i,-0.1) {$\i$};}
+\foreach \j in {1,...,5} {\node[left] at (-0.1,\j) {$\j$};}
+\draw[very thick,green!45!black] (1,4) -- (5,2);
+\fill[green!45!black] (1,4) circle (2.4pt);
+\fill[green!45!black] (5,2) circle (2.4pt);
+\fill[red!70!black] (3,3) circle (2.6pt);
+\node[above left] at (1,4) {$C$};
+\node[above right] at (5,2) {$D$};
+\node[above] at (3,3.12) {$M$};
+\end{tikzpicture}
+\end{center}}
+
+\newcommand{\figDistance}{%
+\begin{center}
+\begin{tikzpicture}[x=0.85cm,y=0.85cm,font=\footnotesize]
+\draw[->,thick] (-0.7,0) -- (6.4,0);
+\draw[->,thick] (0,-0.7) -- (0,5.0);
+\node[below left] at (0,0) {$O$};
+\foreach \i in {1,...,6} {\node[below] at (\i,-0.1) {$\i$};}
+\foreach \j in {1,...,5} {\node[left] at (-0.1,\j) {$\j$};}
+\draw[dashed,gray] (1,1) -- (5,1);
+\draw[dashed,gray] (5,1) -- (5,4);
+\draw (4.62,1) -- (4.62,1.38) -- (5,1.38);
+\draw[very thick,red!70!black] (1,1) -- (5,4);
+\fill[red!70!black] (1,1) circle (2.4pt);
+\fill[red!70!black] (5,4) circle (2.4pt);
+\node[below left] at (1,1) {$A$};
+\node[above right] at (5,4) {$B$};
+\node at (3,0.6) {$4$};
+\node at (5.42,2.5) {$3$};
+\node at (2.5,2.95) {$5$};
+\end{tikzpicture}
+\end{center}}
+
+\begin{document}
+\fontsize{9}{11}\selectfont
+% ===== Tableau d'identification =====
+\begin{tabularx}{\textwidth}{|X|X|X|}
+\hline
+\rowcolor{cellgray}
+\labelred{NOM} : Kodjone \quad \labelred{GRADE} : PCEG &
+\labelred{DRE} : PLO &
+\labelred{FICHE N\textsuperscript{o}} : 20 \\
+\hline
+\rowcolor{cellgray}
+\labelred{PRENOM} : Kodjo &
+\labelred{IESG} : Kpalimé &
+\labelred{DISCIPLINE} : MATHS \\
+\hline
+\rowcolor{cellgray}
+\labelred{CONTACT} : 93 15 01 78 &
+\labelred{ETABLISSEMENT} : lycée Kpeta &
+\labelred{CLASSE} : 3\textsuperscript{e} \\
+\hline
+\labelred{EFFECTIF} : \quad \labelred{G} : ...... \qquad \labelred{F} : ...... \qquad \labelred{T} : ...... &
+\labelred{ANNEE SCOLAIRE} : 2026--2027 &
+\labelred{SEMAINE} : ...... \\
+\hline
+\end{tabularx}
+
+\vspace{3pt}
+
+% ===== Informations générales de la leçon =====
+\begin{tabularx}{\textwidth}{|X|}
+\hline
+\labelblack{COMPETENCE TERMINALE 1} : \textit{Résoudre des problèmes faisant appel aux configurations de l'espace et du plan, aux applications du plan, à l'outil vectoriel et à la géométrie analytique.} \\
+\hline
+\labelblack{THEME 4 : OUTIL VECTORIEL, GÉOMÉTRIE ANALYTIQUE} \\
+\hline
+\labelblack{LEÇON 7 :}
+\hfill
+\fcolorbox{black}{peach}{\textbf{COORDONNÉES ET CALCULS DANS UN REPÈRE}}
+\hfill{} \\
+\hline
+\labelblack{NOMBRE DE SEANCES} : 5 \qquad
+\labelblack{DUREE D'UNE SEANCE} : 55 min \\
+\hline
+\labelblack{SUPPORTS DIDACTIQUES PRINCIPAUX} : Énoncé de la situation d'apprentissage ; Programme et guide d'exécution de mathématiques 3\textsuperscript{e} ; CIAM ; CARGO \\
+\hline
+\labelblack{MATERIEL DIDACTIQUE ORDINAIRE} : Ardoise ; cahier d'exercices ; crayon ; gomme \\
+\hline
+\labelblack{MATERIEL DIDACTIQUE ADAPTE} : Règle graduée ; papier millimétré ; calculatrices \\
+\hline
+\labelblack{CONSIGNE POUR LE PROFESSEUR DE SUIVI} : ........................................................................................................................ \\
+\hline
+\labelblack{PREREQUIS} : repérage et coordonnées d'un point dans un repère orthonormé (4\textsuperscript{e}) ; vecteurs : somme, produit par un nombre réel, vecteurs égaux, colinéaires, orthogonaux (Leçon 5) ; théorème de Pythagore ; racine carrée d'un nombre positif (Leçon 3). \\
+\hline
+\end{tabularx}
+
+\vspace{4pt}
+
+% ===== Tableau Capacités / Contenus (limité à la leçon) =====
+\begin{tabularx}{\textwidth}{|>{\raggedright\arraybackslash}p{0.24\textwidth}|X|}
+\hline
+\rowcolor{lightyellow}
+\multicolumn{1}{|c|}{\textbf{Capacités}} &
+\multicolumn{1}{c|}{\textbf{Contenus}} \\
+\hline
+Reconnaître / Identifier &
+Coordonnées d'un point dans un repère ; coordonnées d'un vecteur : définition, notation. \\
+\hline
+Lire &
+Lecture sur un graphique des coordonnées d'un vecteur (déplacement parallèle aux axes). \\
+\hline
+Calculer &
+Coordonnées de $\overrightarrow{AB}$ connaissant celles de $A$ et de $B$ ; coordonnées d'une somme de vecteurs ; coordonnées du produit d'un vecteur par un nombre réel ; coordonnées du milieu d'un segment ; distance entre deux points et norme d'un vecteur (dans un repère orthonormé). \\
+\hline
+Justifier &
+Vecteurs égaux ; vecteurs colinéaires ; vecteurs orthogonaux (dans un repère orthonormé) à l'aide des coordonnées. \\
+\hline
+\end{tabularx}
+
+\vspace{4pt}
+
+{\color{dkred}\textbf{\underline{Stratégie pédagogique}}} : Observation et manipulation en petits groupes ; Méthode démonstrative ; Faire faire (travail individuel) ; Proposer des situations conduisant aux calculs de coordonnées dans un repère orthonormé.
+
+\vspace{3pt}
+
+% ===== Grand tableau didactique =====
+\fontsize{9}{11}\selectfont
+\renewcommand{\arraystretch}{1.13}
+\setlength{\LTpost}{0pt}
+\begin{longtable}{
+  |p{0.130\textwidth}
+  |p{0.200\textwidth}
+  |p{0.200\textwidth}
+  |p{0.425\textwidth}|}
+\hline
+\multicolumn{1}{|c|}{\cellcolor{lightgreen}{\textbf{\color{dkred}Moment didactique}}} &
+\multicolumn{1}{c|}{\cellcolor{lightgreen}{\textbf{\color{dkred}Activité de l'enseignant}}} &
+\multicolumn{1}{c|}{\cellcolor{lightgreen}{\textbf{\color{dkred}Activité de l'élève}}} &
+\multicolumn{1}{c|}{\cellcolor{lightgreen}{\textbf{\color{dkred}Trace écrite}}} \\
+\hline
+\endfirsthead
+\hline
+\multicolumn{1}{|c|}{\cellcolor{lightgreen}{\textbf{\color{dkred}Moment didactique}}} &
+\multicolumn{1}{c|}{\cellcolor{lightgreen}{\textbf{\color{dkred}Activité de l'enseignant}}} &
+\multicolumn{1}{c|}{\cellcolor{lightgreen}{\textbf{\color{dkred}Activité de l'élève}}} &
+\multicolumn{1}{c|}{\cellcolor{lightgreen}{\textbf{\color{dkred}Trace écrite}}} \\
+\hline
+\endhead
+
+% ---------- SÉANCE 1 ----------
+\seance{1}
+\moment{Prés requis (5 min)} &
+\exo{Exercice} : a) Un triangle rectangle a pour côtés de l'angle droit $3$ et $4$ : calculer son hypoténuse. b) Dans un repère orthonormé, placer $M(3;2)$ et indiquer l'abscisse et l'ordonnée de $N(-2;3)$. &
+\resol{Résolution} : a) Hypoténuse $=\sqrt{3^2+4^2}=\sqrt{25}=5$. b) $M$ : $3$ unités à droite de $O$ et $2$ unités au-dessus de $(Ox)$ ; $N$ : abscisse $-2$, ordonnée $3$. &
+Rappel des classes antérieures : repérage et coordonnées d'un point en 4\textsuperscript{e} ; théorème de Pythagore ; vecteurs : somme, produit par un réel, égalité, colinéarité, orthogonalité (Leçon 5). \\
+\hline
+
+\moment{Présentation de la situation problème (5 min)} &
+Présenter la situation, puis la lire à haute voix en insistant sur le plan quadrillé et les quatre lieux. Consigne du guide : renforcer et clarifier les notions de repérage (repère, coordonnées d'un point), déjà installées en classe de 4\textsuperscript{e}. &
+Lire la situation et repérer les quatre lieux du plan, l'origine $O$ et les axes gradués. &
+\tracetitle{Situation d'apprentissage}
+Le club de cartographie du collège dessine le plan du quartier sur un repère orthonormé d'origine $O$ (figure ci-dessous). Sur le plan : le collège $A$, la bibliothèque $B$, le marché $C$ et le rond-point $D$. Une unité de longueur sur le plan vaut $100$ m dans le quartier.
+
+\figPlanRepere
+
+\textbf{Question 1.}
+\begin{enumerate}[label=\arabic*),leftmargin=*,nosep]
+\item Lire les coordonnées des points $A$, $B$, $C$ et $D$.
+\item Lire les coordonnées du vecteur $\overrightarrow{AB}$ sur le graphique, par un déplacement parallèle aux axes.
+\end{enumerate}
+
+\textbf{Question 2.}
+\begin{enumerate}[label=\arabic*),leftmargin=*,nosep]
+\item Calculer les coordonnées des vecteurs $\overrightarrow{AB}$ et $\overrightarrow{AC}$.
+\item En déduire les coordonnées de $\overrightarrow{AB}+\overrightarrow{AC}$ et de $2\overrightarrow{AB}$.
+\end{enumerate}
+
+\textbf{Question 3.} Le groupe veut se donner rendez-vous au milieu du trajet du marché $C$ au rond-point $D$, puis se rendre du collège $A$ à la bibliothèque $B$.
+\begin{enumerate}[label=\arabic*),leftmargin=*,nosep]
+\item Déterminer les coordonnées du point de rendez-vous.
+\item Calculer, en mètres, la distance du collège $A$ à la bibliothèque $B$.
+\end{enumerate} \\
+\hline
+
+\moment{Appropriation et organisation du travail (5 min)} &
+Faire expliquer les mots : repère orthonormé, origine, abscisse, ordonnée, déplacement parallèle aux axes, coordonnées d'un vecteur, milieu d'un segment, norme d'un vecteur ; puis répondre aux questions de compréhension. Consigne du guide : renforcer les notions de repérage déjà installées en 4\textsuperscript{e}. &
+Poser des questions de compréhension ; repérer les tâches (lire des coordonnées, calculer un vecteur, un milieu, une distance). &
+Vocabulaire à construire : repère orthonormé $(O,I,J)$ ; abscisse et ordonnée d'un point ; coordonnées d'un vecteur ; somme et produit d'un vecteur par un réel ; milieu d'un segment ; distance entre deux points ; norme d'un vecteur. \\
+\hline
+
+\moment{Travail individuel (5 min)} &
+Donner la situation aux élèves et les laisser chercher seuls, sans aide immédiate. &
+Chercher individuellement un début de résolution des trois questions. &
+Recherches individuelles des élèves. \\
+\hline
+
+\moment{Travail en groupe (15 min)} &
+Distribuer papier millimétré, règles graduées et calculatrices. Circuler, observer les lectures tentées, les déplacements parallèles aux axes et les premiers calculs. &
+Manipuler en petits groupes ; chercher des réponses aux trois questions et préparer une présentation. &
+Essais et calculs des groupes. \\
+\hline
+
+\moment{Mise en commun des premières recherches (20 min)} &
+Faire présenter les premières lectures et les premiers calculs, relever les accords et les difficultés, puis organiser la suite : la question 1 sera résolue et institutionnalisée à la séance 2, la question 2 à la séance 3, la question 3 à la séance 4 ; la séance 5 sera consacrée à l'évaluation et à la remédiation. &
+Présenter les coordonnées lues sur le plan et les calculs tentés ; comparer les méthodes. &
+\textbf{Bilan provisoire}\par
+Le repérage d'un point (4\textsuperscript{e}) permet de lire les coordonnées des points du plan, mais il reste à systématiser : lire les coordonnées d'un vecteur par un déplacement parallèle aux axes ; calculer les coordonnées de $\overrightarrow{AB}$, d'une somme de vecteurs et du produit d'un vecteur par un nombre réel ; justifier l'égalité de deux vecteurs ; déterminer le milieu d'un segment ; calculer une distance entre deux points et la norme d'un vecteur dans un repère orthonormé ; justifier la colinéarité et l'orthogonalité de deux vecteurs.\par
+Organisation retenue : question 1 à la séance 2 ; question 2 à la séance 3 ; question 3 à la séance 4 ; évaluation et remédiation à la séance 5. \\
+\hline
+
+% ---------- SÉANCE 2 ----------
+\seance{2}
+\moment{Synthèse : question 1} &
+Faire rappeler la courte situation et le plan quadrillé. Faire lire les coordonnées des quatre points, puis le déplacement de $A$ vers $B$ parallèle aux axes, avant de valider la synthèse de la question 1. &
+Présenter les coordonnées de $A$, $B$, $C$, $D$ et les coordonnées lues de $\overrightarrow{AB}$. &
+\tracetitle{Synthèse : résolution de la question 1}
+\textbf{1a)} $A(2;1)$ ; $B(6;4)$ ; $C(1;5)$ ; $D(5;3)$.
+
+\textbf{1b)} De $A$ vers $B$ : $+4$ parallèlement à $(Ox)$ et $+3$ parallèlement à $(Oy)$ : $\overrightarrow{AB}=(4;3)$. \\
+\hline
+
+\moment{Institutionnalisation} &
+Méthode démonstrative ; faire faire (travail individuel). Consigne du guide : faire lire sur un graphique des coordonnées d'un vecteur, en utilisant le déplacement d'un point vers un autre parallèlement aux axes du repère.
+
+\textbf{Évaluations visées (guide)} : détermination des coordonnées d'un point ; lecture graphique des coordonnées d'un vecteur. &
+Écrire et lire les coordonnées d'un point dans un repère orthonormé ; lire les coordonnées d'un vecteur sur un graphique. &
+\tracetitle{1) Repère orthonormé et coordonnées d'un point}
+On appelle \textbf{repère orthonormé} du plan un repère $(O,I,J)$ dont les axes $(OI)$ et $(OJ)$ sont perpendiculaires et gradués avec la même unité de longueur. On note $\vec{i}=\overrightarrow{OI}$ et $\vec{j}=\overrightarrow{OJ}$.
+
+Les coordonnées d'un point $M$ sont le couple $(x;y)$ où $x$ est l'\textbf{abscisse} de $M$ (déplacement parallèlement à $(Ox)$ depuis $O$) et $y$ son \textbf{ordonnée} (déplacement parallèlement à $(Oy)$ depuis $O$). On note $M(x;y)$.
+
+\figCoordPoint
+
+\tracetitle{2) Coordonnées d'un vecteur : définition et lecture graphique}
+Pour passer d'un point $A$ à un point $B$ en se déplaçant parallèlement aux axes, on effectue $x$ unités parallèlement à $(Ox)$ et $y$ unités parallèlement à $(Oy)$, dans les sens positifs ou négatifs selon les cas. Les coordonnées du vecteur $\overrightarrow{AB}$ sont le couple $(x;y)$ de ces deux nombres. Notation : $\overrightarrow{AB}=\binom{x}{y}$, et on lit « $\overrightarrow{AB}$ a pour coordonnées $(x;y)$ ».
+
+\figCoordVecteur
+
+Exemple lu sur le graphique : $\overrightarrow{AB}=(3;2)$ : $+3$ parallèlement à $(Ox)$ et $+2$ parallèlement à $(Oy)$. \\
+\hline
+
+\moment{Exercice d'application} &
+Proposer les lectures sur le plan de la situation et sur le graphique de l'institutionnalisation, circuler, vérifier les déplacements parallèles aux axes, puis corriger collectivement. &
+Lire les coordonnées des vecteurs $\overrightarrow{CD}$ et $\overrightarrow{AC}$ sur le plan ; décrire un déplacement de coordonnées $(5;-2)$. &
+\exo{Exercice d'application}
+\begin{enumerate}[label=\arabic*),leftmargin=*,nosep]
+\item Sur le plan de la situation, lire les coordonnées des vecteurs $\overrightarrow{CD}$ et $\overrightarrow{AC}$.
+\item Un vecteur a pour coordonnées $(5;-2)$. Décrire le déplacement parallèlement aux axes qui le représente.
+\end{enumerate}
+\resol{Résolution}
+1) $\overrightarrow{CD}$ : de $C(1;5)$ vers $D(5;3)$ : $+4$ parallèlement à $(Ox)$, $-2$ parallèlement à $(Oy)$ : $\overrightarrow{CD}=(4;-2)$. $\overrightarrow{AC}$ : de $A(2;1)$ vers $C(1;5)$ : $-1$ parallèlement à $(Ox)$, $+4$ parallèlement à $(Oy)$ : $\overrightarrow{AC}=(-1;4)$.
+
+2) $+5$ parallèlement à $(Ox)$ (sens positif) et $-2$ parallèlement à $(Oy)$ (2 unités dans le sens négatif). \\
+\hline
+
+\moment{Exercice de maison} &
+Donner les lectures à domicile et exiger la description des déplacements parallèles aux axes. &
+Donner abscisses et ordonnées de points ; lire un vecteur sur un graphique. &
+\exo{Exercice de maison}
+\begin{enumerate}[label=\arabic*),leftmargin=*,nosep]
+\item Dans un repère orthonormé, donner l'abscisse et l'ordonnée de $E(-2;3)$ puis de $F(3;-1)$.
+\item Sur le graphique de l'institutionnalisation (figure du vecteur $\overrightarrow{AB}$), lire les coordonnées de ce vecteur.
+\end{enumerate}
+\resol{Résolution}
+1) $E$ : abscisse $-2$, ordonnée $3$. $F$ : abscisse $3$, ordonnée $-1$.
+
+2) $\overrightarrow{AB}=(3;2)$ : $+3$ parallèlement à $(Ox)$, $+2$ parallèlement à $(Oy)$. \\
+\hline
+
+% ---------- SÉANCE 3 ----------
+\seance{3}
+\moment{Synthèse : question 2} &
+Faire rappeler brièvement la situation et les points du plan. Faire calculer les coordonnées de $\overrightarrow{AB}$ et $\overrightarrow{AC}$ à partir de celles des points, puis en déduire la somme et le produit $2\overrightarrow{AB}$, avant de valider la synthèse de la question 2. &
+Présenter les calculs des coordonnées des deux vecteurs, de leur somme et du double de $\overrightarrow{AB}$. &
+\tracetitle{Synthèse : résolution de la question 2}
+\textbf{2a)} $\overrightarrow{AB}=(6-2\,;4-1)=(4;3)$. $\overrightarrow{AC}=(1-2\,;5-1)=(-1;4)$.
+
+\textbf{2b)} $\overrightarrow{AB}+\overrightarrow{AC}=(4+(-1)\,;3+4)=(3;7)$. $2\overrightarrow{AB}=(2\times4\,;2\times3)=(8;6)$. \\
+\hline
+
+\moment{Institutionnalisation} &
+Méthode démonstrative ; faire faire (travail individuel). Consigne du guide : s'appuyer sur les déplacements parallèles aux axes et sur les couples de coordonnées pour faire établir les règles de calcul des coordonnées d'un vecteur, d'une somme et d'un produit.
+
+\textbf{Évaluations visées (guide)} : calculs des coordonnées d'un vecteur $\overrightarrow{AB}$, d'une somme de vecteurs, du produit d'un vecteur par un nombre réel ; justification de vecteurs égaux. &
+Calculer des coordonnées de vecteurs à partir de celles des points ; calculer somme et produit ; justifier l'égalité de deux vecteurs. &
+\tracetitle{1) Coordonnées du vecteur $\overrightarrow{AB}$}
+Si $A(x_A;y_A)$ et $B(x_B;y_B)$, alors le déplacement de $A$ vers $B$ est de $x_B-x_A$ parallèlement à $(Ox)$ et de $y_B-y_A$ parallèlement à $(Oy)$ : $\overrightarrow{AB}=(x_B-x_A\,;y_B-y_A)$, soit $\overrightarrow{AB}=\dbinom{x_B-x_A}{y_B-y_A}$.
+
+Exemple (figure ci-dessous) : $A(1;1)$, $B(4;3)$ : $\overrightarrow{AB}=(4-1\,;3-1)=(3;2)$, comme lu graphiquement à la séance 2.
+
+\figCoordVecteur
+
+\tracetitle{2) Somme de vecteurs et produit par un nombre réel}
+Si $\vec{u}=(x;y)$ et $\vec{v}=(x';y')$, alors $\vec{u}+\vec{v}=(x+x';y+y')$ : on additionne les coordonnées deux à deux.
+
+Si $k$ est un nombre réel, alors $k\vec{u}=(kx;ky)$ : on multiplie chaque coordonnée par $k$.
+
+\tracetitle{3) Vecteurs égaux}
+Deux vecteurs sont égaux si et seulement si ils ont les mêmes coordonnées. Pour justifier que $\overrightarrow{AB}=\overrightarrow{CD}$, on calcule les coordonnées des deux vecteurs et on vérifie qu'elles sont identiques. \\
+\hline
+
+\moment{Exercice d'application} &
+Proposer les calculs, circuler, vérifier les différences $x_B-x_A$ et $y_B-y_A$ et les justifications d'égalité, puis corriger collectivement. &
+Calculer des coordonnées de vecteurs ; tester une égalité de vecteurs ; calculer somme et produits. &
+\exo{Exercice d'application}
+\begin{enumerate}[label=\arabic*),leftmargin=*,nosep]
+\item $A(1;2)$, $B(5;5)$, $C(3;1)$, $D(7;4)$ : calculer $\overrightarrow{AB}$ et $\overrightarrow{CD}$. Les vecteurs $\overrightarrow{AB}$ et $\overrightarrow{CD}$ sont-ils égaux ? Justifier.
+\item Soient $\vec{u}=(3;-1)$ et $\vec{v}=(2;4)$. Calculer $\vec{u}+\vec{v}$, $3\vec{u}$ et $-2\vec{v}$.
+\end{enumerate}
+\resol{Résolution}
+1) $\overrightarrow{AB}=(5-1\,;5-2)=(4;3)$. $\overrightarrow{CD}=(7-3\,;4-1)=(4;3)$. Mêmes coordonnées : $\overrightarrow{AB}=\overrightarrow{CD}$, les vecteurs sont égaux.
+
+2) $\vec{u}+\vec{v}=(3+2\,;-1+4)=(5;3)$. $3\vec{u}=(9;-3)$. $-2\vec{v}=(-4;-8)$. \\
+\hline
+
+\moment{Exercice de maison} &
+Donner les calculs à domicile et exiger l'écriture des différences de coordonnées. &
+Calculer un vecteur à partir de ses extrémités ; calculer somme et produit. &
+\exo{Exercice de maison}
+\begin{enumerate}[label=\arabic*),leftmargin=*,nosep]
+\item $A(-2;3)$, $B(4;-1)$ : calculer les coordonnées de $\overrightarrow{AB}$.
+\item Soient $\vec{u}=(-2;5)$ et $\vec{v}=(4;-1)$. Calculer $\vec{u}+\vec{v}$ et $2\vec{u}$.
+\end{enumerate}
+\resol{Résolution}
+1) $\overrightarrow{AB}=(4-(-2)\,;-1-3)=(6;-4)$.
+
+2) $\vec{u}+\vec{v}=(-2+4\,;5+(-1))=(2;4)$. $2\vec{u}=(-4;10)$. \\
+\hline
+
+% ---------- SÉANCE 4 ----------
+\seance{4}
+\moment{Synthèse : question 3} &
+Faire rappeler le plan et les coordonnées des points $A$, $B$, $C$, $D$. Faire déterminer le milieu de $[CD]$ par les coordonnées, puis la distance $AB$ par Pythagore, avant de valider la synthèse de la question 3. &
+Présenter les coordonnées du milieu de $[CD]$ et la distance du collège à la bibliothèque en mètres. &
+\tracetitle{Synthèse : résolution de la question 3}
+\textbf{3a)} $C(1;5)$, $D(5;3)$ : milieu de $[CD]$ $=\left(\frac{1+5}{2};\frac{5+3}{2}\right)=(3;4)$.
+
+\textbf{3b)} $\overrightarrow{AB}=(4;3)$ : $AB=\sqrt{4^2+3^2}=\sqrt{25}=5$ unités, soit $5\times100=500$ m. \\
+\hline
+
+\moment{Institutionnalisation} &
+Méthode démonstrative ; faire faire (travail individuel). Consigne du guide : établir, dans un repère orthonormé, les propriétés du milieu, de la distance entre deux points et de la norme d'un vecteur ; justifier la colinéarité et l'orthogonalité par les coordonnées.
+
+\textbf{Évaluations visées (guide)} : calculs du milieu d'un segment, de la distance entre deux points, de la norme d'un vecteur ; justifications de vecteurs colinéaires et orthogonaux. &
+Calculer un milieu, une distance, une norme ; justifier une colinéarité ou une orthogonalité par les coordonnées. &
+\tracetitle{1) Coordonnées du milieu d'un segment}
+Si $A(x_A;y_A)$ et $B(x_B;y_B)$, le milieu $M$ du segment $[AB]$ a pour coordonnées $M\left(\frac{x_A+x_B}{2};\frac{y_A+y_B}{2}\right)$ : on fait la moyenne des coordonnées des extrémités.
+
+\figMilieu
+
+Exemple : $C(1;4)$, $D(5;2)$ : milieu $=\left(\frac{1+5}{2};\frac{4+2}{2}\right)=(3;3)$.
+
+\tracetitle{2) Distance entre deux points dans un repère orthonormé}
+Si $A(x_A;y_A)$ et $B(x_B;y_B)$, alors $AB=\sqrt{(x_B-x_A)^2+(y_B-y_A)^2}$ (théorème de Pythagore dans le triangle rectangle formé par les déplacements parallèles aux axes).
+
+\figDistance
+
+Exemple : $A(1;1)$, $B(5;4)$ : $AB=\sqrt{(5-1)^2+(4-1)^2}=\sqrt{4^2+3^2}=5$.
+
+\tracetitle{3) Norme d'un vecteur}
+La norme d'un vecteur $\overrightarrow{AB}$ est la distance $AB$ : $\|\overrightarrow{AB}\|=AB$. Pour $\vec{u}=(x;y)$ : $\|\vec{u}\|=\sqrt{x^2+y^2}$.
+
+Exemple : $\overrightarrow{AC}=(-1;4)$ : $\|\overrightarrow{AC}\|=\sqrt{(-1)^2+4^2}=\sqrt{17}\approx4{,}12$.
+
+\tracetitle{4) Colinéaires et orthogonaux par les coordonnées}
+Deux vecteurs non nuls sont \textbf{colinéaires} si et seulement si l'un est le produit de l'autre par un nombre réel ($\vec{v}=k\vec{u}$) : leurs coordonnées sont proportionnelles. Exemple : $\vec{u}=(2;1)$, $\vec{v}=(6;3)=3\vec{u}$ : colinéaires.
+
+Dans un repère orthonormé, $\vec{u}=(x;y)$ et $\vec{v}=(x';y')$ sont \textbf{orthogonaux} si et seulement si $xx'+yy'=0$. Exemple : $\vec{u}=(2;1)$, $\vec{w}=(1;-2)$ : $2\times1+1\times(-2)=0$ : orthogonaux. \\
+\hline
+
+\moment{Exercice d'application} &
+Proposer les calculs, circuler, vérifier les moyennes des coordonnées, les carrés des différences et les critères de colinéarité et d'orthogonalité, puis corriger collectivement. &
+Calculer un milieu et une distance ; justifier colinéarité et orthogonalité. &
+\exo{Exercice d'application}
+\begin{enumerate}[label=\arabic*),leftmargin=*,nosep]
+\item $A(1;3)$, $B(5;1)$ : déterminer le milieu de $[AB]$ et calculer la distance $AB$ (valeur approchée au centième).
+\item Soient $\vec{u}=(2;1)$, $\vec{v}=(6;3)$ et $\vec{w}=(1;-2)$. Les vecteurs $\vec{u}$ et $\vec{v}$ sont-ils colinéaires ? Les vecteurs $\vec{u}$ et $\vec{w}$ sont-ils orthogonaux ? Justifier.
+\end{enumerate}
+\resol{Résolution}
+1) Milieu de $[AB]$ $=\left(\frac{1+5}{2};\frac{3+1}{2}\right)=(3;2)$. $\overrightarrow{AB}=(5-1\,;1-3)=(4;-2)$ : $AB=\sqrt{4^2+(-2)^2}=\sqrt{20}\approx4{,}47$ unités.
+
+2) $\vec{v}=(6;3)=3\times(2;1)=3\vec{u}$ : $\vec{u}$ et $\vec{v}$ sont colinéaires. $2\times1+1\times(-2)=0$ : $\vec{u}$ et $\vec{w}$ sont orthogonaux. \\
+\hline
+
+\moment{Exercice de maison} &
+Donner les calculs à domicile et exiger les valeurs approchées à la calculatrice. &
+Calculer un milieu et une distance ; calculer une norme. &
+\exo{Exercice de maison}
+\begin{enumerate}[label=\arabic*),leftmargin=*,nosep]
+\item $A(-3;2)$, $B(5;4)$ : déterminer le milieu de $[AB]$ et calculer la distance $AB$ (valeur approchée au centième).
+\item Soit $\vec{u}=(3;4)$ : calculer la norme $\|\vec{u}\|$.
+\end{enumerate}
+\resol{Résolution}
+1) Milieu de $[AB]$ $=\left(\frac{-3+5}{2};\frac{2+4}{2}\right)=(1;3)$. $\overrightarrow{AB}=(5-(-3)\,;4-2)=(8;2)$ : $AB=\sqrt{8^2+2^2}=\sqrt{68}\approx8{,}25$.
+
+2) $\|\vec{u}\|=\sqrt{3^2+4^2}=\sqrt{25}=5$. \\
+\hline
+
+% ---------- SÉANCE 5 ----------
+\seance{5}
+\moment{Évaluation et remédiation} &
+Faire rappeler le repère orthonormé et les coordonnées d'un point, les coordonnées d'un vecteur (lecture graphique et calculs), la somme et le produit d'un vecteur par un réel, le milieu d'un segment, la distance entre deux points et la norme d'un vecteur, ainsi que les justifications d'égalité, de colinéarité et d'orthogonalité. Soumettre l'évaluation ci-contre (35 min), ramasser les copies, corriger collectivement les points sensibles, puis proposer les exercices de remédiation (20 min) selon les difficultés observées. &
+Composer individuellement, puis travailler les remédiations nécessaires selon les difficultés rencontrées. &
+\tracetitle{Résolution de l'évaluation et des remédiations}
+
+\textbf{Exercice 1 :} $\overrightarrow{AB}=(6-2\,;2-(-1))=(4;3)$. Milieu de $[AB]$ $=\left(\frac{2+6}{2};\frac{-1+2}{2}\right)=(4;0{,}5)$.
+
+\textbf{Exercice 2 :} $\vec{u}+\vec{v}=(2+1\,;-3+4)=(3;1)$. $3\vec{v}=(3\times1\,;3\times4)=(3;12)$.
+
+\textbf{Exercice 3 :} a) $\overrightarrow{AB}=(4;3)$ : $AB=\sqrt{4^2+3^2}=5$. b) $\overrightarrow{AC}=(2-1\,;5-1)=(1;4)$ : $\|\overrightarrow{AC}\|=\sqrt{1^2+4^2}=\sqrt{17}\approx4{,}12$. c) Milieu de $[BC]$ $=\left(\frac{5+2}{2};\frac{4+5}{2}\right)=(3{,}5;4{,}5)$.
+
+\textbf{Exercice 4 :} a) $\vec{v}=(6;9)=3\times(2;3)=3\vec{u}$ : $\vec{u}$ et $\vec{v}$ sont colinéaires. b) $2\times3+3\times(-2)=0$ : $\vec{u}$ et $\vec{w}$ sont orthogonaux (repère orthonormé). c) $\overrightarrow{DE}=(3-1\,;3-0)=(2;3)=\vec{u}$ : $\overrightarrow{DE}$ et $\vec{u}$ sont égaux.
+
+\textbf{Remédiations :} 1) Point : abscisse = déplacement horizontal depuis $O$, ordonnée = déplacement vertical. Vecteur : déplacement parallèlement aux axes de son origine vers son extrémité.
+
+2) $\overrightarrow{AB}=(7-3\,;5-2)=(4;3)$. Milieu de $[AB]$ $=\left(\frac{3+7}{2};\frac{2+5}{2}\right)=(5;3{,}5)$.
+
+3) $\vec{u}+\vec{v}=(-1+4\,;2+(-1))=(3;1)$. $2\vec{u}=(-2;4)$.
+
+4) $\overrightarrow{AB}=(3;4)$ : $AB=\sqrt{3^2+4^2}=5$. $1\times2+2\times(-1)=0$ : $\vec{u}$ et $\vec{w}$ sont orthogonaux.
+
+Remédiations attendues : pour lire des coordonnées, toujours partir de $O$ (point) ou de l'origine du vecteur et compter parallèlement aux axes, avec les signes ; pour $\overrightarrow{AB}$, écrire systématiquement $(x_B-x_A\,;y_B-y_A)$ ; pour un milieu, faire la moyenne des deux coordonnées séparément ; pour une distance ou une norme, calculer $\sqrt{(\Delta x)^2+(\Delta y)^2}$ puis seulement arrondir ; pour justifier, comparer les couples (égalité), chercher le facteur $k$ (colinéarité) ou calculer $xx'+yy'$ (orthogonalité). \\
+\hline
+
+\moment{Évaluation (35 min) et remédiation (20 min)} &
+Surveiller l'évaluation, corriger les points sensibles et organiser ensuite le travail de remédiation en fonction des erreurs observées. &
+Traiter d'abord l'évaluation, puis les exercices de remédiation qui correspondent aux difficultés rencontrées. &
+\tracetitle{Évaluation (35 min)}
+
+\textbf{Exercice 1 (4 pts)}\par
+Soient $A(2;-1)$ et $B(6;2)$.
+\begin{enumerate}[label=\arabic*),leftmargin=*,nosep]
+\item Calculer les coordonnées du vecteur $\overrightarrow{AB}$.
+\item Déterminer les coordonnées du milieu du segment $[AB]$.
+\end{enumerate}
+
+\textbf{Exercice 2 (4 pts)}\par
+Soient $\vec{u}=(2;-3)$ et $\vec{v}=(1;4)$.
+\begin{enumerate}[label=\arabic*),leftmargin=*,nosep]
+\item Calculer les coordonnées de $\vec{u}+\vec{v}$.
+\item Calculer les coordonnées de $3\vec{v}$.
+\end{enumerate}
+
+\textbf{Exercice 3 (6 pts)}\par
+Soient $A(1;1)$, $B(5;4)$ et $C(2;5)$.
+\begin{enumerate}[label=\arabic*),leftmargin=*,nosep]
+\item Calculer la distance $AB$.
+\item Calculer la norme du vecteur $\overrightarrow{AC}$ (valeur approchée au centième).
+\item Déterminer les coordonnées du milieu du segment $[BC]$.
+\end{enumerate}
+
+\textbf{Exercice 4 (6 pts)}\par
+Soient $\vec{u}=(2;3)$, $\vec{v}=(6;9)$, $\vec{w}=(3;-2)$, $D(1;0)$ et $E(3;3)$.
+\begin{enumerate}[label=\arabic*),leftmargin=*,nosep]
+\item Les vecteurs $\vec{u}$ et $\vec{v}$ sont-ils colinéaires ? Justifier.
+\item Les vecteurs $\vec{u}$ et $\vec{w}$ sont-ils orthogonaux ? Justifier.
+\item Les vecteurs $\overrightarrow{DE}$ et $\vec{u}$ sont-ils égaux ? Justifier.
+\end{enumerate}
+
+\medskip
+\tracetitle{Exercices de remédiation (20 min)}
+\begin{enumerate}[label=\arabic*),leftmargin=*,nosep]
+\item Comment lire, sur un graphique, les coordonnées d'un point puis celles d'un vecteur ?
+\item $A(3;2)$, $B(7;5)$ : calculer les coordonnées de $\overrightarrow{AB}$ et celles du milieu de $[AB]$.
+\item Soient $\vec{u}=(-1;2)$ et $\vec{v}=(4;-1)$ : calculer $\vec{u}+\vec{v}$ et $2\vec{u}$.
+\item $A(2;2)$, $B(5;6)$ : calculer la distance $AB$. Les vecteurs $\vec{u}=(1;2)$ et $\vec{w}=(2;-1)$ sont-ils orthogonaux ? Justifier.
+\end{enumerate}
+
+\medskip
+Observation : \dotfill
+
+\dotfill
+
+\dotfill \\
+\hline
+
+\end{longtable}
+\end{document}
