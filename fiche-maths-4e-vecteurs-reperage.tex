@@ -1,0 +1,541 @@
+% Fiche pédagogique de mathématiques — Classe de 4e
+% Leçon : Vecteurs, repérage — FICHE N°15, LEÇON 15 (Outil vectoriel, géométrie analytique, classe de 4e)
+% À coller / téléverser dans Overleaf (pdfLaTeX).
+% Tous les calculs des exercices, de l'évaluation et des remédiations ont été vérifiés.
+% Toutes les représentations demandées sont dessinées (TikZ).
+
+\documentclass[11pt]{article}
+
+\usepackage[a4paper,landscape,left=1cm,right=1cm,top=1.15cm,bottom=1.25cm,
+  headheight=0.65cm,headsep=0.35cm,footskip=0.85cm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage[french]{babel}
+\usepackage{mathptmx}
+\usepackage[table]{xcolor}
+\usepackage{array,tabularx,longtable}
+\usepackage{amsmath,amssymb}
+\usepackage{enumitem}
+\usepackage{fancyhdr}
+\usepackage{tikz}
+\usepackage{eso-pic}
+
+\definecolor{dkblue}{HTML}{1F4E78}
+\definecolor{dkred}{HTML}{C00000}
+\definecolor{lightgreen}{HTML}{E2EFDA}
+\definecolor{lightyellow}{HTML}{FFF2CC}
+\definecolor{cellgray}{HTML}{F2F2F2}
+\definecolor{peach}{HTML}{FCE4D6}
+\definecolor{seancefill}{HTML}{E6E6FF}
+\definecolor{watermark}{HTML}{E8E8E8}
+
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{2.5pt}
+\setlength{\tabcolsep}{4.5pt}
+\renewcommand{\arraystretch}{1.14}
+
+% Filigrane « KODJONE », comme sur la fiche témoin.
+\AddToShipoutPictureBG{%
+  \begin{tikzpicture}[remember picture,overlay]
+    \node[rotate=-32,text=watermark,opacity=0.65,
+      font=\fontsize{104}{104}\selectfont\bfseries]
+      at (current page.center) {KODJONE};
+  \end{tikzpicture}%
+}
+
+% En-tête et pied de page
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[C]{\textbf{\color{dkblue}\underline{FICHE PEDAGOGIQUE DE MATHEMATIQUES}}}
+\fancyfoot[R]{%
+  \begin{tikzpicture}[baseline=-0.75ex]
+    \node[draw=black,fill=peach,circle,inner sep=1.1pt]{\thepage};
+  \end{tikzpicture}\quad
+  \textit{\textbf{Maths 4\textsuperscript{e}}}%
+}
+\renewcommand{\headrulewidth}{0pt}
+\renewcommand{\footrulewidth}{0pt}
+
+% Commandes de mise en forme reprises de la fiche témoin
+\newcommand{\seance}[1]{%
+  \tikz[baseline=(n.base)]{%
+    \node[draw=dkblue,fill=seancefill,rounded corners=2pt,inner sep=2.5pt](n)
+      {\textbf{\color{dkblue}SEANCE #1}};}\par\vspace{2pt}%
+}
+\newcommand{\moment}[1]{{\color{dkblue}\textbf{#1}}\par}
+\newcommand{\tracetitle}[1]{{\color{dkred}\textbf{#1}}\par\vspace{1pt}}
+\newcommand{\exo}[1]{{\color{dkred}\textbf{\underline{#1}}}\par\vspace{1pt}}
+\newcommand{\resol}[1]{{\color{dkred}\textbf{#1}}\par\vspace{1pt}}
+\newcommand{\labelred}[1]{\textbf{\color{dkred}\underline{#1}}}
+\newcommand{\labelblack}[1]{\textbf{\underline{#1}}}
+\newcommand{\R}{$\mathbb{R}$}
+
+% --- Figures de la leçon Vecteurs, repérage (4e) ---
+\newcommand{\figVecteursEgaux}{%\par
+\begin{center}
+\begin{tikzpicture}[x=0.78cm,y=0.78cm,font=\footnotesize]
+\draw[step=1,gray!25] (0,0) grid (8,4);
+\coordinate (A) at (0.5,0.5);
+\coordinate (B) at (3,2);
+\coordinate (C) at (5,0.5);
+\coordinate (D) at (7.5,2);
+\draw[->,very thick] (A) -- (B);
+\draw[->,very thick,red!75!black] (C) -- (D);
+\draw[->,dashed,blue!75!black] (B) -- (A);
+\fill (A) circle (2.2pt);
+\fill (B) circle (2.2pt);
+\fill (C) circle (2.2pt);
+\fill (D) circle (2.2pt);
+\node[below left] at (A) {$A$};
+\node[above right] at (B) {$B$};
+\node[below left] at (C) {$C$};
+\node[above right] at (D) {$D$};
+\node at (1.75,1.55) {$\overrightarrow{AB}$};
+\node[red!75!black] at (6.25,1.55) {$\overrightarrow{CD}$};
+\node[blue!75!black] at (1.75,0.72) {$-\overrightarrow{AB}$};
+\node at (4.25,-0.75) {représentants d'un même vecteur ; opposé};
+\end{tikzpicture}
+\end{center}}
+
+\newcommand{\figSommeVecteurs}{%\par
+\begin{center}
+\begin{tikzpicture}[scale=0.8,font=\footnotesize]
+\begin{scope}
+\coordinate (A) at (1,1);
+\coordinate (B) at (4,2);
+\coordinate (D) at (2,4);
+\coordinate (C) at (5,5);
+\draw[dashed] (B) -- (C);
+\draw[dashed] (D) -- (C);
+\draw[->,very thick] (A) -- (B);
+\draw[->,very thick] (A) -- (D);
+\draw[->,very thick,red!75!black] (A) -- (C);
+\fill (A) circle (2.2pt);
+\fill (B) circle (2.2pt);
+\fill (D) circle (2.2pt);
+\fill[red!75!black] (C) circle (2.2pt);
+\node[below left] at (A) {$A$};
+\node[below right] at (B) {$B$};
+\node[above left] at (D) {$D$};
+\node[above right] at (C) {$C$};
+\node at (2.5,1.35) {$\overrightarrow{AB}$};
+\node at (1.15,2.5) {$\overrightarrow{AD}$};
+\node[rotate=38] at (2.55,2.55) {$\overrightarrow{AC}$};
+\node at (2.7,-0.6) {règle du parallélogramme};
+\end{scope}
+\begin{scope}[xshift=6.8cm]
+\coordinate (P) at (0.5,1);
+\coordinate (Q) at (2.2,2.2);
+\coordinate (R) at (3.9,2.2);
+\draw[->,very thick] (P) -- (Q);
+\draw[->,very thick] (Q) -- (R);
+\draw[->,very thick,red!75!black] (P) -- (R);
+\fill (P) circle (2.2pt);
+\fill (Q) circle (2.2pt);
+\fill[red!75!black] (R) circle (2.2pt);
+\node[below left] at (P) {$A$};
+\node[above left] at (Q) {$B$};
+\node[above right] at (R) {$C$};
+\node at (1.35,1.95) {$\overrightarrow{AB}$};
+\node at (3.05,2.5) {$\overrightarrow{BC}$};
+\node[red!75!black] at (2.2,1.15) {$\overrightarrow{AC}$};
+\node at (2.2,-0.6) {égalité de Chasles};
+\end{scope}
+\end{tikzpicture}
+\end{center}}
+
+\newcommand{\figReperage}{%\par
+\begin{center}
+\begin{tikzpicture}[x=0.8cm,y=0.8cm,font=\footnotesize]
+\draw[step=1,gray!25] (0,0) grid (7,5);
+\draw[->,very thick] (0,0) -- (7.6,0);
+\draw[->,very thick] (0,0) -- (0,5.6);
+\foreach \i in {1,2,3,4,5,6,7} {\draw (\i,-0.09) -- (\i,0.09); \node[below] at (\i,-0.12) {\i};}
+\foreach \j in {1,2,3,4,5} {\draw (-0.09,\j) -- (0.09,\j); \node[left] at (-0.12,\j) {\j};}
+\node[below left] at (0,0) {$O$};
+\node[anchor=west] at (7.7,0) {abscisses};
+\node[rotate=90,anchor=south] at (-0.55,5.4) {ordonnées};
+\foreach \X/\Y/\L in {(1,1)/A,(3,2)/B,(5,4)/C,(2,4)/D,(6,1)/E} {\fill[red!75!black] (\X,\Y) circle (2.6pt); \node[anchor=south west] at (\X,\Y) {$\L$};}
+\end{tikzpicture}
+\end{center}}
+
+\begin{document}
+\fontsize{9}{11}\selectfont
+% ===== Tableau d'identification =====
+\begin{tabularx}{\textwidth}{|X|X|X|}
+\hline
+\rowcolor{cellgray}
+\labelred{NOM} : KODJONE \quad \labelred{GRADE} : PCEG &
+\labelred{DRE} : PLO &
+\labelred{FICHE N\textsuperscript{o}} : 15 \\
+\hline
+\rowcolor{cellgray}
+\labelred{PRENOM} : Kodjo &
+\labelred{IESG} : Kpalimé &
+\labelred{DISCIPLINE} : MATHS \\
+\hline
+\rowcolor{cellgray}
+\labelred{CONTACT} : 93 15 01 78 &
+\labelred{ETABLISSEMENT} : lycée Kpeta &
+\labelred{CLASSE} : 4\textsuperscript{e} \\
+\hline
+\labelred{EFFECTIF} : \quad \labelred{G} : ...... \qquad \labelred{F} : ...... \qquad \labelred{T} : ...... &
+\labelred{ANNEE SCOLAIRE} : 2026--2027 &
+\labelred{SEMAINE} : ...... \\
+\hline
+\end{tabularx}
+
+\vspace{3pt}
+
+% ===== Informations générales de la leçon =====
+\begin{tabularx}{\textwidth}{|X|}
+\hline
+\labelblack{COMPETENCE TERMINALE 1} : \textit{Résoudre des problèmes faisant appel aux configurations de l'espace et du plan, aux applications du plan, à l'outil vectoriel et à la géométrie analytique.} \\
+\hline
+\labelblack{THEME 4 : OUTIL VECTORIEL ET GEOMETRIE ANALYTIQUE} \\
+\hline
+\labelblack{LEÇON 15 :}
+\hfill
+\fcolorbox{black}{peach}{\textbf{VECTEURS, REPERAGE}}
+\hfill{} \\
+\hline
+\labelblack{NOMBRE DE SEANCES} : 5 \qquad
+\labelblack{DUREE D'UNE SEANCE} : 55 min \\
+\hline
+\labelblack{SUPPORTS DIDACTIQUES PRINCIPAUX} : Énoncé de la situation d'apprentissage ; Programme et guide d'exécution de mathématiques 4\textsuperscript{e} ; CIAM ; CARGO \\
+\hline
+\labelblack{MATERIEL DIDACTIQUE ORDINAIRE} : Ardoise ; cahier d'exercices ; crayon ; gomme \\
+\hline
+\labelblack{MATERIEL DIDACTIQUE ADAPTE} : Papier quadrillé ; équerre ; compas ; règle graduée \\
+\hline
+\labelblack{CONSIGNE POUR LE PROFESSEUR DE SUIVI} : ........................................................................................................................ \\
+\hline
+\labelblack{PREREQUIS} : translation : un point et son image, direction, sens, longueur (4\textsuperscript{e}, fiche Translation) ; droites de même direction et couples de points de même sens (translation) ; parallélogramme (5\textsuperscript{e}) ; milieu d'un segment (5\textsuperscript{e}) ; repère d'une droite graduée et coordonnées dans le plan, déjà installées en 6\textsuperscript{e} et 5\textsuperscript{e} ; report de longueurs au compas (6\textsuperscript{e}). \\
+\hline
+\end{tabularx}
+
+\vspace{4pt}
+
+% ===== Tableau Capacités / Contenus (limité à la leçon) =====
+\begin{tabularx}{\textwidth}{|>{\raggedright\arraybackslash}p{0.24\textwidth}|X|}
+\hline
+\rowcolor{lightyellow}
+\multicolumn{1}{|c|}{\textbf{Capacités}} &
+\multicolumn{1}{c|}{\textbf{Contenus}} \\
+\hline
+Reconnaître et identifier un vecteur &
+Notion de vecteur (présentation avec la translation) : direction, sens, longueur ; représentant d'un vecteur ; vecteurs égaux ; opposé d'un vecteur ; vecteur nul. \\
+\hline
+Construire &
+Représentant d'un vecteur en un point donné ; opposé d'un vecteur ; égalité de Chasles et somme de deux vecteurs. \\
+\hline
+Justifier &
+Caractérisation vectorielle du milieu d'un segment ; caractérisation vectorielle du parallélogramme ; égalité de distances (déductogrammes). \\
+\hline
+Construire et lire un repérage &
+Repère d'une droite graduée (abscisse) ; repère du plan orthogonal et orthonormé ; coordonnées d'un point (abscisse et ordonnée) : lire et placer. \\
+\hline
+\end{tabularx}
+
+\vspace{4pt}
+
+{\color{dkred}\textbf{\underline{Stratégie pédagogique}}} : Observation et manipulation en petits groupes, en utilisant les couples formés d'un point et de son image par une translation et en faisant observer que la distance, la direction et le sens permettent de regrouper les couples de points ; matérialiser un vecteur par un représentant ; méthode démonstrative et travail individuel pour les constructions (représentant, opposé, somme, Chasles) ; recours aux définitions et propriétés pour justifier (milieu, parallélogramme, distances) avec des déductogrammes ; renforcement des notions de repérage déjà installées en 6\textsuperscript{e} et 5\textsuperscript{e} (lire les coordonnées, construire un repère et placer un point).
+
+\vspace{3pt}
+
+% ===== Grand tableau didactique =====
+\fontsize{9}{11}\selectfont
+\renewcommand{\arraystretch}{1.13}
+\setlength{\LTpost}{0pt}
+\begin{longtable}{
+  |p{0.130\textwidth}
+  |p{0.200\textwidth}
+  |p{0.200\textwidth}
+  |p{0.425\textwidth}|}
+\hline
+\multicolumn{1}{|c|}{\cellcolor{lightgreen}{\textbf{\color{dkred}Moment didactique}}} &
+\multicolumn{1}{c|}{\cellcolor{lightgreen}{\textbf{\color{dkred}Activité de l'enseignant}}} &
+\multicolumn{1}{c|}{\cellcolor{lightgreen}{\textbf{\color{dkred}Activité de l'élève}}} &
+\multicolumn{1}{c|}{\cellcolor{lightgreen}{\textbf{\color{dkred}Trace écrite}}} \\
+\hline
+\endfirsthead
+\hline
+\multicolumn{1}{|c|}{\cellcolor{lightgreen}{\textbf{\color{dkred}Moment didactique}}} &
+\multicolumn{1}{c|}{\cellcolor{lightgreen}{\textbf{\color{dkred}Activité de l'enseignant}}} &
+\multicolumn{1}{c|}{\cellcolor{lightgreen}{\textbf{\color{dkred}Activité de l'élève}}} &
+\multicolumn{1}{c|}{\cellcolor{lightgreen}{\textbf{\color{dkred}Trace écrite}}} \\
+\hline
+\endhead
+
+% ---------- SÉANCE 1 ----------
+\seance{1}
+\moment{Prérequis (5 min)} &
+\exo{Exercice} : a) Une translation envoie $A$ en $A'$ : quels sont la direction, le sens et la longueur du déplacement ? b) Deux couples de points subissent le même déplacement : que peut-on dire des segments joignant chaque couple ? c) Sur une droite graduée, lire l'abscisse du point situé à 3 unités de l'origine. &
+\resol{Résolution} : a) Direction $(AA')$, sens de $A$ vers $A'$, longueur $AA'$. b) Ils ont même direction, même sens et même longueur. c) Abscisse 3. &
+Rappel des classes antérieures : translation et déplacement (fiche Translation) ; parallélogramme et milieu (5\textsuperscript{e}) ; abscisse sur droite graduée et coordonnées dans le plan (6\textsuperscript{e}/5\textsuperscript{e}). \\
+\hline
+
+\moment{Présentation de la situation problème (5 min)} &
+Présenter la situation, puis la lire à haute voix en insistant sur les flèches du plan et sur le repère dessiné. Consignes du guide : utiliser les couples formés d'un point et de son image par une translation ; faire observer que distance, direction et sens permettent des regroupements de couples de points ; renforcer les notions de repérage déjà installées en 6\textsuperscript{e} et 5\textsuperscript{e}. &
+Lire la situation et repérer les éléments : les flèches (déplacements codés), leurs points de départ et d'arrivée, les axes du plan repéré. &
+\tracetitle{Situation d'apprentissage}
+Sur le plan quadrillé de la cour, les déplacements sont codés par des flèches reliant un point à son image par une translation. Plusieurs flèches ont même direction, même sens et même longueur. Le plan est aussi muni d'un repère orthonormé d'origine $O$, avec des bornes $A$, $B$, $C$, $D$, $E$ placées sur le quadrillage. Il faut nommer et construire les vecteurs, les additionner, justifier des propriétés, puis lire et placer des points dans le repère.
+
+\textbf{Question 1.} Identifier le vecteur codé par une flèche (direction, sens, longueur), ses représentants, son opposé et le vecteur nul.
+
+\textbf{Question 2.} Enchaîner deux déplacements (égalité de Chasles, somme de deux vecteurs) et justifier, à l'aide des vecteurs, qu'un point est le milieu d'un segment et qu'un quadrilatère est un parallélogramme.
+
+\textbf{Question 3.} Lire les coordonnées des bornes dans le repère et placer un point de coordonnées données. \\
+\hline
+
+\moment{Appropriation et organisation du travail (5 min)} &
+Faire expliquer les mots : vecteur, représentant, direction, sens, longueur, vecteurs égaux, opposé, vecteur nul, égalité de Chasles, somme de vecteurs, repère orthonormé, abscisse, ordonnée, coordonnées ; puis répondre aux questions de compréhension. &
+Poser des questions de compréhension ; repérer les tâches (nommer et construire des vecteurs, les additionner, lire et placer des points). &
+Vocabulaire à construire : vecteur et représentant $\overrightarrow{AB}$ ; direction, sens, longueur ; vecteurs égaux, opposé, nul ; Chasles et somme ; caractérisations du milieu et du parallélogramme ; repère orthonormé, abscisse et ordonnée. \\
+\hline
+
+\moment{Travail individuel (5 min)} &
+Donner la situation aux élèves et les laisser chercher seuls, sans aide immédiate. &
+Chercher individuellement un début de résolution (flèches regroupées, coordonnées lues). &
+Recherches individuelles des élèves. \\
+\hline
+
+\moment{Travail en groupe (15 min)} &
+Distribuer papier quadrillé, équerres, compas et règles graduées. Circuler, observer les flèches regroupées, les représentants construits et les coordonnées lues. &
+Manipuler en petits groupes ; chercher des réponses aux trois questions et préparer une présentation. &
+Plans des groupes, vecteurs construits, sommes et justifications commencées, points repérés. \\
+\hline
+
+\moment{Mise en commun des premières recherches (20 min)} &
+Faire présenter les flèches et les repérages, relever les accords et les difficultés, puis organiser la suite : les questions 1 à 3 seront résolues et institutionnalisées aux séances 2 à 4 ; la séance 5 sera consacrée à l'évaluation et à la remédiation. &
+Présenter les vecteurs identifiés, les constructions de sommes, les justifications du milieu et du parallélogramme, et les coordonnées lues ; comparer les méthodes. &
+\textbf{Bilan provisoire}\par
+Les flèches de même direction, même sens et même longueur codent un même vecteur, représenté par une flèche $\overrightarrow{AB}$ partant d'un point quelconque ; l'opposé inverse le sens et le vecteur nul correspond à un point et lui-même. Deux déplacements s'enchaînent (Chasles) ou se composent (somme, règle du parallélogramme), ce qui justifie le milieu et le parallélogramme par égalité de vecteurs. Les bornes se lisent dans le repère orthonormé par leur abscisse et leur ordonnée. Il reste à systématiser ces constructions et justifications.\par
+Organisation retenue : question 1 à la séance 2 ; question 2 à la séance 3 ; question 3 à la séance 4 ; évaluation et remédiation à la séance 5. \\
+\hline
+
+% ---------- SÉANCE 2 ----------
+\seance{2}
+\moment{Synthèse : question 1} &
+Faire rappeler les flèches du plan. Faire regrouper celles de même direction, même sens et même longueur, puis nommer le vecteur, un autre représentant, son opposé et le vecteur nul. &
+Présenter le vecteur $\overrightarrow{AB}$, un autre représentant $\overrightarrow{CD}$ égal, son opposé $\overrightarrow{BA}$ et le vecteur nul $\overrightarrow{AA}$. &
+\tracetitle{Synthèse : résolution de la question 1}
+Les flèches codant le même déplacement (même \textbf{direction}, même \textbf{sens}, même \textbf{longueur}) représentent le \textbf{même vecteur} $\overrightarrow{AB}$ : $\overrightarrow{AB}=\overrightarrow{CD}$.
+
+Son \textbf{opposé} est $\overrightarrow{BA}$ (sens inverse) ; le \textbf{vecteur nul} est $\overrightarrow{AA}$, de longueur nulle. \\
+\hline
+
+\moment{Institutionnalisation} &
+Observation et manipulation en petits groupes. Consignes du guide : utiliser les couples formés d'un point et de son image par une translation ; faire observer que distance, direction et sens permettent des regroupements de couples de points ; matérialiser un vecteur par un représentant.
+
+\textbf{Évaluations visées (guide)} : reconnaissance de droites de même direction, de couples de points de même sens et d'un vecteur. &
+Reconnaître un vecteur à partir d'un couple point/image (direction, sens, longueur) ; matérialiser un vecteur par un représentant fléché ; identifier vecteurs égaux, opposé d'un vecteur et vecteur nul. &
+\tracetitle{1) Notion de vecteur : représentant, vecteurs égaux, opposé, vecteur nul}
+
+Un couple de points $(A,B)$ (un point et son image par une translation) définit un \textbf{vecteur} $\overrightarrow{AB}$, caractérisé par trois éléments : la \textbf{direction} (droite $(AB)$), le \textbf{sens} (de $A$ vers $B$) et la \textbf{longueur} $AB$. On le matérialise par un \textbf{représentant} : une flèche d'origine $A$ aboutissant en $B$.
+
+\begin{itemize}[leftmargin=*,nosep]
+\item \textbf{Vecteurs égaux :} deux vecteurs de même direction, même sens et même longueur sont égaux ; leurs représentants $\overrightarrow{AB}$ et $\overrightarrow{CD}$ sont des flèches « parallèles, dans le même sens et de même longueur ».
+\item \textbf{Opposé :} l'opposé de $\overrightarrow{AB}$ est $\overrightarrow{BA}$ : même direction et même longueur, sens inverse. On note $-\overrightarrow{AB}=\overrightarrow{BA}$.
+\item \textbf{Vecteur nul :} $\overrightarrow{AA}$ (point et lui-même) est le vecteur nul, de longueur 0 ; on note $\vec{0}$.
+\end{itemize}
+
+Pour construire le représentant d'un vecteur en un point donné, on reporte la même direction, le même sens et la même longueur (parallèles à l'équerre, longueur au compas).
+
+\figVecteursEgaux \\
+\hline
+
+\moment{Exercice d'application} &
+Proposer la construction d'un représentant et de l'opposé, circuler, vérifier direction, sens et longueur, puis corriger collectivement. &
+Construire $\overrightarrow{CD}$ représentant de $\overrightarrow{AB}$ en un point $C$ donné, et l'opposé de $\overrightarrow{AB}$. &
+\exo{Exercice d'application}
+Soient $A(1;1)$, $B(4;3)$ sur quadrillage. Construire le représentant $\overrightarrow{CD}$ de $\overrightarrow{AB}$ avec $C(2;5)$, et l'opposé de $\overrightarrow{AB}$.
+\resol{Résolution}
+$\overrightarrow{AB}$ vaut 3 carreaux à droite et 2 en haut : $D=(5;7)$ pour $\overrightarrow{CD}$ ; l'opposé a pour représentant $\overrightarrow{BA}$ (flèche de $B$ vers $A$). \\
+\hline
+
+\moment{Exercice de maison} &
+Donner une identification de vecteurs égaux à domicile, sur des couples de points décrits. &
+Dire quels vecteurs sont égaux parmi trois flèches de même direction, en comparant sens et longueurs. &
+\exo{Exercice de maison}
+Trois flèches $\overrightarrow{AB}$, $\overrightarrow{CD}$, $\overrightarrow{EF}$ ont même direction ; $\overrightarrow{AB}$ et $\overrightarrow{CD}$ ont même sens et même longueur, $\overrightarrow{EF}$ a le sens inverse. Quels vecteurs sont égaux ? Quel est l'opposé de $\overrightarrow{AB}$ ?
+\resol{Résolution}
+$\overrightarrow{AB}=\overrightarrow{CD}$ (même direction, même sens, même longueur) ; $\overrightarrow{EF}$ représente l'opposé de $\overrightarrow{AB}$. \\
+\hline
+
+% ---------- SÉANCE 3 ----------
+\seance{3}
+\moment{Synthèse : question 2} &
+Faire rappeler les déplacements codés par des flèches. Faire enchaîner deux vecteurs (Chasles), construire une somme par le parallélogramme, puis justifier un milieu et un parallélogramme par égalité de vecteurs. &
+Présenter $\overrightarrow{AB}+\overrightarrow{BC}=\overrightarrow{AC}$, la somme $\overrightarrow{AB}+\overrightarrow{AD}=\overrightarrow{AC}$, et les justifications : $I$ milieu de $[AC]$ car $\overrightarrow{AI}=\overrightarrow{IC}$ ; $ABCD$ parallélogramme car $\overrightarrow{AB}=\overrightarrow{DC}$. &
+\tracetitle{Synthèse : résolution de la question 2}
+\textbf{Enchaînement :} $\overrightarrow{AB}+\overrightarrow{BC}=\overrightarrow{AC}$ (égalité de Chasles).
+
+\textbf{Somme :} placer $\overrightarrow{AD}$ à la suite de $\overrightarrow{AB}$ (règle du parallélogramme) : $\overrightarrow{AB}+\overrightarrow{AD}=\overrightarrow{AC}$.
+
+\textbf{Justifications :} $I$ est le \textbf{milieu} de $[AC]$ car $\overrightarrow{AI}$ et $\overrightarrow{IC}$ sont égaux (même direction, même sens, même longueur) ; $ABCD$ est un \textbf{parallélogramme} car $\overrightarrow{AB}=\overrightarrow{DC}$. \\
+\hline
+
+\moment{Institutionnalisation} &
+Méthode démonstrative ; faire faire (travail individuel). Consignes du guide : construction d'un représentant d'un vecteur, de l'opposé d'un vecteur et de la somme de deux vecteurs ; utilisation des définitions et propriétés pour justifier la nature d'un point (milieu), la nature d'un quadrilatère (parallélogramme) et l'égalité de distances, avec des déductogrammes.
+
+\textbf{Évaluations visées (guide)} : construction de la somme de deux vecteurs (égalité de Chasles) ; justification de la nature d'un point (milieu), d'un quadrilatère (parallélogramme) et d'une égalité de distances. &
+Construire la somme de deux vecteurs par enchaînement (égalité de Chasles) et par la règle du parallélogramme ; justifier qu'un point est le milieu d'un segment et qu'un quadrilatère est un parallélogramme par égalité de vecteurs, et en déduire des égalités de distances. &
+\tracetitle{2) Égalité de Chasles et somme de deux vecteurs}
+
+\textbf{Égalité de Chasles.} Pour tous points $A$, $B$, $C$ : $\overrightarrow{AB}+\overrightarrow{BC}=\overrightarrow{AC}$. Construction enchaînée : placer le représentant de $\overrightarrow{BC}$ à l'extrémité du représentant de $\overrightarrow{AB}$ ; la somme est la flèche joignant l'origine du premier à l'extrémité du second.
+
+\textbf{Somme par le parallélogramme.} Pour additionner $\overrightarrow{AB}+\overrightarrow{AD}$ : on complète le parallélogramme $ABCD$ ; la somme est la diagonale $\overrightarrow{AC}$.
+
+\tracetitle{3) Caractérisations vectorielles : milieu, parallélogramme, distances}
+
+\begin{itemize}[leftmargin=*,nosep]
+\item \textbf{Milieu :} $I$ est le milieu de $[AB]$ si et seulement si $\overrightarrow{AI}=\overrightarrow{IB}$ (vecteurs égaux : même direction, même sens, même longueur $AI=IB$).
+\item \textbf{Parallélogramme :} $ABCD$ est un parallélogramme si et seulement si $\overrightarrow{AB}=\overrightarrow{DC}$ (côtés opposés parallèles et de même longueur).
+\item \textbf{Distances :} des vecteurs égaux ont même longueur, donc des égalités de vecteurs donnent des égalités de distances.
+\end{itemize}
+
+\textbf{Déductogrammes types.} « $\overrightarrow{AI}=\overrightarrow{IB}$ » $\Rightarrow$ « $AI=IB$, même direction et sens » $\Rightarrow$ « $I$ milieu de $[AB]$ ». « $\overrightarrow{AB}=\overrightarrow{DC}$ » $\Rightarrow$ « côtés opposés parallèles et égaux » $\Rightarrow$ « $ABCD$ parallélogramme ».
+
+\figSommeVecteurs \\
+\hline
+
+\moment{Exercice d'application} &
+Proposer une somme par Chasles et une justification de milieu, circuler, vérifier les constructions, puis corriger collectivement. &
+Construire $\overrightarrow{AC}$ somme de $\overrightarrow{AB}$ et $\overrightarrow{BC}$ sur quadrillage, puis justifier qu'un point donné est le milieu d'un segment par égalité de vecteurs. &
+\exo{Exercice d'application}
+a) Sur quadrillage, $A(1;1)$, $B(3;2)$, $C(5;2)$. Construire la somme $\overrightarrow{AB}+\overrightarrow{BC}$ et donner son résultat. b) $I(3;3)$ est le milieu de $[AC]$ avec $C(5;5)$ : justifier par des vecteurs égaux.
+\resol{Résolution}
+a) Par Chasles, la somme est $\overrightarrow{AC}$ (flèche de $A$ à $C$ passant par $B$).
+
+b) $\overrightarrow{AI}=(2;2)$ et $\overrightarrow{IC}=(2;2)$ en carreaux : mêmes direction, sens et longueur, donc $\overrightarrow{AI}=\overrightarrow{IC}$, et $I$ est le milieu de $[AC]$. \\
+\hline
+
+\moment{Exercice de maison} &
+Donner une justification de parallélogramme à domicile, à rédiger en déductogramme. &
+Justifier qu'un quadrilatère $ABCD$ vérifiant $\overrightarrow{AB}=\overrightarrow{DC}$ est un parallélogramme, et en déduire une égalité de distances. &
+\exo{Exercice de maison}
+Un quadrilatère vérifie $\overrightarrow{AB}=\overrightarrow{DC}$. Justifier que c'est un parallélogramme et que $AB=DC$.
+\resol{Résolution}
+Vecteurs égaux $\Rightarrow$ côtés opposés $[AB]$ et $[DC]$ parallèles et de même longueur $\Rightarrow$ $ABCD$ est un parallélogramme ; en particulier $AB=DC$. \\
+\hline
+
+% ---------- SÉANCE 4 ----------
+\seance{4}
+\moment{Synthèse : question 3} &
+Faire rappeler le plan repéré de la situation. Faire lire les coordonnées des bornes, puis placer le point de coordonnées données. &
+Présenter les coordonnées lues ($A(1;1)$, $B(3;2)$, $C(5;4)$, $D(2;4)$, $E(6;1)$) et le point placé $F(4;3)$. &
+\tracetitle{Synthèse : résolution de la question 3}
+Dans le repère orthonormé $(O;x,y)$, un point $M$ a pour coordonnées $(x_M;y_M)$ : $x_M$ est son \textbf{abscisse} (lecture sur l'axe horizontal), $y_M$ son \textbf{ordonnée} (lecture sur l'axe vertical).
+
+Bornes : $A(1;1)$, $B(3;2)$, $C(5;4)$, $D(2;4)$, $E(6;1)$. Le point $F(4;3)$ est placé à l'abscisse 4 et à l'ordonnée 3. \\
+\hline
+
+\moment{Institutionnalisation} &
+Observation et manipulation en petits groupes ; méthode démonstrative et travail individuel pour les constructions. Consignes du guide : renforcer et clarifier les notions de repérage déjà installées en 6\textsuperscript{e} et 5\textsuperscript{e} ; faire lire le couple de coordonnées d'un point ; construction d'un repère (orthogonal, orthonormé) et d'un point dont on connaît les coordonnées.
+
+\textbf{Évaluations visées (guide)} : détermination des coordonnées d'un point (lecture du couple) ; construction d'un repère et d'un point de coordonnées données. &
+Lire les coordonnées d'un point dans un repère orthogonal/orthonormé (abscisse sur l'axe gradué, ordonnée sur l'autre axe) ; construire un repère et placer un point de coordonnées données. &
+\tracetitle{4) Repérage dans le plan : repère, coordonnées d'un point}
+
+\textbf{Repère d'une droite graduée.} Sur une droite graduée, chaque point est repéré par un nombre, son \textbf{abscisse}, distance signée à l'origine choisie.
+
+\textbf{Repère du plan.} Un repère est formé de deux \textbf{axes} perpendiculaires gradués, d'origine commune $O$ : l'axe des \textbf{abscisses} $(Ox)$ et l'axe des \textbf{ordonnées} $(Oy)$. Il est \textbf{orthogonal} si les axes sont perpendiculaires, \textbf{orthonormé} si, de plus, les unités sont les mêmes sur les deux axes.
+
+\textbf{Coordonnées d'un point.} Les coordonnées de $M$ sont le couple $(x_M;y_M)$ : $x_M$ est l'abscisse de $M$ (projection sur $(Ox)$), $y_M$ son ordonnée (projection sur $(Oy)$). Pour \textbf{lire} les coordonnées, on suit les parallèles aux axes jusqu'aux graduations. Pour \textbf{placer} le point de coordonnées $(x;y)$ données, on compte $x$ unités sur $(Ox)$ puis $y$ unités parallèlement à $(Oy)$ (et réciproquement).
+
+\figReperage \\
+\hline
+
+\moment{Exercice d'application} &
+Proposer des lectures et un placement, circuler, vérifier les couples lus, puis corriger collectivement. &
+Lire les coordonnées de trois points d'un repère orthonormé donné et placer le point $G(5;3)$. &
+\exo{Exercice d'application}
+Dans un repère orthonormé, lire les coordonnées des points situés en $(2;1)$, $(4;4)$, $(6;2)$ sur le quadrillage, puis placer $G(5;3)$.
+\resol{Résolution}
+$(2;1)$, $(4;4)$, $(6;2)$ ; $G$ est placé à 5 unités en abscisse et 3 en ordonnée. \\
+\hline
+
+\moment{Exercice de maison} &
+Donner des placements à domicile, avec les coordonnées à lire ensuite sur leur propre repère. &
+Construire un repère orthonormé et y placer les points $P(1;4)$, $Q(4;1)$, $R(3;3)$. &
+\exo{Exercice de maison}
+Construire un repère orthonormé (unité 1 cm) et y placer $P(1;4)$, $Q(4;1)$ et $R(3;3)$. Lire ensuite leurs coordonnées.
+\resol{Résolution}
+Points placés aux couples indiqués dans le repère construit ; les coordonnées relevées sont $(1;4)$, $(4;1)$ et $(3;3)$. \\
+\hline
+
+% ---------- SÉANCE 5 ----------
+\seance{5}
+\moment{Évaluation et remédiation} &
+Faire rappeler la notion de vecteur (direction, sens, longueur), les représentants, les vecteurs égaux, l'opposé et le vecteur nul, l'égalité de Chasles et la somme de vecteurs, les caractérisations du milieu et du parallélogramme, et le repérage (repère orthonormé, abscisse, ordonnée). Soumettre l'évaluation ci-contre (35 min), ramasser les copies, corriger collectivement les points sensibles, puis proposer les exercices de remédiation (20 min) selon les difficultés observées. &
+Composer individuellement, puis travailler les remédiations nécessaires selon les difficultés rencontrées. &
+\tracetitle{Résolution de l'évaluation et des remédiations}
+
+\textbf{Exercice 1 :} a) Construction : du point $C$, flèche de même direction/sens/longueur que $\overrightarrow{AB}$ (parallèle à $(AB)$, même sens, longueur $AB$ au compas) ; point $D$ obtenu. b) Opposé : $-\overrightarrow{AB}=\overrightarrow{BA}$. c) Vecteur nul : $\overrightarrow{AA}=\vec{0}$ (longueur nulle).
+
+\textbf{Exercice 2 :} a) Par Chasles, $\overrightarrow{AB}+\overrightarrow{BC}=\overrightarrow{AC}$ : la somme est le représentant $\overrightarrow{AC}$ (enchaînement des flèches). b) Par le parallélogramme $ABDC$ complété sur $\overrightarrow{AB}$ et $\overrightarrow{AD}$, la somme est la diagonale $\overrightarrow{AC}$.
+
+\textbf{Exercice 3 :} a) $\overrightarrow{AI}$ et $\overrightarrow{IB}$ égaux $\Rightarrow$ même direction/sens, $AI=IB$ $\Rightarrow$ $I$ milieu de $[AB]$. b) $\overrightarrow{AB}=\overrightarrow{DC}$ $\Rightarrow$ $[AB]$ et $[DC]$ parallèles et égaux $\Rightarrow$ $ABCD$ parallélogramme et $AB=DC$.
+
+\textbf{Exercice 4 :} a) Coordonnées lues : $A(2;1)$, $B(4;3)$, $C(1;4)$ (abscisse lue sur $(Ox)$, ordonnée sur $(Oy)$). b) $M(5;2)$ placé à l'abscisse 5, ordonnée 2 ; $N(3;5)$ à l'abscisse 3, ordonnée 5.
+
+\textbf{Remédiations :} 1) $\overrightarrow{AB}$ et $\overrightarrow{CD}$ ont même direction, même sens, même longueur : vecteurs égaux ; $-\overrightarrow{AB}=\overrightarrow{BA}$ ; $\overrightarrow{PP}=\vec{0}$.
+
+2) $\overrightarrow{AB}+\overrightarrow{BC}=\overrightarrow{AC}$ par Chasles : enchaîner les flèches, joindre l'origine du premier à l'extrémité du second.
+
+3) $\overrightarrow{AI}$ et $\overrightarrow{IB}$ égaux (même direction, même sens, $AI=IB$) $\Rightarrow$ $I$ milieu de $[AB]$.
+
+4) $P(3;1)$, $Q(1;3)$ lus dans le repère ; placer $R(4;4)$ à l'abscisse 4 et l'ordonnée 4.
+
+Remédiations attendues : pour les vecteurs, comparer direction, sens et longueur avant de conclure à l'égalité (et inverser la flèche pour l'opposé) ; pour les sommes, enchaîner les représentants (Chasles) ou compléter le parallélogramme ; pour les justifications, passer par l'égalité de vecteurs (milieu, parallélogramme) et en déduire les égalités de distances ; pour le repérage, lire d'abord l'abscisse sur $(Ox)$ puis l'ordonnée sur $(Oy)$, et placer dans le même ordre. \\
+\hline
+
+\moment{Évaluation (35 min) et remédiation (20 min)} &
+Surveiller l'évaluation, corriger les points sensibles et organiser ensuite le travail de remédiation en fonction des erreurs observées. &
+Traiter d'abord l'évaluation, puis les exercices de remédiation qui correspondent aux difficultés rencontrées. &
+\tracetitle{Évaluation (35 min)}
+
+\textbf{Exercice 1 (5 pts)}\par
+\begin{enumerate}[label=\arabic*),leftmargin=*,nosep]
+\item Décrire la construction du représentant $\overrightarrow{CD}$ de $\overrightarrow{AB}$ en un point $C$ donné.
+\item Donner l'opposé de $\overrightarrow{AB}$ et le vecteur nul associé à un point $A$.
+\end{enumerate}
+
+\textbf{Exercice 2 (5 pts)}\par
+\begin{enumerate}[label=\arabic*),leftmargin=*,nosep]
+\item Enchaîner $\overrightarrow{AB}$ et $\overrightarrow{BC}$ : que vaut leur somme ? Justifier par une propriété nommée.
+\item Comment construire la somme $\overrightarrow{AB}+\overrightarrow{AD}$ par le parallélogramme ? Donner le résultat.
+\end{enumerate}
+
+\textbf{Exercice 3 (5 pts)}\par
+\begin{enumerate}[label=\arabic*),leftmargin=*,nosep]
+\item $I$ vérifie $\overrightarrow{AI}=\overrightarrow{IB}$. Justifier que $I$ est le milieu de $[AB]$.
+\item Un quadrilatère $ABCD$ vérifie $\overrightarrow{AB}=\overrightarrow{DC}$. Justifier que c'est un parallélogramme et que $AB=DC$.
+\end{enumerate}
+
+\textbf{Exercice 4 (5 pts)}\par
+\begin{enumerate}[label=\arabic*),leftmargin=*,nosep]
+\item Dans un repère orthonormé donné, lire les coordonnées des points placés en $(2;1)$, $(4;3)$, $(1;4)$ sur le quadrillage.
+\item Placer les points $M(5;2)$ et $N(3;5)$.
+\end{enumerate}
+
+\medskip
+\tracetitle{Exercices de remédiation (20 min)}
+\begin{enumerate}[label=\arabic*),leftmargin=*,nosep]
+\item Trois flèches ont même direction ; deux d'entre elles ont même sens et même longueur, la troisième le sens inverse. Nommer les vecteurs égaux, l'opposé et un vecteur nul.
+\item Calculer $\overrightarrow{AB}+\overrightarrow{BC}$ en justifiant par une propriété nommée.
+\item Justifier que $I$ est le milieu de $[AB]$ lorsque $\overrightarrow{AI}=\overrightarrow{IB}$.
+\item Dans le même repère, lire les coordonnées des points placés en $(3;1)$ et $(1;3)$, puis placer $R(4;4)$.
+\end{enumerate}
+
+\medskip
+Observation : \dotfill
+
+\dotfill
+
+\dotfill \\
+\hline
+
+\end{longtable}
+\end{document}
