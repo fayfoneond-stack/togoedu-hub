@@ -1,0 +1,430 @@
+% Fiche pédagogique de mathématiques — Classe de 4e
+% Leçon : Proportionnalité — FICHE N°10, LEÇON 10 (Organisation des données, classe de 4e)
+% À coller / téléverser dans Overleaf (pdfLaTeX).
+% Tous les calculs des exercices, de l'évaluation et des remédiations ont été vérifiés.
+% Toutes les représentations demandées sont dessinées (TikZ).
+
+\documentclass[11pt]{article}
+
+\usepackage[a4paper,landscape,left=1cm,right=1cm,top=1.15cm,bottom=1.25cm,
+  headheight=0.65cm,headsep=0.35cm,footskip=0.85cm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage[french]{babel}
+\usepackage{mathptmx}
+\usepackage[table]{xcolor}
+\usepackage{array,tabularx,longtable}
+\usepackage{amsmath,amssymb}
+\usepackage{enumitem}
+\usepackage{fancyhdr}
+\usepackage{tikz}
+\usepackage{eso-pic}
+
+\definecolor{dkblue}{HTML}{1F4E78}
+\definecolor{dkred}{HTML}{C00000}
+\definecolor{lightgreen}{HTML}{E2EFDA}
+\definecolor{lightyellow}{HTML}{FFF2CC}
+\definecolor{cellgray}{HTML}{F2F2F2}
+\definecolor{peach}{HTML}{FCE4D6}
+\definecolor{seancefill}{HTML}{E6E6FF}
+\definecolor{watermark}{HTML}{E8E8E8}
+
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{2.5pt}
+\setlength{\tabcolsep}{4.5pt}
+\renewcommand{\arraystretch}{1.14}
+
+% Filigrane « KODJONE », comme sur la fiche témoin.
+\AddToShipoutPictureBG{%
+  \begin{tikzpicture}[remember picture,overlay]
+    \node[rotate=-32,text=watermark,opacity=0.65,
+      font=\fontsize{104}{104}\selectfont\bfseries]
+      at (current page.center) {KODJONE};
+  \end{tikzpicture}%
+}
+
+% En-tête et pied de page
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[C]{\textbf{\color{dkblue}\underline{FICHE PEDAGOGIQUE DE MATHEMATIQUES}}}
+\fancyfoot[R]{%
+  \begin{tikzpicture}[baseline=-0.75ex]
+    \node[draw=black,fill=peach,circle,inner sep=1.1pt]{\thepage};
+  \end{tikzpicture}\quad
+  \textit{\textbf{Maths 4\textsuperscript{e}}}%
+}
+\renewcommand{\headrulewidth}{0pt}
+\renewcommand{\footrulewidth}{0pt}
+
+% Commandes de mise en forme reprises de la fiche témoin
+\newcommand{\seance}[1]{%
+  \tikz[baseline=(n.base)]{%
+    \node[draw=dkblue,fill=seancefill,rounded corners=2pt,inner sep=2.5pt](n)
+      {\textbf{\color{dkblue}SEANCE #1}};}\par\vspace{2pt}%
+}
+\newcommand{\moment}[1]{{\color{dkblue}\textbf{#1}}\par}
+\newcommand{\tracetitle}[1]{{\color{dkred}\textbf{#1}}\par\vspace{1pt}}
+\newcommand{\exo}[1]{{\color{dkred}\textbf{\underline{#1}}}\par\vspace{1pt}}
+\newcommand{\resol}[1]{{\color{dkred}\textbf{#1}}\par\vspace{1pt}}
+\newcommand{\labelred}[1]{\textbf{\color{dkred}\underline{#1}}}
+\newcommand{\labelblack}[1]{\textbf{\underline{#1}}}
+\newcommand{\R}{$\mathbb{R}$}
+
+% --- Figures de la leçon Proportionnalité (4e) ---
+\newcommand{\figGraphiqueProportionnel}{%
+\begin{center}
+\begin{tikzpicture}[x=0.9cm,y=0.9cm,font=\footnotesize]
+\draw[->,very thick] (-0.3,0) -- (5.7,0);
+\draw[->,very thick] (0,-0.3) -- (0,5.7);
+\foreach \i in {1,2,3,4,5} {\draw (\i,-0.09) -- (\i,0.09);}
+\foreach \j in {1,2,3,4,5} {\draw (-0.09,\j) -- (0.09,\j);}
+\draw[very thick,red!70!black] (0,0) -- (5,5);
+\foreach \i in {1,2,3,4,5} {\fill[red!70!black] (\i,\i) circle (2.4pt);}
+\node[anchor=west] at (5.75,0) {nombre};
+\node[anchor=south] at (0,5.75) {prix};
+\node[below left] at (0,0) {$O$};
+\node[anchor=north] at (5,-0.18) {5};
+\node[anchor=east] at (-0.18,5) {5};
+\end{tikzpicture}
+\end{center}}
+
+\newcommand{\figGraphiqueNonProportionnel}{%
+\begin{center}
+\begin{tikzpicture}[x=0.9cm,y=0.72cm,font=\footnotesize]
+\draw[->,very thick] (-0.3,0) -- (5.7,0);
+\draw[->,very thick] (0,-0.3) -- (0,6.4);
+\foreach \i in {1,2,3,4,5} {\draw (\i,-0.09) -- (\i,0.09);}
+\foreach \j in {1,2,3,4,5,6} {\draw (-0.09,\j) -- (0.09,\j);}
+\draw[dashed,gray] (0,1) -- (5,6);
+\foreach \i/\j in {1/2,2/3,3/4,4/5} {\fill[red!70!black] (\i,\j) circle (2.4pt);}
+\draw[dashed,red!70!black] (0,1) -- (1,1) -- (1,2);
+\node[anchor=west] at (5.75,0) {nombre};
+\node[anchor=south] at (0,6.45) {prix total};
+\node[below left] at (0,0) {$O$};
+\node[anchor=east] at (-0.18,1) {frais fixes};
+\node[anchor=west] at (4.15,5.7) {ne passe pas par $O$};
+\end{tikzpicture}
+\end{center}}
+
+\begin{document}
+\fontsize{9}{11}\selectfont
+% ===== Tableau d'identification =====
+\begin{tabularx}{\textwidth}{|X|X|X|}
+\hline
+\rowcolor{cellgray}
+\labelred{NOM} : KODJONE \quad \labelred{GRADE} : PCEG &
+\labelred{DRE} : PLO &
+\labelred{FICHE N\textsuperscript{o}} : 10 \\
+\hline
+\rowcolor{cellgray}
+\labelred{PRENOM} : Kodjo &
+\labelred{IESG} : Kpalimé &
+\labelred{DISCIPLINE} : MATHS \\
+\hline
+\rowcolor{cellgray}
+\labelred{CONTACT} : 93 15 01 78 &
+\labelred{ETABLISSEMENT} : lycée Kpeta &
+\labelred{CLASSE} : 4\textsuperscript{e} \\
+\hline
+\labelred{EFFECTIF} : \quad \labelred{G} : ...... \qquad \labelred{F} : ...... \qquad \labelred{T} : ...... &
+\labelred{ANNEE SCOLAIRE} : 2026--2027 &
+\labelred{SEMAINE} : ...... \\
+\hline
+\end{tabularx}
+
+\vspace{3pt}
+
+% ===== Informations générales de la leçon =====
+\begin{tabularx}{\textwidth}{|X|}
+\hline
+\labelblack{COMPETENCE TERMINALE 3} : \textit{Résoudre des problèmes faisant appel à l'organisation des données et aux fonctions.} \\
+\hline
+\labelblack{THEME 1 : ORGANISATION DES DONNEES} \\
+\hline
+\labelblack{LEÇON 10 :}
+\hfill
+\fcolorbox{black}{peach}{\textbf{PROPORTIONNALITE}}
+\hfill{} \\
+\hline
+\labelblack{NOMBRE DE SEANCES} : 4 \qquad
+\labelblack{DUREE D'UNE SEANCE} : 55 min \\
+\hline
+\labelblack{SUPPORTS DIDACTIQUES PRINCIPAUX} : Énoncé de la situation d'apprentissage ; Programme et guide d'exécution de mathématiques 4\textsuperscript{e} ; CIAM ; CARGO \\
+\hline
+\labelblack{MATERIEL DIDACTIQUE ORDINAIRE} : Ardoise ; cahier d'exercices ; crayon ; gomme \\
+\hline
+\labelblack{MATERIEL DIDACTIQUE ADAPTE} : Papier quadrillé pour les tableaux et graphiques ; règle graduée \\
+\hline
+\labelblack{CONSIGNE POUR LE PROFESSEUR DE SUIVI} : ........................................................................................................................ \\
+\hline
+\labelblack{PREREQUIS} : tableaux de proportionnalité et coefficient, retour à l'unité (6\textsuperscript{e}/5\textsuperscript{e}) ; multiplication et division de nombres décimaux, quotients de fractions (5\textsuperscript{e}) ; lecture de points dans un repère et droites du plan (5\textsuperscript{e}) ; prix unitaire et total d'un achat (6\textsuperscript{e}). \\
+\hline
+\end{tabularx}
+
+\vspace{4pt}
+
+% ===== Tableau Capacités / Contenus (limité à la leçon) =====
+\begin{tabularx}{\textwidth}{|>{\raggedright\arraybackslash}p{0.24\textwidth}|X|}
+\hline
+\rowcolor{lightyellow}
+\multicolumn{1}{|c|}{\textbf{Capacités}} &
+\multicolumn{1}{c|}{\textbf{Contenus}} \\
+\hline
+Reconnaître une situation de proportionnalité &
+Situations de proportionnalité à partir de problèmes concrets ; tableaux de proportionnalité ; graphiques (points alignés avec l'origine). \\
+\hline
+Calculer des grandeurs &
+Coefficient de proportionnalité ; propriété des proportions : $\frac{a}{b}=\frac{c}{d}$ équivaut à $ad=bc$. \\
+\hline
+Résoudre des problèmes &
+Situations de proportionnalité dans des contextes divers (prix, distance et temps, échelle, recettes), par le coefficient, le tableau, le graphique ou la propriété des proportions. \\
+\hline
+\end{tabularx}
+
+\vspace{4pt}
+
+{\color{dkred}\textbf{\underline{Stratégie pédagogique}}} : Travail individuel ou en petits groupes, en renforçant les acquis des classes de 6\textsuperscript{e} et de 5\textsuperscript{e} ; méthode démonstrative et travail individuel pour les calculs (coefficient de proportionnalité, propriété des proportions) ; proposer des situations faisant appel à ces propriétés et aux diverses méthodes (coefficient, tableaux, graphiques) dans des contextes divers.
+
+\vspace{3pt}
+
+% ===== Grand tableau didactique =====
+\fontsize{9}{11}\selectfont
+\renewcommand{\arraystretch}{1.13}
+\setlength{\LTpost}{0pt}
+\begin{longtable}{
+  |p{0.130\textwidth}
+  |p{0.200\textwidth}
+  |p{0.200\textwidth}
+  |p{0.425\textwidth}|}
+\hline
+\multicolumn{1}{|c|}{\cellcolor{lightgreen}{\textbf{\color{dkred}Moment didactique}}} &
+\multicolumn{1}{c|}{\cellcolor{lightgreen}{\textbf{\color{dkred}Activité de l'enseignant}}} &
+\multicolumn{1}{c|}{\cellcolor{lightgreen}{\textbf{\color{dkred}Activité de l'élève}}} &
+\multicolumn{1}{c|}{\cellcolor{lightgreen}{\textbf{\color{dkred}Trace écrite}}} \\
+\hline
+\endfirsthead
+\hline
+\multicolumn{1}{|c|}{\cellcolor{lightgreen}{\textbf{\color{dkred}Moment didactique}}} &
+\multicolumn{1}{c|}{\cellcolor{lightgreen}{\textbf{\color{dkred}Activité de l'enseignant}}} &
+\multicolumn{1}{c|}{\cellcolor{lightgreen}{\textbf{\color{dkred}Activité de l'élève}}} &
+\multicolumn{1}{c|}{\cellcolor{lightgreen}{\textbf{\color{dkred}Trace écrite}}} \\
+\hline
+\endhead
+
+% ---------- SÉANCE 1 ----------
+\seance{1}
+\moment{Prérequis (5 min)} &
+\exo{Exercice} : a) Un cahier coûte 500 FCFA : combien coûtent 3 cahiers, puis 4 cahiers ? b) Compléter : dans un tableau, 2 articles coûtent 600 FCFA et le coefficient est 300 FCFA ; quel est le prix de 3 articles ? c) Un achat avec 500 FCFA de frais fixes : calculer le total pour 1 puis 2 cahiers à 500 FCFA, et les quotients total/nombre. &
+\resol{Résolution} : a) $3\times500=1500$ FCFA et $4\times500=2000$ FCFA. b) $3\times300=900$ FCFA. c) Totaux : $1\times500+500=1000$ FCFA (quotient 1000) et $2\times500+500=1500$ FCFA (quotient 750) : les quotients ne sont pas constants. &
+Rappel des classes antérieures : prix unitaire $\times$ nombre (6\textsuperscript{e}) ; tableau de proportionnalité et coefficient (6\textsuperscript{e}/5\textsuperscript{e}) ; lecture de points dans un repère (5\textsuperscript{e}). \\
+\hline
+
+\moment{Présentation de la situation problème (5 min)} &
+Présenter la situation, puis la lire à haute voix en insistant sur le prix d'un cahier et sur le prix du jus. Consignes du guide : problèmes concrets conduisant à des situations de proportionnalité ; renforcer les acquis des classes de 6\textsuperscript{e} et de 5\textsuperscript{e}. &
+Lire la situation et repérer les grandeurs en relation (nombre/prix pour les cahiers, nombre de verres/prix pour le jus). &
+\tracetitle{Situation d'apprentissage}
+À la coopérative du lycée, les cahiers sont vendus à 500 FCFA l'unité. Le stand de jus de bissap vend ses verres à prix constant. Il faut compléter des tableaux, reconnaître les situations de proportionnalité et calculer des grandeurs manquantes.
+
+\textbf{Question 1.} Compléter le tableau nombre de cahiers / prix total pour 1, 2, 3, 4 et 5 cahiers. Cette situation est-elle une situation de proportionnalité ? Placer les points correspondants sur un graphique.
+
+\textbf{Question 2.} Le jus est vendu 1200 FCFA les 3 verres. Calculer le prix de 8 verres, puis le nombre de verres que l'on obtient pour 6000 FCFA. \\
+\hline
+
+\moment{Appropriation et organisation du travail (5 min)} &
+Faire expliquer les mots : grandeur, tableau de proportionnalité, coefficient de proportionnalité, quotient constant, graphique, alignement avec l'origine, proportion, quatrième proportionnelle ; puis répondre aux questions de compréhension. &
+Poser des questions de compréhension ; repérer les tâches (compléter un tableau, placer des points, calculer un prix et un nombre de verres). &
+Vocabulaire à construire : situation de proportionnalité (quotient constant) ; tableau et graphique caractéristiques ; coefficient de proportionnalité ; propriété des proportions $ad=bc$ ; méthodes de calcul (coefficient, retour à l'unité, proportion, graphique). \\
+\hline
+
+\moment{Travail individuel (5 min)} &
+Donner la situation aux élèves et les laisser chercher seuls, sans aide immédiate. &
+Chercher individuellement un début de résolution des deux questions (tableau commencé, points placés, prix du verre calculé). &
+Recherches individuelles des élèves. \\
+\hline
+
+\moment{Travail en groupe (15 min)} &
+Distribuer papier quadrillé et règles graduées. Circuler, observer les tableaux complétés, les quotients calculés et les points placés. &
+Manipuler en petits groupes ; chercher des réponses aux deux questions et préparer une présentation. &
+Tableau et graphique des groupes, quotients calculés. \\
+\hline
+
+\moment{Mise en commun des premières recherches (20 min)} &
+Faire présenter les tableaux complétés et les graphiques tracés, relever les accords et les difficultés, puis organiser la suite : la question 1 sera résolue et institutionnalisée à la séance 2, la question 2 à la séance 3 ; la séance 4 sera consacrée à l'évaluation et à la remédiation. &
+Présenter tableau et graphique des cahiers, prix de 8 verres et nombre de verres pour 6000 FCFA ; comparer les méthodes. &
+\textbf{Bilan provisoire}\par
+Le prix total des cahiers suit le nombre (quotient constant 500 FCFA), mais il reste à systématiser : reconnaître une situation de proportionnalité dans un tableau (quotient constant d'une ligne à l'autre) et sur un graphique (points alignés avec l'origine) ; calculer avec le coefficient de proportionnalité et avec la propriété des proportions $ad=bc$, dans des contextes divers.\par
+Organisation retenue : question 1 à la séance 2 ; question 2 à la séance 3 ; évaluation et remédiation à la séance 4. \\
+\hline
+
+% ---------- SÉANCE 2 ----------
+\seance{2}
+\moment{Synthèse : question 1} &
+Faire rappeler le tableau des cahiers de la situation. Faire calculer les quotients prix/nombre, puis placer les points sur le graphique et observer leur alignement avec l'origine, avant de valider la synthèse de la question 1. &
+Présenter le tableau complété, les quotients constants et le graphique avec ses points alignés. &
+\tracetitle{Synthèse : résolution de la question 1}
+Nombre de cahiers : 1, 2, 3, 4, 5 ; prix (FCFA) : 500, 1000, 1500, 2000, 2500. Chaque quotient prix/nombre vaut \textbf{500 FCFA} : c'est une \textbf{situation de proportionnalité}. Sur le graphique, les points sont \textbf{alignés avec l'origine} $O$.
+
+\textbf{Contre-exemple :} avec 500 FCFA de frais fixes, les totaux sont 1000, 1500, 2000 FCFA pour 1, 2, 3 cahiers (quotients 1000, 750, 667 non constants) : pas de proportionnalité ; les points sont alignés mais la droite ne passe pas par $O$. \\
+\hline
+
+\moment{Institutionnalisation} &
+Travail individuel ou en petits groupes ; renforcer les acquis de 6\textsuperscript{e} et 5\textsuperscript{e}. Consigne du guide : reconnaissance des situations de proportionnalité ; tableaux et graphiques.
+
+\textbf{Évaluations visées (guide)} : reconnaissance d'une situation de proportionnalité dans un problème concret, un tableau et un graphique. &
+Reconnaître une situation de proportionnalité par la constance des quotients dans un tableau et par l'alignement des points avec l'origine sur un graphique ; distinguer le cas des frais fixes (droite décalée). &
+\tracetitle{1) Reconnaître une situation de proportionnalité : tableau et graphique}
+
+Deux grandeurs sont en \textbf{situation de proportionnalité} lorsque le quotient de l'une par l'autre est \textbf{constant} : dans un \textbf{tableau}, tous les quotients (2\textsuperscript{e} ligne divisée par 1\textsuperscript{re} ligne, colonne par colonne) sont \textbf{égaux}. Ce quotient constant est le \textbf{coefficient de proportionnalité} : prix total $=$ nombre $\times$ coefficient.
+
+Sur un \textbf{graphique} (avant droit), les points représentatifs sont \textbf{alignés sur une droite passant par l'origine} $O$. Si la droite ne passe pas par $O$ (par exemple à cause de frais fixes), la situation n'est \textbf{pas} de proportionnalité, même si les points sont alignés entre eux.
+
+\figGraphiqueProportionnel
+
+\figGraphiqueNonProportionnel \\
+\hline
+
+\moment{Exercice d'application} &
+Proposer deux tableaux à classer, circuler, vérifier les quotients calculés, puis corriger collectivement. &
+Dire si deux tableaux décrivent une proportionnalité, en calculant les quotients. &
+\exo{Exercice d'application}
+\begin{enumerate}[label=\arabic*),leftmargin=*,nosep]
+\item Tableau A : nombre d'articles 1, 2, 3, 4 ; prix (FCFA) 250, 500, 750, 1000. Proportionnalité ?
+\item Tableau B : temps (h) 1, 2, 3 ; distance (km) 30, 70, 120. Proportionnalité ?
+\end{enumerate}
+\resol{Résolution}
+1) Quotients : $250, 250, 250, 250$ (constants) : proportionnalité, coefficient 250 FCFA.
+
+2) Quotients : $30$, $35$, $40$ (non constants) : pas de proportionnalité. \\
+\hline
+
+\moment{Exercice de maison} &
+Donner le même travail sur un graphique à domicile, avec la droite à tracer. &
+Placer des points et conclure sur la proportionnalité d'après le graphique. &
+\exo{Exercice de maison}
+Placer les points $(1;2)$, $(2;4)$, $(3;6)$ dans un repère. Que peut-on dire de la situation correspondante ? Justifier par les quotients et par le graphique.
+\resol{Résolution}
+Quotients : $2$, $2$, $2$ (constants) ; les points sont alignés sur la droite passant par $O$ : situation de proportionnalité, de coefficient 2. \\
+\hline
+
+% ---------- SÉANCE 3 ----------
+\seance{3}
+\moment{Synthèse : question 2} &
+Faire rappeler le prix du jus de la situation (3 verres pour 1200 FCFA). Faire calculer le prix d'un verre (coefficient), puis le prix de 8 verres et le nombre de verres pour 6000 FCFA, avant de valider la synthèse de la question 2. &
+Présenter le coefficient du jus, le prix de 8 verres et le nombre de verres pour 6000 FCFA. &
+\tracetitle{Synthèse : résolution de la question 2}
+Prix d'un verre (coefficient) : $1200\div3=400$ FCFA.
+
+\textbf{Prix de 8 verres :} $8\times400=3200$ FCFA. \textbf{Nombre de verres pour 6000 FCFA :} $6000\div400=15$ verres. \\
+\hline
+
+\moment{Institutionnalisation} &
+Méthode démonstrative ; travail individuel. Consignes du guide : proposer des situations faisant appel à la propriété des proportions et à l'usage des coefficients de proportionnalité ; calculs de grandeurs à l'aide de diverses méthodes (coefficient, tableaux, graphiques, propriété des proportions) ; résolution de problèmes dans des contextes divers.
+
+\textbf{Évaluations visées (guide)} : calculs de grandeurs à l'aide du coefficient de proportionnalité et de la propriété des proportions ; résolution de problèmes de proportionnalité dans des contextes divers. &
+Calculer une grandeur manquante par le coefficient (multiplier/diviser), par retour à l'unité dans un tableau, ou par la propriété des proportions $ad=bc$ (quatrième proportionnelle) ; vérifier par une autre méthode. &
+\tracetitle{2) Calculer : coefficient de proportionnalité et propriété des proportions}
+
+\textbf{Coefficient.} Dans un tableau de proportionnalité, le coefficient est le quotient constant (2\textsuperscript{e} ligne / 1\textsuperscript{re} ligne, ou l'inverse selon le sens de lecture) : pour passer d'une ligne à l'autre, on \textbf{multiplie} (ou on divise) par ce coefficient. Pour trouver une valeur manquante : on calcule d'abord le coefficient (retour à l'unité), puis on multiplie.
+
+\textbf{Propriété des proportions.} $\dfrac{a}{b}=\dfrac{c}{d}$ équivaut à $ad=bc$ (produits en croix égaux). Pour trouver une quatrième proportionnelle, on écrit la proportion avec l'inconnue, puis on isole l'inconnue par le produit en croix : par exemple $\dfrac{3}{1200}=\dfrac{8}{x}$ donne $3x=8\times1200$, soit $x=3200$.
+
+\textbf{Autres contextes.} Distance et temps à vitesse constante (coefficient = vitesse) ; échelle d'un plan (coefficient = facteur d'échelle) ; recette (quantités par personne). \\
+\hline
+
+\moment{Exercice d'application} &
+Proposer une situation de vitesse et une situation d'échelle, circuler, vérifier les coefficients et les produits en croix, puis corriger collectivement. &
+Calculer une distance par le coefficient de proportionnalité (vitesse) ; calculer une longueur réelle par l'échelle. &
+\exo{Exercice d'application}
+\begin{enumerate}[label=\arabic*),leftmargin=*,nosep]
+\item Un cycliste parcourt 60 km en 2 h à vitesse constante. Quelle distance parcourt-il en 5 h ? En combien de temps parcourt-il 140 km ?
+\item Sur un plan à l'échelle 1 cm = 2 km, une longueur mesurée est 7,5 cm. Quelle est la longueur réelle ?
+\end{enumerate}
+\resol{Résolution}
+1) Coefficient (vitesse) : $60\div2=30$ km/h. En 5 h : $5\times30=150$ km. Pour 140 km : $140\div30=\frac{14}{3}$ h, soit 4 h 40 min.
+
+2) $7{,}5\times2=15$ km. \\
+\hline
+
+\moment{Exercice de maison} &
+Donner une recette (contexte nouveau) à domicile, avec la méthode du coefficient à expliciter. &
+Calculer une quantité pour un nombre de personnes par le coefficient de proportionnalité. &
+\exo{Exercice de maison}
+Une recette pour 4 personnes utilise 240 g de farine. Quelle quantité de farine faut-il pour 10 personnes ?
+\resol{Résolution}
+Coefficient : $240\div4=60$ g par personne. Pour 10 personnes : $10\times60=600$ g. \\
+\hline
+
+% ---------- SÉANCE 4 ----------
+\seance{4}
+\moment{Évaluation et remédiation} &
+Faire rappeler la reconnaissance (quotient constant, points alignés avec l'origine), le coefficient de proportionnalité et la propriété des proportions $ad=bc$, avec les diverses méthodes de calcul. Soumettre l'évaluation ci-contre (35 min), ramasser les copies, corriger collectivement les points sensibles, puis proposer les exercices de remédiation (20 min) selon les difficultés observées. &
+Composer individuellement, puis travailler les remédiations nécessaires selon les difficultés rencontrées. &
+\tracetitle{Résolution de l'évaluation et des remédiations}
+
+\textbf{Exercice 1 :} a) Quotients : $2000$, $2000$, $2000$, $2000$ (constants) : proportionnalité, coefficient 2000 FCFA/kg. b) Quotients : $30$, $35$, $40$ (non constants) : pas de proportionnalité ; sur le graphique, les points ne sont pas alignés avec l'origine.
+
+\textbf{Exercice 2 :} a) Coefficient : $350$ FCFA/stylo. b) 4 stylos : $4\times350=1400$ FCFA. c) 7 stylos : $7\times350=2450$ FCFA.
+
+\textbf{Exercice 3 :} Proportion $\dfrac{2}{10}=\dfrac{5}{x}$, soit $2x=10\times5=50$ : $x=25$ km.
+
+\textbf{Exercice 4 :} a) Coefficient (prix d'un verre) : $2000\div5=400$ FCFA. b) 12 verres : $12\times400=4800$ FCFA. c) Pour 6000 FCFA : $6000\div400=15$ verres.
+
+\textbf{Remédiations :} 1) Quotients : $250$, $250$, $250$ (constants) : proportionnalité, coefficient 250.
+
+2) Coefficient : $840\div6=140$ ; prix de 11 articles : $11\times140=1540$.
+
+3) $\dfrac{3}{4500}=\dfrac{7}{x}$ donne $3x=7\times4500$ : $x=10500$.
+
+4) Les points $(1;2)$, $(2;4)$, $(3;6)$ sont alignés sur la droite passant par $O$ (quotients constants 2) : graphique de proportionnalité.
+
+Remédiations attendues : pour reconnaître, calculer les quotients dans le tableau (constance) ou vérifier l'alignement avec l'origine sur le graphique, en se méfiant des frais fixes ; pour calculer, passer par le coefficient (retour à l'unité) ou écrire la proportion et appliquer $ad=bc$ ; vérifier le résultat par l'autre méthode. \\
+\hline
+
+\moment{Évaluation (35 min) et remédiation (20 min)} &
+Surveiller l'évaluation, corriger les points sensibles et organiser ensuite le travail de remédiation en fonction des erreurs observées. &
+Traiter d'abord l'évaluation, puis les exercices de remédiation qui correspondent aux difficultés rencontrées. &
+\tracetitle{Évaluation (35 min)}
+
+\textbf{Exercice 1 (5 pts)}\par
+\begin{enumerate}[label=\arabic*),leftmargin=*,nosep]
+\item Tableau A (masse en kg / prix en FCFA) : $1\;\to\;2000$ ; $2\;\to\;4000$ ; $3\;\to\;6000$ ; $5\;\to\;10000$. Est-ce une situation de proportionnalité ? Justifier et donner le coefficient.
+\item Tableau B (temps en h / distance en km) : $1\;\to\;30$ ; $2\;\to\;70$ ; $3\;\to\;120$. Est-ce une situation de proportionnalité ? Justifier.
+\end{enumerate}
+
+\textbf{Exercice 2 (5 pts)}\par
+\begin{enumerate}[label=\arabic*),leftmargin=*,nosep]
+\item Un stylo coûte 350 FCFA. Quel est le coefficient de proportionnalité du tableau nombre de stylos / prix total ?
+\item Calculer le prix de 4 stylos, puis de 7 stylos.
+\end{enumerate}
+
+\textbf{Exercice 3 (5 pts)}\par
+\begin{enumerate}[label=\arabic*),leftmargin=*,nosep]
+\item Un véhicule parcourt 10 km en 2 h à vitesse constante. Quelle distance parcourt-il en 5 h ? Utiliser la propriété des proportions.
+\end{enumerate}
+
+\textbf{Exercice 4 (5 pts)}\par
+\begin{enumerate}[label=\arabic*),leftmargin=*,nosep]
+\item Le jus est vendu 2000 FCFA les 5 verres. Calculer le prix d'un verre (coefficient).
+\item En déduire le prix de 12 verres.
+\item Combien de verres obtient-on pour 6000 FCFA ?
+\end{enumerate}
+
+\medskip
+\tracetitle{Exercices de remédiation (20 min)}
+\begin{enumerate}[label=\arabic*),leftmargin=*,nosep]
+\item Tableau (quantité / prix) : $1\;\to\;250$ ; $2\;\to\;500$ ; $4\;\to\;1000$. Proportionnalité ? Donner le coefficient en justifiant.
+\item Un article coûte 840 FCFA les 6. Calculer le coefficient (prix d'un article) et le prix de 11 articles.
+\item Calculer $x$ sachant que $\dfrac{3}{4500}=\dfrac{7}{x}$.
+\item Placer les points $(1;2)$, $(2;4)$, $(3;6)$ et dire si le graphique correspond à une situation de proportionnalité, en justifiant.
+\end{enumerate}
+
+\medskip
+Observation : \dotfill
+
+\dotfill
+
+\dotfill \\
+\hline
+
+\end{longtable}
+\end{document}
