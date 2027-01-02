@@ -1,0 +1,638 @@
+% Fiche pédagogique de mathématiques — Classe de 4e
+% Leçon : Equations - Inequations — FICHE N°6, LEÇON 6 (Programme de calcul - calcul littéral, classe de 4e)
+% À coller / téléverser dans Overleaf (pdfLaTeX).
+% Tous les calculs des exercices, de l'évaluation et des remédiations ont été vérifiés.
+% Toutes les représentations demandées sont dessinées (TikZ).
+
+\documentclass[11pt]{article}
+
+\usepackage[a4paper,landscape,left=1cm,right=1cm,top=1.15cm,bottom=1.25cm,
+  headheight=0.65cm,headsep=0.35cm,footskip=0.85cm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage[french]{babel}
+\usepackage{mathptmx}
+\usepackage[table]{xcolor}
+\usepackage{array,tabularx,longtable}
+\usepackage{amsmath,amssymb}
+\usepackage{enumitem}
+\usepackage{fancyhdr}
+\usepackage{tikz}
+\usepackage{eso-pic}
+
+\definecolor{dkblue}{HTML}{1F4E78}
+\definecolor{dkred}{HTML}{C00000}
+\definecolor{lightgreen}{HTML}{E2EFDA}
+\definecolor{lightyellow}{HTML}{FFF2CC}
+\definecolor{cellgray}{HTML}{F2F2F2}
+\definecolor{peach}{HTML}{FCE4D6}
+\definecolor{seancefill}{HTML}{E6E6FF}
+\definecolor{watermark}{HTML}{E8E8E8}
+
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{2.5pt}
+\setlength{\tabcolsep}{4.5pt}
+\renewcommand{\arraystretch}{1.14}
+
+% Filigrane « KODJONE », comme sur la fiche témoin.
+\AddToShipoutPictureBG{%
+  \begin{tikzpicture}[remember picture,overlay]
+    \node[rotate=-32,text=watermark,opacity=0.65,
+      font=\fontsize{104}{104}\selectfont\bfseries]
+      at (current page.center) {KODJONE};
+  \end{tikzpicture}%
+}
+
+% En-tête et pied de page
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[C]{\textbf{\color{dkblue}\underline{FICHE PEDAGOGIQUE DE MATHEMATIQUES}}}
+\fancyfoot[R]{%
+  \begin{tikzpicture}[baseline=-0.75ex]
+    \node[draw=black,fill=peach,circle,inner sep=1.1pt]{\thepage};
+  \end{tikzpicture}\quad
+  \textit{\textbf{Maths 4\textsuperscript{e}}}%
+}
+\renewcommand{\headrulewidth}{0pt}
+\renewcommand{\footrulewidth}{0pt}
+
+% Commandes de mise en forme reprises de la fiche témoin
+\newcommand{\seance}[1]{%
+  \tikz[baseline=(n.base)]{%
+    \node[draw=dkblue,fill=seancefill,rounded corners=2pt,inner sep=2.5pt](n)
+      {\textbf{\color{dkblue}SEANCE #1}};}\par\vspace{2pt}%
+}
+\newcommand{\moment}[1]{{\color{dkblue}\textbf{#1}}\par}
+\newcommand{\tracetitle}[1]{{\color{dkred}\textbf{#1}}\par\vspace{1pt}}
+\newcommand{\exo}[1]{{\color{dkred}\textbf{\underline{#1}}}\par\vspace{1pt}}
+\newcommand{\resol}[1]{{\color{dkred}\textbf{#1}}\par\vspace{1pt}}
+\newcommand{\labelred}[1]{\textbf{\color{dkred}\underline{#1}}}
+\newcommand{\labelblack}[1]{\textbf{\underline{#1}}}
+\newcommand{\R}{$\mathbb{R}$}
+
+% --- Figures de la leçon Equations - Inequations (4e) ---
+\newcommand{\figDroiteInequationPositive}{%
+\begin{center}
+\begin{tikzpicture}[x=0.72cm,y=0.72cm,font=\footnotesize]
+\draw[thin] (-4.3,1.6) -- (5.3,1.6);
+\draw[thin] (-4.3,0.35) -- (5.3,0.35);
+\foreach \x in {-4,-3,-2,-1,0,1,2,3,4,5} {\draw (\x,1.5) -- (\x,1.7);}
+\foreach \x in {-4,-3,-2,-1,0,1,2,3,4,5} {\draw (\x,0.25) -- (\x,0.45);}
+\draw (-2.5,0.25) -- (-2.5,0.45);
+\draw[very thick,red!70!black] (-4.3,1.6) -- (4,1.6);
+\draw[very thick,blue!55!black] (-2.5,0.35) -- (5.3,0.35);
+\fill[white] (4,1.6) circle (3pt);
+\draw[red!70!black,very thick] (4,1.6) circle (3pt);
+\fill[white] (-2.5,0.35) circle (3pt);
+\draw[blue!55!black,very thick] (-2.5,0.35) circle (3pt);
+\foreach \x in {-4,-3,-2,-1,0,1,2,3,4,5} {\node[anchor=north] at (\x,1.42) {$\x$};}
+\foreach \x in {-4,-3,-2,-1,0,1,2,3,4,5} {\node[anchor=north] at (\x,0.17) {$\x$};}
+\node[anchor=east] at (5.25,1.95) {$x<4$};
+\node[anchor=east] at (5.25,0.7) {$x>-\frac52$};
+\end{tikzpicture}
+\end{center}}
+
+\newcommand{\figDroiteInequationNegative}{%
+\begin{center}
+\begin{tikzpicture}[x=0.55cm,y=0.72cm,font=\footnotesize]
+\draw[thin] (-0.5,1.6) -- (12.5,1.6);
+\draw[thin] (-0.5,0.35) -- (8.5,0.35);
+\foreach \x in {0,3,6,9,12} {\draw (\x,1.5) -- (\x,1.7);}
+\foreach \x in {0,2,4,6,8} {\draw (\x,0.25) -- (\x,0.45);}
+\draw[very thick,red!70!black] (-0.5,1.6) -- (9,1.6);
+\draw[very thick,blue!55!black] (4,0.35) -- (8.5,0.35);
+\fill[white] (9,1.6) circle (3pt);
+\draw[red!70!black,very thick] (9,1.6) circle (3pt);
+\fill[white] (4,0.35) circle (3pt);
+\draw[blue!55!black,very thick] (4,0.35) circle (3pt);
+\foreach \x in {0,3,6,9,12} {\node[anchor=north] at (\x,1.42) {$\x$};}
+\foreach \x in {0,2,4,6,8} {\node[anchor=north] at (\x,0.17) {$\x$};}
+\node[anchor=east] at (12.45,1.95) {$x<9$};
+\node[anchor=east] at (8.45,0.7) {$x>4$};
+\end{tikzpicture}
+\end{center}}
+
+\begin{document}
+\fontsize{9}{11}\selectfont
+% ===== Tableau d'identification =====
+\begin{tabularx}{\textwidth}{|X|X|X|}
+\hline
+\rowcolor{cellgray}
+\labelred{NOM} : KODJONE \quad \labelred{GRADE} : PCEG &
+\labelred{DRE} : PLO &
+\labelred{FICHE N\textsuperscript{o}} : 6 \\
+\hline
+\rowcolor{cellgray}
+\labelred{PRENOM} : Kodjo &
+\labelred{IESG} : Kpalimé &
+\labelred{DISCIPLINE} : MATHS \\
+\hline
+\rowcolor{cellgray}
+\labelred{CONTACT} : 93 15 01 78 &
+\labelred{ETABLISSEMENT} : lycée Kpeta &
+\labelred{CLASSE} : 4\textsuperscript{e} \\
+\hline
+\labelred{EFFECTIF} : \quad \labelred{G} : ...... \qquad \labelred{F} : ...... \qquad \labelred{T} : ...... &
+\labelred{ANNEE SCOLAIRE} : 2026--2027 &
+\labelred{SEMAINE} : ...... \\
+\hline
+\end{tabularx}
+
+\vspace{3pt}
+
+% ===== Informations générales de la leçon =====
+\begin{tabularx}{\textwidth}{|X|}
+\hline
+\labelblack{COMPETENCE TERMINALE 2} : \textit{Résoudre des problèmes faisant appel aux nombres, aux fractions, aux puissances, au calcul littéral.} \\
+\hline
+\labelblack{THEME 2 : PROGRAMME DE CALCUL - CALCUL LITTERAL} \\
+\hline
+\labelblack{LEÇON 6 :}
+\hfill
+\fcolorbox{black}{peach}{\textbf{EQUATIONS - INEQUATIONS}}
+\hfill{} \\
+\hline
+\labelblack{NOMBRE DE SEANCES} : 8 \qquad
+\labelblack{DUREE D'UNE SEANCE} : 55 min \\
+\hline
+\labelblack{SUPPORTS DIDACTIQUES PRINCIPAUX} : Énoncé de la situation d'apprentissage ; Programme et guide d'exécution de mathématiques 4\textsuperscript{e} ; CIAM ; CARGO \\
+\hline
+\labelblack{MATERIEL DIDACTIQUE ORDINAIRE} : Ardoise ; cahier d'exercices ; crayon ; gomme \\
+\hline
+\labelblack{MATERIEL DIDACTIQUE ADAPTE} : Droites graduées (papier quadrillé) ; règle graduée \\
+\hline
+\labelblack{CONSIGNE POUR LE PROFESSEUR DE SUIVI} : ........................................................................................................................ \\
+\hline
+\labelblack{PREREQUIS} : valeur d'une expression algébrique pour une valeur donnée de $x$, développement et réduction (Fiche N\textsuperscript{o}2) ; distributivité simple et double (Fiche N\textsuperscript{o}2) ; opérations sur les fractions dans $\mathbb{Q}$, simplification et comparaison (Fiche N\textsuperscript{o}4) ; opposé, comparaison et droite graduée des nombres relatifs (5\textsuperscript{e}) ; égalité et inégalité, sens des symboles $=$, $<$ et $>$ (5\textsuperscript{e}). \\
+\hline
+\end{tabularx}
+
+\vspace{4pt}
+
+% ===== Tableau Capacités / Contenus (limité à la leçon) =====
+\begin{tabularx}{\textwidth}{|>{\raggedright\arraybackslash}p{0.24\textwidth}|X|}
+\hline
+\rowcolor{lightyellow}
+\multicolumn{1}{|c|}{\textbf{Capacités}} &
+\multicolumn{1}{c|}{\textbf{Contenus}} \\
+\hline
+Reconnaître &
+Notion d'équation et d'inéquation ; équation du type $ax+b=0$ dans $\mathbb{Q}$ ; inéquations des types $ax+b<0$ et $ax+b>0$ dans $\mathbb{Q}$. \\
+\hline
+Résoudre &
+Équations se ramenant au type $ax+b=0$ (règles de transformation) ; inéquations des types $ax+b<0$, $ax+b>0$ (règles de transformation) ; problèmes concrets se ramenant à $ax+b=0$. \\
+\hline
+Justifier &
+Solutions d'une équation ou d'une inéquation dans $\mathbb{Q}$ ; vérification d'une solution par substitution ; cas où le coefficient de $x$ devient nul. \\
+\hline
+\end{tabularx}
+
+\vspace{4pt}
+
+{\color{dkred}\textbf{\underline{Stratégie pédagogique}}} : Travail individuel ou en petits groupes ; partir de situations pouvant déboucher sur les équations et inéquations dans $\mathbb{Q}$ ; proposer des situations simples de mise en équation et faire résoudre en utilisant les propriétés ; recours aux définitions et propriétés pour justifier et vérifier les solutions.
+
+\vspace{3pt}
+
+% ===== Grand tableau didactique =====
+\fontsize{9}{11}\selectfont
+\renewcommand{\arraystretch}{1.13}
+\setlength{\LTpost}{0pt}
+\begin{longtable}{
+  |p{0.130\textwidth}
+  |p{0.200\textwidth}
+  |p{0.200\textwidth}
+  |p{0.425\textwidth}|}
+\hline
+\multicolumn{1}{|c|}{\cellcolor{lightgreen}{\textbf{\color{dkred}Moment didactique}}} &
+\multicolumn{1}{c|}{\cellcolor{lightgreen}{\textbf{\color{dkred}Activité de l'enseignant}}} &
+\multicolumn{1}{c|}{\cellcolor{lightgreen}{\textbf{\color{dkred}Activité de l'élève}}} &
+\multicolumn{1}{c|}{\cellcolor{lightgreen}{\textbf{\color{dkred}Trace écrite}}} \\
+\hline
+\endfirsthead
+\hline
+\multicolumn{1}{|c|}{\cellcolor{lightgreen}{\textbf{\color{dkred}Moment didactique}}} &
+\multicolumn{1}{c|}{\cellcolor{lightgreen}{\textbf{\color{dkred}Activité de l'enseignant}}} &
+\multicolumn{1}{c|}{\cellcolor{lightgreen}{\textbf{\color{dkred}Activité de l'élève}}} &
+\multicolumn{1}{c|}{\cellcolor{lightgreen}{\textbf{\color{dkred}Trace écrite}}} \\
+\hline
+\endhead
+
+% ---------- SÉANCE 1 ----------
+\seance{1}
+\moment{Prérequis (5 min)} &
+\exo{Exercice} : a) Parmi 3, 4 et 5, lequel vérifie $2x+1=9$ ? b) Résoudre mentalement $x-7=5$. c) $x=3$ vérifie-t-il $2x-5<4$ ? &
+\resol{Résolution} : a) $x=3$ donne 7 ; $x=4$ donne 9 ; $x=5$ donne 11 : c'est $x=4$. b) $x=12$. c) $2\times3-5=1<4$ : oui, $x=3$ convient. &
+Rappel des classes antérieures : valeur d'une expression algébrique pour une valeur de $x$ (Fiche N\textsuperscript{o}2) ; distributivité et réduction des termes semblables ; opérations sur les fractions dans $\mathbb{Q}$ (Fiche N\textsuperscript{o}4) ; opposé et droite graduée des relatifs (5\textsuperscript{e}). \\
+\hline
+
+\moment{Présentation de la situation problème (5 min)} &
+Présenter la situation, puis la lire à haute voix en insistant sur le prix inconnu $x$ et sur l'achat traduit en égalité. Consigne du guide : partir de situations pouvant déboucher sur les équations et inéquations dans $\mathbb{Q}$. &
+Lire la situation et repérer le prix inconnu, les égalités à vérifier ou résoudre et les inégalités à résoudre. &
+\tracetitle{Situation d'apprentissage}
+Pour la kermesse, le club achète des cahiers au prix inconnu $x$ FCFA et prépare un budget. La trésorière veut d'abord reconnaître et vérifier des égalités et des inégalités, puis résoudre celles qui se présentent.
+
+\textbf{Question 1.} Traduire l'achat de 3 cahiers payés avec 1200 FCFA de frais, pour un total de 7200 FCFA, par une égalité en $x$. Le prix $x=2000$ convient-il ?
+
+\textbf{Question 2.} Résoudre dans $\mathbb{Q}$ l'équation $7x+9=0$.
+
+\textbf{Question 3.} Résoudre l'équation $5x-14=3x+10$.
+
+\textbf{Question 4.} Afi a $x$ ans. Son frère a $(3x-4)$ ans et la somme de leurs âges est 36 ans. Quel est l'âge d'Afi ?
+
+\textbf{Question 5.} Déterminer les nombres rationnels $x$ tels que $4x+6000<30000$.
+
+\textbf{Question 6.} Déterminer et placer sur une droite graduée les nombres rationnels $x$ tels que $-2x+18>0$. \\
+\hline
+
+\moment{Appropriation et organisation du travail (5 min)} &
+Faire expliquer les mots : inconnue, équation, inéquation, solution, ensemble des solutions, coefficient, terme constant, membre, transformation équivalente ; puis répondre aux questions de compréhension. &
+Poser des questions de compréhension ; repérer les tâches (traduire, tester une valeur, résoudre des équations, mettre un problème en équation, résoudre des inéquations). &
+Vocabulaire à construire : inconnue et solution dans $\mathbb{Q}$ ; types $ax+b=0$, $ax+b<0$, $ax+b>0$ ; règles de transformation ; vérification par substitution ; représentation des solutions sur une droite graduée. \\
+\hline
+
+\moment{Travail individuel (5 min)} &
+Donner la situation aux élèves et les laisser chercher seuls, sans aide immédiate. &
+Chercher individuellement un début de résolution des six questions (valeurs testées, équations tentées, représentation esquissée). &
+Recherches individuelles des élèves. \\
+\hline
+
+\moment{Travail en groupe (15 min)} &
+Distribuer papier quadrillé et règles graduées. Circuler, observer les valeurs testées, les premières résolutions et les représentations tentées. &
+Manipuler en petits groupes ; chercher des réponses aux six questions et préparer une présentation. &
+Essais, calculs et droites graduées des groupes. \\
+\hline
+
+\moment{Mise en commun des premières recherches (20 min)} &
+Faire présenter les valeurs testées et les résolutions tentées, relever les accords et les difficultés, puis organiser la suite : la question 1 sera résolue et institutionnalisée à la séance 2, la question 2 à la séance 3, la question 3 à la séance 4, la question 4 à la séance 5, la question 5 à la séance 6, la question 6 à la séance 7 ; la séance 8 sera consacrée à l'évaluation et à la remédiation. &
+Présenter égalité traduite, prix testé, équations résolues ou tentées et solutions d'inéquations proposées ; comparer les méthodes. &
+\textbf{Bilan provisoire}\par
+Tester des valeurs dans une expression (Fiche N\textsuperscript{o}2) permet déjà de vérifier une égalité ou une inégalité, mais il reste à systématiser : reconnaître les équations et inéquations des types $ax+b=0$, $ax+b<0$, $ax+b>0$ dans $\mathbb{Q}$ et vérifier une solution ; résoudre les équations se ramenant à $ax+b=0$, y compris par la mise en équation de problèmes concrets ; résoudre les inéquations par les règles de transformation, en tenant compte du signe du coefficient, et représenter leurs solutions.\par
+Organisation retenue : question 1 à la séance 2 ; question 2 à la séance 3 ; question 3 à la séance 4 ; question 4 à la séance 5 ; question 5 à la séance 6 ; question 6 à la séance 7 ; évaluation et remédiation à la séance 8. \\
+\hline
+
+% ---------- SÉANCE 2 ----------
+\seance{2}
+\moment{Synthèse : question 1} &
+Faire rappeler l'achat de la situation (3 cahiers, 1200 FCFA de frais, total 7200 FCFA). Faire traduire en égalité en $x$, puis tester le prix $x=2000$ dans les deux membres, avant de valider la synthèse de la question 1. &
+Présenter l'égalité traduite et la vérification du prix $x=2000$. &
+\tracetitle{Synthèse : résolution de la question 1}
+\textbf{1a)} Égalité : $3x+1200=7200$, soit sous la forme $ax+b=0$ : $3x-6000=0$.
+
+\textbf{1b)} Pour $x=2000$ : $3\times2000+1200=7200$ : le prix $x=2000$ FCFA convient, c'est une solution de l'équation. \\
+\hline
+
+\moment{Institutionnalisation} &
+Travail individuel ou en petits groupes. Consigne du guide : partir de situations pouvant déboucher sur les équations et inéquations dans $\mathbb{Q}$ ; identification des équations du type $ax+b=0$ et des inéquations des types $ax+b<0$, $ax+b>0$ dans $\mathbb{Q}$.
+
+\textbf{Évaluations visées (guide)} : identification d'une équation du type $ax+b=0$ ; identification d'une inéquation des types $ax+b<0$, $ax+b>0$ ; vérification d'une solution d'une équation ou d'une inéquation. &
+Reconnaître une équation ou une inéquation et son type après réduction à un membre nul ; vérifier une solution en substituant la valeur dans l'énoncé initial. &
+\tracetitle{1) Notions, types et vérification des solutions}
+L'\textbf{inconnue} est une lettre (ici $x$) qui représente un nombre rationnel cherché. Une \textbf{équation} est une égalité contenant l'inconnue ; une \textbf{inéquation} est une inégalité stricte ($<$ ou $>$) contenant l'inconnue.
+
+Une \textbf{solution} est une valeur de $x$ (dans $\mathbb{Q}$) qui rend l'égalité (ou l'inégalité) vraie. L'\textbf{ensemble des solutions} est l'ensemble de toutes ces valeurs.
+
+\textbf{Types au programme} (avec $a$, $b$ rationnels, $a\neq0$ en général) : équation $ax+b=0$ ; inéquations $ax+b<0$ et $ax+b>0$. Toute équation $ax+b=c$ se ramène au type $ax+b=0$ en soustrayant $c$ dans les deux membres : $ax+(b-c)=0$.
+
+\textbf{Vérification :} substituer la valeur candidate dans l'énoncé initial et comparer les deux membres (pour une équation) ou vérifier le sens de l'inégalité. \\
+\hline
+
+\moment{Exercice d'application} &
+Proposer les réductions au type et les vérifications, circuler, vérifier les soustractions dans les deux membres et les substitutions, puis corriger collectivement. &
+Réduire une équation et une inéquation au type du membre nul ; vérifier des valeurs candidates. &
+\exo{Exercice d'application}
+\begin{enumerate}[label=\arabic*),leftmargin=*,nosep]
+\item Réduire $5x+3=18$ au type $ax+b=0$. $x=3$ est-il une solution de l'équation initiale ?
+\item Réduire $2x+1<7$ au type $ax+b<0$. $x=2$ puis $x=4$ sont-ils des solutions ?
+\end{enumerate}
+\resol{Résolution}
+1) En soustrayant 18 dans les deux membres : $5x-15=0$. Pour $x=3$ : $5\times3+3=18$ : oui, $x=3$ est une solution.
+
+2) $2x-6<0$. Pour $x=2$ : $2\times2+1=5<7$ : oui. Pour $x=4$ : $9<7$ est faux : non. \\
+\hline
+
+\moment{Exercice de maison} &
+Donner la vérification à domicile par substitution dans l'énoncé initial. &
+Vérifier une valeur candidate dans une équation et dans une inéquation. &
+\exo{Exercice de maison}
+Vérifier que $x=-2$ est une solution de l'équation $4x+9=1$ et de l'inéquation $-x+3>0$.
+\resol{Résolution}
+Équation : $4\times(-2)+9=1$ : égalité vraie. Inéquation : $-(-2)+3=5>0$ : inégalité vraie. Donc $x=-2$ convient dans les deux cas. \\
+\hline
+
+% ---------- SÉANCE 3 ----------
+\seance{3}
+\moment{Synthèse : question 2} &
+Faire rappeler l'équation $7x+9=0$ de la situation. Faire isoler le terme en $x$ par soustraction de 9, puis diviser par 7, avant de valider la synthèse de la question 2. &
+Présenter la résolution de $7x+9=0$ dans $\mathbb{Q}$ et sa vérification. &
+\tracetitle{Synthèse : résolution de la question 2}
+$7x+9=0$ donne $7x=-9$, puis $x=-\frac97$ (solution dans $\mathbb{Q}$). Vérification : $7\times\left(-\frac97\right)+9=0$. \\
+\hline
+
+\moment{Institutionnalisation} &
+Travail individuel ou en petits groupes ; méthode démonstrative ; faire faire (travail individuel). Consigne du guide : proposer des situations simples et demander aux élèves de résoudre en utilisant les propriétés ; résolution d'équations du type $ax+b=0$ dans $\mathbb{Q}$ par les règles de transformation.
+
+\textbf{Évaluations visées (guide)} : résolution d'équations du type $ax+b=0$ dans $\mathbb{Q}$ ; vérification de la solution. &
+Résoudre $ax+b=0$ par les deux règles de transformation et donner la solution unique $x=-\frac{b}{a}$. &
+\tracetitle{2) Résolution des équations du type $ax+b=0$}
+
+\textbf{Règle 1 (addition).} Ajouter ou soustraire le même rationnel dans les deux membres conserve les solutions : $ax+b=0$ devient $ax=-b$.
+
+\textbf{Règle 2 (multiplication).} Multiplier ou diviser les deux membres par un même rationnel \textbf{non nul} conserve les solutions.
+
+Si $a\neq0$, l'équation $ax+b=0$ a donc une \textbf{unique solution} dans $\mathbb{Q}$ : $x=-\dfrac{b}{a}$.
+
+Exemples : $5x-15=0$ donne $5x=15$, puis $x=3$. $\frac23x+\frac56=0$ : en multipliant par 6 (non nul), $4x+5=0$, puis $x=-\frac54$. \\
+\hline
+
+\moment{Exercice d'application} &
+Proposer une équation entière et une équation à fractions, circuler, vérifier les multiplications par les dénominateurs et les divisions finales, puis corriger collectivement. &
+Résoudre deux équations du type $ax+b=0$, l'une entière, l'autre à coefficients fractionnaires. &
+\exo{Exercice d'application}
+\begin{enumerate}[label=\arabic*),leftmargin=*,nosep]
+\item Résoudre $7x-21=0$ dans $\mathbb{Q}$.
+\item Résoudre $\frac34x-\frac98=0$ dans $\mathbb{Q}$.
+\end{enumerate}
+\resol{Résolution}
+1) $7x=21$, donc $x=3$.
+
+2) En multipliant par 8 : $6x-9=0$, puis $6x=9$ et $x=\frac96=\frac32$. \\
+\hline
+
+\moment{Exercice de maison} &
+Donner deux équations à domicile, l'une à coefficients négatifs, l'autre à fractions. &
+Résoudre deux équations du type $ax+b=0$. &
+\exo{Exercice de maison}
+Résoudre dans $\mathbb{Q}$ : a) $-9x-18=0$ ; b) $\frac56x+\frac{10}{3}=0$.
+\resol{Résolution}
+a) $-9x=18$, donc $x=-2$.
+
+b) En multipliant par 6 : $5x+20=0$, puis $5x=-20$ et $x=-4$. \\
+\hline
+
+% ---------- SÉANCE 4 ----------
+\seance{4}
+\moment{Synthèse : question 3} &
+Faire rappeler l'équation $5x-14=3x+10$ de la situation. Faire regrouper les termes en $x$ d'un côté et les constantes de l'autre, puis réduire au type $ax+b=0$, avant de valider la synthèse de la question 3. &
+Présenter la réduction de l'équation au type $ax+b=0$ et sa solution. &
+\tracetitle{Synthèse : résolution de la question 3}
+$5x-14=3x+10$ : en regroupant, $5x-3x=10+14$, soit $2x-24=0$. Donc $x=12$. Vérification : $5\times12-14=46=3\times12+10$. \\
+\hline
+
+\moment{Institutionnalisation} &
+Travail individuel ou en petits groupes. Consigne du guide : équations se ramenant au type $ax+b=0$ dans $\mathbb{Q}$ (règles de transformation) ; utiliser les propriétés pour justifier les étapes.
+
+\textbf{Évaluations visées (guide)} : résolution d'équations se ramenant au type $ax+b=0$ ; justification des transformations ; discussion des cas où le coefficient de $x$ devient nul. &
+Développer, réduire, regrouper les termes en $x$ et les constantes, chasser les dénominateurs par multiplication par un PPCM non nul, puis résoudre $ax+b=0$ ; traiter les cas d'identité et d'impossibilité. &
+\tracetitle{3) Équations se ramenant au type $ax+b=0$}
+
+\textbf{Méthode.} 1) Développer les parenthèses (distributivité) et réduire chaque membre (termes semblables). 2) Regrouper les termes en $x$ dans un membre et les constantes dans l'autre (règle 1). 3) Si l'équation contient des fractions, multiplier les deux membres par un PPCM des dénominateurs (non nul) pour chasser les dénominateurs. 4) Réduire au type $ax+b=0$ et appliquer la séance 3.
+
+Exemple : $3(x-4)=2x+5$ devient $3x-12=2x+5$, puis $x-17=0$, donc $x=17$.
+
+\textbf{Cas $a=0$ après réduction.} Si l'équation réduite est $0x+0=0$ (par exemple $2(x+3)=2x+6$) : \textbf{identité}, tout rationnel est solution. Si elle est $0x+b=0$ avec $b\neq0$ (par exemple $3x+2=3x+5$) : \textbf{impossible}, aucun rationnel n'est solution. \\
+\hline
+
+\moment{Exercice d'application} &
+Proposer une équation à fractions et un cas d'impossibilité, circuler, vérifier les multiplications par le PPCM et la discussion finale, puis corriger collectivement. &
+Résoudre une équation à fractions se ramenant à $ax+b=0$ ; conclure à l'absence de solution dans un cas d'impossibilité. &
+\exo{Exercice d'application}
+\begin{enumerate}[label=\arabic*),leftmargin=*,nosep]
+\item Résoudre $\frac{x}{3}+2=\frac{2x}{5}-1$ dans $\mathbb{Q}$ en multipliant par 15.
+\item Que peut-on dire des solutions de $3x+7=3x+2$ ? Justifier.
+\end{enumerate}
+\resol{Résolution}
+1) En multipliant par 15 : $5x+30=6x-15$, puis $-x=-45$ et $x=45$. Vérification : $\frac{45}{3}+2=17=\frac{90}{5}-1$.
+
+2) En regroupant : $0x-5=0$, impossible : l'équation n'a aucune solution dans $\mathbb{Q}$. \\
+\hline
+
+\moment{Exercice de maison} &
+Donner une équation se ramenant au type à domicile. &
+Résoudre une équation à termes en $x$ dans les deux membres. &
+\exo{Exercice de maison}
+Résoudre dans $\mathbb{Q}$ : $7x-5=4x+13$.
+\resol{Résolution}
+En regroupant : $3x-18=0$, donc $x=6$. Vérification : $7\times6-5=37=4\times6+13$. \\
+\hline
+
+% ---------- SÉANCE 5 ----------
+\seance{5}
+\moment{Synthèse : question 4} &
+Faire rappeler les âges de la situation (Afi : $x$ ans ; son frère : $(3x-4)$ ans ; somme : 36 ans). Faire traduire la phrase en équation, la réduire au type $ax+b=0$ et résoudre, avant de valider la synthèse de la question 4. &
+Présenter la mise en équation du problème d'âges et la valeur trouvée pour $x$. &
+\tracetitle{Synthèse : résolution de la question 4}
+Mise en équation : $x+(3x-4)=36$, soit $4x-40=0$. Donc $x=10$ : Afi a \textbf{10 ans} (son frère a $3\times10-4=26$ ans). \\
+\hline
+
+\moment{Institutionnalisation} &
+Travail individuel ou en petits groupes. Consigne du guide : proposer des situations simples de mise en équation et demander aux élèves de les résoudre en utilisant les propriétés ; problèmes concrets se ramenant à une équation du type $ax+b=0$ dans $\mathbb{Q}$.
+
+\textbf{Évaluations visées (guide)} : mise en équation d'un problème concret ; résolution de l'équation $ax+b=0$ obtenue ; vérification et interprétation de la solution dans le contexte. &
+Définir l'inconnue, traduire un énoncé concret en équation, la résoudre dans $\mathbb{Q}$ et interpréter la solution avec son unité. &
+\tracetitle{4) Problèmes concrets : mise en équation}
+
+\textbf{Méthode en quatre étapes.} 1) \textit{Choisir l'inconnue} $x$ et préciser son unité (FCFA, ans, cm...). 2) \textit{Traduire} chaque phrase de l'énoncé en une expression en fonction de $x$. 3) \textit{Écrire l'égalité} du problème, la réduire au type $ax+b=0$ et la résoudre dans $\mathbb{Q}$ (séances 3 et 4). 4) \textit{Vérifier et interpréter} : substituer la valeur trouvée dans l'énoncé et répondre par une phrase complète avec l'unité.
+
+Exemple (question 4) : inconnue $x$ = âge d'Afi ; frère : $3x-4$ ans ; somme : $x+(3x-4)=36$, soit $4x-40=0$ et $x=10$ ans. \\
+\hline
+
+\moment{Exercice d'application} &
+Proposer deux problèmes concrets (achat et périmètre), circuler, vérifier le choix de l'inconnue, la traduction et la phrase de réponse, puis corriger collectivement. &
+Mettre en équation et résoudre un problème d'achat, puis un problème de périmètre. &
+\exo{Exercice d'application}
+\begin{enumerate}[label=\arabic*),leftmargin=*,nosep]
+\item Le club achète 6 pagnes à $x$ FCFA pièce et paie 15000 FCFA de transport ; le total est 81000 FCFA. Trouver $x$.
+\item Un rectangle a pour largeur $x$ cm et pour longueur $(2x+2)$ cm ; son périmètre est 46 cm. Trouver $x$ et la longueur.
+\end{enumerate}
+\resol{Résolution}
+1) $6x+15000=81000$, soit $6x-66000=0$ : $x=11000$ FCFA le pagne.
+
+2) $2\left(x+(2x+2)\right)=46$, soit $6x-42=0$ : $x=7$ cm de largeur ; longueur $2\times7+2=16$ cm. \\
+\hline
+
+\moment{Exercice de maison} &
+Donner un problème de nombre à domicile, avec la méthode en quatre étapes à expliciter. &
+Mettre en équation et résoudre un problème sur un nombre inconnu. &
+\exo{Exercice de maison}
+La somme d'un nombre $x$ et du double de ce nombre augmenté de 5 vaut 26. Trouver $x$.
+\resol{Résolution}
+$x+(2x+5)=26$, soit $3x-21=0$ : $x=7$. \\
+\hline
+
+% ---------- SÉANCE 6 ----------
+\seance{6}
+\moment{Synthèse : question 5} &
+Faire rappeler l'inéquation de la situation ($4x+6000<30000$). Faire soustraire 30000 dans les deux membres pour obtenir le type $ax+b<0$, puis diviser par 4 (positif), avant de valider la synthèse de la question 5. &
+Présenter la réduction de l'inéquation au type $ax+b<0$ et l'ensemble de ses solutions dans $\mathbb{Q}$. &
+\tracetitle{Synthèse : résolution de la question 5}
+$4x+6000<30000$ devient $4x-24000<0$, puis $x<6000$ : les solutions sont \textbf{tous les rationnels $x<6000$} (pour un prix, on retient en outre les valeurs positives). \\
+\hline
+
+\moment{Institutionnalisation} &
+Travail individuel ou en petits groupes. Consigne du guide : résolution d'inéquations des types $ax+b<0$, $ax+b>0$ dans $\mathbb{Q}$ ; recherche des solutions et vérification d'une inéquation.
+
+\textbf{Évaluations visées (guide)} : résolution d'inéquations des types $ax+b<0$, $ax+b>0$ avec $a>0$ ; description et représentation des ensembles de solutions. &
+Résoudre $ax+b<0$ ou $ax+b>0$ avec $a>0$ par les règles de transformation ; décrire les solutions et les représenter sur une droite graduée (borne exclue). &
+\tracetitle{5) Inéquations $ax+b<0$ ou $ax+b>0$ : coefficient positif}
+
+Les solutions sont les nombres rationnels $x$ qui rendent l'inégalité vraie : il y en a en général une infinité.
+
+\textbf{Règles de transformation (sens conservé).} Ajouter ou soustraire le même rationnel dans les deux membres conserve le sens de l'inégalité ; multiplier ou diviser les deux membres par un même rationnel \textbf{positif} conserve aussi le sens.
+
+Si $a>0$ : $ax+b<0\iff x<-\dfrac{b}{a}$ et $ax+b>0\iff x>-\dfrac{b}{a}$.
+
+Exemples : $3x-12<0$ donne $x<4$ (tous les rationnels $<4$) ; $2x+5>0$ donne $x>-\frac52$ (tous les rationnels $>-\frac52$).
+
+\textbf{Représentation.} Sur une droite graduée, la borne est représentée par un cercle \textbf{ouvert} (borne exclue, inégalité stricte) et la partie correspondante est coloriée. \textit{Remarque :} si $a=0$, l'inéquation devient $b<0$ (ou $b>0$) : vraie pour tout $x\in\mathbb{Q}$ ou pour aucun selon le signe de $b$.
+
+\figDroiteInequationPositive \\
+\hline
+
+\moment{Exercice d'application} &
+Proposer une inéquation entière et une inéquation à fractions, circuler, vérifier le sens conservé, les multiplications par les dénominateurs positifs et les bornes obtenues, puis corriger collectivement. &
+Résoudre deux inéquations de coefficient positif, dont une à fractions. &
+\exo{Exercice d'application}
+\begin{enumerate}[label=\arabic*),leftmargin=*,nosep]
+\item Résoudre dans $\mathbb{Q}$ : $5x-20<0$.
+\item Résoudre dans $\mathbb{Q}$ : $\frac25x-\frac34>0$.
+\end{enumerate}
+\resol{Résolution}
+1) $x<4$ : tous les rationnels $x<4$.
+
+2) En multipliant par 20 (positif, sens conservé) : $8x-15>0$, donc $x>\frac{15}{8}$ : tous les rationnels $x>\frac{15}{8}$. \\
+\hline
+
+\moment{Exercice de maison} &
+Donner une inéquation se ramenant au type à domicile, avec représentation graphique exigée. &
+Résoudre une inéquation à fractions et représenter ses solutions. &
+\exo{Exercice de maison}
+Résoudre dans $\mathbb{Q}$ puis représenter sur une droite graduée : $\frac34x+\frac12<3$.
+\resol{Résolution}
+En multipliant par 4 : $3x+2<12$, soit $3x-10<0$, donc $x<\frac{10}{3}$. Sur la droite graduée : cercle ouvert en $\frac{10}{3}$, partie à gauche coloriée. \\
+\hline
+
+% ---------- SÉANCE 7 ----------
+\seance{7}
+\moment{Synthèse : question 6} &
+Faire rappeler l'inéquation $-2x+18>0$ de la situation. Faire diviser par $-2$ en renversant le sens de l'inégalité, puis représenter les solutions sur une droite graduée, avant de valider la synthèse de la question 6. &
+Présenter la résolution de $-2x+18>0$ et sa représentation graphique. &
+\tracetitle{Synthèse : résolution de la question 6}
+En divisant par $-2<0$, le sens est renversé : $-2x+18>0$ devient $x<9$. Solutions : tous les rationnels $x<9$ (cercle ouvert en 9, partie à gauche coloriée). \\
+\hline
+
+\moment{Institutionnalisation} &
+Travail individuel ou en petits groupes. Consigne du guide : inéquations des types $ax+b<0$, $ax+b>0$ dans $\mathbb{Q}$ (règles de transformation) ; justification des solutions, y compris lorsque le coefficient est négatif.
+
+\textbf{Évaluations visées (guide)} : résolution d'inéquations de coefficient négatif avec renversement du sens ; représentation et justification des ensembles de solutions. &
+Résoudre $ax+b<0$ ou $ax+b>0$ avec $a<0$ en renversant le sens lors de la multiplication ou division par un négatif ; représenter les solutions. &
+\tracetitle{6) Inéquations de coefficient négatif : renversement du sens}
+
+\textbf{Règle supplémentaire.} Multiplier ou diviser les deux membres d'une inéquation par un même rationnel \textbf{négatif} \textbf{renverse} le sens de l'inégalité : $<$ devient $>$ et $>$ devient $<$. Ajouter ou soustraire le même rationnel conserve toujours le sens.
+
+Si $a<0$ : $ax+b<0\iff x>-\dfrac{b}{a}$ et $ax+b>0\iff x<-\dfrac{b}{a}$.
+
+Exemples : $-2x+18>0$ donne $x<9$ ; $-3x+12<0$ donne $x>4$. La borne reste exclue : cercle ouvert sur la droite graduée, du côté des solutions.
+
+\figDroiteInequationNegative \\
+\hline
+
+\moment{Exercice d'application} &
+Proposer une inéquation de coefficient négatif et une inéquation écrite avec la constante à gauche, circuler, vérifier les renversements de sens et les bornes, puis corriger collectivement. &
+Résoudre deux inéquations de coefficient négatif en renversant le sens. &
+\exo{Exercice d'application}
+\begin{enumerate}[label=\arabic*),leftmargin=*,nosep]
+\item Résoudre dans $\mathbb{Q}$ : $-4x-8<0$.
+\item Résoudre dans $\mathbb{Q}$ : $6-5x>0$.
+\end{enumerate}
+\resol{Résolution}
+1) En divisant par $-4<0$ (sens renversé) : $x>-2$ : tous les rationnels $x>-2$.
+
+2) $-5x>-6$, puis en divisant par $-5<0$ (sens renversé) : $x<\frac65$ : tous les rationnels $x<\frac65$. \\
+\hline
+
+\moment{Exercice de maison} &
+Donner une inéquation à coefficient fractionnaire négatif à domicile. &
+Résoudre une inéquation de coefficient négatif en renversant le sens. &
+\exo{Exercice de maison}
+Résoudre dans $\mathbb{Q}$ : $-\frac12x+3<0$.
+\resol{Résolution}
+En multipliant par $-2<0$ (sens renversé) : $x>6$ : tous les rationnels $x>6$. \\
+\hline
+
+% ---------- SÉANCE 8 ----------
+\seance{8}
+\moment{Évaluation et remédiation} &
+Faire rappeler les notions et les types, la résolution de $ax+b=0$, les équations se ramenant à ce type (fractions, cas $a=0$), la mise en équation de problèmes concrets, et les règles des inéquations selon le signe du coefficient. Soumettre l'évaluation ci-contre (35 min), ramasser les copies, corriger collectivement les points sensibles, puis proposer les exercices de remédiation (20 min) selon les difficultés observées. &
+Composer individuellement, puis travailler les remédiations nécessaires selon les difficultés rencontrées. &
+\tracetitle{Résolution de l'évaluation et des remédiations}
+
+\textbf{Exercice 1 :} a) Équation : égalité contenant une inconnue ; inéquation : inégalité stricte contenant une inconnue ; solution : valeur de l'inconnue (dans $\mathbb{Q}$) qui rend l'égalité ou l'inégalité vraie. b) $3\times2+4=10$ : $x=2$ est bien une solution. c) $5x+7=32$ devient $5x-25=0$ ; $4x-3<11$ devient $4x-14<0$.
+
+\textbf{Exercice 2 :} a) En multipliant par 8 : $6x+9=0$, donc $x=-\frac32$ (vérification : $\frac34\times\left(-\frac32\right)+\frac98=0$). b) En regroupant : $4x-24=0$, donc $x=6$. c) $2(x+5)=2x+10$ se réduit à $0x+0=0$ : identité, tout rationnel est solution.
+
+\textbf{Exercice 3 :} a) $4x+8000=44000$, soit $4x-36000=0$ : $x=9000$ FCFA par maillot. b) En regroupant : $0x-6=0$ : impossible, aucun rationnel n'est solution.
+
+\textbf{Exercice 4 :} a) $x<6$ (cercle ouvert en 6, partie à gauche). b) En divisant par $-5<0$ (sens renversé) : $x<3$. c) $0x-2<0$ devient $-2<0$, vraie pour tout $x\in\mathbb{Q}$ : tous les rationnels sont solutions.
+
+\textbf{Remédiations :} 1) $7x-4=17$ devient $7x-21=0$, $x=3$ (vérifié : $21-4=17$) ; $2x+3<11$ devient $2x-8<0$, $x<4$.
+
+2) $-6x+24=0$ donne $x=4$ ; $4x+3=6x-9$ devient $-2x+12=0$, donc $x=6$.
+
+3) $x+(3x-2)=30$ devient $4x-32=0$, donc $x=8$ ; $7x+1=7x+5$ devient $0x-4=0$ : impossible.
+
+4) $5x-25>0$ donne $x>5$ ; $-2x+14<0$ donne, par division par $-2$ (sens renversé), $x>7$ ; $0x+4>0$ devient $4>0$ : tout rationnel convient.
+
+Remédiations attendues : pour reconnaître le type, toujours ramener à un membre nul ; pour résoudre une équation, regrouper puis appliquer $ax+b=0$ (et multiplier par un PPCM non nul pour chasser les fractions) ; pour un problème concret, nommer l'inconnue, traduire, résoudre, vérifier dans le contexte ; pour une inéquation, conserver le sens si le coefficient est positif et le renverser s'il est négatif, puis représenter la borne exclue par un cercle ouvert. \\
+\hline
+
+\moment{Évaluation (35 min) et remédiation (20 min)} &
+Surveiller l'évaluation, corriger les points sensibles et organiser ensuite le travail de remédiation en fonction des erreurs observées. &
+Traiter d'abord l'évaluation, puis les exercices de remédiation qui correspondent aux difficultés rencontrées. &
+\tracetitle{Évaluation (35 min)}
+
+\textbf{Exercice 1 (5 pts)}\par
+\begin{enumerate}[label=\arabic*),leftmargin=*,nosep]
+\item Définir une équation, une inéquation et une solution (dans $\mathbb{Q}$).
+\item $x=2$ est-il une solution de $3x+4=10$ ? Justifier par le calcul.
+\item Réduire $5x+7=32$ au type $ax+b=0$ et $4x-3<11$ au type $ax+b<0$.
+\end{enumerate}
+
+\textbf{Exercice 2 (5 pts)}\par
+\begin{enumerate}[label=\arabic*),leftmargin=*,nosep]
+\item Résoudre dans $\mathbb{Q}$ : $\frac34x+\frac98=0$.
+\item Résoudre dans $\mathbb{Q}$ : $6x-7=2x+17$.
+\item Que peut-on dire des solutions de $2(x+5)=2x+10$ ? Justifier.
+\end{enumerate}
+
+\textbf{Exercice 3 (5 pts)}\par
+\begin{enumerate}[label=\arabic*),leftmargin=*,nosep]
+\item Le club achète 4 maillots à $x$ FCFA pièce et paie 8000 FCFA de transport ; le total est 44000 FCFA. Écrire l'équation, la résoudre et donner le prix d'un maillot par une phrase complète.
+\item Que peut-on dire des solutions de $5x+3=5x+9$ ? Justifier.
+\end{enumerate}
+
+\textbf{Exercice 4 (5 pts)}\par
+\begin{enumerate}[label=\arabic*),leftmargin=*,nosep]
+\item Résoudre dans $\mathbb{Q}$ : $3x-18<0$. Représenter les solutions sur une droite graduée.
+\item Résoudre dans $\mathbb{Q}$ : $-5x+15>0$.
+\item Que peut-on dire des solutions de $0x-2<0$ ? Justifier.
+\end{enumerate}
+
+\medskip
+\tracetitle{Exercices de remédiation (20 min)}
+\begin{enumerate}[label=\arabic*),leftmargin=*,nosep]
+\item Réduire $7x-4=17$ au type $ax+b=0$ et le résoudre ; vérifier la solution. Réduire $2x+3<11$ au type $ax+b<0$ et le résoudre.
+\item Résoudre dans $\mathbb{Q}$ : $-6x+24=0$ puis $4x+3=6x-9$.
+\item La somme d'un nombre $x$ et du triple de ce nombre diminué de 2 vaut 30. Mettre en équation et trouver $x$. Que peut-on dire des solutions de $7x+1=7x+5$ ?
+\item Résoudre dans $\mathbb{Q}$ : $5x-25>0$ ; $-2x+14<0$ ; $0x+4>0$.
+\end{enumerate}
+
+\medskip
+Observation : \dotfill
+
+\dotfill
+
+\dotfill \\
+\hline
+
+\end{longtable}
+\end{document}
