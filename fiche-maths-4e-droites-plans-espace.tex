@@ -1,0 +1,726 @@
+% Fiche pédagogique de mathématiques — Classe de 4e
+% Leçon : Droites et plans de l'espace, positions relatives — FICHE N°9, LEÇON 9 (Configurations de l'espace, classe de 4e)
+% À coller / téléverser dans Overleaf (pdfLaTeX).
+% Tous les calculs des exercices, de l'évaluation et des remédiations ont été vérifiés.
+% Toutes les représentations demandées sont dessinées (TikZ).
+
+\documentclass[11pt]{article}
+
+\usepackage[a4paper,landscape,left=1cm,right=1cm,top=1.15cm,bottom=1.25cm,
+  headheight=0.65cm,headsep=0.35cm,footskip=0.85cm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage[french]{babel}
+\usepackage{mathptmx}
+\usepackage[table]{xcolor}
+\usepackage{array,tabularx,longtable}
+\usepackage{amsmath,amssymb}
+\usepackage{enumitem}
+\usepackage{fancyhdr}
+\usepackage{tikz}
+\usepackage{eso-pic}
+
+\definecolor{dkblue}{HTML}{1F4E78}
+\definecolor{dkred}{HTML}{C00000}
+\definecolor{lightgreen}{HTML}{E2EFDA}
+\definecolor{lightyellow}{HTML}{FFF2CC}
+\definecolor{cellgray}{HTML}{F2F2F2}
+\definecolor{peach}{HTML}{FCE4D6}
+\definecolor{seancefill}{HTML}{E6E6FF}
+\definecolor{watermark}{HTML}{E8E8E8}
+
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{2.5pt}
+\setlength{\tabcolsep}{4.5pt}
+\renewcommand{\arraystretch}{1.14}
+
+% Filigrane « KODJONE », comme sur la fiche témoin.
+\AddToShipoutPictureBG{%
+  \begin{tikzpicture}[remember picture,overlay]
+    \node[rotate=-32,text=watermark,opacity=0.65,
+      font=\fontsize{104}{104}\selectfont\bfseries]
+      at (current page.center) {KODJONE};
+  \end{tikzpicture}%
+}
+
+% En-tête et pied de page
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[C]{\textbf{\color{dkblue}\underline{FICHE PEDAGOGIQUE DE MATHEMATIQUES}}}
+\fancyfoot[R]{%
+  \begin{tikzpicture}[baseline=-0.75ex]
+    \node[draw=black,fill=peach,circle,inner sep=1.1pt]{\thepage};
+  \end{tikzpicture}\quad
+  \textit{\textbf{Maths 4\textsuperscript{e}}}%
+}
+\renewcommand{\headrulewidth}{0pt}
+\renewcommand{\footrulewidth}{0pt}
+
+% Commandes de mise en forme reprises de la fiche témoin
+\newcommand{\seance}[1]{%
+  \tikz[baseline=(n.base)]{%
+    \node[draw=dkblue,fill=seancefill,rounded corners=2pt,inner sep=2.5pt](n)
+      {\textbf{\color{dkblue}SEANCE #1}};}\par\vspace{2pt}%
+}
+\newcommand{\moment}[1]{{\color{dkblue}\textbf{#1}}\par}
+\newcommand{\tracetitle}[1]{{\color{dkred}\textbf{#1}}\par\vspace{1pt}}
+\newcommand{\exo}[1]{{\color{dkred}\textbf{\underline{#1}}}\par\vspace{1pt}}
+\newcommand{\resol}[1]{{\color{dkred}\textbf{#1}}\par\vspace{1pt}}
+\newcommand{\labelred}[1]{\textbf{\color{dkred}\underline{#1}}}
+\newcommand{\labelblack}[1]{\textbf{\underline{#1}}}
+\newcommand{\R}{$\mathbb{R}$}
+
+% --- Figures de la leçon Droites et plans de l'espace (4e) ---
+\newcommand{\figCubeLettres}{%
+\begin{center}
+\begin{tikzpicture}[x=0.62cm,y=0.62cm,font=\footnotesize]
+\fill[green!12] (4,0) -- (4,3) -- (5.4,4.4) -- (5.4,1.4) -- cycle;
+\fill[yellow!15] (0,3) -- (4,3) -- (5.4,4.4) -- (1.4,4.4) -- cycle;
+\fill[blue!10] (0,0) -- (4,0) -- (4,3) -- (0,3) -- cycle;
+\draw[very thick,blue!55!black] (0,0) -- (4,0) -- (4,3) -- (0,3) -- cycle;
+\draw[very thick,blue!55!black] (4,0) -- (5.4,1.4) -- (5.4,4.4) -- (4,3);
+\draw[very thick,blue!55!black] (4,3) -- (5.4,4.4) -- (1.4,4.4) -- (0,3);
+\draw[dashed,red!70!black] (0,0) -- (1.4,1.4) -- (5.4,1.4);
+\draw[dashed,red!70!black] (1.4,1.4) -- (1.4,4.4);
+\fill[red!70!black] (1.4,1.4) circle (2.2pt);
+\node[below left] at (0,0) {$A$};
+\node[below right] at (4,0) {$B$};
+\node[above right] at (4,3) {$C$};
+\node[above left] at (0,3) {$D$};
+\node[below right] at (1.45,1.3) {$A_1$};
+\node[below right] at (5.4,1.4) {$B_1$};
+\node[above right] at (5.4,4.4) {$C_1$};
+\node[above left] at (1.4,4.4) {$D_1$};
+\end{tikzpicture}
+\end{center}}
+
+\newcommand{\figDroitesEspace}{%
+\begin{center}
+\begin{tikzpicture}[x=0.62cm,y=0.62cm,font=\footnotesize]
+\fill[blue!8] (0,0) -- (4,0) -- (4,3) -- (0,3) -- cycle;
+\draw[thin,blue!55!black] (0,0) -- (4,0) -- (4,3) -- (0,3) -- cycle;
+\draw[thin,blue!55!black] (4,0) -- (5.4,1.4) -- (5.4,4.4) -- (4,3);
+\draw[thin,blue!55!black] (4,3) -- (5.4,4.4) -- (1.4,4.4) -- (0,3);
+\draw[dashed,gray] (0,0) -- (1.4,1.4) -- (5.4,1.4);
+\draw[dashed,gray] (1.4,1.4) -- (1.4,4.4);
+\draw[very thick,red!70!black] (0,0) -- (4,0);
+\draw[very thick,green!45!black] (4,0) -- (4,3);
+\draw[very thick,purple!70!black] (1.4,4.4) -- (5.4,4.4);
+\draw[very thick,blue!55!black] (4,3) -- (1.4,4.4);
+\node[below] at (2,-0.18) {$(AB)$};
+\node[anchor=west] at (4.18,1.5) {$(BC)$};
+\node[anchor=south] at (3.4,4.55) {$(D_1C_1)$};
+\node[anchor=south] at (2.1,3.95) {$(CD_1)$};
+\node[below left] at (0,0) {$A$};
+\node[below right] at (4,0) {$B$};
+\node[above right] at (4,3) {$C$};
+\node[above left] at (1.4,4.4) {$D_1$};
+\end{tikzpicture}
+\end{center}}
+
+\newcommand{\figDroitePlanEspace}{%
+\begin{center}
+\begin{tikzpicture}[x=0.62cm,y=0.62cm,font=\footnotesize]
+\fill[green!12] (4,0) -- (4,3) -- (5.4,4.4) -- (5.4,1.4) -- cycle;
+\fill[yellow!15] (0,3) -- (4,3) -- (5.4,4.4) -- (1.4,4.4) -- cycle;
+\fill[blue!15] (0,0) -- (4,0) -- (4,3) -- (0,3) -- cycle;
+\draw[very thick,blue!55!black] (0,0) -- (4,0) -- (4,3) -- (0,3) -- cycle;
+\draw[very thick,blue!55!black] (4,0) -- (5.4,1.4) -- (5.4,4.4) -- (4,3);
+\draw[very thick,blue!55!black] (4,3) -- (5.4,4.4) -- (1.4,4.4) -- (0,3);
+\draw[dashed,gray] (0,0) -- (1.4,1.4) -- (5.4,1.4);
+\draw[dashed,gray] (1.4,1.4) -- (1.4,4.4);
+\draw[very thick,red!70!black] (0,0) -- (1.4,1.4);
+\draw[very thick,blue!55!black] (5.4,1.4) -- (5.4,4.4);
+\fill[red!70!black] (1.4,1.4) circle (2.2pt);
+\node[anchor=west] at (5.65,3.4) {parallèle au plan};
+\node[anchor=north] at (0.3,-0.55) {perpendiculaire en $A$};
+\node at (2.45,2.45) {plan $(ABC)$};
+\node[rotate=45,anchor=east] at (0.15,0.95) {$(AA_1)$};
+\node[below left] at (0,0) {$A$};
+\node[below right] at (4,0) {$B$};
+\node[above right] at (4,3) {$C$};
+\node[below right] at (1.45,1.3) {$A_1$};
+\node[below right] at (5.4,1.4) {$B_1$};
+\node[above right] at (5.4,4.4) {$C_1$};
+\end{tikzpicture}
+\end{center}}
+
+\newcommand{\figPlansEspace}{%
+\begin{center}
+\begin{tikzpicture}[x=0.62cm,y=0.62cm,font=\footnotesize]
+\fill[green!12] (0,0) -- (4,0) -- (5.4,1.4) -- (1.4,1.4) -- cycle;
+\fill[pink!12] (4,0) -- (4,3) -- (5.4,4.4) -- (5.4,1.4) -- cycle;
+\fill[yellow!18] (0,3) -- (4,3) -- (5.4,4.4) -- (1.4,4.4) -- cycle;
+\fill[blue!15] (0,0) -- (4,0) -- (4,3) -- (0,3) -- cycle;
+\draw[very thick,blue!55!black] (0,0) -- (4,0) -- (4,3) -- (0,3) -- cycle;
+\draw[very thick,blue!55!black] (4,0) -- (5.4,1.4) -- (5.4,4.4) -- (4,3);
+\draw[very thick,blue!55!black] (4,3) -- (5.4,4.4) -- (1.4,4.4) -- (0,3);
+\draw[dashed,gray] (0,0) -- (1.4,1.4) -- (5.4,1.4);
+\draw[dashed,gray] (1.4,1.4) -- (1.4,4.4);
+\draw[very thick,red!70!black] (0,3) -- (4,3);
+\node[anchor=south] at (3.4,4.55) {plan supérieur};
+\node[anchor=south] at (2,3.18) {intersection $(DC)$};
+\node at (2.7,2.15) {plan avant};
+\node[anchor=north] at (2,-0.35) {plan inférieur, parallèle au plan supérieur};
+\node[below left] at (0,0) {$A$};
+\node[below right] at (4,0) {$B$};
+\node[above left] at (0,3) {$D$};
+\node[above right] at (4,3) {$C$};
+\node[above left] at (1.4,4.4) {$D_1$};
+\node[above right] at (5.4,4.4) {$C_1$};
+\end{tikzpicture}
+\end{center}}
+
+\newcommand{\figIntersectionDroitePlan}{%
+\begin{center}
+\begin{tikzpicture}[x=0.85cm,y=0.75cm,font=\footnotesize]
+\fill[blue!10] (0,1.2) -- (5,0.6) -- (6,3.2) -- (1,3.8) -- cycle;
+\draw[very thick,blue!55!black] (0,1.2) -- (5,0.6) -- (6,3.2) -- (1,3.8) -- cycle;
+\draw[very thick,red!70!black] (1.2,4.6) -- (5.2,0);
+\fill[red!70!black] (3.29,2.2) circle (2.6pt);
+\node[above] at (1.2,4.65) {$M$};
+\node[below] at (5.2,-0.05) {$N$};
+\node[above right] at (3.35,2.28) {$P$};
+\node[anchor=west] at (0.35,1.75) {plan};
+\node[anchor=east] at (0.9,4.35) {droite $(MN)$};
+\end{tikzpicture}
+\end{center}}
+
+\begin{document}
+\fontsize{9}{11}\selectfont
+% ===== Tableau d'identification =====
+\begin{tabularx}{\textwidth}{|X|X|X|}
+\hline
+\rowcolor{cellgray}
+\labelred{NOM} : KODJONE \quad \labelred{GRADE} : PCEG &
+\labelred{DRE} : PLO &
+\labelred{FICHE N\textsuperscript{o}} : 9 \\
+\hline
+\rowcolor{cellgray}
+\labelred{PRENOM} : Kodjo &
+\labelred{IESG} : Kpalimé &
+\labelred{DISCIPLINE} : MATHS \\
+\hline
+\rowcolor{cellgray}
+\labelred{CONTACT} : 93 15 01 78 &
+\labelred{ETABLISSEMENT} : lycée Kpeta &
+\labelred{CLASSE} : 4\textsuperscript{e} \\
+\hline
+\labelred{EFFECTIF} : \quad \labelred{G} : ...... \qquad \labelred{F} : ...... \qquad \labelred{T} : ...... &
+\labelred{ANNEE SCOLAIRE} : 2026--2027 &
+\labelred{SEMAINE} : ...... \\
+\hline
+\end{tabularx}
+
+\vspace{3pt}
+
+% ===== Informations générales de la leçon =====
+\begin{tabularx}{\textwidth}{|X|}
+\hline
+\labelblack{COMPETENCE TERMINALE 1} : \textit{Résoudre des problèmes faisant appel aux configurations de l'espace et du plan, aux applications du plan, à l'outil vectoriel et à la géométrie analytique.} \\
+\hline
+\labelblack{THEME 1 : CONFIGURATIONS DE L'ESPACE} \\
+\hline
+\labelblack{LEÇON 9 :}
+\hfill
+\fcolorbox{black}{peach}{\textbf{DROITES ET PLANS DE L'ESPACE}}
+\hfill{} \\
+\hline
+\labelblack{NOMBRE DE SEANCES} : 8 \qquad
+\labelblack{DUREE D'UNE SEANCE} : 55 min \\
+\hline
+\labelblack{SUPPORTS DIDACTIQUES PRINCIPAUX} : Énoncé de la situation d'apprentissage ; Programme et guide d'exécution de mathématiques 4\textsuperscript{e} ; CIAM ; CARGO \\
+\hline
+\labelblack{MATERIEL DIDACTIQUE ORDINAIRE} : Ardoise ; cahier d'exercices ; crayon ; gomme \\
+\hline
+\labelblack{MATERIEL DIDACTIQUE ADAPTE} : Solides manipulables (cube, pavé droit) et leurs représentations en perspective cavalière ; règle graduée ; équerre \\
+\hline
+\labelblack{CONSIGNE POUR LE PROFESSEUR DE SUIVI} : ........................................................................................................................ \\
+\hline
+\labelblack{PREREQUIS} : cube et pavé droit en perspective cavalière : faces, arêtes, sommets, arêtes cachées (Fiche N\textsuperscript{o}7) ; droite du plan définie par deux points, plan défini par trois points non alignés (5\textsuperscript{e}) ; droites sécantes et parallèles du plan (5\textsuperscript{e}) ; plan vertical de face, plan vertical de profil, plan horizontal (Fiche N\textsuperscript{o}7) ; perpendicularité de deux droites du plan (5\textsuperscript{e}). \\
+\hline
+\end{tabularx}
+
+\vspace{4pt}
+
+% ===== Tableau Capacités / Contenus (limité à la leçon) =====
+\begin{tabularx}{\textwidth}{|>{\raggedright\arraybackslash}p{0.24\textwidth}|X|}
+\hline
+\rowcolor{lightyellow}
+\multicolumn{1}{|c|}{\textbf{Capacités}} &
+\multicolumn{1}{c|}{\textbf{Contenus}} \\
+\hline
+Identifier et nommer &
+Notion de droite et de plan de l'espace ; déterminations d'une droite et d'un plan ; notations $(AB)$, $(ABC)$. \\
+\hline
+Reconnaître les positions relatives &
+Deux droites : coplanaires (sécantes, parallèles) ou non coplanaires. Droite et plan : sécante, parallèle, perpendiculaire. Deux plans : parallèles, sécants (intersection), perpendiculaires. \\
+\hline
+Construire / Justifier &
+Point d'intersection d'une droite et d'un plan, de deux droites sécantes ; droite d'intersection de deux plans sécants ; appartenance d'un point à une droite ou à un plan ; justification des positions relatives. \\
+\hline
+\end{tabularx}
+
+\vspace{4pt}
+
+{\color{dkred}\textbf{\underline{Stratégie pédagogique}}} : Travail individuel ou en petits groupes : observation et manipulation de solides (déjà étudiés) ou de leurs représentations ; sur un solide ou sa représentation, faire distinguer et nommer des droites et des plans, puis leurs positions relatives ; faire ressortir l'importance de la légende et des codages pour décrypter une figure ; construction des intersections et travail de la maîtrise des instruments ; utilisation des définitions et propriétés (déductogrammes) pour justifier appartenance et positions relatives.
+
+\vspace{3pt}
+
+% ===== Grand tableau didactique =====
+\fontsize{9}{11}\selectfont
+\renewcommand{\arraystretch}{1.13}
+\setlength{\LTpost}{0pt}
+\begin{longtable}{
+  |p{0.130\textwidth}
+  |p{0.200\textwidth}
+  |p{0.200\textwidth}
+  |p{0.425\textwidth}|}
+\hline
+\multicolumn{1}{|c|}{\cellcolor{lightgreen}{\textbf{\color{dkred}Moment didactique}}} &
+\multicolumn{1}{c|}{\cellcolor{lightgreen}{\textbf{\color{dkred}Activité de l'enseignant}}} &
+\multicolumn{1}{c|}{\cellcolor{lightgreen}{\textbf{\color{dkred}Activité de l'élève}}} &
+\multicolumn{1}{c|}{\cellcolor{lightgreen}{\textbf{\color{dkred}Trace écrite}}} \\
+\hline
+\endfirsthead
+\hline
+\multicolumn{1}{|c|}{\cellcolor{lightgreen}{\textbf{\color{dkred}Moment didactique}}} &
+\multicolumn{1}{c|}{\cellcolor{lightgreen}{\textbf{\color{dkred}Activité de l'enseignant}}} &
+\multicolumn{1}{c|}{\cellcolor{lightgreen}{\textbf{\color{dkred}Activité de l'élève}}} &
+\multicolumn{1}{c|}{\cellcolor{lightgreen}{\textbf{\color{dkred}Trace écrite}}} \\
+\hline
+\endhead
+
+% ---------- SÉANCE 1 ----------
+\seance{1}
+\moment{Prérequis (5 min)} &
+\exo{Exercice} : Sur le cube de la Fiche N\textsuperscript{o}7 : a) combien de faces, d'arêtes et de sommets ? b) Deux droites du plan sans point commun sont-elles sécantes ou parallèles ? c) Quelle face du cube est dessinée en vraie grandeur ? &
+\resol{Résolution} : a) 6 faces, 12 arêtes, 8 sommets. b) Parallèles. c) La face avant (carré dessiné en vraie grandeur). &
+Rappel des classes antérieures : cube et pavé droit en perspective cavalière (Fiche N\textsuperscript{o}7) ; droite définie par deux points et droites sécantes/parallèles du plan (5\textsuperscript{e}) ; plan de la face avant en vraie grandeur. \\
+\hline
+
+\moment{Présentation de la situation problème (5 min)} &
+Présenter la situation, puis la lire à haute voix en insistant sur les sommets étiquetés du cube. Consignes du guide : sur un solide ou sa représentation, faire distinguer et nommer des droites et des plans ; faire ressortir l'importance de la légende pour décrypter la figure. &
+Lire la situation et repérer les sommets, les arêtes et les faces du cube. &
+\tracetitle{Situation d'apprentissage}
+On s'appuie sur le cube $ABCDA_1B_1C_1D_1$ ci-dessous (face avant $ABCD$ en vraie grandeur, arêtes cachées en pointillés, comme en perspective cavalière). Il s'agit de nommer ses droites et ses plans, de lire leurs positions relatives, de construire des intersections et de justifier les réponses.
+
+\figCubeLettres
+
+\textbf{Question 1.} Nommer la droite $(AB)$ et le plan $(ABC)$. Donner deux déterminations du plan $(ABC)$ (par des points ou par des droites).
+
+\textbf{Question 2.} Citer deux droites parallèles coplanaires du cube et deux droites non coplanaires. Justifier en une phrase pour chaque couple.
+
+\textbf{Question 3.} La droite $(AA_1)$ rencontre-t-elle le plan $(ABC)$ ? Est-elle parallèle ou perpendiculaire à ce plan ? Citer une droite parallèle au plan $(ABC)$ sans le rencontrer.
+
+\textbf{Question 4.} Nommer l'intersection du plan avant et du plan supérieur. Citer deux plans parallèles et deux plans perpendiculaires du cube.
+
+\textbf{Question 5.} Construire le point d'intersection d'une droite sécante avec un plan (figure schématisée) et la droite d'intersection du plan avant et du plan supérieur.
+
+\textbf{Question 6.} Justifier, à partir des définitions : $(AB)$ et $(CD_1)$ sont non coplanaires ; $(AA_1)$ est perpendiculaire au plan $(ABC)$. \\
+\hline
+
+\moment{Appropriation et organisation du travail (5 min)} &
+Faire expliquer les mots : droite de l'espace, plan, déterminer, notation, coplanaires, non coplanaires, sécante, parallèle, perpendiculaire, intersection, appartenance ; puis répondre aux questions de compréhension. &
+Poser des questions de compréhension ; repérer les tâches (nommer, classer des positions, construire des intersections, justifier). &
+Vocabulaire à construire : droite et plan de l'espace et leurs déterminations ; positions de deux droites, d'une droite et d'un plan, de deux plans ; intersections (point, droite) ; justification d'appartenance et de position. \\
+\hline
+
+\moment{Travail individuel (5 min)} &
+Donner la situation aux élèves et les laisser chercher seuls, sans aide immédiate. &
+Chercher individuellement un début de résolution des six questions (noms proposés, couples de droites cités, intersections repérées). &
+Recherches individuelles des élèves. \\
+\hline
+
+\moment{Travail en groupe (15 min)} &
+Distribuer le cube manipulable (ou sa représentation étiquetée) et des règles. Circuler, observer les lectures de droites/plans et les justifications tentées. &
+Manipuler le solide en petits groupes ; chercher des réponses aux six questions et préparer une présentation. &
+Essais de lectures, de constructions et de justifications des groupes. \\
+\hline
+
+\moment{Mise en commun des premières recherches (20 min)} &
+Faire présenter les noms, classements et intersections proposés, relever les accords et les difficultés (notamment sur les droites non coplanaires), puis organiser la suite : la question 1 sera résolue et institutionnalisée à la séance 2, la question 2 à la séance 3, la question 3 à la séance 4, la question 4 à la séance 5, la question 5 à la séance 6, la question 6 à la séance 7 ; la séance 8 sera consacrée à l'évaluation et à la remédiation. &
+Présenter droites et plans nommés, positions classées, intersections construites et justifications tentées ; comparer les méthodes. &
+\textbf{Bilan provisoire}\par
+La lecture du cube étiqueté permet de nommer des droites et des plans, mais il reste à systématiser : les déterminations d'une droite et d'un plan et leurs notations ; les positions relatives de deux droites (coplanaires ou non), d'une droite et d'un plan (sécante, parallèle, perpendiculaire), de deux plans (parallèles, sécants, perpendiculaires) ; la construction des intersections et la justification d'une appartenance ou d'une position.\par
+Organisation retenue : question 1 à la séance 2 ; question 2 à la séance 3 ; question 3 à la séance 4 ; question 4 à la séance 5 ; question 5 à la séance 6 ; question 6 à la séance 7 ; évaluation et remédiation à la séance 8. \\
+\hline
+
+% ---------- SÉANCE 2 ----------
+\seance{2}
+\moment{Synthèse : question 1} &
+Faire rappeler le cube étiqueté de la situation. Faire nommer la droite passant par $A$ et $B$, le plan passant par $A$, $B$ et $C$, puis lister des déterminations de ce plan, avant de valider la synthèse de la question 1. &
+Présenter les notations de la droite et du plan et deux déterminations du plan $(ABC)$. &
+\tracetitle{Synthèse : résolution de la question 1}
+Droite $(AB)$ : droite passant par $A$ et $B$. Plan $(ABC)$ : plan passant par $A$, $B$, $C$ (par exemple, il est déterminé par les trois points $A$, $B$, $C$, ou par les deux droites sécantes $(AB)$ et $(BC)$). \\
+\hline
+
+\moment{Institutionnalisation} &
+Travail individuel ou en petits groupes : observation et manipulation du solide. Consignes du guide : sur un solide ou sa représentation, faire distinguer et nommer des droites et des plans ; faire ressortir l'importance de la légende et des codages pour décrypter une figure.
+
+\textbf{Évaluations visées (guide)} : reconnaissance de droites et de plans de l'espace ; utilisation du vocabulaire approprié pour décrire la configuration. &
+Nommer une droite et un plan du cube avec les notations usuelles ; énoncer les déterminations d'une droite et d'un plan ; vérifier une appartenance simple (point sur une droite, droite dans un plan). &
+\tracetitle{1) Droites et plans de l'espace : notions, notations et déterminations}
+
+Une \textbf{droite de l'espace} est un ensemble illimité de points alignés. Elle est \textbf{déterminée par deux points distincts} : on la note $(AB)$ pour les points $A$ et $B$.
+
+Un \textbf{plan} est une surface plane illimitée. Il est \textbf{déterminé} : par \textbf{trois points non alignés} (on le note $(ABC)$) ; par une droite et un point hors de cette droite ; par \textbf{deux droites sécantes} ; par \textbf{deux droites parallèles distinctes}.
+
+\textbf{Appartenance.} Un point est sur une droite s'il est l'un des deux points qui la déterminent ou s'il est sur le segment/ la droite joignant deux points de cette droite. Si deux points d'une droite appartiennent à un plan, alors la droite entière est dans le plan : on dit que la droite est \textbf{dans} le plan, ou que le plan \textbf{contient} la droite.
+
+\figCubeLettres \\
+\hline
+
+\moment{Exercice d'application} &
+Proposer la nomination d'un plan par trois droites et d'une droite par deux points, circuler, vérifier les notations et les alignements, puis corriger collectivement. &
+Nommer une droite et deux plans du cube ; donner une détermination de chacun. &
+\exo{Exercice d'application}
+\begin{enumerate}[label=\arabic*),leftmargin=*,nosep]
+\item Nommer le plan de la face de droite du cube et donner une détermination par trois points.
+\item Nommer la droite joignant $A$ au sommet arrière $C_1$ et dire par quels points elle est déterminée.
+\end{enumerate}
+\resol{Résolution}
+1) Plan $(BCC_1)$ : déterminé par les trois points non alignés $B$, $C$ et $C_1$ (face de droite du cube).
+
+2) Droite $(AC_1)$, déterminée par les deux points distincts $A$ et $C_1$ (diagonale de l'espace du cube). \\
+\hline
+
+\moment{Exercice de maison} &
+Donner la nomination de la face arrière à domicile. &
+Nommer le plan de la face arrière du cube et la droite de sa diagonale. &
+\exo{Exercice de maison}
+Nommer le plan de la face arrière du cube ($A_1B_1C_1D_1$) et la droite joignant $A_1$ à $C_1$. Donner une détermination du plan par trois points.
+\resol{Résolution}
+Plan $(A_1B_1C_1)$, déterminé par les trois points non alignés $A_1$, $B_1$, $C_1$ ; droite $(A_1C_1)$, déterminée par $A_1$ et $C_1$. \\
+\hline
+
+% ---------- SÉANCE 3 ----------
+\seance{3}
+\moment{Synthèse : question 2} &
+Faire rappeler les couples de droites du cube de la situation. Faire repérer un couple de droites parallèles (même direction, même plan) et un couple sans plan commun (repérage des plans possibles), avant de valider la synthèse de la question 2. &
+Présenter un couple de droites parallèles coplanaires et un couple de droites non coplanaires, avec une justification d'une phrase chacun. &
+\tracetitle{Synthèse : résolution de la question 2}
+Parallèles coplanaires : $(AB)$ et $(D_1C_1)$ (même direction horizontale, dans le plan $(ABC_1D_1)$).
+
+Non coplanaires : $(AB)$ (dans le plan avant) et $(CD_1)$ (dont $D_1$ est hors du plan avant) : aucun plan ne les contient toutes les deux. \\
+\hline
+
+\moment{Institutionnalisation} &
+Travail individuel ou en petits groupes : observation et manipulation du solide. Consigne du guide : faire distinguer aux élèves les positions relatives de droites dans l'espace sur un solide ou sa représentation.
+
+\textbf{Évaluations visées (guide)} : reconnaissance des positions relatives de deux droites dans l'espace. &
+Distinguer droites coplanaires sécantes ou parallèles (ou confondues) et droites non coplanaires sur le cube ; justifier par les plans qui les contiennent. &
+\tracetitle{2) Positions relatives de deux droites de l'espace}
+
+Deux droites sont \textbf{coplanaires} s'il existe un plan qui les contient toutes les deux. Dans ce cas, elles sont : \textbf{sécantes} (un seul point commun, par exemple $(AB)$ et $(BC)$ en $B$) ; \textbf{parallèles distinctes} (aucun point commun, même direction, par exemple $(AB)$ et $(D_1C_1)$) ; ou \textbf{confondues} (même droite).
+
+Deux droites sont \textbf{non coplanaires} s'il n'existe aucun plan qui les contienne toutes les deux : elles n'ont alors aucun point commun et ne sont pas parallèles (par exemple $(AB)$ et $(CD_1)$ sur le cube).
+
+\figDroitesEspace \\
+\hline
+
+\moment{Exercice d'application} &
+Proposer deux couples du cube à classer, circuler, vérifier les plans invoqués pour la coplanéité et les directions, puis corriger collectivement. &
+Classer deux couples de droites du cube (sécantes, parallèles coplanaires ou non coplanaires) en justifiant. &
+\exo{Exercice d'application}
+\begin{enumerate}[label=\arabic*),leftmargin=*,nosep]
+\item Nature et position relatives de $(AB)$ et $(BC)$ ? Justifier.
+\item Nature et position relatives de $(AD)$ et $(B_1C_1)$ ? Justifier.
+\end{enumerate}
+\resol{Résolution}
+1) Sécantes en $B$ : coplanaires (plan avant $(ABC)$), un point commun $B$.
+
+2) Parallèles distinctes et coplanaires : même direction verticale, contenues dans le plan $(ADB_1C_1)$ (aucun point commun). \\
+\hline
+
+\moment{Exercice de maison} &
+Donner un couple non coplanaire à domicile, avec justification par un plan. &
+Justifier que deux droites du cube sont non coplanaires. &
+\exo{Exercice de maison}
+Justifier que les droites $(AA_1)$ et $(DC)$ sont non coplanaires dans le cube $ABCDA_1B_1C_1D_1$.
+\resol{Résolution}
+$(AA_1)$ est dans le plan de gauche $(ADA_1)$ (avec $D$) ; $(DC)$ contient $C$, qui n'appartient pas au plan $(ADA_1)$, et les directions sont différentes (horizontale pour $(DC)$, profondeur pour $(AA_1)$). Aucun plan ne contient les deux droites : elles sont non coplanaires (et sans point commun). \\
+\hline
+
+% ---------- SÉANCE 4 ----------
+\seance{4}
+\moment{Synthèse : question 3} &
+Faire rappeler la droite $(AA_1)$ et le plan avant $(ABC)$ de la situation. Faire repérer le point commun $A$, vérifier la perpendicularité aux droites $(AB)$ et $(AD)$ du plan, puis citer une droite sans point commun avec le plan, avant de valider la synthèse de la question 3. &
+Présenter la position de $(AA_1)$ par rapport au plan $(ABC)$ et un exemple de droite parallèle à ce plan. &
+\tracetitle{Synthèse : résolution de la question 3}
+$(AA_1)$ rencontre le plan $(ABC)$ en \textbf{un seul point $A$} : elle est \textbf{sécante}. De plus, $(AA_1)\perp(AB)$ et $(AA_1)\perp(AD)$ en $A$ : elle est \textbf{perpendiculaire} au plan $(ABC)$.
+
+Exemple de droite parallèle au plan $(ABC)$, sans le rencontrer : $(B_1C_1)$ (tous ses points sont derrière le plan avant). \\
+\hline
+
+\moment{Institutionnalisation} &
+Travail individuel ou en petits groupes : observation et manipulation du solide. Consigne du guide : faire distinguer aux élèves les positions relatives d'une droite et d'un plan dans l'espace.
+
+\textbf{Évaluations visées (guide)} : reconnaissance des positions relatives d'une droite et d'un plan (sécante, parallèle, perpendiculaire). &
+Distinguer droite sécante (un point commun), droite parallèle distincte (aucun point commun) et droite perpendiculaire (sécante orthogonale à deux droites sécantes du plan en son pied) ; identifier ces cas sur le cube. &
+\tracetitle{3) Positions relatives d'une droite et d'un plan}
+
+Soient une droite $(d)$ et un plan $(P)$.
+
+\textbf{Sécante :} $(d)$ a \textbf{exactement un point} commun avec $(P)$ (son point d'intersection).
+
+\textbf{Parallèle (distincte) :} $(d)$ n'a \textbf{aucun point commun} avec $(P)$ (par exemple $(B_1C_1)$ et le plan avant $(ABC)$).
+
+\textbf{Perpendiculaire :} $(d)$ est sécante à $(P)$ en un point $H$ et perpendiculaire, en $H$, à \textbf{deux droites sécantes du plan} passant par $H$ (alors elle est perpendiculaire à toute droite du plan passant par $H$). Exemple : $(AA_1)$ en $A$, car $(AA_1)\perp(AB)$ et $(AA_1)\perp(AD)$.
+
+Si tous les points de $(d)$ sont dans $(P)$, la droite est \textbf{dans} le plan (infinité de points communs), comme $(AB)$ dans $(ABC)$ : ce n'est ni une sécante en un point, ni une parallèle distincte.
+
+\figDroitePlanEspace \\
+\hline
+
+\moment{Exercice d'application} &
+Proposer les deux positions extrêmes (parallèle et perpendiculaire) sur le cube, circuler, vérifier les points communs et les perpendicularités en $A$, puis corriger collectivement. &
+Classer $(B_1C_1)$ par rapport au plan avant ; classer $(AA_1)$ et justifier sa perpendicularité. &
+\exo{Exercice d'application}
+\begin{enumerate}[label=\arabic*),leftmargin=*,nosep]
+\item Position de $(B_1C_1)$ par rapport au plan avant $(ABC)$ ? Justifier.
+\item Position de $(AA_1)$ par rapport au plan avant $(ABC)$ ? Justifier par deux perpendicularités.
+\end{enumerate}
+\resol{Résolution}
+1) Parallèle distincte : $B_1$ et $C_1$ sont hors du plan avant, et la droite n'y a aucun point commun.
+
+2) Sécante perpendiculaire en $A$ : $(AA_1)\perp(AB)$ et $(AA_1)\perp(AD)$, deux droites sécantes du plan avant en $A$. \\
+\hline
+
+\moment{Exercice de maison} &
+Donner le cas de la droite contenue dans le plan à domicile. &
+Préciser la position d'une droite du plan avant par rapport à ce plan. &
+\exo{Exercice de maison}
+Quelle est la position de la droite $(AD)$ par rapport au plan avant $(ABC)$ ? Justifier.
+\resol{Résolution}
+La droite $(AD)$ est \textbf{dans} le plan $(ABC)$ (ses points $A$ et $D$ y appartiennent) : elle a une infinité de points communs avec le plan. \\
+\hline
+
+% ---------- SÉANCE 5 ----------
+\seance{5}
+\moment{Synthèse : question 4} &
+Faire rappeler les faces du cube de la situation (avant, supérieur, inférieur, droit). Faire repérer les points communs aux plans avant et supérieur, un couple de plans sans point commun et un couple dont l'un contient une perpendiculaire à l'autre, avant de valider la synthèse de la question 4. &
+Présenter l'intersection avant/superieur, un couple de plans parallèles et un couple de plans perpendiculaires. &
+\tracetitle{Synthèse : résolution de la question 4}
+Intersection du plan avant $(ABC)$ et du plan supérieur $(DCC_1D_1)$ : la droite $(DC)$ (points $D$ et $C$ communs).
+
+Plans parallèles : supérieur et inférieur. Plans perpendiculaires : avant et droit (le plan droit contient $(BB_1)$, perpendiculaire au plan avant). \\
+\hline
+
+\moment{Institutionnalisation} &
+Travail individuel ou en petits groupes : observation et manipulation du solide. Consigne du guide : faire distinguer aux élèves les positions relatives de deux plans dans l'espace.
+
+\textbf{Évaluations visées (guide)} : reconnaissance des positions relatives de deux plans (parallèles, sécants, perpendiculaires). &
+Distinguer plans parallèles distincts (aucun point commun), plans sécants (intersection = une droite) et plans perpendiculaires (l'un contient une droite perpendiculaire à l'autre) ; les identifier sur le cube. &
+\tracetitle{4) Positions relatives de deux plans}
+
+\textbf{Parallèles distincts :} aucun point commun (par exemple le plan supérieur $(DCC_1D_1)$ et le plan inférieur $(ABB_1A_1)$ du cube).
+
+\textbf{Sécants :} les deux plans se coupent selon une \textbf{droite}, dite \textbf{droite d'intersection} : c'est l'ensemble de leurs points communs (par exemple $(DC)$, intersection du plan avant et du plan supérieur). \textit{Propriété :} l'intersection de deux plans sécants est toujours une droite.
+
+\textbf{Perpendiculaires :} l'un des plans contient une droite perpendiculaire à l'autre plan (par exemple le plan droit $(BCC_1B_1)$ contient $(BB_1)$, perpendiculaire au plan avant $(ABC)$ : les plans avant et droit sont perpendiculaires).
+
+Deux plans qui ont tous leurs points communs sont \textbf{confondus}.
+
+\figPlansEspace \\
+\hline
+
+\moment{Exercice d'application} &
+Proposer deux intersections de plans du cube, circuler, vérifier les deux points communs invoqués à chaque fois, puis corriger collectivement. &
+Nommer les droites d'intersection de couples de plans sécants du cube en citant leurs points communs. &
+\exo{Exercice d'application}
+\begin{enumerate}[label=\arabic*),leftmargin=*,nosep]
+\item Quelle est la droite d'intersection du plan avant $(ABC)$ et du plan droit $(BCC_1B_1)$ ? Citer ses deux points communs.
+\item Quelle est la droite d'intersection du plan avant $(ABC)$ et du plan inférieur $(ABB_1A_1)$ ?
+\end{enumerate}
+\resol{Résolution}
+1) La droite $(BC)$ : $B$ et $C$ appartiennent aux deux plans.
+
+2) La droite $(AB)$ : $A$ et $B$ appartiennent aux deux plans. \\
+\hline
+
+\moment{Exercice de maison} &
+Donner l'intersection des plans supérieur et droit à domicile. &
+Nommer la droite d'intersection de deux plans sécants du cube. &
+\exo{Exercice de maison}
+Nommer la droite d'intersection du plan supérieur $(DCC_1D_1)$ et du plan droit $(BCC_1B_1)$, en citant ses points communs.
+\resol{Résolution}
+La droite $(CC_1)$ : $C$ et $C_1$ appartiennent aux deux plans. \\
+\hline
+
+% ---------- SÉANCE 6 ----------
+\seance{6}
+\moment{Synthèse : question 5} &
+Faire rappeler les deux constructions de la situation. Faire repérer, sur la figure schématisée, le point où la droite $(MN)$ traverse le plan, puis, sur le cube, les deux points communs aux plans avant et supérieur, avant de valider la synthèse de la question 5. &
+Présenter le point d'intersection (droite/plan) construit et la droite d'intersection (plans) construite sur le cube. &
+\tracetitle{Synthèse : résolution de la question 5}
+\textbf{5a)} Le point d'intersection de $(MN)$ avec le plan schématisé est le point $P$ où la droite traverse le plan.
+
+\textbf{5b)} Intersection du plan avant et du plan supérieur : joindre les deux points communs $D$ et $C$, soit la droite $(DC)$. \\
+\hline
+
+\moment{Institutionnalisation} &
+Travail individuel ou en petits groupes : visualisation sur des solides ou leurs représentations. Consignes du guide : construction du point d'intersection d'une droite et d'un plan, de deux droites sécantes, et de la droite d'intersection de deux plans sécants ; travailler la maîtrise des instruments.
+
+\textbf{Évaluations visées (guide)} : construction des intersections (point droite/plan, point de deux droites sécantes, droite de deux plans sécants). &
+Construire par les points communs : point d'intersection d'une droite sécante et d'un plan ; point commun de deux droites sécantes coplanaires ; droite d'intersection de deux plans sécants par ses deux points communs. &
+\tracetitle{5) Constructions des intersections}
+
+\textbf{Point d'intersection d'une droite et d'un plan.} Si la droite est sécante au plan, son point d'intersection est l'unique point commun aux deux : on le repère sur le dessin là où la droite traverse le plan (au besoin en prolongeant la droite). Si la droite est parallèle au plan, il n'y a aucun point d'intersection.
+
+\textbf{Point d'intersection de deux droites sécantes.} Deux droites coplanaires sécantes ont un unique point commun : on le repère à leur croisement sur le dessin (par exemple $(AB)\cap(BC)=\{B\}$).
+
+\textbf{Droite d'intersection de deux plans sécants.} On cherche \textbf{deux points distincts} appartenant aux deux plans (souvent des sommets communs), puis on joint ces deux points : la droite obtenue est l'intersection des deux plans (par exemple $(DC)$ pour le plan avant et le plan supérieur).
+
+\figIntersectionDroitePlan
+
+\figPlansEspace \\
+\hline
+
+\moment{Exercice d'application} &
+Proposer deux constructions sur le cube, circuler, vérifier les points communs cités et les droites jointes, puis corriger collectivement. &
+Construire l'intersection du plan avant et du plan droit ; déterminer le point d'intersection de $(D_1B)$ avec le plan avant. &
+\exo{Exercice d'application}
+\begin{enumerate}[label=\arabic*),leftmargin=*,nosep]
+\item Construire la droite d'intersection du plan avant $(ABC)$ et du plan droit $(BCC_1B_1)$ en citant les points utilisés.
+\item Quel est le point d'intersection de la droite $(D_1B)$ avec le plan avant $(ABC)$ ? Justifier.
+\end{enumerate}
+\resol{Résolution}
+1) Points communs $B$ et $C$ : on joint $(BC)$, droite d'intersection des deux plans.
+
+2) Le point $B$ : il appartient à la droite $(D_1B)$ et au plan avant ; la droite, sécante au plan, y a ce seul point commun. \\
+\hline
+
+\moment{Exercice de maison} &
+Donner la construction de l'intersection avant/inférieur à domicile. &
+Construire la droite d'intersection du plan avant et du plan inférieur du cube. &
+\exo{Exercice de maison}
+Construire la droite d'intersection du plan avant $(ABC)$ et du plan inférieur $(ABB_1A_1)$ en citant les deux points communs utilisés.
+\resol{Résolution}
+Les points communs sont $A$ et $B$ : la droite d'intersection est $(AB)$, que l'on joint sur le dessin. \\
+\hline
+
+% ---------- SÉANCE 7 ----------
+\seance{7}
+\moment{Synthèse : question 6} &
+Faire rappeler les deux affirmations à justifier de la situation. Faire écrire, pour chacune, les hypothèses (appartenances connues), la définition ou propriété utilisée et la conclusion (schéma de déduction), avant de valider la synthèse de la question 6. &
+Présenter les deux justifications rédigées sous forme de déductions courtes. &
+\tracetitle{Synthèse : résolution de la question 6}
+\textbf{6a)} $(AB)$ est dans le plan avant ; si $(AB)$ et $(CD_1)$ étaient coplanaires, leur plan commun contiendrait $D_1$, donc $D_1$ serait dans le plan avant — or $D_1$ est derrière ce plan. Donc $(AB)$ et $(CD_1)$ sont \textbf{non coplanaires}.
+
+\textbf{6b)} $(AA_1)$ rencontre le plan $(ABC)$ en $A$, avec $(AA_1)\perp(AB)$ et $(AA_1)\perp(AD)$ (deux droites sécantes du plan en $A$) : donc $(AA_1)$ est \textbf{perpendiculaire} au plan $(ABC)$. \\
+\hline
+
+\moment{Institutionnalisation} &
+Travail individuel ou en petits groupes. Consignes du guide : utilisation des définitions et propriétés (déductogrammes) pour justifier l'appartenance d'un point à une droite ou à un plan et les positions relatives ; investir toute situation utile à l'exercice à la justification.
+
+\textbf{Évaluations visées (guide)} : justification de l'appartenance d'un point à une droite, à un plan ; justification des positions relatives de droites et de plans. &
+Rédiger une justification en trois temps (hypothèses d'appartenance, définition/propriété, conclusion) pour une position relative ou une perpendicularité sur le cube. &
+\tracetitle{6) Justifier une appartenance et une position relative}
+
+\textbf{Méthode (déductogramme en langage courant).} 1) \textit{Hypothèses :} relever les appartenances connues sur le solide (par exemple « $A$ et $B$ sont dans le plan avant », « $D_1$ est hors du plan avant »). 2) \textit{Propriété ou définition :} citer celle qui relie ces appartenances à la conclusion (droite dans un plan si deux de ses points y sont ; plan déterminé par trois points non alignés ; perpendiculaire à un plan si perpendiculaire à deux droites sécantes du plan en le point d'intersection). 3) \textit{Conclusion :} énoncer la position relative justifiée.
+
+Exemples : $B_1$ appartient au plan inférieur $(ABB_1A_1)$ car c'est un sommet de cette face. $(BB_1)$ est perpendiculaire au plan avant : elle le rencontre en $B$, avec $(BB_1)\perp(BA)$ et $(BB_1)\perp(BC)$. \\
+\hline
+
+\moment{Exercice d'application} &
+Proposer une appartenance et une perpendicularité à justifier, circuler, vérifier les hypothèses citées et les propriétés invoquées, puis corriger collectivement. &
+Justifier l'appartenance d'un sommet à un plan ; justifier une perpendicularité droite/plan sur le cube. &
+\exo{Exercice d'application}
+\begin{enumerate}[label=\arabic*),leftmargin=*,nosep]
+\item Justifier que le point $B_1$ appartient au plan inférieur $(ABB_1A_1)$.
+\item Justifier que la droite $(BB_1)$ est perpendiculaire au plan avant $(ABC)$.
+\end{enumerate}
+\resol{Résolution}
+1) $B_1$ est l'un des trois points non alignés qui déterminent le plan $(ABB_1A_1)$ (sommet de la face inférieure) : il lui appartient.
+
+2) $(BB_1)$ rencontre le plan avant en $B$ et $(BB_1)\perp(BA)$ et $(BB_1)\perp(BC)$, deux droites sécantes du plan en $B$ : donc $(BB_1)$ est perpendiculaire au plan $(ABC)$. \\
+\hline
+
+\moment{Exercice de maison} &
+Donner la justification du parallélisme de deux plans à domicile. &
+Justifier que les plans supérieur et inférieur du cube sont parallèles. &
+\exo{Exercice de maison}
+Justifier que le plan supérieur $(DCC_1D_1)$ et le plan inférieur $(ABB_1A_1)$ sont parallèles.
+\resol{Résolution}
+Ils sont distincts (par exemple $A$ est dans le plan inférieur mais pas dans le plan supérieur) et sans point commun (tout point du plan supérieur a pour hauteur celle de $D$ et $C$, différente de celle de $A$ et $B$ sur le cube) : ils sont parallèles. \\
+\hline
+
+% ---------- SÉANCE 8 ----------
+\seance{8}
+\moment{Évaluation et remédiation} &
+Faire rappeler les déterminations d'une droite et d'un plan, les positions de deux droites, d'une droite et d'un plan, de deux plans, les constructions d'intersections et la justification d'une appartenance ou d'une position. Soumettre l'évaluation ci-contre (35 min), ramasser les copies, corriger collectivement les points sensibles, puis proposer les exercices de remédiation (20 min) selon les difficultés observées. &
+Composer individuellement, puis travailler les remédiations nécessaires selon les difficultés rencontrées. &
+\tracetitle{Résolution de l'évaluation et des remédiations}
+
+\textbf{Exercice 1 :} a) Droite : ensemble illimité de points alignés, déterminée par deux points distincts ; plan : surface plane illimitée, déterminé par trois points non alignés (ou deux droites sécantes, ou deux droites parallèles distinctes, ou une droite et un point hors d'elle). b) Par trois points : $(ABC)$ par $A$, $B$, $C$ ; par deux droites sécantes : $(AB)$ et $(AC)$ (ou $(AB)$ et $(BC)$).
+
+\textbf{Exercice 2 :} a) Parallèles distinctes coplanaires (plan $(ABC_1D_1)$, même direction horizontale, aucun point commun). b) Non coplanaires : $(AB)$ est dans le plan avant, $D_1$ est hors de ce plan et les directions diffèrent. c) Sécantes en $D$, coplanaires dans le plan avant.
+
+\textbf{Exercice 3 :} a) Sécante perpendiculaire en $A$ : $(AA_1)\perp(AB)$ et $(AA_1)\perp(AD)$. b) Parallèle distincte : aucun point commun avec le plan avant. c) Parallèles distincts : aucun point commun ($y$ constant différent sur le cube). d) Droite $(DC)$ : points communs $D$ et $C$ aux deux plans.
+
+\textbf{Exercice 4 :} a) Points communs $B$ et $C$ : droite $(BC)$ d'intersection du plan avant et du plan droit. b) $(BB_1)$ rencontre le plan avant en $B$, avec $(BB_1)\perp(BA)$ et $(BB_1)\perp(BC)$ : perpendiculaire au plan. c) Le point $B$ : il est sur $(D_1B)$ et dans le plan avant, unique point commun (droite sécante).
+
+\textbf{Remédiations :} 1) Droite $(AC)$ par deux points ; plan $(ACD)$ par trois points non alignés $A$, $C$, $D$ ; $B\in(ABC)$ car $B$ est un des trois points déterminant le plan.
+
+2) $(AB)$ et $(BC)$ : sécantes en $B$, coplanaires (plan avant) ; $(AD)$ et $(B_1C_1)$ : parallèles coplanaires (plan $(ADB_1C_1)$).
+
+3) $(AA_1)$ : sécante perpendiculaire au plan avant en $A$ ; $(B_1C_1)$ : parallèle au plan avant ; plan avant $\cap$ plan inférieur $=(AB)$.
+
+4) Intersection avant/droit $=(BC)$ par les points $B$ et $C$ ; $(BB_1)\perp$ plan avant car $(BB_1)\perp(BA)$ et $(BB_1)\perp(BC)$ en $B$.
+
+Remédiations attendues : pour nommer, toujours citer les points qui déterminent la droite ou le plan ; pour classer deux droites ou un couple droite/plan, chercher d'abord les points communs et les plans qui les contiennent ; pour construire une intersection de plans, citer deux points communs puis joindre ; pour justifier une perpendicularité, vérifier le point d'intersection et les deux perpendicularités aux droites sécantes du plan. \\
+\hline
+
+\moment{Évaluation (35 min) et remédiation (20 min)} &
+Surveiller l'évaluation, corriger les points sensibles et organiser ensuite le travail de remédiation en fonction des erreurs observées. &
+Traiter d'abord l'évaluation, puis les exercices de remédiation qui correspondent aux difficultés rencontrées. &
+\tracetitle{Évaluation (35 min)}
+
+\textbf{Exercice 1 (5 pts)}\par
+\begin{enumerate}[label=\arabic*),leftmargin=*,nosep]
+\item Définir une droite et un plan de l'espace, avec leurs déterminations.
+\item Donner deux déterminations du plan $(ABC)$ du cube : par trois points, puis par deux droites sécantes.
+\end{enumerate}
+
+\textbf{Exercice 2 (5 pts)}\par
+\begin{enumerate}[label=\arabic*),leftmargin=*,nosep]
+\item Quelle est la position relative de $(AB)$ et $(D_1C_1)$ dans le cube ? Justifier.
+\item Quelle est la position relative de $(AB)$ et $(CD_1)$ ? Justifier.
+\item Quelle est la position relative de $(AD)$ et $(DC)$ ? Justifier.
+\end{enumerate}
+
+\textbf{Exercice 3 (5 pts)}\par
+\begin{enumerate}[label=\arabic*),leftmargin=*,nosep]
+\item Position de $(AA_1)$ par rapport au plan avant $(ABC)$ ? Justifier la perpendicularité.
+\item Position de $(B_1C_1)$ par rapport au plan avant $(ABC)$ ? Justifier.
+\item Position des plans supérieur $(DCC_1D_1)$ et inférieur $(ABB_1A_1)$ ? Justifier.
+\item Nommer la droite d'intersection du plan avant et du plan supérieur.
+\end{enumerate}
+
+\textbf{Exercice 4 (5 pts)}\par
+\begin{enumerate}[label=\arabic*),leftmargin=*,nosep]
+\item Construire la droite d'intersection du plan avant et du plan droit du cube en citant les points utilisés.
+\item Justifier que $(BB_1)$ est perpendiculaire au plan avant $(ABC)$.
+\item Quel est le point d'intersection de la droite $(D_1B)$ avec le plan avant ? Justifier.
+\end{enumerate}
+
+\medskip
+\tracetitle{Exercices de remédiation (20 min)}
+\begin{enumerate}[label=\arabic*),leftmargin=*,nosep]
+\item Nommer la droite $(AC)$ et le plan $(ACD)$ du cube. Le point $B$ appartient-il au plan $(ABC)$ ? Justifier.
+\item Classer les couples de droites $(AB)$ et $(BC)$, puis $(AD)$ et $(B_1C_1)$, en justifiant par un plan commun.
+\item Préciser les positions de $(AA_1)$ et de $(B_1C_1)$ par rapport au plan avant $(ABC)$. Nommer l'intersection du plan avant et du plan inférieur.
+\item Construire la droite d'intersection du plan avant et du plan droit du cube. Justifier que $(BB_1)$ est perpendiculaire au plan avant.
+\end{enumerate}
+
+\medskip
+Observation : \dotfill
+
+\dotfill
+
+\dotfill \\
+\hline
+
+\end{longtable}
+\end{document}
