@@ -1,0 +1,842 @@
+% Fiche pédagogique de mathématiques — Classe de 4e
+% Leçon : Angles, cercles — FICHE N°11, LEÇON 11 (Configurations du plan, classe de 4e)
+% À coller / téléverser dans Overleaf (pdfLaTeX).
+% Tous les calculs des exercices, de l'évaluation et des remédiations ont été vérifiés.
+% Toutes les représentations demandées sont dessinées (TikZ).
+
+\documentclass[11pt]{article}
+
+\usepackage[a4paper,landscape,left=1cm,right=1cm,top=1.15cm,bottom=1.25cm,
+  headheight=0.65cm,headsep=0.35cm,footskip=0.85cm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage[french]{babel}
+\usepackage{mathptmx}
+\usepackage[table]{xcolor}
+\usepackage{array,tabularx,longtable}
+\usepackage{amsmath,amssymb}
+\usepackage{enumitem}
+\usepackage{fancyhdr}
+\usepackage{tikz}
+\usepackage{eso-pic}
+
+\definecolor{dkblue}{HTML}{1F4E78}
+\definecolor{dkred}{HTML}{C00000}
+\definecolor{lightgreen}{HTML}{E2EFDA}
+\definecolor{lightyellow}{HTML}{FFF2CC}
+\definecolor{cellgray}{HTML}{F2F2F2}
+\definecolor{peach}{HTML}{FCE4D6}
+\definecolor{seancefill}{HTML}{E6E6FF}
+\definecolor{watermark}{HTML}{E8E8E8}
+
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{2.5pt}
+\setlength{\tabcolsep}{4.5pt}
+\renewcommand{\arraystretch}{1.14}
+
+% Filigrane « KODJONE », comme sur la fiche témoin.
+\AddToShipoutPictureBG{%
+  \begin{tikzpicture}[remember picture,overlay]
+    \node[rotate=-32,text=watermark,opacity=0.65,
+      font=\fontsize{104}{104}\selectfont\bfseries]
+      at (current page.center) {KODJONE};
+  \end{tikzpicture}%
+}
+
+% En-tête et pied de page
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[C]{\textbf{\color{dkblue}\underline{FICHE PEDAGOGIQUE DE MATHEMATIQUES}}}
+\fancyfoot[R]{%
+  \begin{tikzpicture}[baseline=-0.75ex]
+    \node[draw=black,fill=peach,circle,inner sep=1.1pt]{\thepage};
+  \end{tikzpicture}\quad
+  \textit{\textbf{Maths 4\textsuperscript{e}}}%
+}
+\renewcommand{\headrulewidth}{0pt}
+\renewcommand{\footrulewidth}{0pt}
+
+% Commandes de mise en forme reprises de la fiche témoin
+\newcommand{\seance}[1]{%
+  \tikz[baseline=(n.base)]{%
+    \node[draw=dkblue,fill=seancefill,rounded corners=2pt,inner sep=2.5pt](n)
+      {\textbf{\color{dkblue}SEANCE #1}};}\par\vspace{2pt}%
+}
+\newcommand{\moment}[1]{{\color{dkblue}\textbf{#1}}\par}
+\newcommand{\tracetitle}[1]{{\color{dkred}\textbf{#1}}\par\vspace{1pt}}
+\newcommand{\exo}[1]{{\color{dkred}\textbf{\underline{#1}}}\par\vspace{1pt}}
+\newcommand{\resol}[1]{{\color{dkred}\textbf{#1}}\par\vspace{1pt}}
+\newcommand{\labelred}[1]{\textbf{\color{dkred}\underline{#1}}}
+\newcommand{\labelblack}[1]{\textbf{\underline{#1}}}
+\newcommand{\R}{$\mathbb{R}$}
+
+% --- Figures de la leçon Angles, cercles (4e) ---
+\newcommand{\figAnglesParalleles}{%
+\begin{center}
+\begin{tikzpicture}[font=\footnotesize]
+\draw[very thick] (-3.4,1.6) -- (3.4,1.6);
+\draw[very thick] (-3.4,-1.6) -- (3.4,-1.6);
+\draw[very thick] (-1.6,2.93) -- (1.17,-2.97);
+\coordinate (P) at (-1,1.6);
+\coordinate (Q) at (0.52,-1.6);
+\fill (P) circle (2.2pt);
+\fill (Q) circle (2.2pt);
+\draw[red!75!black,thick] (P) arc[start angle=0, delta angle=-65, radius=0.7];
+\draw[red!75!black,thick] (Q) arc[start angle=115, delta angle=65, radius=0.7];
+\draw[blue!75!black,thick] (P) arc[start angle=0, delta angle=115, radius=0.7];
+\draw[blue!75!black,thick] (Q) arc[start angle=0, delta angle=115, radius=0.7];
+\node[red!75!black,font=\bfseries] at (-0.15,1.02) {$\alpha$};
+\node[red!75!black,font=\bfseries] at (-0.3,-1.05) {$\alpha'$};
+\node[blue!75!black,font=\bfseries] at (-0.35,2.45) {$\beta$};
+\node[blue!75!black,font=\bfseries] at (1.15,-0.75) {$\beta'$};
+\node at (-3.55,1.85) {$d$};
+\node at (3.5,-1.35) {$d'$};
+\node at (0.4,0) {$t$};
+\node[anchor=east] at (-1.12,1.78) {$P$};
+\node[anchor=west] at (0.64,-1.42) {$Q$};
+\node[align=center] at (0,-3.45) {angles alternes-internes $\alpha$ et $\alpha'$ ; correspondants $\beta$ et $\beta'$};
+\end{tikzpicture}
+\end{center}}
+
+\newcommand{\figAngleCentreArc}{%
+\begin{center}
+\begin{tikzpicture}[font=\footnotesize]
+\draw[thick] (0,0) circle (2.3);
+\coordinate (O) at (0,0);
+\coordinate (A) at (2.3,0);
+\coordinate (B) at (-1.15,1.99);
+\draw[thick] (O) -- (A);
+\draw[thick] (O) -- (B);
+\draw[red!75!black,very thick] (O) arc[start angle=0, delta angle=120, radius=2.3];
+\draw[blue!75!black,thick] (O) arc[start angle=0, delta angle=120, radius=0.85];
+\fill (O) circle (2.2pt);
+\fill (A) circle (2.2pt);
+\fill (B) circle (2.2pt);
+\node[below left] at (O) {$O$};
+\node[anchor=west] at (2.42,-0.12) {$A$};
+\node[anchor=south east] at (-1.28,2.05) {$B$};
+\node at (1.15,0.22) {$R$};
+\node at (-0.88,1.18) {$R$};
+\node[blue!75!black] at (0.62,1.05) {$120^\circ$};
+\node[red!75!black,anchor=south] at (1.35,2.32) {arc $\widehat{AB}$};
+\node[align=center] at (0,-3.05) {angle au centre $\widehat{AOB}$ ; arc intercept\'e $\widehat{AB}$};
+\end{tikzpicture}
+\end{center}}
+
+\newcommand{\figDroiteCerclePositions}{%
+\begin{center}
+\begin{tikzpicture}[font=\footnotesize]
+\begin{scope}[xshift=-3.4cm]
+\draw[thick] (0,0) circle (0.95);
+\draw[very thick] (-1.5,0.35) -- (1.5,0.35);
+\fill (0,0) circle (2pt);
+\fill (-0.88,0.35) circle (2.2pt);
+\fill (0.88,0.35) circle (2.2pt);
+\node at (0,-1.55) {s\'ecante : 2 points};
+\end{scope}
+\begin{scope}[xshift=0cm]
+\draw[thick] (0,0) circle (0.95);
+\draw[very thick] (-1.5,0.95) -- (1.5,0.95);
+\draw[dashed] (0,0) -- (0,0.95);
+\draw (0,0.95) -- (0.28,0.95) -- (0.28,0.67) -- (0,0.67);
+\fill (0,0) circle (2pt);
+\fill (0,0.95) circle (2.2pt);
+\node at (0,-1.55) {tangente : 1 point};
+\end{scope}
+\begin{scope}[xshift=3.4cm]
+\draw[thick] (0,0) circle (0.95);
+\draw[very thick] (-1.5,1.5) -- (1.5,1.5);
+\draw[dashed] (0,0) -- (0,1.5);
+\fill (0,0) circle (2pt);
+\node at (0,-1.55) {disjointe : 0 point};
+\end{scope}
+\end{tikzpicture}
+\end{center}}
+
+\newcommand{\figCerclesPositions}{%
+\begin{center}
+\begin{tikzpicture}[font=\footnotesize]
+\begin{scope}[xshift=-4.2cm]
+\draw[thick] (-0.45,0) circle (0.95);
+\draw[thick] (0.55,0) circle (0.75);
+\node at (0,-1.55) {s\'ecants};
+\end{scope}
+\begin{scope}[xshift=-1.4cm]
+\draw[thick] (-0.7,0) circle (0.7);
+\draw[thick] (0.7,0) circle (0.7);
+\node at (0,-1.55) {tangents ext.};
+\end{scope}
+\begin{scope}[xshift=1.4cm]
+\draw[thick] (0,0) circle (1.05);
+\draw[thick] (0.5,0) circle (0.55);
+\node at (0,-1.55) {tangents int.};
+\end{scope}
+\begin{scope}[xshift=4.2cm]
+\draw[thick] (-0.75,0) circle (0.65);
+\draw[thick] (0.75,0) circle (0.55);
+\node at (0,-1.55) {disjoints};
+\end{scope}
+\end{tikzpicture}
+\end{center}}
+
+\newcommand{\figTangentesConstruction}{%
+\begin{center}
+\begin{tikzpicture}[font=\footnotesize]
+\begin{scope}
+\draw[thick] (0,0) circle (1.95);
+\draw[dashed,gray] (1.625,0) circle (1.625);
+\draw[dashed,gray] (0,0) -- (3.25,0);
+\draw[very thick,red!75!black] (3.25,0) -- (1.17,1.56);
+\draw[very thick,red!75!black] (3.25,0) -- (1.17,-1.56);
+\draw[dashed,blue!75!black] (0,0) -- (1.17,1.56);
+\draw[dashed,blue!75!black] (0,0) -- (1.17,-1.56);
+\draw[red!75!black] (1.17,1.56) -- (0.99,1.32) -- (1.23,1.14) -- (1.41,1.38);
+\draw[red!75!black] (1.17,-1.56) -- (0.99,-1.80) -- (1.23,-1.98) -- (1.41,-1.74);
+\fill (0,0) circle (2.2pt);
+\fill (3.25,0) circle (2.2pt);
+\fill (1.17,1.56) circle (2.2pt);
+\fill (1.17,-1.56) circle (2.2pt);
+\node[below left] at (0,0) {$O$};
+\node[below right] at (3.25,0) {$A$};
+\node[anchor=west] at (1.28,1.72) {$T$};
+\node[anchor=west] at (1.28,-1.88) {$T'$};
+\node at (1.6,-2.4) {point ext\'erieur $A$};
+\end{scope}
+\begin{scope}[xshift=6.4cm]
+\draw[thick] (0,0) circle (1.3);
+\draw[very thick,red!75!black] (-1.3,1.3) -- (1.3,1.3);
+\draw[dashed,blue!75!black] (0,0) -- (0,1.3);
+\draw[red!75!black] (0,1.3) -- (0.28,1.3) -- (0.28,1.02) -- (0,1.02);
+\fill (0,0) circle (2.2pt);
+\fill (0,1.3) circle (2.2pt);
+\node[below left] at (0,0) {$O$};
+\node[anchor=south] at (0,1.42) {$M$};
+\node at (0,-2.4) {point du cercle $M$};
+\end{scope}
+\end{tikzpicture}
+\end{center}}
+
+\begin{document}
+\fontsize{9}{11}\selectfont
+% ===== Tableau d'identification =====
+\begin{tabularx}{\textwidth}{|X|X|X|}
+\hline
+\rowcolor{cellgray}
+\labelred{NOM} : KODJONE \quad \labelred{GRADE} : PCEG &
+\labelred{DRE} : PLO &
+\labelred{FICHE N\textsuperscript{o}} : 11 \\
+\hline
+\rowcolor{cellgray}
+\labelred{PRENOM} : Kodjo &
+\labelred{IESG} : Kpalimé &
+\labelred{DISCIPLINE} : MATHS \\
+\hline
+\rowcolor{cellgray}
+\labelred{CONTACT} : 93 15 01 78 &
+\labelred{ETABLISSEMENT} : lycée Kpeta &
+\labelred{CLASSE} : 4\textsuperscript{e} \\
+\hline
+\labelred{EFFECTIF} : \quad \labelred{G} : ...... \qquad \labelred{F} : ...... \qquad \labelred{T} : ...... &
+\labelred{ANNEE SCOLAIRE} : 2026--2027 &
+\labelred{SEMAINE} : ...... \\
+\hline
+\end{tabularx}
+
+\vspace{3pt}
+
+% ===== Informations générales de la leçon =====
+\begin{tabularx}{\textwidth}{|X|}
+\hline
+\labelblack{COMPETENCE TERMINALE 1} : \textit{Résoudre des problèmes faisant appel aux configurations de l'espace et du plan, aux applications du plan, à l'outil vectoriel et à la géométrie analytique.} \\
+\hline
+\labelblack{THEME 2 : CONFIGURATIONS DU PLAN} \\
+\hline
+\labelblack{LEÇON 11 :}
+\hfill
+\fcolorbox{black}{peach}{\textbf{ANGLES, CERCLES}}
+\hfill{} \\
+\hline
+\labelblack{NOMBRE DE SEANCES} : 10 \qquad
+\labelblack{DUREE D'UNE SEANCE} : 55 min \\
+\hline
+\labelblack{SUPPORTS DIDACTIQUES PRINCIPAUX} : Énoncé de la situation d'apprentissage ; Programme et guide d'exécution de mathématiques 4\textsuperscript{e} ; CIAM ; CARGO \\
+\hline
+\labelblack{MATERIEL DIDACTIQUE ORDINAIRE} : Ardoise ; cahier d'exercices ; crayon ; gomme \\
+\hline
+\labelblack{MATERIEL DIDACTIQUE ADAPTE} : Papier quadrillé ; équerre ; compas ; rapporteur ; règle graduée \\
+\hline
+\labelblack{CONSIGNE POUR LE PROFESSEUR DE SUIVI} : ........................................................................................................................ \\
+\hline
+\labelblack{PREREQUIS} : angles, bissectrice et mesure en degrés (5\textsuperscript{e}) ; droites parallèles et perpendiculaires, propriétés (6\textsuperscript{e}/5\textsuperscript{e}) ; cercle, rayon, diamètre, corde et arc (6\textsuperscript{e}) ; angle droit dans le demi-cercle et cercle de diamètre donné (5\textsuperscript{e}) ; périmètre $2\pi R$ du cercle et fractions (5\textsuperscript{e}). \\
+\hline
+\end{tabularx}
+
+\vspace{4pt}
+
+% ===== Tableau Capacités / Contenus (limité à la leçon) =====
+\begin{tabularx}{\textwidth}{|>{\raggedright\arraybackslash}p{0.24\textwidth}|X|}
+\hline
+\rowcolor{lightyellow}
+\multicolumn{1}{|c|}{\textbf{Capacités}} &
+\multicolumn{1}{c|}{\textbf{Contenus}} \\
+\hline
+Reconnaître et identifier une configuration &
+Angles formés par deux droites parallèles et une sécante (alternes-internes, alternes-externes, correspondants) ; angle au centre d'un cercle ; arc de cercle intercepté. \\
+\hline
+Reconnaître les positions relatives &
+D'une droite et d'un cercle (sécante, tangente, disjointe) ; de deux cercles (sécants, tangents, disjoints). \\
+\hline
+Construire &
+Tangente à un cercle passant par un point donné du cercle ou extérieur au cercle. \\
+\hline
+Justifier et démontrer &
+Égalité angulaire ; nature de deux angles ; parallélisme de deux droites (déductogrammes) ; nature d'une tangente. \\
+\hline
+\end{tabularx}
+
+\vspace{4pt}
+
+{\color{dkred}\textbf{\underline{Stratégie pédagogique}}} : Observation et manipulation en petits groupes, en renforçant et clarifiant les notions d'angles déjà installées en classe de 5\textsuperscript{e} ; faire nommer les angles alternes-internes, alternes-externes et correspondants, les angles au centre d'un cercle et utiliser le vocabulaire approprié pour décrire les configurations ; méthode démonstrative et travail individuel pour les calculs et les constructions ; utilisation des définitions et propriétés pour justifier (déductogrammes).
+
+\vspace{3pt}
+
+% ===== Grand tableau didactique =====
+\fontsize{9}{11}\selectfont
+\renewcommand{\arraystretch}{1.13}
+\setlength{\LTpost}{0pt}
+\begin{longtable}{
+  |p{0.130\textwidth}
+  |p{0.200\textwidth}
+  |p{0.200\textwidth}
+  |p{0.425\textwidth}|}
+\hline
+\multicolumn{1}{|c|}{\cellcolor{lightgreen}{\textbf{\color{dkred}Moment didactique}}} &
+\multicolumn{1}{c|}{\cellcolor{lightgreen}{\textbf{\color{dkred}Activité de l'enseignant}}} &
+\multicolumn{1}{c|}{\cellcolor{lightgreen}{\textbf{\color{dkred}Activité de l'élève}}} &
+\multicolumn{1}{c|}{\cellcolor{lightgreen}{\textbf{\color{dkred}Trace écrite}}} \\
+\hline
+\endfirsthead
+\hline
+\multicolumn{1}{|c|}{\cellcolor{lightgreen}{\textbf{\color{dkred}Moment didactique}}} &
+\multicolumn{1}{c|}{\cellcolor{lightgreen}{\textbf{\color{dkred}Activité de l'enseignant}}} &
+\multicolumn{1}{c|}{\cellcolor{lightgreen}{\textbf{\color{dkred}Activité de l'élève}}} &
+\multicolumn{1}{c|}{\cellcolor{lightgreen}{\textbf{\color{dkred}Trace écrite}}} \\
+\hline
+\endhead
+
+% ---------- SÉANCE 1 ----------
+\seance{1}
+\moment{Prérequis (5 min)} &
+\exo{Exercice} : a) Mesurer un angle de $65^\circ$ au rapporteur et nommer sa bissectrice. b) Deux droites parallèles coupées par une sécante : que peut-on dire des angles alternes-internes ? c) Un cercle de rayon 3 cm : rappeler le vocabulaire (centre, rayon, diamètre, corde, arc) et calculer son périmètre. &
+\resol{Résolution} : a) Angle mesuré $65^\circ$. b) Ils sont égaux (propriété de 5\textsuperscript{e}). c) Périmètre $2\pi\times3=6\pi$ cm $\approx18{,}8$ cm. &
+Rappel des classes antérieures : angles et bissectrice (5\textsuperscript{e}) ; angles formés par deux parallèles et une sécante (5\textsuperscript{e}) ; cercle, périmètre $2\pi R$ (6\textsuperscript{e}/5\textsuperscript{e}) ; angle droit dans le demi-cercle (5\textsuperscript{e}). \\
+\hline
+
+\moment{Présentation de la situation problème (5 min)} &
+Présenter la situation, puis la lire à haute voix en insistant sur les allées parallèles, le rond-point et les bassins. Consignes du guide : observation et manipulation en petits groupes ; faire nommer les angles et utiliser le vocabulaire approprié pour décrire les configurations. &
+Lire la situation et repérer les configurations : deux allées parallèles et une traverse, un rond-point circulaire, deux bassins. &
+\tracetitle{Situation d'apprentissage}
+Pour aménager la cour du lycée, on trace deux allées rectilignes parallèles $d$ et $d'$ coupées par une traverse $t$, un rond-point circulaire de centre $O$ et de rayon 6 m, puis deux bassins circulaires. Il faut nommer les angles, calculer des mesures et des longueurs d'arcs, reconnaître les positions des droites et des cercles, tracer des cordes tangentes et justifier les conclusions.
+
+\textbf{Question 1.} Nommer, sur le plan des allées, les angles alternes-internes, les angles alternes-externes et les angles correspondants formés par $d$, $d'$ et $t$.
+
+\textbf{Question 2.} Un angle formé par les allées et la traverse mesure $65^\circ$. Calculer les mesures des autres angles ; que peut-on conclure si deux angles alternes-internes sont égaux ?
+
+\textbf{Question 3.} Sur le rond-point de rayon 6 m, un angle au centre mesure $120^\circ$. Quelle est la mesure de l'arc intercepté et la longueur de cet arc ?
+
+\textbf{Question 4.} Une corde tendue est tangente au rond-point. Reconnaître les positions d'une droite par rapport à un cercle (sécante, tangente, disjointe).
+
+\textbf{Question 5.} Reconnaître les positions des deux bassins circulaires (sécants, tangents, disjoints) selon la distance de leurs centres.
+
+\textbf{Question 6.} Tracer la tangente au rond-point passant par un point du cercle, puis les tangentes passant par un point extérieur donné.
+
+\textbf{Question 7.} Justifier, à l'aide de déductogrammes, une égalité d'angles, un parallélisme et la nature d'une tangente.
+
+\textbf{Question 8.} Résoudre un problème complet d'aménagement combinant ces configurations. \\
+\hline
+
+\moment{Appropriation et organisation du travail (5 min)} &
+Faire expliquer les mots : sécante, angles alternes-internes, alternes-externes, correspondants, angle au centre, arc intercepté, tangente, cercles sécants, tangents et disjoints, déductogramme ; puis répondre aux questions de compréhension. &
+Poser des questions de compréhension ; repérer les tâches (nommer et mesurer des angles, calculer un arc, classer des positions, construire une tangente, justifier). &
+Vocabulaire à construire : alternes-internes, alternes-externes, correspondants ; angle au centre et arc intercepté, longueur d'un arc ; positions droite/cercle et cercle/cercle ; tangente et sa construction ; justification par déductogramme. \\
+\hline
+
+\moment{Travail individuel (5 min)} &
+Donner la situation aux élèves et les laisser chercher seuls, sans aide immédiate. &
+Chercher individuellement un début de résolution (angles nommés sur le plan, angle de $65^\circ$ complété). &
+Recherches individuelles des élèves. \\
+\hline
+
+\moment{Travail en groupe (15 min)} &
+Distribuer papier quadrillé, rapporteurs, équerres et compas. Circuler, observer les angles nommés et mesurés, les arcs tracés et les classifications proposées. &
+Manipuler en petits groupes ; chercher des réponses aux huit questions et préparer une présentation. &
+Plans des groupes, angles nommés et mesurés, arcs et constructions commencées. \\
+\hline
+
+\moment{Mise en commun des premières recherches (20 min)} &
+Faire présenter les plans et les mesures, relever les accords et les difficultés, puis organiser la suite : les questions 1 à 8 seront résolues et institutionnalisées aux séances 2 à 9 ; la séance 10 sera consacrée à l'évaluation et à la remédiation. &
+Présenter les angles nommés, les mesures calculées, les positions reconnues et les constructions essayées ; comparer les méthodes. &
+\textbf{Bilan provisoire}\par
+Les angles formés par les allées parallèles et la traverse se nomment selon leur position (alternes-internes, alternes-externes, correspondants) et leurs mesures se déduisent de l'égalité angulaire ; l'angle au centre donne la mesure et la longueur de l'arc intercepté ; les positions d'une droite et de deux cercles se reconnaissent par des distances comparées aux rayons ; la tangente se construit par la perpendicularité au rayon, et chaque conclusion se justifie par un déductogramme.\par
+Organisation retenue : question 1 à la séance 2 ; question 2 à la séance 3 ; question 3 à la séance 4 ; question 4 à la séance 5 ; question 5 à la séance 6 ; question 6 à la séance 7 ; question 7 à la séance 8 ; question 8 à la séance 9 ; évaluation et remédiation à la séance 10. \\
+\hline
+
+% ---------- SÉANCE 2 ----------
+\seance{2}
+\moment{Synthèse : question 1} &
+Faire rappeler le plan des allées de la situation. Faire nommer les angles formés par $d$, $d'$ et $t$ selon leur position (intérieurs/extérieurs, alternes, correspondants), avant de valider la synthèse de la question 1. &
+Présenter les angles nommés sur le plan : alternes-internes, alternes-externes et correspondants. &
+\tracetitle{Synthèse : résolution de la question 1}
+Sur le plan, $\alpha$ et $\alpha'$ sont \textbf{alternes-internes}, $\beta$ et $\beta'$ sont \textbf{correspondants} ; les angles extérieurs opposés sont \textbf{alternes-externes}. La traverse $t$ coupe $d$ en $P$ et $d'$ en $Q$ : les angles \textbf{intérieurs} sont entre $d$ et $d'$, les angles \textbf{extérieurs} sont hors de cette bande. \\
+\hline
+
+\moment{Institutionnalisation} &
+Observation et manipulation en petits groupes ; renforcer et clarifier les notions d'angles déjà installées en classe de 5\textsuperscript{e}. Consigne du guide : faire nommer les angles alternes-internes, alternes-externes, correspondants ; utiliser le vocabulaire approprié pour décrire les configurations.
+
+\textbf{Évaluations visées (guide)} : identification des angles alternes-internes, alternes-externes et correspondants dans une configuration. &
+Nommer des angles alternes-internes, alternes-externes et correspondants formés par deux droites et une sécante selon leur position, à l'aide du vocabulaire approprié. &
+\tracetitle{1) Angles formés par deux droites et une sécante : vocabulaire}
+
+Soient deux droites $d$ et $d'$ coupées par une \textbf{sécante} $t$ en $P$ et $Q$. Les angles situés \textbf{entre} $d$ et $d'$ sont \textbf{intérieurs} ; les autres sont \textbf{extérieurs}.
+
+\begin{itemize}[leftmargin=*,nosep]
+\item \textbf{Alternes-internes} : intérieurs et de \textbf{côtés opposés} de la sécante $t$.
+\item \textbf{Alternes-externes} : extérieurs et de \textbf{côtés opposés} de la sécante $t$.
+\item \textbf{Correspondants} : à la \textbf{même position} aux deux intersections (par exemple tous les deux en haut à droite).
+\end{itemize}
+
+\figAnglesParalleles \\
+\hline
+
+\moment{Exercice d'application} &
+Proposer une configuration avec des angles à nommer, circuler, vérifier le vocabulaire utilisé, puis corriger collectivement. &
+Nommer la nature de paires d'angles données sur une figure (alternes-internes, alternes-externes, correspondants ou aucune). &
+\exo{Exercice d'application}
+Un plan montre deux droites coupées par une sécante. a) Deux angles intérieurs de part et d'autre de la sécante : quelle est leur nature ? b) Un angle en haut à droite en $P$ et un angle en haut à droite en $Q$ : quelle est leur nature ?
+\resol{Résolution}
+a) Alternes-internes. b) Correspondants. \\
+\hline
+
+\moment{Exercice de maison} &
+Donner une figure à compléter à domicile, avec des angles à nommer selon la position. &
+Identifier la nature de paires d'angles sur une figure donnée. &
+\exo{Exercice de maison}
+Sur une figure de deux droites coupées par une sécante, nommer la nature des paires d'angles suivantes : deux angles extérieurs de part et d'autre de la sécante ; deux angles intérieurs du même côté de la sécante.
+\resol{Résolution}
+La première paire est formée d'angles alternes-externes ; la seconde paire n'a pas de nom particulier (ce sont des angles intérieurs du même côté, supplémentaires lorsque les droites sont parallèles). \\
+\hline
+
+% ---------- SÉANCE 3 ----------
+\seance{3}
+\moment{Synthèse : question 2} &
+Faire rappeler l'angle de $65^\circ$ de la situation. Faire calculer les mesures des autres angles formés par les allées parallèles et la traverse, puis conclure sur le cas d'angles alternes-internes égaux. &
+Présenter les mesures calculées ($65^\circ$ et $115^\circ$) et la conclusion de parallélisme. &
+\tracetitle{Synthèse : résolution de la question 2}
+Les allées sont parallèles : l'angle alternes-interne, l'angle alternes-externe et l'angle correspondant valent aussi \textbf{$65^\circ$} ; les angles adjacents et supplémentaires valent $180^\circ-65^\circ=\textbf{115}^\circ$.
+
+Si deux angles \textbf{alternes-internes} sont \textbf{égaux}, alors les deux droites sont \textbf{parallèles} (réciproque). \\
+\hline
+
+\moment{Institutionnalisation} &
+Méthode démonstrative ; faire faire (travail individuel). Consigne du guide : calcul de mesures d'angles dans une configuration.
+
+\textbf{Évaluations visées (guide)} : calcul de mesures d'angles ; égalité angulaire ; parallélisme de deux droites. &
+Calculer des mesures d'angles dans une configuration de parallèles et sécante à l'aide des égalités (alternes-internes, alternes-externes, correspondants) et de la supplémentarité ; conclure au parallélisme par la propriété réciproque. &
+\tracetitle{2) Égalité angulaire et parallélisme : propriétés et calculs}
+
+\textbf{Propriété directe.} Si deux droites sont \textbf{parallèles}, alors les angles \textbf{alternes-internes} sont égaux, les angles \textbf{alternes-externes} sont égaux et les angles \textbf{correspondants} sont égaux. Deux angles supplémentaires (sur une même droite) totalisent $180^\circ$.
+
+\textbf{Propriété réciproque.} Si deux angles alternes-internes (ou alternes-externes, ou correspondants) sont \textbf{égaux}, alors les deux droites sont \textbf{parallèles}.
+
+Pour calculer : repérer le nom de la paire d'angles, appliquer l'égalité, puis compléter par $180^\circ$ si nécessaire. \\
+\hline
+
+\moment{Exercice d'application} &
+Proposer un calcul d'angles dans une configuration de parallèles, circuler, vérifier les égalités utilisées, puis corriger collectivement. &
+Calculer trois mesures d'angles à partir d'un angle donné de $105^\circ$ sur des parallèles. &
+\exo{Exercice d'application}
+Deux droites parallèles sont coupées par une sécante ; un angle intérieur mesure $105^\circ$. Calculer la mesure de son angle alternes-interne, de son angle correspondant et de l'angle supplémentaire adjacent.
+\resol{Résolution}
+Alternes-interne : $105^\circ$ ; correspondant : $105^\circ$ ; supplémentaire : $180^\circ-105^\circ=75^\circ$. \\
+\hline
+
+\moment{Exercice de maison} &
+Donner un parallélisme à conclure à domicile (propriété réciproque), avec la justification à rédiger. &
+Conclure au parallélisme de deux droites dont des angles alternes-internes sont égaux. &
+\exo{Exercice de maison}
+Deux droites coupées par une sécante forment des angles alternes-internes de $72^\circ$ chacun. Que peut-on conclure pour ces deux droites ? Justifier.
+\resol{Résolution}
+Par la propriété réciproque (angles alternes-internes égaux), les deux droites sont parallèles. \\
+\hline
+
+% ---------- SÉANCE 4 ----------
+\seance{4}
+\moment{Synthèse : question 3} &
+Faire rappeler le rond-point de rayon 6 m et l'angle au centre de $120^\circ$. Faire donner la mesure de l'arc intercepté et calculer la longueur de cet arc. &
+Présenter la mesure de l'arc ($120^\circ$) et sa longueur ($4\pi$ m $\approx12{,}6$ m). &
+\tracetitle{Synthèse : résolution de la question 3}
+L'arc intercepté a pour mesure celle de l'angle au centre : \textbf{$120^\circ$}.
+
+Longueur de l'arc : $\dfrac{120}{360}\times2\pi\times6=4\pi$ m $\approx$ \textbf{12,6 m}. \\
+\hline
+
+\moment{Institutionnalisation} &
+Méthode démonstrative ; faire faire (travail individuel). Consigne du guide : calculs et comparaison de grandeurs (mesures d'angle, égalité angulaire, longueur d'un arc de cercle).
+
+\textbf{Évaluations visées (guide)} : mesure d'un arc intercepté ; longueur d'un arc de cercle. &
+Déterminer la mesure d'un arc intercepté par un angle au centre ; calculer la longueur d'un arc par la formule $\frac{\theta}{360}\times2\pi R$. &
+\tracetitle{3) Angle au centre, arc intercepté et longueur d'un arc}
+
+L'\textbf{angle au centre} est un angle dont le sommet est le centre $O$ du cercle, par exemple $\widehat{AOB}$ ($A$ et $B$ sur le cercle). L'\textbf{arc intercepté} $\widehat{AB}$ est la partie du cercle comprise entre $A$ et $B$ du côté de l'angle.
+
+La \textbf{mesure de l'arc} (en degrés) est égale à la \textbf{mesure de l'angle au centre} : arc $\widehat{AB}$ mesure $120^\circ$ si l'angle au centre mesure $120^\circ$.
+
+\textbf{Longueur d'un arc} de rayon $R$ intercepté par un angle au centre de mesure $\theta$ (en degrés) :
+
+\[
+L=\frac{\theta}{360}\times2\pi R .
+\]
+
+Pour $\theta=360^\circ$, on retrouve la circonférence $2\pi R$.
+
+\figAngleCentreArc \\
+\hline
+
+\moment{Exercice d'application} &
+Proposer un arc sur un cercle de rayon différent, circuler, vérifier la proportion $\theta/360$ utilisée, puis corriger collectivement. &
+Calculer la longueur d'un arc de rayon 5 cm intercepté par un angle au centre de $72^\circ$. &
+\exo{Exercice d'application}
+Un cercle a pour rayon 5 cm. Un angle au centre de $72^\circ$ intercepte un arc. Calculer la longueur de cet arc.
+\resol{Résolution}
+$L=\dfrac{72}{360}\times2\pi\times5=2\pi$ cm $\approx6{,}3$ cm. \\
+\hline
+
+\moment{Exercice de maison} &
+Donner un calcul d'arc à domicile, avec l'angle au centre à déduire de la longueur ou l'inverse. &
+Calculer la longueur d'un arc de rayon 10 cm pour un angle au centre de $72^\circ$. &
+\exo{Exercice de maison}
+Un angle au centre de $72^\circ$ intercepte un arc d'un cercle de rayon 10 cm. Calculer la longueur de cet arc.
+\resol{Résolution}
+$L=\dfrac{72}{360}\times2\pi\times10=4\pi$ cm $\approx12{,}6$ cm. \\
+\hline
+
+% ---------- SÉANCE 5 ----------
+\seance{5}
+\moment{Synthèse : question 4} &
+Faire rappeler la corde tendue tangente au rond-point. Faire reconnaître les trois positions d'une droite par rapport à un cercle et la propriété de la tangente. &
+Présenter les positions (sécante, tangente, disjointe) et la perpendicularité de la tangente au rayon. &
+\tracetitle{Synthèse : résolution de la question 4}
+Une droite peut être \textbf{sécante} au cercle (2 points communs), \textbf{tangente} (1 seul point commun) ou \textbf{disjointe} (aucun point commun). La tangente est \textbf{perpendiculaire au rayon} au point de contact. \\
+\hline
+
+\moment{Institutionnalisation} &
+Observation et manipulation en petits groupes. Consigne du guide : reconnaissance des positions relatives d'une droite et d'un cercle ; utilisation du vocabulaire approprié pour décrire les configurations.
+
+\textbf{Évaluations visées (guide)} : reconnaissance des positions relatives d'une droite et d'un cercle (sécante, tangente, disjointe). &
+Reconnaître la position d'une droite par rapport à un cercle en comparant la distance du centre à la droite au rayon ; utiliser la propriété de perpendicularité de la tangente au rayon. &
+\tracetitle{4) Positions relatives d'une droite et d'un cercle}
+
+Soient un cercle de centre $O$ et de rayon $R$, et une droite $t$ ; soit $d$ la distance du centre $O$ à la droite $t$.
+
+\begin{itemize}[leftmargin=*,nosep]
+\item Si $d<R$ : la droite est \textbf{sécante} au cercle (2 points communs).
+\item Si $d=R$ : la droite est \textbf{tangente} au cercle (1 seul point commun $T$) et $(OT)$ est \textbf{perpendiculaire} à la droite en $T$.
+\item Si $d>R$ : la droite et le cercle sont \textbf{disjoints} (aucun point commun).
+\end{itemize}
+
+\figDroiteCerclePositions \\
+\hline
+
+\moment{Exercice d'application} &
+Proposer trois distances à comparer au rayon, circuler, vérifier les comparaisons, puis corriger collectivement. &
+Classer trois droites par rapport à un cercle de rayon 4 cm selon la distance du centre (2,5 cm ; 4 cm ; 5 cm). &
+\exo{Exercice d'application}
+Un cercle a pour rayon 4 cm. Classer les droites dont la distance au centre vaut : a) 2,5 cm ; b) 4 cm ; c) 5 cm.
+\resol{Résolution}
+a) $2{,}5<4$ : sécante. b) $4=4$ : tangente (perpendiculaire au rayon au point de contact). c) $5>4$ : disjointe. \\
+\hline
+
+\moment{Exercice de maison} &
+Donner une justification de tangente à domicile, à partir de la perpendicularité au rayon. &
+Justifier qu'une droite préservant la perpendicularité au rayon en un point du cercle est tangente. &
+\exo{Exercice de maison}
+Une droite passe par un point $T$ d'un cercle de centre $O$ et est perpendiculaire à $(OT)$ en $T$. Conclure sur la nature de cette droite par rapport au cercle.
+\resol{Résolution}
+La droite touche le cercle en un seul point $T$ et est perpendiculaire au rayon $(OT)$ : c'est la tangente au cercle en $T$. \\
+\hline
+
+% ---------- SÉANCE 6 ----------
+\seance{6}
+\moment{Synthèse : question 5} &
+Faire rappeler les deux bassins de la situation. Faire reconnaître leurs positions selon la distance de leurs centres. &
+Présenter les positions des deux cercles (sécants, tangents, disjoints). &
+\tracetitle{Synthèse : résolution de la question 5}
+Deux cercles sont \textbf{sécants} (2 points), \textbf{tangents} (1 point, extérieurs ou intérieurs) ou \textbf{disjoints} (0 point, extérieurs ou intérieurs), selon la comparaison de la distance des centres à la somme et à la différence des rayons. \\
+\hline
+
+\moment{Institutionnalisation} &
+Observation et manipulation en petits groupes. Consigne du guide : reconnaissance des positions relatives de deux cercles.
+
+\textbf{Évaluations visées (guide)} : reconnaissance des positions relatives de deux cercles (sécants, tangents, disjoints). &
+Reconnaître la position de deux cercles en comparant la distance des centres $d$ à $R+r$ et à $|R-r|$. &
+\tracetitle{5) Positions relatives de deux cercles}
+
+Soient deux cercles de centres $O$ et $O'$, de rayons $R$ et $r$ ($R\geq r$), et $d=OO'$ la distance des centres.
+
+\begin{itemize}[leftmargin=*,nosep]
+\item $|R-r|<d<R+r$ : cercles \textbf{sécants} (2 points communs).
+\item $d=R+r$ : cercles \textbf{tangents extérieurs} (1 point commun).
+\item $d=|R-r|$ : cercles \textbf{tangents intérieurs} (1 point commun, l'un dans l'autre).
+\item $d>R+r$ : cercles \textbf{disjoints extérieurs} (aucun point commun).
+\item $d<|R-r|$ : cercles \textbf{disjoints intérieurs} (l'un dans l'autre, aucun point commun).
+\end{itemize}
+
+\figCerclesPositions \\
+\hline
+
+\moment{Exercice d'application} &
+Proposer quatre distances de centres à classer, circuler, vérifier les comparaisons à $R+r$ et $|R-r|$, puis corriger collectivement. &
+Classer les positions de deux cercles de rayons 5 cm et 3 cm pour $d=6$ cm, $d=8$ cm, $d=2$ cm et $d=10$ cm. &
+\exo{Exercice d'application}
+Deux cercles ont pour rayons 5 cm et 3 cm. Classer leurs positions lorsque la distance des centres vaut : a) 6 cm ; b) 8 cm ; c) 2 cm ; d) 10 cm.
+\resol{Résolution}
+$R+r=8$ et $|R-r|=2$. a) $2<6<8$ : sécants. b) $d=8=R+r$ : tangents extérieurs. c) $d=2=|R-r|$ : tangents intérieurs. d) $10>8$ : disjoints extérieurs. \\
+\hline
+
+\moment{Exercice de maison} &
+Donner un classement à domicile avec le cas des cercles disjoints intérieurs. &
+Classer deux cercles de rayons 7 cm et 3 cm dont les centres sont distants de 1 cm. &
+\exo{Exercice de maison}
+Deux cercles ont pour rayons 7 cm et 3 cm ; la distance de leurs centres est 1 cm. Quelle est leur position relative ? Justifier.
+\resol{Résolution}
+$|R-r|=4$ et $d=1<4$ : le petit cercle est à l'intérieur du grand sans le toucher : cercles disjoints intérieurs. \\
+\hline
+
+% ---------- SÉANCE 7 ----------
+\seance{7}
+\moment{Synthèse : question 6} &
+Faire rappeler la corde tangente de la situation. Faire tracer la tangente par un point du cercle, puis décrire la construction des tangentes par un point extérieur. &
+Présenter les deux constructions de tangentes et leur justification par la perpendicularité au rayon. &
+\tracetitle{Synthèse : résolution de la question 6}
+\textbf{Point du cercle :} tracer le rayon au point donné, puis la perpendiculaire à ce rayon en ce point : c'est la tangente.
+
+\textbf{Point extérieur $A$ :} tracer le cercle de diamètre $[OA]$ ; ses intersections $T$ et $T'$ avec le cercle donné donnent les points de contact des tangentes $(AT)$ et $(AT')$. \\
+\hline
+
+\moment{Institutionnalisation} &
+Méthode démonstrative ; faire faire (travail individuel) ; travailler à la maîtrise des instruments de géométrie. Consigne du guide : construction/reproduction de configurations (tangente passant par un point donné du cercle ou extérieur au cercle) ; utilisation des définitions et propriétés pour justifier la nature d'une droite (tangente).
+
+\textbf{Évaluations visées (guide)} : construction d'une tangente à un cercle passant par un point donné du cercle ou extérieur au cercle ; justification de la nature de tangente. &
+Construire la tangente en un point du cercle par la perpendiculaire au rayon ; construire les tangentes par un point extérieur à l'aide du cercle de diamètre $[OA]$ et justifier par l'angle droit au point de contact. &
+\tracetitle{6) Construire la tangente à un cercle}
+
+\textbf{Cas 1 : point $M$ sur le cercle.} Tracer le rayon $(OM)$, puis la perpendiculaire à $(OM)$ en $M$ : cette droite est la \textbf{tangente} au cercle en $M$ (elle est perpendiculaire au rayon au point de contact).
+
+\textbf{Cas 2 : point $A$ extérieur au cercle de centre $O$.} Programme de construction :
+
+\begin{enumerate}[label=\arabic*),leftmargin=*,nosep]
+\item Tracer le segment $[OA]$.
+\item Construire le cercle de diamètre $[OA]$ (centre : milieu de $[OA]$).
+\item Marquer les intersections $T$ et $T'$ de ce cercle avec le cercle donné.
+\item Tracer les droites $(AT)$ et $(AT')$ : ce sont les deux tangentes issues de $A$.
+\end{enumerate}
+
+\textbf{Justification.} $T$ est sur le cercle de diamètre $[OA]$, donc l'angle $\widehat{OTA}$ est \textbf{droit} : $(OT)$ est perpendiculaire à $(AT)$ en $T$, point du cercle donné. Donc $(AT)$ est tangente au cercle en $T$ (de même pour $T'$).
+
+\figTangentesConstruction \\
+\hline
+
+\moment{Exercice d'application} &
+Proposer la description du programme pour un point extérieur donné chiffré, circuler, vérifier les étapes, puis corriger collectivement. &
+Décrire les étapes de construction des tangentes issues de $A$ pour un cercle de rayon 3 cm avec $OA=5$ cm, et justifier. &
+\exo{Exercice d'application}
+Un cercle de centre $O$ a pour rayon 3 cm ; un point extérieur $A$ vérifie $OA=5$ cm. Décrire la construction des tangentes issues de $A$ et justifier que les points obtenus sont des points de contact.
+\resol{Résolution}
+On trace $[OA]$, puis le cercle de diamètre $[OA]$ ; ses intersections $T$ et $T'$ avec le cercle donné vérifient $\widehat{OTA}$ droit, donc $(OT)\perp(AT)$ en $T$ : $(AT)$ et $(AT')$ sont les tangentes issues de $A$. \\
+\hline
+
+\moment{Exercice de maison} &
+Donner une construction de tangente en un point du cercle à domicile, avec le programme à écrire. &
+Écrire le programme de construction de la tangente en un point $M$ d'un cercle de rayon 4 cm. &
+\exo{Exercice de maison}
+$M$ est un point d'un cercle de centre $O$ et de rayon 4 cm. Écrire le programme de construction de la tangente au cercle en $M$.
+\resol{Résolution}
+Tracer le rayon $(OM)$, puis la perpendiculaire à $(OM)$ en $M$ à l'équerre : c'est la tangente au cercle en $M$. \\
+\hline
+
+% ---------- SÉANCE 8 ----------
+\seance{8}
+\moment{Synthèse : question 7} &
+Faire rappeler les justifications demandées par la situation. Faire enchaîner les hypothèses, les propriétés et les conclusions dans trois chaînes courtes (parallélisme, égalité d'angles, tangente). &
+Présenter trois déductogrammes courts : parallélisme par angles alternes-internes égaux ; calcul d'angle par propriété directe ; tangente par perpendicularité au rayon. &
+\tracetitle{Synthèse : résolution de la question 7}
+\textbf{Parallélisme :} angles alternes-internes égaux $\Rightarrow$ propriété réciproque $\Rightarrow$ droites parallèles.
+
+\textbf{Égalité d'angles :} droites parallèles $\Rightarrow$ propriété directe $\Rightarrow$ angles alternes-internes égaux.
+
+\textbf{Tangente :} point sur le cercle $+$ angle droit $\Rightarrow$ perpendicularité au rayon $\Rightarrow$ nature de tangente. \\
+\hline
+
+\moment{Institutionnalisation} &
+Recours aux ressources du cours (définitions, propriétés) ; utilisation de déductogrammes. Consigne du guide : investir toute situation utile à l'exercice des apprenants à la justification (égalité de mesures d'angle, nature des angles, nature d'une tangente, parallélisme de deux droites).
+
+\textbf{Évaluations visées (guide)} : justification de l'égalité de mesures d'angle, de la nature de deux angles, du parallélisme de deux droites et de la nature d'une tangente. &
+Justifier une conclusion en enchaînant hypothèses et propriétés dans un déductogramme : nommer la configuration, citer la propriété (définitions, propriété directe ou réciproque), conclure. &
+\tracetitle{7) Justifier par un déductogramme : égalité d'angles, parallélisme, tangente}
+
+Un \textbf{déductogramme} enchaîne des boîtes reliées par des flèches : chaque boîte est une \textbf{hypothèse} (donnée de la figure) ou une \textbf{conclusion}, et chaque flèche est une \textbf{définition ou propriété} appliquée.
+
+\textbf{Chaînes types.}
+
+\begin{enumerate}[label=\arabic*),leftmargin=*,nosep]
+\item \emph{Parallélisme :} « angles alternes-internes égaux » $\Rightarrow$ propriété réciproque $\Rightarrow$ « les deux droites sont parallèles ».
+\item \emph{Égalité d'angles :} « les deux droites sont parallèles » $\Rightarrow$ propriété directe $\Rightarrow$ « les angles alternes-internes sont égaux ».
+\item \emph{Tangente :} « $T$ sur le cercle et $\widehat{OTA}$ droit » $\Rightarrow$ perpendicularité au rayon $\Rightarrow$ « $(AT)$ est tangente au cercle en $T$ ».
+\end{enumerate}
+
+On écrit ensuite la justification en phrases complètes, en citant à chaque étape la propriété utilisée. \\
+\hline
+
+\moment{Exercice d'application} &
+Proposer deux justifications courtes à rédiger (parallélisme et tangente), circuler, vérifier les chaînes de déduction, puis corriger collectivement. &
+Rédiger deux justifications en déductogramme puis en phrases : parallélisme par angles égaux ; tangente par angle droit. &
+\exo{Exercice d'application}
+a) Deux droites coupées par une sécante ont des angles correspondants de $68^\circ$ chacun. Conclure et justifier. b) Un point $T$ d'un cercle de centre $O$ est tel que $\widehat{OTA}$ est droit ($A$ extérieur). Conclure sur la droite $(AT)$ et justifier.
+\resol{Résolution}
+a) Angles correspondants égaux $\Rightarrow$ propriété réciproque $\Rightarrow$ les deux droites sont parallèles.
+
+b) $T$ sur le cercle et angle droit en $T$ donnent $(OT)\perp(AT)$ en $T$ : $(AT)$ est la tangente au cercle en $T$. \\
+\hline
+
+\moment{Exercice de maison} &
+Donner une justification d'égalité d'angles à domicile (propriété directe), à rédiger en déductogramme. &
+Justifier par un déductogramme l'égalité d'angles alternes-internes formés par deux parallèles. &
+\exo{Exercice de maison}
+Deux droites parallèles sont coupées par une sécante. Justifier, par un déductogramme, que les angles alternes-internes sont égaux.
+\resol{Résolution}
+« Droites parallèles » $\Rightarrow$ propriété directe $\Rightarrow$ « angles alternes-internes égaux ». En phrases : puisque les droites sont parallèles, la propriété directe donne l'égalité des angles alternes-internes. \\
+\hline
+
+% ---------- SÉANCE 9 ----------
+\seance{9}
+\moment{Synthèse : question 8} &
+Faire rappeler le problème complet d'aménagement. Faire repérer les configurations, les propriétés utiles et les calculs ou justifications à produire. &
+Présenter la résolution complète : parallélisme des allées, longueur d'un arc du rond-point, position des bassins et tangente tracée. &
+\tracetitle{Synthèse : résolution de la question 8}
+Les allées ont des angles alternes-internes \textbf{égaux} : elles sont \textbf{parallèles}. Le quart de bordure du rond-point (angle au centre $90^\circ$, $R=6$ m) mesure $\frac{90}{360}\times2\pi\times6=3\pi$ m $\approx$ \textbf{9,4 m}. Les bassins de rayons 5 m et 3 m dont les centres sont distants de 8 m sont \textbf{tangents extérieurs}. La corde perpendiculaire au rayon au point de contact est la \textbf{tangente}. \\
+\hline
+
+\moment{Institutionnalisation} &
+Exercice des apprenants à la justification dans des situations utiles ; recours aux ressources du cours.
+
+\textbf{Évaluations visées (guide)} : résolution de problèmes combinant les configurations (angles et parallèles, angle au centre et arc, positions, tangente) avec justification. &
+Résoudre un problème combiné en trois temps : repérer la configuration (parallèles, centre, tangente, deux cercles), choisir la définition ou propriété adaptée, calculer ou justifier en citant la propriété. &
+\tracetitle{8) Résoudre un problème combiné : méthode}
+
+\begin{enumerate}[label=\arabic*),leftmargin=*,nosep]
+\item \textbf{Repérer} la configuration sur la figure : parallèles et sécante ? angle au centre ? droite et cercle ? deux cercles ? tangente ?
+\item \textbf{Choisir} l'outil : nommer les angles, appliquer l'égalité ou la réciproque, comparer une distance à un rayon (ou à $R+r$, $|R-r|$), utiliser la perpendicularité de la tangente, calculer un arc par $\frac{\theta}{360}\times2\pi R$.
+\item \textbf{Conclure} en citant la propriété utilisée (déductogramme ou phrases complètes).
+\end{enumerate} \\
+\hline
+
+\moment{Exercice d'application} &
+Proposer un problème combiné court (parallélisme + arc), circuler, vérifier le choix des propriétés, puis corriger collectivement. &
+Résoudre un problème combinant la justification d'un parallélisme et le calcul d'une longueur d'arc. &
+\exo{Exercice d'application}
+Des allées ont des angles alternes-internes de $80^\circ$. a) Conclure sur les allées en justifiant. b) Un rond-point de rayon 6 m a un angle au centre de $90^\circ$ ; calculer la longueur de l'arc intercepté.
+\resol{Résolution}
+a) Angles alternes-internes égaux $\Rightarrow$ propriété réciproque $\Rightarrow$ allées parallèles.
+
+b) $L=\dfrac{90}{360}\times2\pi\times6=3\pi$ m $\approx9{,}4$ m. \\
+\hline
+
+\moment{Exercice de maison} &
+Donner un problème combiné à domicile (positions de deux cercles + tangente), avec justification écrite. &
+Classer deux cercles selon la distance des centres et justifier la nature d'une tangente en un point de contact. &
+\exo{Exercice de maison}
+Deux bassins circulaires de rayons 5 m et 3 m ont des centres distants de 8 m. a) Quelle est leur position relative ? Justifier. b) Une corde est perpendiculaire au rayon du premier bassin en son point de contact avec le second : quelle est sa nature par rapport au premier bassin ? Justifier.
+\resol{Résolution}
+a) $8=5+3=R+r$ : bassins tangents extérieurs.
+
+b) Droite perpendiculaire au rayon en un point du cercle : c'est la tangente au premier bassin en ce point. \\
+\hline
+
+% ---------- SÉANCE 10 ----------
+\seance{10}
+\moment{Évaluation et remédiation} &
+Faire rappeler le vocabulaire des angles, les propriétés d'égalité et de parallélisme, l'angle au centre et la longueur d'un arc, les positions d'une droite et de deux cercles, les constructions de tangentes et la justification par déductogramme. Soumettre l'évaluation ci-contre (35 min), ramasser les copies, corriger collectivement les points sensibles, puis proposer les exercices de remédiation (20 min) selon les difficultés observées. &
+Composer individuellement, puis travailler les remédiations nécessaires selon les difficultés rencontrées. &
+\tracetitle{Résolution de l'évaluation et des remédiations}
+
+\textbf{Exercice 1 :} a) Alternes-internes égaux ($d\parallel d'$) : $70^\circ$. b) Correspondants égaux : $70^\circ$. c) Supplémentaire : $180^\circ-70^\circ=110^\circ$. d) Angles alternes-internes égaux ($72^\circ$) $\Rightarrow$ propriété réciproque $\Rightarrow$ droites parallèles.
+
+\textbf{Exercice 2 :} a) Mesure de l'arc $\widehat{AB}$ : $72^\circ$ (égale à l'angle au centre). b) $L=\frac{72}{360}\times2\pi\times10=4\pi$ cm $\approx12{,}6$ cm.
+
+\textbf{Exercice 3 :} a) $d=3<4=R$ : droite sécante au cercle. b) $d=4=R$ : droite tangente, perpendiculaire au rayon au point de contact. c) $10=6+4=R+r$ : cercles tangents extérieurs. d) $12>10$ : cercles disjoints extérieurs.
+
+\textbf{Exercice 4 :} a) Programme : tracer $[OA]$, construire le cercle de diamètre $[OA]$, marquer ses intersections $T,T'$ avec le cercle donné, tracer $(AT)$ et $(AT')$. b) $T$ sur le cercle de diamètre $[OA]$ donc $\widehat{OTA}$ droit : $(OT)\perp(AT)$ en $T$, point du cercle donné ; $(AT)$ est tangente au cercle en $T$ (idem pour $T'$).
+
+\textbf{Remédiations :} 1) Alternes-interne : $55^\circ$ ; correspondant : $55^\circ$ ; supplémentaire : $180^\circ-55^\circ=125^\circ$.
+
+2) Mesure de l'arc : $90^\circ$ (angle au centre) ; longueur : $\frac{90}{360}\times2\pi\times6=3\pi$ cm $\approx9{,}4$ cm.
+
+3) $d=7>5=R$ : droite disjointe. Cercles : $4=7-3=|R-r|$ : tangents intérieurs. Avec $d=12>10=R+r$ : disjoints extérieurs.
+
+4) Programme : tracer le rayon $(OM)$, puis la perpendiculaire à $(OM)$ en $M$ ; justification : droite perpendiculaire au rayon en un point du cercle, donc tangente en $M$.
+
+Remédiations attendues : pour les angles, nommer la paire (alternes-internes, correspondants) avant d'appliquer l'égalité, puis compléter à $180^\circ$ ; pour les arcs, partir de l'angle au centre et appliquer $L=\frac{\theta}{360}\times2\pi R$ ; pour les positions, comparer la distance au rayon (droite) ou à $R+r$ et $|R-r|$ (cercles) ; pour les tangentes, construire par la perpendicularité au rayon ou par le cercle de diamètre $[OA]$, et justifier par l'angle droit au point de contact. \\
+\hline
+
+\moment{Évaluation (35 min) et remédiation (20 min)} &
+Surveiller l'évaluation, corriger les points sensibles et organiser ensuite le travail de remédiation en fonction des erreurs observées. &
+Traiter d'abord l'évaluation, puis les exercices de remédiation qui correspondent aux difficultés rencontrées. &
+\tracetitle{Évaluation (35 min)}
+
+\textbf{Exercice 1 (5 pts)}\par
+\begin{enumerate}[label=\arabic*),leftmargin=*,nosep]
+\item Deux droites parallèles $d$ et $d'$ sont coupées par une sécante ; un angle intérieur mesure $70^\circ$. Calculer la mesure de son angle alternes-interne.
+\item Calculer la mesure de son angle correspondant.
+\item Calculer la mesure de l'angle supplémentaire adjacent.
+\item Sur une autre figure, deux droites coupées par une sécante ont des angles alternes-internes de $72^\circ$ chacun. Conclure sur ces droites en justifiant.
+\end{enumerate}
+
+\textbf{Exercice 2 (5 pts)}\par
+\begin{enumerate}[label=\arabic*),leftmargin=*,nosep]
+\item Un angle au centre $\widehat{AOB}$ mesure $72^\circ$ sur un cercle de rayon 10 cm. Donner la mesure de l'arc intercepté $\widehat{AB}$.
+\item Calculer la longueur de cet arc.
+\end{enumerate}
+
+\textbf{Exercice 3 (5 pts)}\par
+\begin{enumerate}[label=\arabic*),leftmargin=*,nosep]
+\item Un cercle de rayon 4 cm et une droite dont la distance au centre est 3 cm : quelle est leur position relative ? Justifier.
+\item Même cercle, distance égale à 4 cm : quelle est la position ? Justifier.
+\item Deux cercles de rayons 6 cm et 4 cm ont des centres distants de 10 cm : quelle est leur position relative ? Justifier.
+\item Mêmes cercles, centres distants de 12 cm : quelle est leur position ? Justifier.
+\end{enumerate}
+
+\textbf{Exercice 4 (5 pts)}\par
+\begin{enumerate}[label=\arabic*),leftmargin=*,nosep]
+\item Un cercle de centre $O$ et de rayon 3 cm ; un point extérieur $A$ vérifie $OA=5$ cm. Décrire la construction des tangentes issues de $A$.
+\item Justifier que les droites tracées sont des tangentes au cercle.
+\end{enumerate}
+
+\medskip
+\tracetitle{Exercices de remédiation (20 min)}
+\begin{enumerate}[label=\arabic*),leftmargin=*,nosep]
+\item Deux droites parallèles sont coupées par une sécante ; un angle intérieur mesure $55^\circ$. Calculer son angle alternes-interne, son angle correspondant et l'angle supplémentaire adjacent.
+\item Un angle au centre de $90^\circ$ intercepte un arc d'un cercle de rayon 6 cm. Donner la mesure de l'arc et calculer sa longueur.
+\item a) Un cercle de rayon 5 cm et une droite dont la distance au centre est 7 cm : quelle est leur position relative ? b) Deux cercles de rayons 7 cm et 3 cm ont des centres distants de 4 cm : quelle est leur position ? c) Mêmes cercles, centres distants de 12 cm : quelle est leur position ?
+\item Un point $M$ d'un cercle de centre $O$ est donné. Décrire la construction de la tangente au cercle en $M$ et la justifier.
+\end{enumerate}
+
+\medskip
+Observation : \dotfill
+
+\dotfill
+
+\dotfill \\
+\hline
+
+\end{longtable}
+\end{document}
