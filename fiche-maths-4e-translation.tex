@@ -1,0 +1,491 @@
+% Fiche pédagogique de mathématiques — Classe de 4e
+% Leçon : Translation — FICHE N°14, LEÇON 14 (Applications du plan, classe de 4e)
+% À coller / téléverser dans Overleaf (pdfLaTeX).
+% Tous les calculs des exercices, de l'évaluation et des remédiations ont été vérifiés.
+% Toutes les représentations demandées sont dessinées (TikZ).
+
+\documentclass[11pt]{article}
+
+\usepackage[a4paper,landscape,left=1cm,right=1cm,top=1.15cm,bottom=1.25cm,
+  headheight=0.65cm,headsep=0.35cm,footskip=0.85cm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage[french]{babel}
+\usepackage{mathptmx}
+\usepackage[table]{xcolor}
+\usepackage{array,tabularx,longtable}
+\usepackage{amsmath,amssymb}
+\usepackage{enumitem}
+\usepackage{fancyhdr}
+\usepackage{tikz}
+\usepackage{eso-pic}
+
+\definecolor{dkblue}{HTML}{1F4E78}
+\definecolor{dkred}{HTML}{C00000}
+\definecolor{lightgreen}{HTML}{E2EFDA}
+\definecolor{lightyellow}{HTML}{FFF2CC}
+\definecolor{cellgray}{HTML}{F2F2F2}
+\definecolor{peach}{HTML}{FCE4D6}
+\definecolor{seancefill}{HTML}{E6E6FF}
+\definecolor{watermark}{HTML}{E8E8E8}
+
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{2.5pt}
+\setlength{\tabcolsep}{4.5pt}
+\renewcommand{\arraystretch}{1.14}
+
+% Filigrane « KODJONE », comme sur la fiche témoin.
+\AddToShipoutPictureBG{%
+  \begin{tikzpicture}[remember picture,overlay]
+    \node[rotate=-32,text=watermark,opacity=0.65,
+      font=\fontsize{104}{104}\selectfont\bfseries]
+      at (current page.center) {KODJONE};
+  \end{tikzpicture}%
+}
+
+% En-tête et pied de page
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[C]{\textbf{\color{dkblue}\underline{FICHE PEDAGOGIQUE DE MATHEMATIQUES}}}
+\fancyfoot[R]{%
+  \begin{tikzpicture}[baseline=-0.75ex]
+    \node[draw=black,fill=peach,circle,inner sep=1.1pt]{\thepage};
+  \end{tikzpicture}\quad
+  \textit{\textbf{Maths 4\textsuperscript{e}}}%
+}
+\renewcommand{\headrulewidth}{0pt}
+\renewcommand{\footrulewidth}{0pt}
+
+% Commandes de mise en forme reprises de la fiche témoin
+\newcommand{\seance}[1]{%
+  \tikz[baseline=(n.base)]{%
+    \node[draw=dkblue,fill=seancefill,rounded corners=2pt,inner sep=2.5pt](n)
+      {\textbf{\color{dkblue}SEANCE #1}};}\par\vspace{2pt}%
+}
+\newcommand{\moment}[1]{{\color{dkblue}\textbf{#1}}\par}
+\newcommand{\tracetitle}[1]{{\color{dkred}\textbf{#1}}\par\vspace{1pt}}
+\newcommand{\exo}[1]{{\color{dkred}\textbf{\underline{#1}}}\par\vspace{1pt}}
+\newcommand{\resol}[1]{{\color{dkred}\textbf{#1}}\par\vspace{1pt}}
+\newcommand{\labelred}[1]{\textbf{\color{dkred}\underline{#1}}}
+\newcommand{\labelblack}[1]{\textbf{\underline{#1}}}
+\newcommand{\R}{$\mathbb{R}$}
+
+% --- Figures de la leçon Translation (4e) ---
+\newcommand{\figTranslationQuadrilatere}{%\par
+\begin{center}
+\begin{tikzpicture}[x=0.78cm,y=0.78cm,font=\footnotesize]
+\draw[step=1,gray!25] (0,0) grid (8,5);
+\draw[very thick] (1,1) -- (4,1) -- (5,3) -- (2,3) -- cycle;
+\draw[very thick,red!75!black] (3.5,2.5) -- (6.5,2.5) -- (7.5,4.5) -- (4.5,4.5) -- cycle;
+\draw[dashed,->] (1,1) -- (3.5,2.5);
+\draw[dashed,->] (4,1) -- (6.5,2.5);
+\node[below left] at (1,1) {$A$};
+\node[below right] at (4,1) {$B$};
+\node[above right] at (5,3) {$C$};
+\node[above left] at (2,3) {$D$};
+\node[below left] at (3.5,2.5) {$A'$};
+\node[below right] at (6.5,2.5) {$B'$};
+\node[above right] at (7.5,4.5) {$C'$};
+\node[above left] at (4.5,4.5) {$D'$};
+\node at (4,-0.75) {translation $T$ qui envoie $A$ en $A'$};
+\end{tikzpicture}
+\end{center}}
+
+\newcommand{\figTranslationConstructions}{%\par
+\begin{center}
+\begin{tikzpicture}[scale=0.78,font=\footnotesize]
+\begin{scope}
+\draw[very thick] (0.3,1.2) -- (1.9,0.5);
+\draw[very thick,red!75!black] (1.6,2.1) -- (3.2,1.4);
+\draw[dashed,->] (0.3,1.2) -- (1.6,2.1);
+\draw[dashed,->] (1.9,0.5) -- (3.2,1.4);
+\fill (0.3,1.2) circle (2pt);
+\fill (1.9,0.5) circle (2pt);
+\fill[red!75!black] (1.6,2.1) circle (2pt);
+\fill[red!75!black] (3.2,1.4) circle (2pt);
+\node[below left] at (0.3,1.2) {$M$};
+\node[below right] at (1.9,0.5) {$N$};
+\node[above left] at (1.6,2.1) {$M'$};
+\node[above right] at (3.2,1.4) {$N'$};
+\node at (1.7,-0.6) {segment};
+\end{scope}
+\begin{scope}[xshift=3.6cm]
+\draw[very thick] (0.4,0.6) -- (1.8,0.6);
+\draw[very thick] (0.4,0.6) -- (0.4,2.0);
+\draw (0.4,0.95) -- (0.75,0.95) -- (0.75,0.6);
+\draw[very thick,red!75!black] (1.6,1.3) -- (3.0,1.3);
+\draw[very thick,red!75!black] (1.6,1.3) -- (1.6,2.7);
+\draw[red!75!black] (1.6,1.65) -- (1.95,1.65) -- (1.95,1.3);
+\draw[dashed,->] (0.4,0.6) -- (1.6,1.3);
+\fill (0.4,0.6) circle (2pt);
+\fill[red!75!black] (1.6,1.3) circle (2pt);
+\node[below left] at (0.4,0.6) {$P$};
+\node[above right] at (1.6,1.3) {$P'$};
+\node at (1.7,-0.6) {angle droit};
+\end{scope}
+\begin{scope}[xshift=7.2cm]
+\draw[thick] (0.9,1.1) circle (0.85);
+\draw[thick,red!75!black] (2.2,1.9) circle (0.85);
+\draw[dashed,->] (0.9,1.1) -- (2.2,1.9);
+\fill (0.9,1.1) circle (2pt);
+\fill[red!75!black] (2.2,1.9) circle (2pt);
+\node[below right] at (0.9,1.1) {$O$};
+\node[above right] at (2.2,1.9) {$O'$};
+\node at (1.55,-0.6) {cercle};
+\end{scope}
+\end{tikzpicture}
+\end{center}}
+
+\begin{document}
+\fontsize{9}{11}\selectfont
+% ===== Tableau d'identification =====
+\begin{tabularx}{\textwidth}{|X|X|X|}
+\hline
+\rowcolor{cellgray}
+\labelred{NOM} : KODJONE \quad \labelred{GRADE} : PCEG &
+\labelred{DRE} : PLO &
+\labelred{FICHE N\textsuperscript{o}} : 14 \\
+\hline
+\rowcolor{cellgray}
+\labelred{PRENOM} : Kodjo &
+\labelred{IESG} : Kpalimé &
+\labelred{DISCIPLINE} : MATHS \\
+\hline
+\rowcolor{cellgray}
+\labelred{CONTACT} : 93 15 01 78 &
+\labelred{ETABLISSEMENT} : lycée Kpeta &
+\labelred{CLASSE} : 4\textsuperscript{e} \\
+\hline
+\labelred{EFFECTIF} : \quad \labelred{G} : ...... \qquad \labelred{F} : ...... \qquad \labelred{T} : ...... &
+\labelred{ANNEE SCOLAIRE} : 2026--2027 &
+\labelred{SEMAINE} : ...... \\
+\hline
+\end{tabularx}
+
+\vspace{3pt}
+
+% ===== Informations générales de la leçon =====
+\begin{tabularx}{\textwidth}{|X|}
+\hline
+\labelblack{COMPETENCE TERMINALE 1} : \textit{Résoudre des problèmes faisant appel aux configurations de l'espace et du plan, aux applications du plan, à l'outil vectoriel et à la géométrie analytique.} \\
+\hline
+\labelblack{THEME 3 : APPLICATIONS DU PLAN} \\
+\hline
+\labelblack{LEÇON 14 :}
+\hfill
+\fcolorbox{black}{peach}{\textbf{TRANSLATION}}
+\hfill{} \\
+\hline
+\labelblack{NOMBRE DE SEANCES} : 4 \qquad
+\labelblack{DUREE D'UNE SEANCE} : 55 min \\
+\hline
+\labelblack{SUPPORTS DIDACTIQUES PRINCIPAUX} : Énoncé de la situation d'apprentissage ; Programme et guide d'exécution de mathématiques 4\textsuperscript{e} ; CIAM ; CARGO \\
+\hline
+\labelblack{MATERIEL DIDACTIQUE ORDINAIRE} : Ardoise ; cahier d'exercices ; crayon ; gomme \\
+\hline
+\labelblack{MATERIEL DIDACTIQUE ADAPTE} : Papier quadrillé ; équerre ; compas ; règle graduée \\
+\hline
+\labelblack{CONSIGNE POUR LE PROFESSEUR DE SUIVI} : ........................................................................................................................ \\
+\hline
+\labelblack{PREREQUIS} : parallélogramme : côtés opposés parallèles et de même longueur (5\textsuperscript{e}) ; point, droite, segment, demi-droite, angle et cercle : vocabulaire (6\textsuperscript{e}/5\textsuperscript{e}) ; report d'une longueur au compas et construction de parallèles à l'équerre (6\textsuperscript{e}/5\textsuperscript{e}) ; symétries orthogonale et centrale, applications du plan (4\textsuperscript{e}, fiche Symétrie) ; projection (4\textsuperscript{e}, fiche Projection). \\
+\hline
+\end{tabularx}
+
+\vspace{4pt}
+
+% ===== Tableau Capacités / Contenus (limité à la leçon) =====
+\begin{tabularx}{\textwidth}{|>{\raggedright\arraybackslash}p{0.24\textwidth}|X|}
+\hline
+\rowcolor{lightyellow}
+\multicolumn{1}{|c|}{\textbf{Capacités}} &
+\multicolumn{1}{c|}{\textbf{Contenus}} \\
+\hline
+Reconnaître et identifier une application du plan &
+Translation : présentation et vocabulaire (un point et son image) ; éléments caractéristiques (direction, sens, longueur du déplacement) ; tableaux de correspondance. \\
+\hline
+Construire &
+Image d'une configuration par une translation : point, droite, segment, demi-droite, angle, triangle, cercle. \\
+\hline
+Justifier &
+Conservation des distances, des mesures d'angle, de l'alignement, du parallélisme et de la perpendicularité (déductogrammes). \\
+\hline
+\end{tabularx}
+
+\vspace{4pt}
+
+{\color{dkred}\textbf{\underline{Stratégie pédagogique}}} : Observation et manipulation en petits groupes, en s'appuyant sur des situations comme le déplacement d'une figure (un quadrilatère par exemple) le long d'une droite pour définir la translation ; faire conjecturer la nature du quadrilatère $AA'B'B$ et matérialiser la translation par le tableau de correspondance ; méthode démonstrative et travail individuel pour la construction des images (point, droite, segment, demi-droite, angle, triangle, cercle), en travaillant à la maîtrise des instruments ; utilisation des définitions et propriétés pour justifier les conservations (distances, angles, alignement, parallélisme, perpendicularité) avec des déductogrammes.
+
+\vspace{3pt}
+
+% ===== Grand tableau didactique =====
+\fontsize{9}{11}\selectfont
+\renewcommand{\arraystretch}{1.13}
+\setlength{\LTpost}{0pt}
+\begin{longtable}{
+  |p{0.130\textwidth}
+  |p{0.200\textwidth}
+  |p{0.200\textwidth}
+  |p{0.425\textwidth}|}
+\hline
+\multicolumn{1}{|c|}{\cellcolor{lightgreen}{\textbf{\color{dkred}Moment didactique}}} &
+\multicolumn{1}{c|}{\cellcolor{lightgreen}{\textbf{\color{dkred}Activité de l'enseignant}}} &
+\multicolumn{1}{c|}{\cellcolor{lightgreen}{\textbf{\color{dkred}Activité de l'élève}}} &
+\multicolumn{1}{c|}{\cellcolor{lightgreen}{\textbf{\color{dkred}Trace écrite}}} \\
+\hline
+\endfirsthead
+\hline
+\multicolumn{1}{|c|}{\cellcolor{lightgreen}{\textbf{\color{dkred}Moment didactique}}} &
+\multicolumn{1}{c|}{\cellcolor{lightgreen}{\textbf{\color{dkred}Activité de l'enseignant}}} &
+\multicolumn{1}{c|}{\cellcolor{lightgreen}{\textbf{\color{dkred}Activité de l'élève}}} &
+\multicolumn{1}{c|}{\cellcolor{lightgreen}{\textbf{\color{dkred}Trace écrite}}} \\
+\hline
+\endhead
+
+% ---------- SÉANCE 1 ----------
+\seance{1}
+\moment{Prérequis (5 min)} &
+\exo{Exercice} : a) Un parallélogramme $AA'B'B$ est donné : que peut-on dire de ses côtés opposés $[AA']$ et $[BB']$, $[AB]$ et $[A'B']$ ? b) Reporter au compas une longueur donnée sur une droite. c) Construire la parallèle à une droite passant par un point donné. &
+\resol{Résolution} : a) Côtés opposés parallèles et de même longueur. b) Longueur reportée à l'identique. c) Parallèle construite à l'équerre. &
+Rappel des classes antérieures : parallélogramme (5\textsuperscript{e}) ; report de longueurs et parallèles aux instruments (6\textsuperscript{e}/5\textsuperscript{e}) ; applications du plan : symétries et projection (4\textsuperscript{e}). \\
+\hline
+
+\moment{Présentation de la situation problème (5 min)} &
+Présenter la situation, puis la lire à haute voix en insistant sur le déplacement du motif le long de la bande. Consignes du guide : observation et manipulation en petits groupes ; s'appuyer sur le déplacement d'une figure (un quadrilatère) le long d'une droite pour définir la translation. &
+Lire la situation et repérer les éléments : le motif quadrangulaire, son image décalée, le point $A$ et son image $A'$. &
+\tracetitle{Situation d'apprentissage}
+Pour décorer le mur de la cour, on reproduit un motif quadrangulaire $ABCD$ dessiné sur un papier quadrillé. On le déplace parallèlement à lui-même le long de la bande décorative : chaque point du motif glisse le long d'une même direction, dans le même sens et de la même longueur, jusqu'à sa nouvelle position $A'B'C'D'$. Il faut identifier ce déplacement, construire les images de figures et justifier ce qui est conservé.
+
+\textbf{Question 1.} Identifier la translation qui envoie $A$ en $A'$ (éléments caractéristiques), compléter le tableau de correspondance des sommets, et conjecturer la nature du quadrilatère $AA'B'B$.
+
+\textbf{Question 2.} Construire l'image d'un segment, d'un angle droit, d'un triangle et d'un cercle par cette translation, et justifier les égalités de distances et d'angles, l'alignement, le parallélisme et la perpendicularité. \\
+\hline
+
+\moment{Appropriation et organisation du travail (5 min)} &
+Faire expliquer les mots : translation, image d'un point, direction, sens, tableau de correspondance, conservation (distances, angles, alignement, parallélisme, perpendicularité) ; puis répondre aux questions de compréhension. &
+Poser des questions de compréhension ; repérer les tâches (identifier la translation, compléter le tableau, construire des images, justifier). &
+Vocabulaire à construire : translation définie par un point et son image ; direction (droite du déplacement), sens et longueur ; tableau de correspondance ; images de configurations ; propriétés de conservation. \\
+\hline
+
+\moment{Travail individuel (5 min)} &
+Donner la situation aux élèves et les laisser chercher seuls, sans aide immédiate. &
+Chercher individuellement un début de résolution (déplacement repéré, images des sommets placées). &
+Recherches individuelles des élèves. \\
+\hline
+
+\moment{Travail en groupe (15 min)} &
+Distribuer papier quadrillé, équerres, compas et règles graduées. Circuler, observer les déplacements mesurés, les tableaux complétés et les images construites. &
+Manipuler en petits groupes ; chercher des réponses aux deux questions et préparer une présentation. &
+Motifs déplacés des groupes, tableaux de correspondance, images construites. \\
+\hline
+
+\moment{Mise en commun des premières recherches (20 min)} &
+Faire présenter les motifs déplacés, relever les accords et les difficultés, puis organiser la suite : la question 1 sera résolue et institutionnalisée à la séance 2, la question 2 à la séance 3 ; la séance 4 sera consacrée à l'évaluation et à la remédiation. &
+Présenter le déplacement identifié, le tableau des sommets, la conjecture sur $AA'B'B$ et des images construites ; comparer les méthodes. &
+\textbf{Bilan provisoire}\par
+Le motif a glissé parallèlement à lui-même : chaque sommet $A$, $B$, $C$, $D$ a pour image $A'$, $B'$, $C'$, $D'$ avec le même déplacement (même direction, même sens, même longueur). Le quadrilatère $AA'B'B$ semble être un parallélogramme, et les images conservent longueurs et angles. Il reste à systématiser : la définition et les éléments caractéristiques de la translation (tableau de correspondance), la construction des images de configurations et la justification des conservations.\par
+Organisation retenue : question 1 à la séance 2 ; question 2 à la séance 3 ; évaluation et remédiation à la séance 4. \\
+\hline
+
+% ---------- SÉANCE 2 ----------
+\seance{2}
+\moment{Synthèse : question 1} &
+Faire rappeler le motif déplacé de la situation. Faire identifier la translation (point $A\to A'$, direction, sens, longueur), compléter le tableau des sommets et conjecturer la nature de $AA'B'B$. &
+Présenter les éléments caractéristiques, le tableau de correspondance $A\to A'$, $B\to B'$, $C\to C'$, $D\to D'$ et la conjecture : $AA'B'B$ est un parallélogramme. &
+\tracetitle{Synthèse : résolution de la question 1}
+Translation $T$ qui envoie $A$ en $A'$ : \textbf{direction} la droite $(AA')$, \textbf{sens} de $A$ vers $A'$, \textbf{longueur} du déplacement $AA'$. Tous les points subissent le même déplacement.
+
+\begin{center}
+\begin{tabular}{|c|c|c|c|c|}
+\hline
+point & $A$ & $B$ & $C$ & $D$ \\
+\hline
+image & $A'$ & $B'$ & $C'$ & $D'$ \\
+\hline
+\end{tabular}
+\end{center}
+
+$AA'$ et $BB'$ ont même direction, même sens et même longueur : le quadrilatère $AA'B'B$ est un \textbf{parallélogramme}. \\
+\hline
+
+\moment{Institutionnalisation} &
+Observation et manipulation en petits groupes. Consignes du guide : s'appuyer sur le déplacement d'une figure (un quadrilatère) le long d'une droite pour définir la translation ; pour une translation qui applique $A$ sur $A'$ et $B$ sur $B'$, faire conjecturer la nature du quadrilatère $AA'B'B$ ; matérialiser une translation par le tableau de correspondance.
+
+\textbf{Évaluations visées (guide)} : reconnaissance d'une translation ; identification des éléments caractéristiques (un point et son image). &
+Identifier une translation à partir d'un point et de son image (direction, sens, longueur du déplacement) ; lire et compléter un tableau de correspondance. &
+\tracetitle{1) Notion de translation : définition, éléments caractéristiques, tableau de correspondance}
+
+Une \textbf{translation} est un déplacement parallèlement à lui-même : elle fait glisser chaque point du plan le long d'une même \textbf{direction}, dans le même \textbf{sens} et de la même \textbf{longueur}. Elle est définie par la donnée d'\textbf{un point et de son image} : la translation $T$ qui envoie $A$ en $A'$ (on note $T(A)=A'$).
+
+Les \textbf{éléments caractéristiques} sont : la \textbf{direction} (droite $(AA')$), le \textbf{sens} (de $A$ vers $A'$) et la \textbf{longueur} $AA'$ du déplacement. Pour tout point $M$, son image $M'$ correspondante vérifie que $[MM']$ a même direction, même sens et même longueur que $[AA']$ : en particulier, $AA'B'B$ est un \textbf{parallélogramme}.
+
+Le \textbf{tableau de correspondance} matérialise l'association point $\to$ image :
+
+\begin{center}
+\begin{tabular}{|c|c|c|c|c|}
+\hline
+point & $A$ & $B$ & $C$ & $D$ \\
+\hline
+image par $T$ & $A'$ & $B'$ & $C'$ & $D'$ \\
+\hline
+\end{tabular}
+\end{center}
+
+\figTranslationQuadrilatere \\
+\hline
+
+\moment{Exercice d'application} &
+Proposer un tableau à compléter sur quadrillage (déplacement donné en carreaux), circuler, vérifier les images placées, puis corriger collectivement. &
+Placer les images de trois points sur quadrillage pour une translation de 3 carreaux à droite et 2 en haut, puis compléter le tableau. &
+\exo{Exercice d'application}
+Sur quadrillage, une translation envoie $A$ en $A'$ situé 3 carreaux à droite et 2 carreaux en haut de $A$. Placer les images $B'$, $C'$ de $B(1;4)$ et $C(4;3)$, puis compléter le tableau de correspondance.
+\resol{Résolution}
+$B'(4;6)$ et $C'(7;5)$ ; tableau : $A\to A'$, $B\to B'$, $C\to C'$. \\
+\hline
+
+\moment{Exercice de maison} &
+Donner la conjecture sur $AA'B'B$ à domicile, avec la justification par les côtés opposés. &
+Justifier que $AA'B'B$ est un parallélogramme pour une translation envoyant $A$ en $A'$ et $B$ en $B'$. &
+\exo{Exercice de maison}
+Une translation envoie $A$ en $A'$ et $B$ en $B'$. Conjecturer et justifier la nature du quadrilatère $AA'B'B$.
+\resol{Résolution}
+$[AA']$ et $[BB']$ ont même direction, même sens et même longueur, et $[AB]$ et $[A'B']$ aussi (même déplacement) : ce sont des côtés opposés parallèles et égaux deux à deux ; $AA'B'B$ est un parallélogramme. \\
+\hline
+
+% ---------- SÉANCE 3 ----------
+\seance{3}
+\moment{Synthèse : question 2} &
+Faire rappeler le motif déplacé de la situation. Faire construire l'image d'un segment, d'un angle droit, d'un triangle et d'un cercle, puis justifier les conservations. &
+Présenter les constructions des images et les justifications : distances égales, angles égaux, alignement, parallélisme et perpendicularité conservés. &
+\tracetitle{Synthèse : résolution de la question 2}
+\textbf{Constructions :} pour chaque point caractéristique (extrémités, sommet, centre), on reporte le même déplacement (direction, sens, longueur) au compas et à l'équerre.
+
+\textbf{Conservations :} $AB=A'B'$ (distances), angles de même mesure, points alignés restent alignés, droites parallèles restent parallèles, droites perpendiculaires restent perpendiculaires. \\
+\hline
+
+\moment{Institutionnalisation} &
+Méthode démonstrative ; faire faire (travail individuel). Consigne du guide : construction, avec les instruments, de l'image par une translation des configurations déjà étudiées (point, droite, segment, demi-droite, angle, triangle, cercle) ; utilisation des définitions et propriétés pour justifier les conservations, avec des déductogrammes.
+
+\textbf{Évaluations visées (guide)} : construction de l'image d'une configuration par une translation ; justification de l'égalité de distances, de l'égalité angulaire, de l'alignement, du parallélisme et de la perpendicularité. &
+Construire l'image d'un point, d'une droite, d'un segment, d'une demi-droite, d'un angle, d'un triangle et d'un cercle en reportant le même déplacement sur leurs éléments caractéristiques ; justifier les conservations à l'aide de définitions et propriétés (déductogrammes). &
+\tracetitle{2) Construire l'image d'une configuration par une translation}
+
+\textbf{Principe.} Pour construire l'image d'une figure, on construit l'image de chacun de ses \textbf{points caractéristiques} en reportant le même déplacement (même direction, même sens, même longueur que $[AA']$), puis on relie ces images.
+
+\begin{itemize}[leftmargin=*,nosep]
+\item \textbf{Point} $M$ : image $M'$ à placer sur la parallèle à $(AA')$ menée par $M$, avec $MM'=AA'$ dans le sens de $A$ vers $A'$.
+\item \textbf{Droite} $(d)$ : image = la droite joignant les images de deux de ses points ; elle est parallèle à $(d)$.
+\item \textbf{Segment} $[AB]$ : image $[A'B']$ joignant les images des extrémités.
+\item \textbf{Demi-droite} $[AB)$ : image $[A'B')$ d'origine $A'$ et de même sens que $[AB)$.
+\item \textbf{Angle} : image = l'angle de même mesure au sommet image, avec des côtés parallèles aux côtés initiaux.
+\item \textbf{Triangle} : image = le triangle joignant les images des trois sommets.
+\item \textbf{Cercle} de centre $O$ et de rayon $R$ : image = le cercle de centre $O'$ (image de $O$) et de \textbf{même rayon} $R$.
+\end{itemize}
+
+\tracetitle{3) Propriétés de conservation : justifier par des déductogrammes}
+
+La translation \textbf{conserve} : les \textbf{distances} ($AB=A'B'$), les \textbf{mesures d'angle}, l'\textbf{alignement} de trois points, le \textbf{parallélisme} de deux droites et la \textbf{perpendicularité} de deux droites.
+
+\textbf{Déductogrammes types.}
+
+\begin{enumerate}[label=\arabic*),leftmargin=*,nosep]
+\item \emph{Distances :} « $A\to A'$, $B\to B'$ par translation » $\Rightarrow$ « $AA'B'B$ parallélogramme » $\Rightarrow$ « $AB=A'B'$ ».
+\item \emph{Angles et perpendicularité :} « côtés de même direction par translation » $\Rightarrow$ « angles de même mesure » $\Rightarrow$ « deux droites perpendiculaires restent perpendiculaires ».
+\item \emph{Alignement et parallélisme :} « $M$ sur $(AB)$ » $\Rightarrow$ image sur l'image de $(AB)$ $\Rightarrow$ « images alignées ; $(A'B')\parallel(AB)$ ».
+\end{enumerate}
+
+\figTranslationConstructions \\
+\hline
+
+\moment{Exercice d'application} &
+Proposer la construction de l'image d'un cercle et d'un segment, circuler, vérifier les reports de longueur, puis corriger collectivement. &
+Construire l'image d'un cercle de rayon 3 cm par une translation donnée, et l'image d'un segment ; vérifier que les longueurs sont conservées. &
+\exo{Exercice d'application}
+Un cercle de centre $O$ et de rayon 3 cm est envoyé par une translation sur le cercle de centre $O'$ donné. Construire ce cercle image. Un segment $[CD]$ de 5 cm est envoyé sur $[C'D']$ : quelle est la longueur de $[C'D']$ ? Justifier.
+\resol{Résolution}
+Cercle image : centre $O'$, même rayon 3 cm (conservation des distances au centre). $[C'D']$ : $C'D'=CD=5$ cm, car $CC'D'D$ est un parallélogramme (conservation des distances). \\
+\hline
+
+\moment{Exercice de maison} &
+Donner une justification d'alignement et de perpendicularité à domicile, à rédiger en déductogramme. &
+Justifier, par un déductogramme, que les images de trois points alignés sont alignées et que l'image d'un angle droit est un angle droit. &
+\exo{Exercice de maison}
+$M$, $N$, $P$ sont trois points alignés et $Q$ est tel que $(MN)\perp(PQ)$ en un point commun. Justifier que leurs images par une translation sont alignées et que les droites images sont perpendiculaires.
+\resol{Résolution}
+« Points alignés sur $(MN)$ » $\Rightarrow$ leurs images sont sur l'image $(M'N')$ de $(MN)$ $\Rightarrow$ « images alignées ». « $(MN)\perp(PQ)$ » $\Rightarrow$ les droites images ont mêmes directions $\Rightarrow$ elles sont perpendiculaires : la perpendicularité est conservée. \\
+\hline
+
+% ---------- SÉANCE 4 ----------
+\seance{4}
+\moment{Évaluation et remédiation} &
+Faire rappeler la définition de la translation (point et son image), ses éléments caractéristiques, le tableau de correspondance, la construction des images des configurations et les propriétés de conservation avec leurs justifications. Soumettre l'évaluation ci-contre (35 min), ramasser les copies, corriger collectivement les points sensibles, puis proposer les exercices de remédiation (20 min) selon les difficultés observées. &
+Composer individuellement, puis travailler les remédiations nécessaires selon les difficultés rencontrées. &
+\tracetitle{Résolution de l'évaluation et des remédiations}
+
+\textbf{Exercice 1 :} a) Translation envoyant $A$ en $A'$ ; direction : droite $(AA')$ ; sens : de $A$ vers $A'$ ; longueur : $AA'=4$ cm (mesurée). b) Tableau : $A\to A'$, $B\to B'$, $C\to C'$.
+
+\textbf{Exercice 2 :} a) $A'$ et $B'$ construits en reportant le déplacement $AA'$ (parallèles à $(AA')$ et longueur $AA'$ au compas). b) $[A'B']$ est l'image de $[AB]$. c) $A'B'=AB=6$ cm : conservation des distances ($AA'B'B$ parallélogramme).
+
+\textbf{Exercice 3 :} a) $[AB]$ et $[A'B']$ : côtés opposés du parallélogramme $AA'B'B$, donc parallèles et de même longueur ; en particulier $AB=A'B'$. b) Images des côtés d'un angle droit : mêmes directions, donc angle droit conservé en $A'$ ; perpendicularité conservée.
+
+\textbf{Exercice 4 :} a) Cercle image : centre $O'$ (image de $O$), même rayon 3 cm. b) Tout point du cercle image est l'image d'un point du cercle initial, à distance 3 cm de $O'$ (conservation des distances) : le cercle image a bien pour rayon 3 cm.
+
+\textbf{Remédiations :} 1) Tableau : $M\to M'$, $N\to N'$, $P\to P'$ ; direction $(MM')$, sens de $M$ vers $M'$, longueur $MM'$.
+
+2) $C'$ et $D'$ construits en reportant le déplacement ; $[C'D']$ image de $[CD]$ ; $C'D'=CD$.
+
+3) « $M$, $N$, $P$ alignés » $\Rightarrow$ images sur $(M'N')$ $\Rightarrow$ « $M'$, $N'$, $P'$ alignés » : alignement conservé.
+
+4) $[A'B')$ : origine $A'$, parallèle à $[AB)$ de même sens ; justification : l'image d'une demi-droite est la demi-droite d'origine image et de même direction et sens ; parallélisme conservé.
+
+Remédiations attendues : pour identifier, donner un point et son image puis direction, sens et longueur du déplacement, et compléter le tableau de correspondance ; pour construire, reporter le même déplacement sur chaque point caractéristique (compas pour la longueur, équerre pour la direction) ; pour justifier, passer par le parallélogramme $AA'B'B$ (distances) et par la conservation des directions (angles, alignement, parallélisme, perpendicularité). \\
+\hline
+
+\moment{Évaluation (35 min) et remédiation (20 min)} &
+Surveiller l'évaluation, corriger les points sensibles et organiser ensuite le travail de remédiation en fonction des erreurs observées. &
+Traiter d'abord l'évaluation, puis les exercices de remédiation qui correspondent aux difficultés rencontrées. &
+\tracetitle{Évaluation (35 min)}
+
+\textbf{Exercice 1 (5 pts)}\par
+\begin{enumerate}[label=\arabic*),leftmargin=*,nosep]
+\item Une translation envoie un point $A$ en un point $A'$ situé à 4 cm de $A$. Quels sont ses éléments caractéristiques ?
+\item Compléter le tableau de correspondance pour les points $B$ et $C$ d'images $B'$ et $C'$.
+\end{enumerate}
+
+\textbf{Exercice 2 (5 pts)}\par
+\begin{enumerate}[label=\arabic*),leftmargin=*,nosep]
+\item Un segment $[AB]$ de 6 cm doit être envoyé par une translation sur $[A'B']$, avec $A'$ donné au compas par le déplacement. Décrire la construction de $B'$.
+\item Quelle est l'image du segment $[AB]$ ?
+\item Calculer $A'B'$ en justifiant.
+\end{enumerate}
+
+\textbf{Exercice 3 (5 pts)}\par
+\begin{enumerate}[label=\arabic*),leftmargin=*,nosep]
+\item Justifier que $(AB)$ et $(A'B')$ sont parallèles et que $AB=A'B'$.
+\item Un angle droit a pour sommet $A$ ; que devient-il par la translation ? Justifier.
+\end{enumerate}
+
+\textbf{Exercice 4 (5 pts)}\par
+\begin{enumerate}[label=\arabic*),leftmargin=*,nosep]
+\item Un cercle de centre $O$ et de rayon 3 cm est envoyé par une translation sur un cercle de centre $O'$ donné. Décrire la construction du cercle image.
+\item Justifier que le rayon du cercle image est aussi égal à 3 cm.
+\end{enumerate}
+
+\medskip
+\tracetitle{Exercices de remédiation (20 min)}
+\begin{enumerate}[label=\arabic*),leftmargin=*,nosep]
+\item Une translation envoie $M$ en $M'$. Nommer ses éléments caractéristiques et compléter le tableau de correspondance pour $N\to N'$ et $P\to P'$.
+\item Construire l'image d'un segment $[CD]$ par une translation donnée par $C\to C'$ ; que peut-on dire de $C'D'$ par rapport à $CD$ ?
+\item Trois points $M$, $N$, $P$ sont alignés. Que peut-on dire de leurs images par une translation ? Justifier.
+\item Construire l'image d'une demi-droite $[AB)$ par une translation ; justifier le parallélisme des deux demi-droites.
+\end{enumerate}
+
+\medskip
+Observation : \dotfill
+
+\dotfill
+
+\dotfill \\
+\hline
+
+\end{longtable}
+\end{document}
