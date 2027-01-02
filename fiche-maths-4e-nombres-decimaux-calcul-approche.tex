@@ -1,0 +1,536 @@
+% Fiche pédagogique de mathématiques — Classe de 4e
+% Leçon : Nombres décimaux, calcul approché — FICHE N°8, LEÇON 8 (Calcul numérique, classe de 4e)
+% À coller / téléverser dans Overleaf (pdfLaTeX).
+% Tous les calculs des exercices, de l'évaluation et des remédiations ont été vérifiés.
+% Toutes les représentations demandées sont dessinées (TikZ).
+
+\documentclass[11pt]{article}
+
+\usepackage[a4paper,landscape,left=1cm,right=1cm,top=1.15cm,bottom=1.25cm,
+  headheight=0.65cm,headsep=0.35cm,footskip=0.85cm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage[french]{babel}
+\usepackage{mathptmx}
+\usepackage[table]{xcolor}
+\usepackage{array,tabularx,longtable}
+\usepackage{amsmath,amssymb}
+\usepackage{enumitem}
+\usepackage{fancyhdr}
+\usepackage{tikz}
+\usepackage{eso-pic}
+
+\definecolor{dkblue}{HTML}{1F4E78}
+\definecolor{dkred}{HTML}{C00000}
+\definecolor{lightgreen}{HTML}{E2EFDA}
+\definecolor{lightyellow}{HTML}{FFF2CC}
+\definecolor{cellgray}{HTML}{F2F2F2}
+\definecolor{peach}{HTML}{FCE4D6}
+\definecolor{seancefill}{HTML}{E6E6FF}
+\definecolor{watermark}{HTML}{E8E8E8}
+
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{2.5pt}
+\setlength{\tabcolsep}{4.5pt}
+\renewcommand{\arraystretch}{1.14}
+
+% Filigrane « KODJONE », comme sur la fiche témoin.
+\AddToShipoutPictureBG{%
+  \begin{tikzpicture}[remember picture,overlay]
+    \node[rotate=-32,text=watermark,opacity=0.65,
+      font=\fontsize{104}{104}\selectfont\bfseries]
+      at (current page.center) {KODJONE};
+  \end{tikzpicture}%
+}
+
+% En-tête et pied de page
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[C]{\textbf{\color{dkblue}\underline{FICHE PEDAGOGIQUE DE MATHEMATIQUES}}}
+\fancyfoot[R]{%
+  \begin{tikzpicture}[baseline=-0.75ex]
+    \node[draw=black,fill=peach,circle,inner sep=1.1pt]{\thepage};
+  \end{tikzpicture}\quad
+  \textit{\textbf{Maths 4\textsuperscript{e}}}%
+}
+\renewcommand{\headrulewidth}{0pt}
+\renewcommand{\footrulewidth}{0pt}
+
+% Commandes de mise en forme reprises de la fiche témoin
+\newcommand{\seance}[1]{%
+  \tikz[baseline=(n.base)]{%
+    \node[draw=dkblue,fill=seancefill,rounded corners=2pt,inner sep=2.5pt](n)
+      {\textbf{\color{dkblue}SEANCE #1}};}\par\vspace{2pt}%
+}
+\newcommand{\moment}[1]{{\color{dkblue}\textbf{#1}}\par}
+\newcommand{\tracetitle}[1]{{\color{dkred}\textbf{#1}}\par\vspace{1pt}}
+\newcommand{\exo}[1]{{\color{dkred}\textbf{\underline{#1}}}\par\vspace{1pt}}
+\newcommand{\resol}[1]{{\color{dkred}\textbf{#1}}\par\vspace{1pt}}
+\newcommand{\labelred}[1]{\textbf{\color{dkred}\underline{#1}}}
+\newcommand{\labelblack}[1]{\textbf{\underline{#1}}}
+\newcommand{\R}{$\mathbb{R}$}
+
+% --- Figures de la leçon Nombres décimaux, calcul approché (4e) ---
+\newcommand{\figEncadrementCable}{%
+\begin{center}
+\begin{tikzpicture}[x=0.85cm,y=0.8cm,font=\footnotesize]
+\draw[thin] (-0.4,1) -- (10.4,1);
+\foreach \x in {0,1,2,3,4,5,6,7,8,9,10} {\draw (\x,0.9) -- (\x,1.1);}
+\draw[very thick,blue!55!black] (0,1) -- (2.86,1);
+\draw[very thick,green!45!black] (2.86,1) -- (10.4,1);
+\draw[dashed,gray] (2.86,1) -- (2.86,1.45);
+\fill[red!70!black] (2.86,1) circle (2.6pt);
+\node[above] at (2.86,1.5) {$\frac{22}{7}$};
+\node[anchor=north] at (0,0.72) {3,14};
+\node[anchor=north] at (5,0.72) {3,145};
+\node[anchor=north] at (10,0.72) {3,15};
+\node[anchor=north] at (1.3,0.12) {par défaut};
+\node[anchor=north] at (7.2,0.12) {par excès};
+\end{tikzpicture}
+\end{center}}
+
+\newcommand{\figArrondiDouze}{%
+\begin{center}
+\begin{tikzpicture}[x=0.85cm,y=0.8cm,font=\footnotesize]
+\draw[thin] (-0.4,1) -- (10.4,1);
+\foreach \x in {0,1,2,3,4,5,6,7,8,9,10} {\draw (\x,0.9) -- (\x,1.1);}
+\draw[very thick,blue!55!black] (0,1) -- (6.67,1);
+\draw[very thick,green!45!black] (6.67,1) -- (10.4,1);
+\draw[dashed,gray] (5,0.55) -- (5,1.55);
+\draw[dashed,gray] (6.67,1) -- (6.67,1.45);
+\fill[red!70!black] (6.67,1) circle (2.6pt);
+\node[above] at (6.67,1.5) {$\frac{29}{12}$};
+\node[anchor=south] at (5,1.62) {seuil 2,415};
+\node[anchor=north] at (0,0.72) {2,41};
+\node[anchor=north] at (5,0.72) {2,415};
+\node[anchor=north] at (10,0.72) {2,42};
+\node[anchor=north] at (2.2,0.12) {troncature};
+\node[anchor=north] at (8.2,0.12) {arrondi};
+\end{tikzpicture}
+\end{center}}
+
+\begin{document}
+\fontsize{9}{11}\selectfont
+% ===== Tableau d'identification =====
+\begin{tabularx}{\textwidth}{|X|X|X|}
+\hline
+\rowcolor{cellgray}
+\labelred{NOM} : KODJONE \quad \labelred{GRADE} : PCEG &
+\labelred{DRE} : PLO &
+\labelred{FICHE N\textsuperscript{o}} : 8 \\
+\hline
+\rowcolor{cellgray}
+\labelred{PRENOM} : Kodjo &
+\labelred{IESG} : Kpalimé &
+\labelred{DISCIPLINE} : MATHS \\
+\hline
+\rowcolor{cellgray}
+\labelred{CONTACT} : 93 15 01 78 &
+\labelred{ETABLISSEMENT} : lycée Kpeta &
+\labelred{CLASSE} : 4\textsuperscript{e} \\
+\hline
+\labelred{EFFECTIF} : \quad \labelred{G} : ...... \qquad \labelred{F} : ...... \qquad \labelred{T} : ...... &
+\labelred{ANNEE SCOLAIRE} : 2026--2027 &
+\labelred{SEMAINE} : ...... \\
+\hline
+\end{tabularx}
+
+\vspace{3pt}
+
+% ===== Informations générales de la leçon =====
+\begin{tabularx}{\textwidth}{|X|}
+\hline
+\labelblack{COMPETENCE TERMINALE 2} : \textit{Résoudre des problèmes faisant appel aux nombres, aux fractions, aux puissances, au calcul littéral.} \\
+\hline
+\labelblack{THEME 1 : CALCUL NUMERIQUE} \\
+\hline
+\labelblack{LEÇON 8 :}
+\hfill
+\fcolorbox{black}{peach}{\textbf{NOMBRES DECIMAUX, CALCUL APPROCHE}}
+\hfill{} \\
+\hline
+\labelblack{NOMBRE DE SEANCES} : 6 \qquad
+\labelblack{DUREE D'UNE SEANCE} : 55 min \\
+\hline
+\labelblack{SUPPORTS DIDACTIQUES PRINCIPAUX} : Énoncé de la situation d'apprentissage ; Programme et guide d'exécution de mathématiques 4\textsuperscript{e} ; CIAM ; CARGO \\
+\hline
+\labelblack{MATERIEL DIDACTIQUE ORDINAIRE} : Ardoise ; cahier d'exercices ; crayon ; gomme \\
+\hline
+\labelblack{MATERIEL DIDACTIQUE ADAPTE} : Droites graduées (papier quadrillé) ; règle graduée \\
+\hline
+\labelblack{CONSIGNE POUR LE PROFESSEUR DE SUIVI} : ........................................................................................................................ \\
+\hline
+\labelblack{PREREQUIS} : puissances de 10 (produit, quotient, puissance) (5\textsuperscript{e}) ; écriture décimale d'un nombre et fractions décimales (6\textsuperscript{e}) ; division posée d'un rationnel positif et écriture décimale approchée (5\textsuperscript{e}) ; comparaison de nombres décimaux et encadrement entre deux entiers ou deux décimaux (6\textsuperscript{e}/5\textsuperscript{e}) ; aire du rectangle (6\textsuperscript{e}). \\
+\hline
+\end{tabularx}
+
+\vspace{4pt}
+
+% ===== Tableau Capacités / Contenus (limité à la leçon) =====
+\begin{tabularx}{\textwidth}{|>{\raggedright\arraybackslash}p{0.24\textwidth}|X|}
+\hline
+\rowcolor{lightyellow}
+\multicolumn{1}{|c|}{\textbf{Capacités}} &
+\multicolumn{1}{c|}{\textbf{Contenus}} \\
+\hline
+Reconnaître un nombre &
+Puissances de 10 ; écriture sous la forme $a\times10^p$ ($a\in\mathbb{Z}$, $p\in\mathbb{Z}$) ; nombre décimal d'ordre $n$ ; notation scientifique d'un nombre décimal. \\
+\hline
+Calculer / Déterminer &
+Produits de nombres décimaux écrits sous la forme $a\times10^p$ ; troncature à $n$ décimales d'un nombre rationnel positif ; approximations décimales d'ordre $n$ ; arrondi d'ordre $n$ d'un nombre positif. \\
+\hline
+Comparer / Justifier &
+Comparaison de deux nombres écrits sous la forme $a\times10^p$ ; encadrement d'un nombre décimal ou rationnel positif par ses approximations. \\
+\hline
+\end{tabularx}
+
+\vspace{4pt}
+
+{\color{dkred}\textbf{\underline{Stratégie pédagogique}}} : Travail individuel ou en petits groupes ; faire effectuer des calculs sur les puissances de 10 en consolidant les acquis de 5\textsuperscript{e} et faire écrire un nombre décimal sous différentes formes ; faire découvrir les techniques opératoires correspondantes ; proposer des situations amenant à des comparaisons de nombres sous la forme $a\times10^p$ ; recours aux définitions et propriétés pour justifier un encadrement.
+
+\vspace{3pt}
+
+% ===== Grand tableau didactique =====
+\fontsize{9}{11}\selectfont
+\renewcommand{\arraystretch}{1.13}
+\setlength{\LTpost}{0pt}
+\begin{longtable}{
+  |p{0.130\textwidth}
+  |p{0.200\textwidth}
+  |p{0.200\textwidth}
+  |p{0.425\textwidth}|}
+\hline
+\multicolumn{1}{|c|}{\cellcolor{lightgreen}{\textbf{\color{dkred}Moment didactique}}} &
+\multicolumn{1}{c|}{\cellcolor{lightgreen}{\textbf{\color{dkred}Activité de l'enseignant}}} &
+\multicolumn{1}{c|}{\cellcolor{lightgreen}{\textbf{\color{dkred}Activité de l'élève}}} &
+\multicolumn{1}{c|}{\cellcolor{lightgreen}{\textbf{\color{dkred}Trace écrite}}} \\
+\hline
+\endfirsthead
+\hline
+\multicolumn{1}{|c|}{\cellcolor{lightgreen}{\textbf{\color{dkred}Moment didactique}}} &
+\multicolumn{1}{c|}{\cellcolor{lightgreen}{\textbf{\color{dkred}Activité de l'enseignant}}} &
+\multicolumn{1}{c|}{\cellcolor{lightgreen}{\textbf{\color{dkred}Activité de l'élève}}} &
+\multicolumn{1}{c|}{\cellcolor{lightgreen}{\textbf{\color{dkred}Trace écrite}}} \\
+\hline
+\endhead
+
+% ---------- SÉANCE 1 ----------
+\seance{1}
+\moment{Prérequis (5 min)} &
+\exo{Exercice} : a) Calculer $10^{-2}\times10^3$ et $\dfrac{10^4}{10^2}$. b) Ranger $3{,}14$ et $3{,}15$. c) Poser la division de 25 par 6 jusqu'à 1 décimale. &
+\resol{Résolution} : a) $10^{1}=10$ et $10^{2}=100$. b) $3{,}14<3{,}15$. c) $25\div6=4{,}1$ (reste 4). &
+Rappel des classes antérieures : puissances de 10, produit et quotient (5\textsuperscript{e}) ; comparaison de nombres décimaux (6\textsuperscript{e}) ; division posée d'un entier par un entier avec quotient décimal approché (5\textsuperscript{e}). \\
+\hline
+
+\moment{Présentation de la situation problème (5 min)} &
+Présenter la situation, puis la lire à haute voix en insistant sur les écritures en puissances de 10 et sur le partage du câble. Consignes du guide : faire effectuer des calculs sur les puissances de 10 en consolidant les acquis de 5\textsuperscript{e} ; faire écrire un nombre décimal sous différentes formes ; proposer des situations de comparaison. &
+Lire la situation et repérer les nombres à écrire, à multiplier, à approcher et à comparer. &
+\tracetitle{Situation d'apprentissage}
+Pour préparer une exposition, le club scientifique affiche de grands nombres (distance de la Terre au Soleil : 150 000 000 km), mesure un terrain rectangulaire et partage un câble. Les nombres décimaux s'écrivent alors commodément avec des puissances de 10, et les mesures doivent être approchées avec précision.
+
+\textbf{Question 1.} Écrire la distance 150 000 000 km sous la forme $a\times10^p$ ($a$ entier), puis en notation scientifique.
+
+\textbf{Question 2.} Un terrain rectangulaire mesure $(2{,}5\times10^3)$ m sur $(4\times10^2)$ m. Calculer son aire sous la forme $a\times10^p$, puis en notation scientifique.
+
+\textbf{Question 3.} Un câble de 22 m est partagé en 7 parts égales. Donner la troncature à 2 décimales de la longueur d'une part, et l'encadrement par défaut et par excès d'ordre 2.
+
+\textbf{Question 4.} Donner l'arrondi à 2 décimales de la longueur d'une part. Comparer ensuite $4{,}2\times10^{-3}$ et $3{,}8\times10^{-2}$ en justifiant. \\
+\hline
+
+\moment{Appropriation et organisation du travail (5 min)} &
+Faire expliquer les mots : puissance de 10, coefficient, exposant, ordre d'un nombre décimal, notation scientifique, produit, troncature, approximation par défaut ou par excès, arrondi, encadrement ; puis répondre aux questions de compréhension. &
+Poser des questions de compréhension ; repérer les tâches (écrire en notation scientifique, multiplier, tronquer/encadrer, arrondir/comparer). &
+Vocabulaire à construire : $10^p$ pour $p\in\mathbb{Z}$ ; écritures $a\times10^p$ ; nombre décimal d'ordre $n$ ; notation scientifique (mantisse entre 1 et 10) ; troncature et approximations d'ordre $n$ ; arrondi d'ordre $n$. \\
+\hline
+
+\moment{Travail individuel (5 min)} &
+Donner la situation aux élèves et les laisser chercher seuls, sans aide immédiate. &
+Chercher individuellement un début de résolution des quatre questions (zéros comptés, produits tentés, division de 22 par 7 commencée). &
+Recherches individuelles des élèves. \\
+\hline
+
+\moment{Travail en groupe (15 min)} &
+Distribuer papier quadrillé et règles graduées. Circuler, observer les groupements de zéros, les produits effectués et les divisions posées. &
+Manipuler en petits groupes ; chercher des réponses aux quatre questions et préparer une présentation. &
+Essais, calculs avec les puissances de 10 et divisions des groupes. \\
+\hline
+
+\moment{Mise en commun des premières recherches (20 min)} &
+Faire présenter les écritures tentées, les produits et les divisions, relever les accords et les difficultés, puis organiser la suite : la question 1 sera résolue et institutionnalisée à la séance 2, la question 2 à la séance 3, la question 3 à la séance 4, la question 4 à la séance 5 ; la séance 6 sera consacrée à l'évaluation et à la remédiation. &
+Présenter écritures en puissances de 10, aire calculée, troncature et arrondi proposés ; comparer les méthodes. &
+\textbf{Bilan provisoire}\par
+Compter les zéros et poser la division de 22 par 7 donne un premier accès aux écritures décimales, mais il reste à systématiser : les puissances de 10 et les écritures $a\times10^p$, l'ordre d'un décimal et la notation scientifique ; le produit de nombres sous cette forme et la comparaison associée ; la troncature et les approximations d'ordre $n$ d'un rationnel positif ; l'arrondi d'ordre $n$ et la justification d'un encadrement.\par
+Organisation retenue : question 1 à la séance 2 ; question 2 à la séance 3 ; question 3 à la séance 4 ; question 4 à la séance 5 ; évaluation et remédiation à la séance 6. \\
+\hline
+
+% ---------- SÉANCE 2 ----------
+\seance{2}
+\moment{Synthèse : question 1} &
+Faire rappeler la distance Terre-Soleil de la situation. Faire compter les zéros, isoler le coefficient entier, puis normaliser en notation scientifique, avant de valider la synthèse de la question 1. &
+Présenter les deux écritures de 150 000 000. &
+\tracetitle{Synthèse : résolution de la question 1}
+\textbf{1a)} $150\,000\,000=15\times10^7$ (forme $a\times10^p$ avec $a$ entier).
+
+\textbf{1b)} Notation scientifique : $150\,000\,000=1{,}5\times10^8$ km. \\
+\hline
+
+\moment{Institutionnalisation} &
+Travail individuel ou en petits groupes ; consolider les acquis de 5\textsuperscript{e} sur les puissances de 10 ; faire écrire un nombre décimal sous différentes formes.
+
+\textbf{Évaluations visées (guide)} : calculs avec les puissances de 10 ; écriture d'un nombre décimal sous différentes formes (dont la notation scientifique). &
+Calculer avec les puissances de 10 (produit, quotient, puissance) ; écrire un décimal sous la forme $a\times10^p$ ; définir l'ordre d'un décimal ; écrire en notation scientifique. &
+\tracetitle{1) Puissances de 10, écritures $a\times10^p$, ordre et notation scientifique}
+
+\textbf{Puissances de 10.} Pour $p\in\mathbb{Z}$ : $10^0=1$, $10^1=10$, $10^2=100$... et $10^{-1}=0{,}1$, $10^{-2}=0{,}01$, $10^{-3}=0{,}001$... Règles (rappel) : $10^p\times10^q=10^{p+q}$ ; $\dfrac{10^p}{10^q}=10^{p-q}$ ; $(10^p)^q=10^{pq}$.
+
+\textbf{Écriture $a\times10^p$.} Tout nombre décimal peut s'écrire $a\times10^p$ avec $a\in\mathbb{Z}$ et $p\in\mathbb{Z}$ : par exemple $0{,}045=45\times10^{-3}$ et $45\,000=45\times10^3$.
+
+\textbf{Ordre d'un décimal.} Un nombre décimal est \textbf{d'ordre $n$} ($n\in\mathbb{N}$) s'il peut s'écrire $\dfrac{a}{10^n}=a\times10^{-n}$ avec $a\in\mathbb{Z}$ ; on prend le plus petit $n$ possible : $0{,}045$ est d'ordre 3, $12{,}30=123\times10^{-1}$ est d'ordre 1, un entier comme 12 000 est d'ordre 0.
+
+\textbf{Notation scientifique.} Pour un nombre positif, c'est l'écriture $a\times10^p$ avec $a$ décimal vérifiant $1\le a<10$ : $150\,000\,000=1{,}5\times10^8$ ; $0{,}00072=7{,}2\times10^{-4}$. \\
+\hline
+
+\moment{Exercice d'application} &
+Proposer deux écritures (grand et petit nombre), circuler, vérifier le comptage des zéros et la normalisation de la mantisse entre 1 et 10, puis corriger collectivement. &
+Écrire 45 000 000 et 0,00072 sous les deux formes ($a$ entier, notation scientifique). &
+\exo{Exercice d'application}
+\begin{enumerate}[label=\arabic*),leftmargin=*,nosep]
+\item Écrire 45 000 000 sous la forme $a\times10^p$ ($a$ entier), puis en notation scientifique.
+\item Écrire 0,00072 sous la forme $a\times10^p$ ($a$ entier), puis en notation scientifique. Quel est son ordre ?
+\end{enumerate}
+\resol{Résolution}
+1) $45\,000\,000=45\times10^6=4{,}5\times10^7$.
+
+2) $0{,}00072=72\times10^{-5}=7{,}2\times10^{-4}$ ; ordre 5 (plus petit $n$ : $72\times10^{-5}$). \\
+\hline
+
+\moment{Exercice de maison} &
+Donner des calculs de puissances de 10 à domicile, en consolidant les acquis de 5\textsuperscript{e}. &
+Calculer des produits, quotients et puissances de 10. &
+\exo{Exercice de maison}
+Calculer : a) $10^{-3}\times10^4$ ; b) $\dfrac{10^2}{10^{-1}}$ ; c) $(10^2)^{-2}$.
+\resol{Résolution}
+a) $10^{1}=10$. b) $10^{3}=1000$. c) $10^{-4}=0{,}0001$. \\
+\hline
+
+% ---------- SÉANCE 3 ----------
+\seance{3}
+\moment{Synthèse : question 2} &
+Faire rappeler les dimensions du terrain de la situation. Faire multiplier les coefficients, puis ajouter les exposants des puissances de 10, avant de valider la synthèse de la question 2. &
+Présenter le produit des dimensions et l'aire sous les deux formes. &
+\tracetitle{Synthèse : résolution de la question 2}
+Aire $=(2{,}5\times10^3)\times(4\times10^2)=(2{,}5\times4)\times10^{3+2}=10\times10^5$ m\textsuperscript{2}.
+
+Notation scientifique : $\text{aire}=1\times10^6$ m\textsuperscript{2}. \\
+\hline
+
+\moment{Institutionnalisation} &
+Travail individuel ou en petits groupes ; faire découvrir les techniques opératoires correspondantes au calcul sur les puissances de 10.
+
+\textbf{Évaluations visées (guide)} : utilisation de la forme $a\times10^p$ pour calculer le produit de nombres décimaux ; comparaison de nombres sous la forme $a\times10^p$ après normalisation. &
+Multiplier deux nombres écrits sous la forme $a\times10^p$ (produit des coefficients, somme des exposants), puis normaliser ; comparer deux nombres en notation scientifique. &
+\tracetitle{2) Produit de nombres sous la forme $a\times10^p$ et comparaison}
+
+\textbf{Produit.} $(a\times10^p)\times(b\times10^q)=(a\times b)\times10^{p+q}$ : on multiplie les coefficients et on ajoute les exposants. On normalise ensuite le résultat en notation scientifique si nécessaire (mantisse ramenée entre 1 et 10).
+
+Exemple : $(3\times10^{-2})\times(2\times10^4)=(3\times2)\times10^{-2+4}=6\times10^2=600$.
+
+\textbf{Comparaison (nombres positifs en notation scientifique).} On compare d'abord les exposants : le plus grand exposant donne le plus grand nombre. À exposant égal, on compare les mantisses. Exemple : $4{,}2\times10^{-3}$ (exposant $-3$) est plus petit que $3{,}8\times10^{-2}$ (exposant $-2$). \\
+\hline
+
+\moment{Exercice d'application} &
+Proposer un produit à normaliser et une comparaison, circuler, vérifier les sommes d'exposants et les comparaisons d'exposants, puis corriger collectivement. &
+Calculer un produit sous la forme $a\times10^p$ puis en notation scientifique ; comparer deux nombres en notation scientifique. &
+\exo{Exercice d'application}
+\begin{enumerate}[label=\arabic*),leftmargin=*,nosep]
+\item Calculer $(6\times10^2)\times(3\times10^{-4})$ et donner le résultat en notation scientifique.
+\item Comparer $8{,}5\times10^5$ et $9{,}2\times10^4$ en justifiant.
+\end{enumerate}
+\resol{Résolution}
+1) $(6\times3)\times10^{2-4}=18\times10^{-2}=0{,}18=1{,}8\times10^{-1}$.
+
+2) Exposants 5 et 4 : $8{,}5\times10^5>9{,}2\times10^4$ (le plus grand exposant l'emporte). \\
+\hline
+
+\moment{Exercice de maison} &
+Donner un produit concret (aire) à domicile. &
+Calculer l'aire d'un terrain rectangulaire aux dimensions en notation scientifique. &
+\exo{Exercice de maison}
+Un terrain rectangulaire mesure $(5\times10^2)$ m sur $(2\times10^3)$ m. Calculer son aire en notation scientifique.
+\resol{Résolution}
+Aire $=(5\times2)\times10^{2+3}=10\times10^5=1\times10^6$ m\textsuperscript{2}. \\
+\hline
+
+% ---------- SÉANCE 4 ----------
+\seance{4}
+\moment{Synthèse : question 3} &
+Faire rappeler le partage du câble (22 m en 7 parts égales). Faire poser la division de 22 par 7 jusqu'à la troisième décimale, couper à 2 décimales (troncature, par défaut) et ajouter une unité au dernier chiffre (par excès), avant de valider la synthèse de la question 3. &
+Présenter la division décimale approchée, la troncature d'ordre 2 et l'encadrement obtenu. &
+\tracetitle{Synthèse : résolution de la question 3}
+$\frac{22}{7}=3{,}142857\ldots$ m par part.
+
+\textbf{3a)} Troncature à 2 décimales : \textbf{3,14} m.
+
+\textbf{3b)} Encadrement d'ordre 2 : $3{,}14<\frac{22}{7}<3{,}15$ (3,14 par défaut, 3,15 par excès). \\
+\hline
+
+\moment{Institutionnalisation} &
+Travail individuel ou en petits groupes ; faire découvrir les techniques opératoires correspondantes (division décimale) ; détermination de la troncature à $n$ décimales et des approximations décimales d'ordre $n$.
+
+\textbf{Évaluations visées (guide)} : détermination de la troncature à $n$ décimales d'un rationnel positif ; détermination des approximations décimales d'ordre $n$ (par défaut et par excès). &
+Poser la division pour obtenir les décimales ; tronquer à $n$ décimales ; déterminer les approximations par défaut et par excès d'ordre $n$ et justifier l'encadrement. &
+\tracetitle{3) Troncature et approximations décimales d'ordre $n$}
+
+Pour un nombre rationnel \textbf{positif} $x$, l'\textbf{approximation par défaut} d'ordre $n$ est le nombre décimal d'ordre $n$ obtenu en \textbf{coupant} son écriture après $n$ décimales (c'est la \textbf{troncature} à $n$ décimales) : elle est inférieure ou égale à $x$. L'\textbf{approximation par excès} d'ordre $n$ s'obtient en ajoutant une unité au dernier chiffre conservé (sauf si $x$ est déjà un décimal d'ordre $\le n$) : elle est supérieure ou égale à $x$.
+
+On a donc l'\textbf{encadrement} : $\text{défaut}\le x\le\text{excès}$, avec un écart d'au plus $10^{-n}$ entre les deux approximations (écart nul si $x$ est décimal d'ordre $\le n$).
+
+Exemple : $\frac{22}{7}=3{,}142857\ldots$ : à l'ordre 2, défaut $3{,}14$ et excès $3{,}15$ ; à l'ordre 3, défaut $3{,}142$ et excès $3{,}143$.
+
+\figEncadrementCable \\
+\hline
+
+\moment{Exercice d'application} &
+Proposer la troncature et l'encadrement d'un autre rationnel, circuler, vérifier les divisions posées et les chiffres coupés, puis corriger collectivement. &
+Déterminer la troncature à 2 décimales de $\frac{47}{15}$ et son encadrement par défaut et par excès d'ordre 2. &
+\exo{Exercice d'application}
+Déterminer la troncature à 2 décimales de $\frac{47}{15}$, puis ses approximations par défaut et par excès d'ordre 2.
+\resol{Résolution}
+$\frac{47}{15}=3{,}1333\ldots$ : troncature $3{,}13$ (par défaut) et excès $3{,}14$, soit $3{,}13<\frac{47}{15}<3{,}14$. \\
+\hline
+
+\moment{Exercice de maison} &
+Donner la troncature à l'ordre 1 à domicile, avec l'encadrement associé. &
+Déterminer la troncature à 1 décimale de $\frac{25}{6}$ et l'encadrer par défaut et par excès. &
+\exo{Exercice de maison}
+Déterminer la troncature à 1 décimale de $\frac{25}{6}$ et ses approximations par défaut et par excès d'ordre 1.
+\resol{Résolution}
+$\frac{25}{6}=4{,}1666\ldots$ : troncature $4{,}1$ (par défaut) et excès $4{,}2$, soit $4{,}1<\frac{25}{6}<4{,}2$. \\
+\hline
+
+% ---------- SÉANCE 5 ----------
+\seance{5}
+\moment{Synthèse : question 4} &
+Faire rappeler la longueur d'une part ($\frac{22}{7}$ m, entre 3,14 et 3,15). Faire regarder le troisième chiffre décimal pour arrondir à 2 décimales, puis comparer les deux nombres en notation scientifique par leurs exposants, avant de valider la synthèse de la question 4. &
+Présenter l'arrondi de $\frac{22}{7}$ à 2 décimales et la comparaison justifiée des deux nombres. &
+\tracetitle{Synthèse : résolution de la question 4}
+\textbf{4a)} $\frac{22}{7}=3{,}142\ldots$ : le 3\textsuperscript{e} chiffre décimal est 2 ($<5$), donc l'arrondi à 2 décimales est \textbf{3,14} m.
+
+\textbf{4b)} $4{,}2\times10^{-3}<3{,}8\times10^{-2}$ : exposants $-3<-2$ (comparaison à exposant dominant, séance 3). \\
+\hline
+
+\moment{Institutionnalisation} &
+Méthode démonstrative ; faire faire (travail individuel). Consignes du guide : détermination de l'arrondi d'ordre $n$ d'un nombre positif ; comparaison de nombres sous la forme $a\times10^p$ et justification d'un encadrement d'un nombre décimal sous cette forme.
+
+\textbf{Évaluations visées (guide)} : détermination de l'arrondi d'ordre $n$ ; comparaison de nombres écrits sous la forme $a\times10^p$ ; justification de l'encadrement d'un nombre. &
+Arrondir un nombre positif à l'ordre $n$ en regardant le chiffre suivant ; justifier un encadrement ou une comparaison par les approximations et les exposants. &
+\tracetitle{4) Arrondi d'ordre $n$, comparaison et encadrement}
+
+\textbf{Arrondi.} L'\textbf{arrondi} d'ordre $n$ d'un nombre positif est le décimal d'ordre $n$ le plus proche : on conserve $n$ décimales ; si le chiffre suivant est \textbf{inférieur à 5}, on garde le dernier chiffre conservé tel quel ; s'il est \textbf{supérieur ou égal à 5}, on l'\textbf{augmente de 1} (avec les reports éventuels). Exemple : $\frac{29}{12}=2{,}4166\ldots$ : à l'ordre 2, le chiffre suivant est 6 ($\ge5$), donc arrondi $2{,}42$ (alors que la troncature vaut $2{,}41$). L'erreur commise est au plus $\frac12\times10^{-n}$.
+
+\textbf{Encadrer et comparer.} Les approximations (défaut/excès, séance 4) fournissent un encadrement qui justifie une comparaison : par exemple $3{,}142<\frac{22}{7}<3{,}143$ à l'ordre 3. Pour les nombres en notation scientifique, comparer d'abord les exposants, puis les mantisses à exposant égal (séance 3).
+
+\figArrondiDouze \\
+\hline
+
+\moment{Exercice d'application} &
+Proposer un arrondi et une comparaison, circuler, vérifier les chiffres suivants regardés et les justifications par les exposants, puis corriger collectivement. &
+Arrondir $\frac{29}{12}$ à 2 décimales ; comparer $4{,}2\times10^{-3}$ et $3{,}8\times10^{-2}$ en justifiant par les exposants. &
+\exo{Exercice d'application}
+\begin{enumerate}[label=\arabic*),leftmargin=*,nosep]
+\item Donner l'arrondi à 2 décimales de $\frac{29}{12}$.
+\item Comparer $4{,}2\times10^{-3}$ et $3{,}8\times10^{-2}$ en justifiant.
+\end{enumerate}
+\resol{Résolution}
+1) $\frac{29}{12}=2{,}4166\ldots$ : le 3\textsuperscript{e} chiffre décimal est 6 ($\ge5$), donc arrondi $2{,}42$.
+
+2) À exposants $-3$ et $-2$ : $4{,}2\times10^{-3}<3{,}8\times10^{-2}$ (le plus grand exposant, $-2$, donne le plus grand nombre). \\
+\hline
+
+\moment{Exercice de maison} &
+Donner l'arrondi d'un rationnel issu d'un partage à domicile, avec la justification par le chiffre suivant. &
+Arrondir $\frac{25}{6}$ à 2 décimales en justifiant. &
+\exo{Exercice de maison}
+Un câble de 25 m est partagé en 6 parts égales. Donner l'arrondi à 2 décimales de la longueur d'une part, en justifiant.
+\resol{Résolution}
+$\frac{25}{6}=4{,}1666\ldots$ : le 3\textsuperscript{e} chiffre décimal est 6 ($\ge5$), donc arrondi $4{,}17$ m. \\
+\hline
+
+% ---------- SÉANCE 6 ----------
+\seance{6}
+\moment{Évaluation et remédiation} &
+Faire rappeler les puissances de 10 et les écritures $a\times10^p$, l'ordre d'un décimal et la notation scientifique, le produit et la comparaison sous cette forme, puis la troncature, les approximations et l'arrondi d'ordre $n$ avec l'encadrement associé. Soumettre l'évaluation ci-contre (35 min), ramasser les copies, corriger collectivement les points sensibles, puis proposer les exercices de remédiation (20 min) selon les difficultés observées. &
+Composer individuellement, puis travailler les remédiations nécessaires selon les difficultés rencontrées. &
+\tracetitle{Résolution de l'évaluation et des remédiations}
+
+\textbf{Exercice 1 :} a) $10^3\times10^{-5}=10^{-2}=0{,}01$ ; $\dfrac{10^4}{10^{-2}}=10^6$. b) $0{,}0056=56\times10^{-4}$ (ordre 4) $=5{,}6\times10^{-3}$ en notation scientifique. c) $12{,}30=123\times10^{-1}$ : ordre minimal 1.
+
+\textbf{Exercice 2 :} a) $(6\times3)\times10^{2-4}=18\times10^{-2}=1{,}8\times10^{-1}$. b) Exposants 5 et 4 : $8{,}5\times10^5>9{,}2\times10^4$. c) $4{,}3\times10^2<4{,}36\times10^2<4{,}4\times10^2$ (436 entre 430 et 440).
+
+\textbf{Exercice 3 :} a) Troncature à 2 décimales de $\frac{22}{7}=3{,}142857\ldots$ : $3{,}14$. b) À l'ordre 3 : défaut $3{,}142$ et excès $3{,}143$, soit $3{,}142<\frac{22}{7}<3{,}143$. c) L'encadrement est justifié parce que les approximations par défaut et par excès encadrent le nombre à $10^{-3}$ près.
+
+\textbf{Exercice 4 :} a) $\frac{29}{12}=2{,}4166\ldots$ : 3\textsuperscript{e} chiffre décimal 6 ($\ge5$), arrondi $2{,}42$. b) $\frac{25}{6}=4{,}1666\ldots$ : arrondi $4{,}17$ m (3\textsuperscript{e} chiffre 6). c) $\frac{47}{15}=3{,}1333\ldots$ : 2\textsuperscript{e} chiffre décimal 3 ($<5$), arrondi à 1 décimale $3{,}1$.
+
+\textbf{Remédiations :} 1) $72\,000=72\times10^3=7{,}2\times10^4$ ; $0{,}0009=9\times10^{-4}$ (déjà en notation scientifique).
+
+2) $(5\times2)\times10^{3-1}=10\times10^2=1\times10^3=1000$.
+
+3) $\frac{47}{15}=3{,}1333\ldots$ : troncature d'ordre 2 $3{,}13$, excès $3{,}14$.
+
+4) $\frac{47}{15}$ à l'ordre 2 : 3\textsuperscript{e} chiffre 3 ($<5$), arrondi $3{,}13$ ; $2{,}4\times10^{-2}>9\times10^{-3}$ car $-2>-3$.
+
+Remédiations attendues : pour écrire en notation scientifique, compter les zéros puis ramener la mantisse entre 1 et 10 ; pour un produit $a\times10^p$, multiplier les coefficients et ajouter les exposants avant de normaliser ; pour tronquer/encadrer, poser la division puis couper (défaut) ou ajouter une unité (excès) ; pour arrondir, regarder uniquement le chiffre suivant (seuil 5) ; pour comparer, regarder d'abord les exposants. \\
+\hline
+
+\moment{Évaluation (35 min) et remédiation (20 min)} &
+Surveiller l'évaluation, corriger les points sensibles et organiser ensuite le travail de remédiation en fonction des erreurs observées. &
+Traiter d'abord l'évaluation, puis les exercices de remédiation qui correspondent aux difficultés rencontrées. &
+\tracetitle{Évaluation (35 min)}
+
+\textbf{Exercice 1 (5 pts)}\par
+\begin{enumerate}[label=\arabic*),leftmargin=*,nosep]
+\item Calculer $10^3\times10^{-5}$ puis $\dfrac{10^4}{10^{-2}}$.
+\item Écrire $0{,}0056$ sous la forme $a\times10^p$ ($a$ entier) : quel est son ordre ? Donner ensuite sa notation scientifique.
+\item Quel est l'ordre minimal du nombre décimal $12{,}30$ ? Justifier par une écriture $a\times10^p$.
+\end{enumerate}
+
+\textbf{Exercice 2 (5 pts)}\par
+\begin{enumerate}[label=\arabic*),leftmargin=*,nosep]
+\item Calculer $(6\times10^2)\times(3\times10^{-4})$ et donner le résultat en notation scientifique.
+\item Comparer $8{,}5\times10^5$ et $9{,}2\times10^4$ en justifiant.
+\item Encadrer $4{,}36\times10^2$ entre deux nombres de la forme $k\times10^2$ ($k$ décimal à 1 chiffre après la virgule) en justifiant.
+\end{enumerate}
+
+\textbf{Exercice 3 (5 pts)}\par
+\begin{enumerate}[label=\arabic*),leftmargin=*,nosep]
+\item Déterminer la troncature à 2 décimales de $\frac{22}{7}$.
+\item Déterminer ses approximations par défaut et par excès d'ordre 3 et écrire l'encadrement correspondant.
+\item Justifier l'encadrement obtenu à l'aide des définitions.
+\end{enumerate}
+
+\textbf{Exercice 4 (5 pts)}\par
+\begin{enumerate}[label=\arabic*),leftmargin=*,nosep]
+\item Donner l'arrondi à 2 décimales de $\frac{29}{12}$ en justifiant.
+\item Un câble de 25 m est partagé en 6 parts égales : donner l'arrondi à 2 décimales de la longueur d'une part.
+\item Donner l'arrondi à 1 décimale de $\frac{47}{15}$ en justifiant.
+\end{enumerate}
+
+\medskip
+\tracetitle{Exercices de remédiation (20 min)}
+\begin{enumerate}[label=\arabic*),leftmargin=*,nosep]
+\item Écrire 72 000 et 0,0009 en notation scientifique.
+\item Calculer $(5\times10^3)\times(2\times10^{-1})$ et donner le résultat en notation scientifique.
+\item Déterminer la troncature à 2 décimales de $\frac{47}{15}$ et son approximation par excès d'ordre 2.
+\item Donner l'arrondi à 2 décimales de $\frac{47}{15}$. Comparer $2{,}4\times10^{-2}$ et $9\times10^{-3}$ en justifiant.
+\end{enumerate}
+
+\medskip
+Observation : \dotfill
+
+\dotfill
+
+\dotfill \\
+\hline
+
+\end{longtable}
+\end{document}
