@@ -1,0 +1,465 @@
+% Fiche pédagogique de mathématiques — Classe de 4e
+% Leçon : Statistiques — FICHE N°13, LEÇON 13 (Organisation des données, classe de 4e)
+% À coller / téléverser dans Overleaf (pdfLaTeX).
+% Tous les calculs des exercices, de l'évaluation et des remédiations ont été vérifiés.
+% Toutes les représentations demandées sont dessinées (TikZ).
+
+\documentclass[11pt]{article}
+
+\usepackage[a4paper,landscape,left=1cm,right=1cm,top=1.15cm,bottom=1.25cm,
+  headheight=0.65cm,headsep=0.35cm,footskip=0.85cm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage[french]{babel}
+\usepackage{mathptmx}
+\usepackage[table]{xcolor}
+\usepackage{array,tabularx,longtable}
+\usepackage{amsmath,amssymb}
+\usepackage{enumitem}
+\usepackage{fancyhdr}
+\usepackage{tikz}
+\usepackage{eso-pic}
+
+\definecolor{dkblue}{HTML}{1F4E78}
+\definecolor{dkred}{HTML}{C00000}
+\definecolor{lightgreen}{HTML}{E2EFDA}
+\definecolor{lightyellow}{HTML}{FFF2CC}
+\definecolor{cellgray}{HTML}{F2F2F2}
+\definecolor{peach}{HTML}{FCE4D6}
+\definecolor{seancefill}{HTML}{E6E6FF}
+\definecolor{watermark}{HTML}{E8E8E8}
+
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{2.5pt}
+\setlength{\tabcolsep}{4.5pt}
+\renewcommand{\arraystretch}{1.14}
+
+% Filigrane « KODJONE », comme sur la fiche témoin.
+\AddToShipoutPictureBG{%
+  \begin{tikzpicture}[remember picture,overlay]
+    \node[rotate=-32,text=watermark,opacity=0.65,
+      font=\fontsize{104}{104}\selectfont\bfseries]
+      at (current page.center) {KODJONE};
+  \end{tikzpicture}%
+}
+
+% En-tête et pied de page
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[C]{\textbf{\color{dkblue}\underline{FICHE PEDAGOGIQUE DE MATHEMATIQUES}}}
+\fancyfoot[R]{%
+  \begin{tikzpicture}[baseline=-0.75ex]
+    \node[draw=black,fill=peach,circle,inner sep=1.1pt]{\thepage};
+  \end{tikzpicture}\quad
+  \textit{\textbf{Maths 4\textsuperscript{e}}}%
+}
+\renewcommand{\headrulewidth}{0pt}
+\renewcommand{\footrulewidth}{0pt}
+
+% Commandes de mise en forme reprises de la fiche témoin
+\newcommand{\seance}[1]{%
+  \tikz[baseline=(n.base)]{%
+    \node[draw=dkblue,fill=seancefill,rounded corners=2pt,inner sep=2.5pt](n)
+      {\textbf{\color{dkblue}SEANCE #1}};}\par\vspace{2pt}%
+}
+\newcommand{\moment}[1]{{\color{dkblue}\textbf{#1}}\par}
+\newcommand{\tracetitle}[1]{{\color{dkred}\textbf{#1}}\par\vspace{1pt}}
+\newcommand{\exo}[1]{{\color{dkred}\textbf{\underline{#1}}}\par\vspace{1pt}}
+\newcommand{\resol}[1]{{\color{dkred}\textbf{#1}}\par\vspace{1pt}}
+\newcommand{\labelred}[1]{\textbf{\color{dkred}\underline{#1}}}
+\newcommand{\labelblack}[1]{\textbf{\underline{#1}}}
+\newcommand{\R}{$\mathbb{R}$}
+
+% --- Figures de la leçon Statistiques (4e) ---
+\newcommand{\figDiagrammeBatons}{%
+\begin{center}
+\begin{tikzpicture}[font=\footnotesize]
+\draw[->,very thick] (0,0) -- (6.4,0);
+\draw[->,very thick] (0,0) -- (0,4.1);
+\foreach \j/\lab in {0/0,0.88/4,1.76/8,2.64/12,3.52/16} {\draw (-0.07,\j) -- (0.07,\j); \node[anchor=east] at (-0.12,\j) {\lab};}
+\node[anchor=south] at (0,4.15) {effectif};
+\fill[blue!55] (0.45,0) rectangle (1.35,3.52);
+\fill[orange!65] (1.95,0) rectangle (2.85,2.2);
+\fill[green!55] (3.45,0) rectangle (4.35,1.76);
+\fill[red!55] (4.95,0) rectangle (5.85,1.32);
+\node[anchor=north] at (0.9,-0.08) {Football};
+\node[anchor=north] at (2.4,-0.08) {Basket};
+\node[anchor=north] at (3.9,-0.08) {Handball};
+\node[anchor=north] at (5.4,-0.08) {Athl\'e.};
+\end{tikzpicture}
+\end{center}}
+
+\newcommand{\figDiagrammeCirculaire}{%
+\begin{center}
+\begin{tikzpicture}[font=\footnotesize]
+\coordinate (O) at (0,0);
+\fill[blue!35] (O) -- ++(0:2.2) arc[start angle=0, delta angle=144, radius=2.2] -- cycle;
+\fill[orange!55] (O) -- ++(144:2.2) arc[start angle=144, delta angle=90, radius=2.2] -- cycle;
+\fill[green!45] (O) -- ++(234:2.2) arc[start angle=234, delta angle=72, radius=2.2] -- cycle;
+\fill[red!45] (O) -- ++(306:2.2) arc[start angle=306, delta angle=54, radius=2.2] -- cycle;
+\draw[thick] (O) circle (2.2);
+\fill (O) circle (2pt);
+\node at (0.85,2.62) {Football\\40\,\%};
+\node at (-2.78,-0.43) {Basket\\25\,\%};
+\node at (0,-2.85) {Handball\\20\,\%};
+\node at (2.55,-1.3) {Athl\'e.\\15\,\%};
+\end{tikzpicture}
+\end{center}}
+
+\newcommand{\figDiagrammeBandes}{%
+\begin{center}
+\begin{tikzpicture}[font=\footnotesize]
+\fill[blue!55] (0,0.55) rectangle (2.56,1.05);
+\fill[orange!65] (2.56,0.55) rectangle (4.16,1.05);
+\fill[green!55] (4.16,0.55) rectangle (5.44,1.05);
+\fill[red!55] (5.44,0.55) rectangle (6.4,1.05);
+\draw[thick] (0,0.55) rectangle (6.4,1.05);
+\node at (1.28,0.8) {Football 40\,\%};
+\node at (3.36,0.8) {Basket 25\,\%};
+\node at (4.8,0.8) {Hand 20\,\%};
+\node at (5.92,0.8) {15\,\%};
+\node at (3.2,1.32) {40 \'el\`eves};
+\end{tikzpicture}
+\end{center}}
+
+\begin{document}
+\fontsize{9}{11}\selectfont
+% ===== Tableau d'identification =====
+\begin{tabularx}{\textwidth}{|X|X|X|}
+\hline
+\rowcolor{cellgray}
+\labelred{NOM} : KODJONE \quad \labelred{GRADE} : PCEG &
+\labelred{DRE} : PLO &
+\labelred{FICHE N\textsuperscript{o}} : 13 \\
+\hline
+\rowcolor{cellgray}
+\labelred{PRENOM} : Kodjo &
+\labelred{IESG} : Kpalimé &
+\labelred{DISCIPLINE} : MATHS \\
+\hline
+\rowcolor{cellgray}
+\labelred{CONTACT} : 93 15 01 78 &
+\labelred{ETABLISSEMENT} : lycée Kpeta &
+\labelred{CLASSE} : 4\textsuperscript{e} \\
+\hline
+\labelred{EFFECTIF} : \quad \labelred{G} : ...... \qquad \labelred{F} : ...... \qquad \labelred{T} : ...... &
+\labelred{ANNEE SCOLAIRE} : 2026--2027 &
+\labelred{SEMAINE} : ...... \\
+\hline
+\end{tabularx}
+
+\vspace{3pt}
+
+% ===== Informations générales de la leçon =====
+\begin{tabularx}{\textwidth}{|X|}
+\hline
+\labelblack{COMPETENCE TERMINALE 3} : \textit{Résoudre des problèmes faisant appel à l'organisation des données et aux fonctions.} \\
+\hline
+\labelblack{THEME 1 : ORGANISATION DES DONNEES} \\
+\hline
+\labelblack{LEÇON 13 :}
+\hfill
+\fcolorbox{black}{peach}{\textbf{STATISTIQUES}}
+\hfill{} \\
+\hline
+\labelblack{NOMBRE DE SEANCES} : 4 \qquad
+\labelblack{DUREE D'UNE SEANCE} : 55 min \\
+\hline
+\labelblack{SUPPORTS DIDACTIQUES PRINCIPAUX} : Énoncé de la situation d'apprentissage ; Programme et guide d'exécution de mathématiques 4\textsuperscript{e} ; CIAM ; CARGO \\
+\hline
+\labelblack{MATERIEL DIDACTIQUE ORDINAIRE} : Ardoise ; cahier d'exercices ; crayon ; gomme \\
+\hline
+\labelblack{MATERIEL DIDACTIQUE ADAPTE} : Papier quadrillé ; règle graduée ; rapporteur ; compas \\
+\hline
+\labelblack{CONSIGNE POUR LE PROFESSEUR DE SUIVI} : ........................................................................................................................ \\
+\hline
+\labelblack{PREREQUIS} : organisation en tableaux (6\textsuperscript{e}/5\textsuperscript{e}) ; fractions et calculs de pourcentages (5\textsuperscript{e}/4\textsuperscript{e}) ; moyenne simple d'une liste de nombres (5\textsuperscript{e}) ; angles au centre et mesure d'arcs en degrés (4\textsuperscript{e}, fiche Angles-cercles) ; graphiques cartésiens (5\textsuperscript{e}). \\
+\hline
+\end{tabularx}
+
+\vspace{4pt}
+
+% ===== Tableau Capacités / Contenus (limité à la leçon) =====
+\begin{tabularx}{\textwidth}{|>{\raggedright\arraybackslash}p{0.24\textwidth}|X|}
+\hline
+\rowcolor{lightyellow}
+\multicolumn{1}{|c|}{\textbf{Capacités}} &
+\multicolumn{1}{c|}{\textbf{Contenus}} \\
+\hline
+Présenter et organiser des données &
+Vocabulaire de la statistique (population, individu, caractère, modalité, série) ; dépouillement d'enquête ; tableau des effectifs ; tableau des fréquences. \\
+\hline
+Calculer des grandeurs &
+Effectifs (effectif d'une modalité, effectif total), fréquences (décimale et pourcentage), moyenne pondérée. \\
+\hline
+Construire des diagrammes &
+Diagrammes en bâtons, à bandes et circulaire (angles proportionnels aux fréquences). \\
+\hline
+\end{tabularx}
+
+\vspace{4pt}
+
+{\color{dkred}\textbf{\underline{Stratégie pédagogique}}} : Travail en petits groupes, en faisant appel à diverses situations conduisant à l'organisation, à la présentation et au traitement de données statistiques (dépouillements d'enquêtes réelles de la classe) ; méthode démonstrative et travail individuel pour les calculs (effectifs, fréquences, moyenne) ; faire construire les diagrammes (bâtons, à bandes, circulaire) à l'aide des programmes de construction.
+
+\vspace{3pt}
+
+% ===== Grand tableau didactique =====
+\fontsize{9}{11}\selectfont
+\renewcommand{\arraystretch}{1.13}
+\setlength{\LTpost}{0pt}
+\begin{longtable}{
+  |p{0.130\textwidth}
+  |p{0.200\textwidth}
+  |p{0.200\textwidth}
+  |p{0.425\textwidth}|}
+\hline
+\multicolumn{1}{|c|}{\cellcolor{lightgreen}{\textbf{\color{dkred}Moment didactique}}} &
+\multicolumn{1}{c|}{\cellcolor{lightgreen}{\textbf{\color{dkred}Activité de l'enseignant}}} &
+\multicolumn{1}{c|}{\cellcolor{lightgreen}{\textbf{\color{dkred}Activité de l'élève}}} &
+\multicolumn{1}{c|}{\cellcolor{lightgreen}{\textbf{\color{dkred}Trace écrite}}} \\
+\hline
+\endfirsthead
+\hline
+\multicolumn{1}{|c|}{\cellcolor{lightgreen}{\textbf{\color{dkred}Moment didactique}}} &
+\multicolumn{1}{c|}{\cellcolor{lightgreen}{\textbf{\color{dkred}Activité de l'enseignant}}} &
+\multicolumn{1}{c|}{\cellcolor{lightgreen}{\textbf{\color{dkred}Activité de l'élève}}} &
+\multicolumn{1}{c|}{\cellcolor{lightgreen}{\textbf{\color{dkred}Trace écrite}}} \\
+\hline
+\endhead
+
+% ---------- SÉANCE 1 ----------
+\seance{1}
+\moment{Prérequis (5 min)} &
+\exo{Exercice} : a) Les notes 10, 12 et 14 sont relevées dans un tableau : calculer leur moyenne. b) Sur 20 élèves, 5 choisissent le football : quelle fraction et quel pourcentage cela représente-t-il ? c) Tracer dans un repère les points $(1;2)$, $(2;4)$ et lire la hauteur d'un bâton de hauteur 3 unités. &
+\resol{Résolution} : a) $(10+12+14)\div3=12$. b) $\frac{5}{20}=\frac14=25\,\%$. c) Hauteur lue : 3 unités. &
+Rappel des classes antérieures : tableaux et organisation de données (6\textsuperscript{e}/5\textsuperscript{e}) ; fractions et pourcentages (5\textsuperscript{e}/4\textsuperscript{e}) ; moyenne simple (5\textsuperscript{e}) ; lecture graphique (5\textsuperscript{e}) ; angles en degrés (fiche Angles-cercles). \\
+\hline
+
+\moment{Présentation de la situation problème (5 min)} &
+Présenter la situation, puis la lire à haute voix en insistant sur les réponses codées de l'enquête et sur les notes du devoir. Consignes du guide : faire appel à diverses situations conduisant à l'organisation, à la présentation et au traitement de données statistiques ; travail en petits groupes. &
+Lire la situation et repérer les données : les réponses codées des 40 élèves et les dix notes du devoir. &
+\tracetitle{Situation d'apprentissage}
+Le club sport du lycée a demandé à chacun des 40 élèves de la classe son sport préféré. Réponses codées (F = football, B = basketball, H = handball, A = athlétisme) :
+F, B, F, F, H, A, B, F, H, F, B, A, F, F, B, H, F, B, F, A, H, B, F, F, H, A, B, F, H, B, F, A, F, B, H, F, B, A, H, F.
+
+Par ailleurs, les notes sur 20 de dix élèves au dernier devoir sont : 8 ; 10 ; 12 ; 12 ; 14 ; 15 ; 9 ; 11 ; 13 ; 16.
+
+\textbf{Question 1.} Dépouiller l'enquête et construire les tableaux des effectifs et des fréquences du sport préféré.
+
+\textbf{Question 2.} Calculer la moyenne des dix notes, puis représenter les résultats de l'enquête par des diagrammes (en bâtons, à bandes, circulaire). \\
+\hline
+
+\moment{Appropriation et organisation du travail (5 min)} &
+Faire expliquer les mots : population, individu, caractère, modalité, série statistique, effectif, fréquence, moyenne, diagramme en bâtons, à bandes, circulaire ; puis répondre aux questions de compréhension. &
+Poser des questions de compréhension ; repérer les tâches (dépouiller, compter, calculer des fréquences et une moyenne, construire des diagrammes). &
+Vocabulaire à construire : population, individu, caractère et modalités, série statistique ; effectif d'une modalité et effectif total ; fréquence (décimale, pourcentage) ; moyenne pondérée ; diagrammes en bâtons, à bandes et circulaire. \\
+\hline
+
+\moment{Travail individuel (5 min)} &
+Donner la situation aux élèves et les laisser chercher seuls, sans aide immédiate. &
+Chercher individuellement un début de résolution (comptage commencé, moyenne des notes amorcée). &
+Recherches individuelles des élèves. \\
+\hline
+
+\moment{Travail en groupe (15 min)} &
+Distribuer papier quadrillé, règles, rapporteurs et compas. Circuler, observer les dépouillements, les tableaux construits et les diagrammes commencés. &
+Manipuler en petits groupes ; chercher des réponses aux deux questions et préparer une présentation. &
+Dépouillements et tableaux des groupes, moyenne calculée, diagrammes commencés. \\
+\hline
+
+\moment{Mise en commun des premières recherches (20 min)} &
+Faire présenter les dépouillements et tableaux, relever les accords et les difficultés, puis organiser la suite : la question 1 sera résolue et institutionnalisée à la séance 2, la question 2 à la séance 3 ; la séance 4 sera consacrée à l'évaluation et à la remédiation. &
+Présenter le dépouillement de l'enquête, les tableaux d'effectifs et de fréquences, la moyenne des notes et un diagramme ; comparer les méthodes. &
+\textbf{Bilan provisoire}\par
+L'enquête se dépouille en comptant les réponses par modalité : on obtient les effectifs (football 16, basketball 10, handball 8, athlétisme 6, sur 40 élèves), d'où les fréquences (40\,\%, 25\,\%, 20\,\%, 15\,\%). La moyenne des notes vaut 12. Il reste à systématiser : le vocabulaire et les tableaux (effectifs, fréquences), le calcul de la moyenne pondérée, et la construction des diagrammes en bâtons, à bandes et circulaire.\par
+Organisation retenue : question 1 à la séance 2 ; question 2 à la séance 3 ; évaluation et remédiation à la séance 4. \\
+\hline
+
+% ---------- SÉANCE 2 ----------
+\seance{2}
+\moment{Synthèse : question 1} &
+Faire rappeler les réponses codées de l'enquête. Faire dépouiller par comptage, puis construire le tableau des effectifs et celui des fréquences. &
+Présenter le dépouillement, le tableau des effectifs (16, 10, 8, 6) et le tableau des fréquences (40\,\%, 25\,\%, 20\,\%, 15\,\%). &
+\tracetitle{Synthèse : résolution de la question 1}
+\textbf{Dépouillement} (comptage des réponses) : Football : \textbf{16} ; Basketball : \textbf{10} ; Handball : \textbf{8} ; Athlétisme : \textbf{6} ; total \textbf{40} élèves.
+
+\textbf{Fréquences :} football $\frac{16}{40}=40\,\%$ ; basketball $\frac{10}{40}=25\,\%$ ; handball $\frac{8}{40}=20\,\%$ ; athlétisme $\frac{6}{40}=15\,\%$. \\
+\hline
+
+\moment{Institutionnalisation} &
+Travail en petits groupes ; faire appel à diverses situations conduisant à l'organisation, à la présentation et au traitement de données statistiques. Consigne du guide : reconnaissance d'une série statistique ; construction de divers tableaux (effectifs, fréquences).
+
+\textbf{Évaluations visées (guide)} : reconnaissance d'une série statistique ; construction des tableaux des effectifs et des fréquences. &
+Dépouiller une enquête en comptant les réponses par modalité ; construire le tableau des effectifs et le tableau des fréquences (décimales et pourcentages) en utilisant le vocabulaire de la statistique. &
+\tracetitle{1) Présenter et organiser : vocabulaire, dépouillement, effectifs et fréquences}
+
+\textbf{Vocabulaire.} La \textbf{population} est l'ensemble étudié (ici les 40 élèves de la classe) ; chaque élément est un \textbf{individu}. Le \textbf{caractère} est ce qu'on relève (le sport préféré) ; ses \textbf{modalités} sont les réponses possibles (football, basketball, handball, athlétisme). L'ensemble des réponses forme une \textbf{série statistique}.
+
+\textbf{Dépouillement.} On compte les réponses, modalité par modalité (barres de comptage ou liste codée), pour obtenir les \textbf{effectifs} : l'effectif d'une modalité est le nombre d'individus présentant cette modalité ; l'\textbf{effectif total} $N$ est la somme des effectifs.
+
+\textbf{Fréquence.} La \textbf{fréquence} d'une modalité est le quotient $\dfrac{\text{effectif de la modalité}}{N}$ (nombre décimal, ou pourcentage en multipliant par 100). La somme des fréquences vaut 1 (100\,\%).
+
+\begin{center}
+\begin{tabular}{|c|c|c|c|c|}
+\hline
+modalit\'e & Football & Basketball & Handball & Athl\'etisme \\
+\hline
+effectif & 16 & 10 & 8 & 6 \\
+\hline
+fr\'equence (\%) & $40\,\%$ & $25\,\%$ & $20\,\%$ & $15\,\%$ \\
+\hline
+\end{tabular}
+\end{center} \\
+\hline
+
+\moment{Exercice d'application} &
+Proposer un mini-dépouillement à domicile de classe (12 réponses codées), circuler, vérifier les comptages, puis corriger collectivement. &
+Dépouiller douze réponses codées (L = lecture, M = musique, D = dessin) et donner les effectifs. &
+\exo{Exercice d'application}
+Douze élèves ont répondu à une enquête sur leur passe-temps (L = lecture, M = musique, D = dessin) : L, M, L, D, L, M, L, D, M, L, D, L. Dépouiller et donner le tableau des effectifs.
+\resol{Résolution}
+Lecture : 6 ; musique : 3 ; dessin : 3 ; total 12. \\
+\hline
+
+\moment{Exercice de maison} &
+Donner des effectifs à convertir en fréquences à domicile, avec les pourcentages à calculer. &
+Compléter un tableau de fréquences à partir d'effectifs donnés (total 30). &
+\exo{Exercice de maison}
+Les effectifs d'une série sont : modalité 1 : 12 ; modalité 2 : 6 ; modalité 3 : 9 ; modalité 4 : 3 (effectif total 30). Calculer les fréquences en pourcentages.
+\resol{Résolution}
+$\frac{12}{30}=40\,\%$ ; $\frac{6}{30}=20\,\%$ ; $\frac{9}{30}=30\,\%$ ; $\frac{3}{30}=10\,\%$. \\
+\hline
+
+% ---------- SÉANCE 3 ----------
+\seance{3}
+\moment{Synthèse : question 2} &
+Faire rappeler les notes du devoir et les fréquences de l'enquête. Faire calculer la moyenne des notes, puis construire les diagrammes (bâtons, bandes, circulaire) des résultats. &
+Présenter la moyenne des notes (12) et les trois diagrammes des sports. &
+\tracetitle{Synthèse : résolution de la question 2}
+\textbf{Moyenne des notes :} $\dfrac{8+10+12+12+14+15+9+11+13+16}{10}=\dfrac{120}{10}=\textbf{12}$.
+
+\textbf{Diagrammes :} en bâtons (hauteurs proportionnelles aux effectifs), à bandes (longueurs proportionnelles aux fréquences), circulaire (angles : football $144^\circ$, basketball $90^\circ$, handball $72^\circ$, athlétisme $54^\circ$). \\
+\hline
+
+\moment{Institutionnalisation} &
+Méthode démonstrative ; travail individuel. Consignes du guide : proposer des situations faisant appel au calcul des effectifs, des fréquences et de la moyenne ; faire travailler les élèves sur les programmes de construction des diagrammes.
+
+\textbf{Évaluations visées (guide)} : calculs des effectifs, des fréquences et de la moyenne ; construction de diagrammes (à bandes, en bâtons, circulaire). &
+Calculer une moyenne pondérée par les effectifs ; construire un diagramme en bâtons (axe gradué, échelle), un diagramme à bandes (longueurs proportionnelles) et un diagramme circulaire (angles égaux aux fréquences $\times360^\circ$). &
+\tracetitle{2) Calculer : moyenne pondérée ; 3) Construire les diagrammes}
+
+\textbf{Moyenne pondérée.} Si des valeurs $x_1,\dots$ ont pour effectifs $n_1,\dots$ et pour effectif total $N$, la \textbf{moyenne} de la série est :
+
+\[
+\text{moyenne}=\frac{n_1x_1+n_2x_2+\cdots}{N}.
+\]
+
+Pour une liste de valeurs toutes distinctes (effectif 1 chacune), c'est la somme des valeurs divisée par leur nombre.
+
+\textbf{Diagramme en bâtons.} Tracer deux axes gradués ; pour chaque modalité, un rectangle (bâton) dont la \textbf{hauteur est proportionnelle à l'effectif} selon une échelle annoncée (par exemple 1 cm pour 2 élèves).
+
+\textbf{Diagramme à bandes.} Une bande de longueur totale proportionnelle à l'effectif total est partagée en segments de longueurs \textbf{proportionnelles aux fréquences} (ou aux effectifs).
+
+\textbf{Diagramme circulaire.} Chaque modalité est un secteur dont l'\textbf{angle} (au centre) vaut \textbf{fréquence} $\times\,360^\circ$ : on calcule les angles, on les reporte au rapporteur successivement depuis un rayon de départ.
+
+\figDiagrammeBatons \\
+\hline
+
+\moment{Exercice d'application} &
+Proposer la construction du diagramme circulaire de l'enquête, circuler, vérifier les angles calculés, puis corriger collectivement. &
+Calculer les angles de chaque secteur du diagramme circulaire des sports et décrire sa construction. &
+\exo{Exercice d'application}
+Construire le diagramme circulaire de l'enquête sur le sport préféré (fréquences : football 40\,\%, basketball 25\,\%, handball 20\,\%, athlétisme 15\,\%). Calculer d'abord les angles des secteurs.
+
+\figDiagrammeCirculaire
+
+\resol{Résolution}
+Angles : $0{,}40\times360^\circ=144^\circ$ (football) ; $0{,}25\times360^\circ=90^\circ$ (basketball) ; $0{,}20\times360^\circ=72^\circ$ (handball) ; $0{,}15\times360^\circ=54^\circ$ (athlétisme). On trace un cercle, puis les rayons successifs avec ces angles au rapporteur, en coloriant chaque secteur. \\
+\hline
+
+\moment{Exercice de maison} &
+Donner le diagramme à bandes à domicile, avec les longueurs de segments à calculer (bande de 10 cm). &
+Construire le diagramme à bandes de l'enquête pour une bande totale de 10 cm, en calculant les longueurs des segments. &
+\exo{Exercice de maison}
+Construire le diagramme à bandes de l'enquête sur le sport préféré pour une bande totale de 10 cm (fréquences : 40\,\%, 25\,\%, 20\,\%, 15\,\%).
+
+\figDiagrammeBandes
+
+\resol{Résolution}
+Longueurs : $0{,}40\times10=4$ cm (football) ; $0{,}25\times10=2{,}5$ cm (basketball) ; $0{,}20\times10=2$ cm (handball) ; $0{,}15\times10=1{,}5$ cm (athlétisme). Total : $4+2{,}5+2+1{,}5=10$ cm. (La figure ci-dessus est à une autre échelle.) \\
+\hline
+
+% ---------- SÉANCE 4 ----------
+\seance{4}
+\moment{Évaluation et remédiation} &
+Faire rappeler le vocabulaire et le dépouillement, les tableaux d'effectifs et de fréquences, la moyenne pondérée et les constructions de diagrammes (bâtons, bandes, circulaire). Soumettre l'évaluation ci-contre (35 min), ramasser les copies, corriger collectivement les points sensibles, puis proposer les exercices de remédiation (20 min) selon les difficultés observées. &
+Composer individuellement, puis travailler les remédiations nécessaires selon les difficultés rencontrées. &
+\tracetitle{Résolution de l'évaluation et des remédiations}
+
+\textbf{Exercice 1 :} a) Population : les 30 élèves interrogés ; caractère : le moyen de transport ; modalités : à pied, vélo, bus, moto. b) Effectif total $N=30$. c) Fréquences : à pied $\frac{12}{30}=40\,\%$ ; vélo $\frac{6}{30}=20\,\%$ ; bus $\frac{9}{30}=30\,\%$ ; moto $\frac{3}{30}=10\,\%$.
+
+\textbf{Exercice 2 :} Somme pondérée : $8\times2+11\times3+14\times4+17\times1=16+33+56+17=122$ ; effectif total $2+3+4+1=10$ ; moyenne $122\div10=12{,}2$.
+
+\textbf{Exercice 3 :} Hauteurs (échelle 1 cm pour 2 élèves) : à pied $12\div2=6$ cm ; bus $9\div2=4{,}5$ cm ; vélo $6\div2=3$ cm ; moto $3\div2=1{,}5$ cm. Diagramme en bâtons construit avec ces hauteurs sur un axe gradué en effectifs.
+
+\textbf{Exercice 4 :} Angles : $0{,}50\times360^\circ=180^\circ$ ; $0{,}25\times360^\circ=90^\circ$ ; $0{,}15\times360^\circ=54^\circ$ ; $0{,}10\times360^\circ=36^\circ$ ; somme $360^\circ$. Construction : cercle au compas, rayons successifs ouverts au rapporteur avec ces angles depuis un rayon de départ, secteurs coloriés et légendés.
+
+\textbf{Remédiations :} 1) Fréquences : rouge $\frac{6}{12}=50\,\%$ ; bleu $\frac{4}{12}\approx33\,\%$ ; vert $\frac{2}{12}\approx17\,\%$ (somme $\approx100\,\%$).
+
+2) Moyenne : $(8+12+10+14+16)\div5=60\div5=12$.
+
+3) Hauteurs (1 cm pour 5 élèves) : $1$ cm, $2$ cm, $3$ cm pour les effectifs 5, 10, 15.
+
+4) Angles : $0{,}50\times360^\circ=180^\circ$ ; $0{,}25\times360^\circ=90^\circ$ (deux modalités) ; secteurs construits au rapporteur.
+
+Remédiations attendues : pour organiser, dépouiller en comptant par modalité puis calculer chaque fréquence par effectif sur effectif total ; pour la moyenne, pondérer chaque valeur par son effectif avant de diviser par l'effectif total ; pour les diagrammes, annoncer l'échelle (bâtons), proportionner les longueurs (bandes) ou calculer les angles par fréquence $\times360^\circ$ (circulaire) avant de construire. \\
+\hline
+
+\moment{Évaluation (35 min) et remédiation (20 min)} &
+Surveiller l'évaluation, corriger les points sensibles et organiser ensuite le travail de remédiation en fonction des erreurs observées. &
+Traiter d'abord l'évaluation, puis les exercices de remédiation qui correspondent aux difficultés rencontrées. &
+\tracetitle{Évaluation (35 min)}
+
+\textbf{Exercice 1 (5 pts)}\par
+Dans une classe de 30 élèves, on a relevé le moyen de transport : à pied (12 élèves), vélo (6), bus (9), moto (3).
+\begin{enumerate}[label=\arabic*),leftmargin=*,nosep]
+\item Nommer la population, le caractère et les modalités de cette enquête.
+\item Quel est l'effectif total ?
+\item Calculer les fréquences de chaque modalité, en pourcentages.
+\end{enumerate}
+
+\textbf{Exercice 2 (5 pts)}\par
+\begin{enumerate}[label=\arabic*),leftmargin=*,nosep]
+\item Les notes d'un devoir se répartissent ainsi : 8 (2 élèves), 11 (3 élèves), 14 (4 élèves), 17 (1 élève). Calculer la moyenne de la classe.
+\end{enumerate}
+
+\textbf{Exercice 3 (5 pts)}\par
+\begin{enumerate}[label=\arabic*),leftmargin=*,nosep]
+\item Construire le diagramme en bâtons des moyens de transport de l'exercice 1, avec l'échelle 1 cm pour 2 élèves.
+\end{enumerate}
+
+\textbf{Exercice 4 (5 pts)}\par
+\begin{enumerate}[label=\arabic*),leftmargin=*,nosep]
+\item Les modes de transport ont pour fréquences : à pied 50\,\%, bus 25\,\%, vélo 15\,\%, moto 10\,\%. Calculer les angles des secteurs du diagramme circulaire correspondant.
+\item Décrire la construction de ce diagramme circulaire.
+\end{enumerate}
+
+\medskip
+\tracetitle{Exercices de remédiation (20 min)}
+\begin{enumerate}[label=\arabic*),leftmargin=*,nosep]
+\item Les effectifs d'une enquête sur la couleur préférée sont : rouge 6, bleu 4, vert 2 (total 12). Calculer les fréquences en pourcentages.
+\item Calculer la moyenne des notes suivantes : 8 ; 12 ; 10 ; 14 ; 16.
+\item Construire un diagramme en bâtons pour les effectifs 5, 10, 15 avec l'échelle 1 cm pour 5 élèves.
+\item Deux modalités ont pour fréquences 25\,\% chacune et une troisième 50\,\%. Calculer les angles du diagramme circulaire correspondant.
+\end{enumerate}
+
+\medskip
+Observation : \dotfill
+
+\dotfill
+
+\dotfill \\
+\hline
+
+\end{longtable}
+\end{document}
