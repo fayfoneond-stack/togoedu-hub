@@ -1,0 +1,471 @@
+% Fiche pédagogique de mathématiques — Classe de 4e
+% Leçon : Perspective cavalière — FICHE N°7, LEÇON 7 (Configurations de l'espace, classe de 4e)
+% À coller / téléverser dans Overleaf (pdfLaTeX).
+% Tous les calculs des exercices, de l'évaluation et des remédiations ont été vérifiés.
+% Toutes les représentations demandées sont dessinées (TikZ).
+
+\documentclass[11pt]{article}
+
+\usepackage[a4paper,landscape,left=1cm,right=1cm,top=1.15cm,bottom=1.25cm,
+  headheight=0.65cm,headsep=0.35cm,footskip=0.85cm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage[french]{babel}
+\usepackage{mathptmx}
+\usepackage[table]{xcolor}
+\usepackage{array,tabularx,longtable}
+\usepackage{amsmath,amssymb}
+\usepackage{enumitem}
+\usepackage{fancyhdr}
+\usepackage{tikz}
+\usepackage{eso-pic}
+
+\definecolor{dkblue}{HTML}{1F4E78}
+\definecolor{dkred}{HTML}{C00000}
+\definecolor{lightgreen}{HTML}{E2EFDA}
+\definecolor{lightyellow}{HTML}{FFF2CC}
+\definecolor{cellgray}{HTML}{F2F2F2}
+\definecolor{peach}{HTML}{FCE4D6}
+\definecolor{seancefill}{HTML}{E6E6FF}
+\definecolor{watermark}{HTML}{E8E8E8}
+
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{2.5pt}
+\setlength{\tabcolsep}{4.5pt}
+\renewcommand{\arraystretch}{1.14}
+
+% Filigrane « KODJONE », comme sur la fiche témoin.
+\AddToShipoutPictureBG{%
+  \begin{tikzpicture}[remember picture,overlay]
+    \node[rotate=-32,text=watermark,opacity=0.65,
+      font=\fontsize{104}{104}\selectfont\bfseries]
+      at (current page.center) {KODJONE};
+  \end{tikzpicture}%
+}
+
+% En-tête et pied de page
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[C]{\textbf{\color{dkblue}\underline{FICHE PEDAGOGIQUE DE MATHEMATIQUES}}}
+\fancyfoot[R]{%
+  \begin{tikzpicture}[baseline=-0.75ex]
+    \node[draw=black,fill=peach,circle,inner sep=1.1pt]{\thepage};
+  \end{tikzpicture}\quad
+  \textit{\textbf{Maths 4\textsuperscript{e}}}%
+}
+\renewcommand{\headrulewidth}{0pt}
+\renewcommand{\footrulewidth}{0pt}
+
+% Commandes de mise en forme reprises de la fiche témoin
+\newcommand{\seance}[1]{%
+  \tikz[baseline=(n.base)]{%
+    \node[draw=dkblue,fill=seancefill,rounded corners=2pt,inner sep=2.5pt](n)
+      {\textbf{\color{dkblue}SEANCE #1}};}\par\vspace{2pt}%
+}
+\newcommand{\moment}[1]{{\color{dkblue}\textbf{#1}}\par}
+\newcommand{\tracetitle}[1]{{\color{dkred}\textbf{#1}}\par\vspace{1pt}}
+\newcommand{\exo}[1]{{\color{dkred}\textbf{\underline{#1}}}\par\vspace{1pt}}
+\newcommand{\resol}[1]{{\color{dkred}\textbf{#1}}\par\vspace{1pt}}
+\newcommand{\labelred}[1]{\textbf{\color{dkred}\underline{#1}}}
+\newcommand{\labelblack}[1]{\textbf{\underline{#1}}}
+\newcommand{\R}{$\mathbb{R}$}
+
+% --- Figures de la leçon Perspective cavalière (4e) ---
+\newcommand{\figCubePerspective}{%
+\begin{center}
+\begin{tikzpicture}[x=0.62cm,y=0.62cm,font=\footnotesize]
+\fill[green!15] (4,0) -- (4,4) -- (5.4,5.4) -- (5.4,1.4) -- cycle;
+\fill[yellow!20] (0,4) -- (4,4) -- (5.4,5.4) -- (1.4,5.4) -- cycle;
+\fill[blue!10] (0,0) -- (4,0) -- (4,4) -- (0,4) -- cycle;
+\draw[very thick,blue!55!black] (0,0) -- (4,0) -- (4,4) -- (0,4) -- cycle;
+\draw[very thick,blue!55!black] (4,0) -- (5.4,1.4) -- (5.4,5.4) -- (4,4);
+\draw[very thick,blue!55!black] (4,4) -- (5.4,5.4) -- (1.4,5.4) -- (0,4);
+\draw[very thick,blue!55!black] (0,0) -- (0,4);
+\draw[dashed,red!70!black] (0,0) -- (1.4,1.4) -- (5.4,1.4);
+\draw[dashed,red!70!black] (1.4,1.4) -- (1.4,5.4);
+\draw[red!70!black] (0.7,0) arc (0:45:0.7);
+\fill[red!70!black] (1.4,1.4) circle (2.3pt);
+\node[below] at (2,-0.18) {4 cm};
+\node[anchor=north] at (2,-0.62) {plan vertical de face};
+\node[anchor=east] at (-0.18,2) {4 cm};
+\node[anchor=south] at (3.4,5.55) {plan horizontal};
+\node[anchor=west] at (5.65,2.75) {plan vertical de profil};
+\node[anchor=west] at (5.65,1.05) {cachées};
+\node[below left] at (0,0) {$A$};
+\node[below right] at (4,0) {$B$};
+\node[above right] at (4,4) {$C$};
+\node[above left] at (0,4) {$D$};
+\node[below right] at (1.45,1.3) {$A'$};
+\node at (0.9,0.22) {$45^\circ$};
+\node[rotate=45] at (1.05,1.02) {2 cm};
+\end{tikzpicture}
+\end{center}}
+
+\newcommand{\figPavePerspective}{%
+\begin{center}
+\begin{tikzpicture}[x=0.62cm,y=0.62cm,font=\footnotesize]
+\fill[green!15] (6,0) -- (6,3) -- (7.4,4.4) -- (7.4,1.4) -- cycle;
+\fill[yellow!20] (0,3) -- (6,3) -- (7.4,4.4) -- (1.4,4.4) -- cycle;
+\fill[blue!10] (0,0) -- (6,0) -- (6,3) -- (0,3) -- cycle;
+\draw[very thick,blue!55!black] (0,0) -- (6,0) -- (6,3) -- (0,3) -- cycle;
+\draw[very thick,blue!55!black] (6,0) -- (7.4,1.4) -- (7.4,4.4) -- (6,3);
+\draw[very thick,blue!55!black] (6,3) -- (7.4,4.4) -- (1.4,4.4) -- (0,3);
+\draw[dashed,red!70!black] (0,0) -- (1.4,1.4) -- (7.4,1.4);
+\draw[dashed,red!70!black] (1.4,1.4) -- (1.4,4.4);
+\fill[red!70!black] (1.4,1.4) circle (2.3pt);
+\node[below] at (3,-0.18) {6 cm};
+\node[anchor=north] at (3,-0.62) {profondeur 4 cm : 2 cm dessinés};
+\node[anchor=east] at (-0.18,1.5) {3 cm};
+\node[below right] at (1.45,1.3) {sommet caché};
+\node[anchor=west] at (7.65,2.0) {cachées};
+\end{tikzpicture}
+\end{center}}
+
+\newcommand{\figPrismePerspective}{%
+\begin{center}
+\begin{tikzpicture}[x=0.62cm,y=0.62cm,font=\footnotesize]
+\fill[green!15] (3,4) -- (6,0) -- (7.4,1.4) -- (4.4,5.4) -- cycle;
+\fill[yellow!20] (3,4) -- (0,0) -- (1.4,1.4) -- (4.4,5.4) -- cycle;
+\fill[blue!10] (0,0) -- (6,0) -- (3,4) -- cycle;
+\draw[very thick,blue!55!black] (0,0) -- (6,0) -- (3,4) -- cycle;
+\draw[very thick,blue!55!black] (3,4) -- (4.4,5.4) -- (7.4,1.4) -- (6,0);
+\draw[very thick,blue!55!black] (3,4) -- (4.4,5.4);
+\draw[dashed,red!70!black] (0,0) -- (1.4,1.4) -- (7.4,1.4);
+\draw[dashed,red!70!black] (1.4,1.4) -- (4.4,5.4);
+\draw[thin,gray] (3,4) -- (3,0);
+\fill[red!70!black] (1.4,1.4) circle (2.3pt);
+\node[below] at (3,-0.18) {6 cm};
+\node[anchor=west] at (3.18,2) {4 cm};
+\node[rotate=45] at (4.15,5.15) {2 cm dessinés};
+\node[below left] at (0,0) {$B$};
+\node[below right] at (6,0) {$C$};
+\node[above] at (3,4.12) {$A$};
+\node[below right] at (1.45,1.3) {sommet caché};
+\node[anchor=west] at (7.65,2.0) {cachées};
+\end{tikzpicture}
+\end{center}}
+
+\begin{document}
+\fontsize{9}{11}\selectfont
+% ===== Tableau d'identification =====
+\begin{tabularx}{\textwidth}{|X|X|X|}
+\hline
+\rowcolor{cellgray}
+\labelred{NOM} : KODJONE \quad \labelred{GRADE} : PCEG &
+\labelred{DRE} : PLO &
+\labelred{FICHE N\textsuperscript{o}} : 7 \\
+\hline
+\rowcolor{cellgray}
+\labelred{PRENOM} : Kodjo &
+\labelred{IESG} : Kpalimé &
+\labelred{DISCIPLINE} : MATHS \\
+\hline
+\rowcolor{cellgray}
+\labelred{CONTACT} : 93 15 01 78 &
+\labelred{ETABLISSEMENT} : lycée Kpeta &
+\labelred{CLASSE} : 4\textsuperscript{e} \\
+\hline
+\labelred{EFFECTIF} : \quad \labelred{G} : ...... \qquad \labelred{F} : ...... \qquad \labelred{T} : ...... &
+\labelred{ANNEE SCOLAIRE} : 2026--2027 &
+\labelred{SEMAINE} : ...... \\
+\hline
+\end{tabularx}
+
+\vspace{3pt}
+
+% ===== Informations générales de la leçon =====
+\begin{tabularx}{\textwidth}{|X|}
+\hline
+\labelblack{COMPETENCE TERMINALE 1} : \textit{Résoudre des problèmes faisant appel aux configurations de l'espace et du plan, aux applications du plan, à l'outil vectoriel et à la géométrie analytique.} \\
+\hline
+\labelblack{THEME 1 : CONFIGURATIONS DE L'ESPACE} \\
+\hline
+\labelblack{LEÇON 7 :}
+\hfill
+\fcolorbox{black}{peach}{\textbf{PERSPECTIVE CAVALIERE}}
+\hfill{} \\
+\hline
+\labelblack{NOMBRE DE SEANCES} : 4 \qquad
+\labelblack{DUREE D'UNE SEANCE} : 55 min \\
+\hline
+\labelblack{SUPPORTS DIDACTIQUES PRINCIPAUX} : Énoncé de la situation d'apprentissage ; Programme et guide d'exécution de mathématiques 4\textsuperscript{e} ; CIAM ; CARGO \\
+\hline
+\labelblack{MATERIEL DIDACTIQUE ORDINAIRE} : Ardoise ; cahier d'exercices ; crayon ; gomme \\
+\hline
+\labelblack{MATERIEL DIDACTIQUE ADAPTE} : Solides usuels manipulables (cube, prisme, pavé droit) et patrons à construire ; papier quadrillé ; règle graduée ; équerre ; rapporteur \\
+\hline
+\labelblack{CONSIGNE POUR LE PROFESSEUR DE SUIVI} : ........................................................................................................................ \\
+\hline
+\labelblack{PREREQUIS} : cube, prisme droit et pavé droit : faces, arêtes et sommets, patrons (6\textsuperscript{e}/5\textsuperscript{e}) ; vraie grandeur d'une figure plane et mesure d'un angle de 45\textsuperscript{o} (6\textsuperscript{e}/5\textsuperscript{e}) ; parallélogramme et parallélisme (5\textsuperscript{e}) ; aire du carré et du rectangle (6\textsuperscript{e}). \\
+\hline
+\end{tabularx}
+
+\vspace{4pt}
+
+% ===== Tableau Capacités / Contenus (limité à la leçon) =====
+\begin{tabularx}{\textwidth}{|>{\raggedright\arraybackslash}p{0.24\textwidth}|X|}
+\hline
+\rowcolor{lightyellow}
+\multicolumn{1}{|c|}{\textbf{Capacités}} &
+\multicolumn{1}{c|}{\textbf{Contenus}} \\
+\hline
+Représenter en perspective cavalière &
+Règles élémentaires de la perspective cavalière ; représentation du cube, du prisme et du pavé droit. \\
+\hline
+Identifier &
+Plan vertical de face (vraie grandeur), plan vertical de profil, plan horizontal ; arêtes visibles et arêtes cachées, sommet caché. \\
+\hline
+Construire &
+Représenter personnellement un solide en perspective cavalière à partir de ses dimensions ou de son patron ; programme de construction. \\
+\hline
+\end{tabularx}
+
+\vspace{4pt}
+
+{\color{dkred}\textbf{\underline{Stratégie pédagogique}}} : Travail individuel ou en petits groupes : observation et manipulation de solides (déjà étudiés) ou de leurs représentations, découverte des règles de la perspective cavalière ; travail individuel : construction du solide à partir de son patron ; chaque apprenant représente personnellement un solide en perspective cavalière.
+
+\vspace{3pt}
+
+% ===== Grand tableau didactique =====
+\fontsize{9}{11}\selectfont
+\renewcommand{\arraystretch}{1.13}
+\setlength{\LTpost}{0pt}
+\begin{longtable}{
+  |p{0.130\textwidth}
+  |p{0.200\textwidth}
+  |p{0.200\textwidth}
+  |p{0.425\textwidth}|}
+\hline
+\multicolumn{1}{|c|}{\cellcolor{lightgreen}{\textbf{\color{dkred}Moment didactique}}} &
+\multicolumn{1}{c|}{\cellcolor{lightgreen}{\textbf{\color{dkred}Activité de l'enseignant}}} &
+\multicolumn{1}{c|}{\cellcolor{lightgreen}{\textbf{\color{dkred}Activité de l'élève}}} &
+\multicolumn{1}{c|}{\cellcolor{lightgreen}{\textbf{\color{dkred}Trace écrite}}} \\
+\hline
+\endfirsthead
+\hline
+\multicolumn{1}{|c|}{\cellcolor{lightgreen}{\textbf{\color{dkred}Moment didactique}}} &
+\multicolumn{1}{c|}{\cellcolor{lightgreen}{\textbf{\color{dkred}Activité de l'enseignant}}} &
+\multicolumn{1}{c|}{\cellcolor{lightgreen}{\textbf{\color{dkred}Activité de l'élève}}} &
+\multicolumn{1}{c|}{\cellcolor{lightgreen}{\textbf{\color{dkred}Trace écrite}}} \\
+\hline
+\endhead
+
+% ---------- SÉANCE 1 ----------
+\seance{1}
+\moment{Prérequis (5 min)} &
+\exo{Exercice} : a) Un patron de cube est formé de combien de faces carrées ? b) Un prisme droit à base triangulaire a combien de faces triangulaires et de faces rectangulaires ? c) Calculer l'aire d'un carré de côté 4 cm et d'un rectangle de 6 cm sur 3 cm. &
+\resol{Résolution} : a) 6 faces carrées. b) 2 faces triangulaires (les bases) et 3 faces rectangulaires. c) Carré : $4\times4=16$ cm\textsuperscript{2} ; rectangle : $6\times3=18$ cm\textsuperscript{2}. &
+Rappel des classes antérieures : cube, prisme droit et pavé droit (faces, arêtes, sommets) et leurs patrons (6\textsuperscript{e}/5\textsuperscript{e}) ; vraie grandeur d'une figure plane ; angle de 45\textsuperscript{o} au rapporteur ; aire du carré et du rectangle. \\
+\hline
+
+\moment{Présentation de la situation problème (5 min)} &
+Présenter la situation, puis la lire à haute voix en insistant sur les solides manipulables et leurs dimensions. Consigne du guide : utiliser les solides déjà étudiés ou leurs représentations pour faire découvrir les règles de la perspective cavalière. &
+Lire la situation et repérer les dimensions du cube, du pavé droit et du prisme à représenter. &
+\tracetitle{Situation d'apprentissage}
+En classe, on dispose d'un cube de côté 4 cm, d'un pavé droit de dimensions 6 cm (longueur), 4 cm (profondeur) et 3 cm (hauteur), et d'un prisme droit à base triangulaire (base du triangle 6 cm, hauteur du triangle 4 cm, profondeur 4 cm), ainsi que de leurs patrons. Il faut les dessiner sur la feuille en perspective cavalière, sans les déformer à vue d'œil.
+
+\textbf{Question 1.} Pour le cube de côté 4 cm, dessiner la face avant en vraie grandeur, puis placer le sommet arrière caché à l'aide d'une arête fuyante inclinée à 45\textsuperscript{o}. Quelle longueur dessinée donne-t-on aux arêtes de profondeur ?
+
+\textbf{Question 2.} Représenter de même le pavé droit (6 cm $\times$ 4 cm $\times$ 3 cm) et le prisme droit à base triangulaire (base 6 cm, hauteur 4 cm, profondeur 4 cm), en pointillant les arêtes cachées. \\
+\hline
+
+\moment{Appropriation et organisation du travail (5 min)} &
+Faire expliquer les mots : face avant, plan vertical de face, plan vertical de profil, plan horizontal, arête fuyante, arête cachée, sommet caché, vraie grandeur, patron ; puis répondre aux questions de compréhension. &
+Poser des questions de compréhension ; repérer les tâches (dessiner une face avant, placer le sommet arrière, pointiller les arêtes cachées). &
+Vocabulaire à construire : règles élémentaires de la perspective cavalière ; les trois plans (vertical de face, vertical de profil, horizontal) ; arêtes fuyantes et arêtes cachées ; méthode générale : face avant en vraie grandeur, puis translation des sommets dans la profondeur. \\
+\hline
+
+\moment{Travail individuel (5 min)} &
+Donner la situation aux élèves et les laisser chercher seuls, sans aide immédiate. &
+Chercher individuellement un début de représentation des trois solides (face avant esquissée, sommet arrière placé à main levée). &
+Recherches individuelles des élèves. \\
+\hline
+
+\moment{Travail en groupe (15 min)} &
+Distribuer les solides manipulables, leurs patrons, papier quadrillé, règles graduées, équerres et rapporteurs. Circuler, observer les faces avant dessinées et les décalages tentés dans la profondeur. &
+Manipuler les solides et leurs patrons en petits groupes ; tenter les représentations en perspective cavalière et préparer une présentation. &
+Essais de représentations et constructions de solides à partir des patrons. \\
+\hline
+
+\moment{Mise en commun des premières recherches (20 min)} &
+Faire présenter les faces avant dessinées et les sommets arrière placés, relever les accords et les difficultés, puis organiser la suite : la question 1 sera résolue et institutionnalisée à la séance 2, la question 2 à la séance 3 ; la séance 4 sera consacrée à l'évaluation et à la remédiation. &
+Présenter représentations tentées du cube, du pavé droit et du prisme ; comparer les décalages dans la profondeur. &
+\textbf{Bilan provisoire}\par
+La manipulation des solides et de leurs patrons permet de repérer faces, arêtes et sommets, mais il reste à systématiser : les règles élémentaires de la perspective cavalière (face avant en vraie grandeur, arêtes fuyantes à 45\textsuperscript{o} de longueur dessinée moitié de la longueur réelle, arêtes cachées en pointillés) ; l'identification des plans vertical de face, vertical de profil et horizontal ; la représentation du cube, du pavé droit et du prisme.\par
+Organisation retenue : question 1 à la séance 2 ; question 2 à la séance 3 ; évaluation et remédiation à la séance 4. \\
+\hline
+
+% ---------- SÉANCE 2 ----------
+\seance{2}
+\moment{Synthèse : question 1} &
+Faire rappeler le cube manipulable et son patron. Faire dessiner la face avant (carré de 4 cm) en vraie grandeur, placer le sommet arrière caché par une arête fuyante à 45\textsuperscript{o} et mesurer la longueur dessinée de la profondeur, avant de valider la synthèse de la question 1. &
+Présenter le dessin du cube commencé (face avant et sommet arrière) et la longueur dessinée des arêtes fuyantes. &
+\tracetitle{Synthèse : résolution de la question 1}
+Face avant : carré de 4 cm en vraie grandeur. Arête fuyante inclinée à \textbf{45\textsuperscript{o}}, de longueur dessinée \textbf{2 cm} (la moitié des 4 cm réels de profondeur). Le sommet arrière correspondant à $A$ est caché derrière la face avant. \\
+\hline
+
+\moment{Institutionnalisation} &
+Travail individuel ou en petits groupes : observation et manipulation du cube, découverte des règles. Consignes du guide : utiliser les solides déjà étudiés pour faire découvrir les règles élémentaires ; identification d'un plan vertical de face, d'un plan vertical de profil et d'un plan horizontal.
+
+\textbf{Évaluations visées (guide)} : identification des trois plans ; représentation du cube en perspective cavalière. &
+Énoncer les règles élémentaires ; identifier les plans vertical de face, vertical de profil et horizontal sur le cube ; dessiner le cube avec ses arêtes cachées en pointillés. &
+\tracetitle{1) Règles élémentaires de la perspective cavalière et plans}
+
+On choisit une face du solide parallèle au plan de la feuille : c'est la \textbf{face avant}, dessinée en \textbf{vraie grandeur} (longueurs et angles conservés sur cette face). Elle appartient au \textbf{plan vertical de face}.
+
+Les arêtes qui partent vers l'arrière sont les \textbf{arêtes fuyantes} : elles sont \textbf{parallèles entre elles}, inclinées à \textbf{45\textsuperscript{o}} sur l'horizontale (convention de la classe), et leur longueur dessinée est la \textbf{moitié} de leur longueur réelle. Les sommets arrière s'obtiennent en décalant chaque sommet de la face avant du même vecteur fuyant (translation).
+
+Les arêtes \textbf{cachées} (derrière le solide) sont dessinées en \textbf{pointillés} ; les autres en traits pleins. Sur le cube : la face de droite appartient au \textbf{plan vertical de profil} et la face du dessus au \textbf{plan horizontal} ; toutes deux sont représentées par des parallélogrammes (pas en vraie grandeur, sauf les longueurs le long des fuyantes réduites de moitié).
+
+\figCubePerspective \\
+\hline
+
+\moment{Exercice d'application} &
+Proposer la longueur dessinée pour un autre cube et l'identification des plans, circuler, vérifier les angles au rapporteur et les pointillés, puis corriger collectivement. &
+Calculer la longueur dessinée des arêtes fuyantes d'un cube de côté 6 cm ; identifier les trois plans sur la figure. &
+\exo{Exercice d'application}
+\begin{enumerate}[label=\arabic*),leftmargin=*,nosep]
+\item Un cube a un côté de 6 cm. Quelle est la longueur dessinée de ses arêtes fuyantes ? À quel angle sont-elles inclinées ?
+\item Sur la figure du cube, nommer le plan de la face avant, celui de la face de droite et celui de la face du dessus.
+\end{enumerate}
+\resol{Résolution}
+1) Longueur dessinée : $6\div2=3$ cm, à 45\textsuperscript{o} sur l'horizontale.
+
+2) Face avant : plan vertical de face (vraie grandeur) ; face de droite : plan vertical de profil ; face du dessus : plan horizontal. \\
+\hline
+
+\moment{Exercice de maison} &
+Donner les règles à énoncer à domicile, sans figure. &
+Énoncer les règles élémentaires de la perspective cavalière. &
+\exo{Exercice de maison}
+Énoncer, en phrases complètes, les quatre règles élémentaires de la perspective cavalière utilisées en classe (face avant, arêtes fuyantes, longueur dessinée, arêtes cachées).
+\resol{Résolution}
+1) La face avant, parallèle à la feuille, est dessinée en vraie grandeur. 2) Les arêtes fuyantes sont parallèles entre elles et inclinées à 45\textsuperscript{o}. 3) Leur longueur dessinée est la moitié de leur longueur réelle. 4) Les arêtes cachées sont dessinées en pointillés. \\
+\hline
+
+% ---------- SÉANCE 3 ----------
+\seance{3}
+\moment{Synthèse : question 2} &
+Faire rappeler le pavé droit et le prisme manipulables (et leurs patrons construits). Faire dessiner leurs faces avant en vraie grandeur (rectangle $6\times3$ ; triangle de base 6 cm et de hauteur 4 cm), puis translater les sommets par le vecteur fuyant de la profondeur 4 cm, avant de valider la synthèse de la question 2. &
+Présenter les représentations commencées du pavé droit et du prisme, avec le sommet caché repéré. &
+\tracetitle{Synthèse : résolution de la question 2}
+Pavé droit : rectangle avant $6$ cm $\times$ $3$ cm en vraie grandeur, profondeur dessinée $4\div2=2$ cm à 45\textsuperscript{o}. Prisme : triangle avant de base 6 cm et de hauteur 4 cm, même décalage de profondeur (2 cm dessinés à 45\textsuperscript{o}). Dans les deux dessins, les trois arêtes issues du sommet arrière caché sont en pointillés. \\
+\hline
+
+\moment{Institutionnalisation} &
+Travail individuel : construction du solide à partir de son patron, puis représentation personnelle en perspective cavalière. Consigne du guide : veiller à ce que chaque apprenant représente personnellement un solide en perspective cavalière.
+
+\textbf{Évaluations visées (guide)} : représentation du pavé droit et du prisme en perspective cavalière ; identification des arêtes cachées. &
+Représenter un pavé droit et un prisme droit en translatant leur face avant (rectangle ou triangle) par le vecteur fuyant ; pointiller les arêtes cachées issues du sommet caché. &
+\tracetitle{2) Représenter le pavé droit et le prisme droit}
+
+\textbf{Méthode générale.} 1) Dessiner la face avant en vraie grandeur. 2) Décaler chaque sommet de cette face du vecteur fuyant : inclinaison 45\textsuperscript{o}, longueur dessinée égale à la moitié de la profondeur réelle. 3) Joindre les sommets correspondants (face arrière et faces latérales). 4) Mettre en pointillés les arêtes cachées, qui concourent au sommet arrière caché.
+
+\textbf{Pavé droit} ($6$ cm de longueur, $4$ cm de profondeur, $3$ cm de hauteur) : face avant rectangle $6\times3$ ; fuyantes dessinées de $4\div2=2$ cm à 45\textsuperscript{o} ; les faces latérales sont des parallélogrammes.
+
+\textbf{Prisme droit à base triangulaire} (base du triangle 6 cm, hauteur du triangle 4 cm, profondeur 4 cm) : face avant triangulaire en vraie grandeur ; même translation des trois sommets ; les faces latérales sont des rectangles représentés par des parallélogrammes.
+
+\figPavePerspective
+
+\figPrismePerspective \\
+\hline
+
+\moment{Exercice d'application} &
+Proposer les longueurs dessinées pour deux autres solides, circuler, vérifier les décalages et les pointillés, puis corriger collectivement. &
+Calculer les longueurs dessinées des arêtes fuyantes d'un pavé droit et d'un prisme de profondeurs données ; identifier le sommet caché. &
+\exo{Exercice d'application}
+\begin{enumerate}[label=\arabic*),leftmargin=*,nosep]
+\item Un pavé droit a pour profondeur réelle 6 cm. Quelle longueur dessine-t-on pour ses arêtes fuyantes ?
+\item Un prisme droit a pour profondeur réelle 5 cm. Même question. Où se trouve le sommet arrière caché sur le dessin ?
+\end{enumerate}
+\resol{Résolution}
+1) $6\div2=3$ cm à 45\textsuperscript{o}.
+
+2) $5\div2=2{,}5$ cm à 45\textsuperscript{o}. Le sommet arrière caché est le translaté du sommet avant correspondant, situé derrière la face avant ; les trois arêtes qui y concourent sont en pointillés. \\
+\hline
+
+\moment{Exercice de maison} &
+Donner le programme de construction à domicile et exiger les étapes numérotées, avec le tracé à réaliser sur copie. &
+Énoncer le programme de construction du prisme droit en perspective cavalière. &
+\exo{Exercice de maison}
+Énoncer, en étapes numérotées, le programme de représentation en perspective cavalière du prisme droit à base triangulaire de la situation (base 6 cm, hauteur 4 cm, profondeur 4 cm).
+\resol{Résolution}
+1) Dessiner le triangle avant en vraie grandeur (base 6 cm, hauteur 4 cm). 2) Décaler chaque sommet de 2 cm à 45\textsuperscript{o} (profondeur dessinée). 3) Joindre les sommets correspondants. 4) Mettre en pointillés les trois arêtes issues du sommet arrière caché. \\
+\hline
+
+% ---------- SÉANCE 4 ----------
+\seance{4}
+\moment{Évaluation et remédiation} &
+Faire rappeler les règles élémentaires (face avant en vraie grandeur, fuyantes à 45\textsuperscript{o} de longueur moitié, cachées en pointillés), les trois plans et la méthode de translation des sommets. Soumettre l'évaluation ci-contre (35 min), ramasser les copies, corriger collectivement les points sensibles, puis proposer les exercices de remédiation (20 min) selon les difficultés observées. &
+Composer individuellement, puis travailler les remédiations nécessaires selon les difficultés rencontrées et représenter personnellement un solide. &
+\tracetitle{Résolution de l'évaluation et des remédiations}
+
+\textbf{Exercice 1 :} a) Face avant en vraie grandeur ; fuyantes parallèles à 45\textsuperscript{o} ; longueur dessinée moitié de la longueur réelle ; cachées en pointillés. b) Face avant : plan vertical de face ; face de droite : plan vertical de profil ; face du dessus : plan horizontal.
+
+\textbf{Exercice 2 :} a) Carré avant de 5 cm en vraie grandeur. b) Fuyantes de $5\div2=2{,}5$ cm à 45\textsuperscript{o}$. c) Sommet arrière du sommet avant inférieur gauche, obtenu par translation ; les trois arêtes qui y concourent sont en pointillés.
+
+\textbf{Exercice 3 :} a) Profondeur dessinée $6\div2=3$ cm à 45\textsuperscript{o}$ ; face avant rectangle $4\times3$ cm. b) Profondeur dessinée $2\div2=1$ cm à 45\textsuperscript{o}$ ; face avant triangle de base 5 cm et de hauteur 3 cm. c) Dans les deux cas, les arêtes issues du sommet arrière caché sont en pointillés.
+
+\textbf{Exercice 4 :} a) Profondeur réelle $=2\times1{,}5=3$ cm (fuyante dessinée 1{,}5 cm, moitié de la réelle), inclinée à 45\textsuperscript{o}$. b) Le rectangle avant mesure 6 cm sur 3 cm : le pavé droit a pour dimensions 6 cm (longueur), 3 cm (hauteur) et 3 cm (profondeur).
+
+\textbf{Remédiations :} 1) Face avant en vraie grandeur ; fuyantes à 45\textsuperscript{o}$, moitié de la longueur réelle ; cachées en pointillés.
+
+2) Carré avant en vraie grandeur, sommets décalés de la moitié de la profondeur à 45\textsuperscript{o}$, trois arêtes cachées en pointillés au sommet arrière caché.
+
+3) Pavé : rectangle avant puis translation ; prisme : triangle avant puis même translation ; dans les deux cas, pointiller les arêtes du sommet caché.
+
+4) Face avant : plan vertical de face ; face latérale verticale : plan vertical de profil ; face du dessus : plan horizontal. Profondeur réelle : double de la longueur dessinée de la fuyante.
+
+Remédiations attendues : toujours commencer par la face avant en vraie grandeur ; décaler tous les sommets du même vecteur fuyant (45\textsuperscript{o}$, moitié de la profondeur) ; repérer le sommet arrière caché et mettre en pointillés les trois arêtes qui y concourent ; identifier le plan de chaque face représentée (face, profil, horizontal). \\
+\hline
+
+\moment{Évaluation (35 min) et remédiation (20 min)} &
+Surveiller l'évaluation, corriger les points sensibles et organiser ensuite le travail de remédiation en fonction des erreurs observées. &
+Traiter d'abord l'évaluation (représentations personnelles sur copie), puis les exercices de remédiation qui correspondent aux difficultés rencontrées. &
+\tracetitle{Évaluation (35 min)}
+
+\textbf{Exercice 1 (5 pts)}\par
+\begin{enumerate}[label=\arabic*),leftmargin=*,nosep]
+\item Énoncer les règles élémentaires de la perspective cavalière utilisées en classe.
+\item Sur un cube représenté en perspective cavalière, nommer le plan de la face avant, celui de la face de droite et celui de la face du dessus.
+\end{enumerate}
+
+\textbf{Exercice 2 (5 pts)}\par
+\begin{enumerate}[label=\arabic*),leftmargin=*,nosep]
+\item Dessiner, sur ta copie, la face avant d'un cube de côté 5 cm en perspective cavalière.
+\item Placer les sommets arrière et calculer la longueur dessinée des arêtes fuyantes.
+\item Indiquer le sommet arrière caché et les arêtes à mettre en pointillés.
+\end{enumerate}
+
+\textbf{Exercice 3 (5 pts)}\par
+\begin{enumerate}[label=\arabic*),leftmargin=*,nosep]
+\item Pour un pavé droit de face avant $4$ cm $\times$ $3$ cm et de profondeur 6 cm : calculer la longueur dessinée des arêtes fuyantes et dessiner le solide.
+\item Pour un prisme droit de base triangulaire (base 5 cm, hauteur 3 cm) et de profondeur 2 cm : calculer la longueur dessinée des arêtes fuyantes et dessiner le solide.
+\item Dans chaque dessin, quelles arêtes sont en pointillés ?
+\end{enumerate}
+
+\textbf{Exercice 4 (5 pts)}\par
+\begin{enumerate}[label=\arabic*),leftmargin=*,nosep]
+\item Sur un dessin en perspective cavalière, une arête fuyante mesure 1{,}5 cm sur le papier. Calculer sa longueur réelle et préciser son inclinaison.
+\item Le rectangle avant d'un pavé droit mesure 6 cm sur 3 cm et ses arêtes fuyantes sont dessinées sur 1{,}5 cm : quelles sont les dimensions réelles du pavé ?
+\end{enumerate}
+
+\medskip
+\tracetitle{Exercices de remédiation (20 min)}
+\begin{enumerate}[label=\arabic*),leftmargin=*,nosep]
+\item Énoncer les règles élémentaires de la perspective cavalière (face avant, fuyantes, longueur dessinée, cachées).
+\item Décrire le programme de représentation d'un cube en perspective cavalière (face avant, décalage des sommets, pointillés).
+\item Décrire de même la représentation d'un pavé droit de dimensions $5\times4\times2$ cm et d'un prisme droit de profondeur 4 cm.
+\item Sur le dessin d'un cube, identifier le plan vertical de face, le plan vertical de profil et le plan horizontal. Une fuyante dessinée mesure 2 cm : quelle est sa longueur réelle ?
+\end{enumerate}
+
+\medskip
+Observation : \dotfill
+
+\dotfill
+
+\dotfill \\
+\hline
+
+\end{longtable}
+\end{document}
