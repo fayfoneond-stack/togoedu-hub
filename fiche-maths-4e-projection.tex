@@ -1,0 +1,499 @@
+% Fiche pédagogique de mathématiques — Classe de 4e
+% Leçon : Projection — FICHE N°12, LEÇON 12 (Applications du plan, classe de 4e)
+% À coller / téléverser dans Overleaf (pdfLaTeX).
+% Tous les calculs des exercices, de l'évaluation et des remédiations ont été vérifiés.
+% Toutes les représentations demandées sont dessinées (TikZ).
+
+\documentclass[11pt]{article}
+
+\usepackage[a4paper,landscape,left=1cm,right=1cm,top=1.15cm,bottom=1.25cm,
+  headheight=0.65cm,headsep=0.35cm,footskip=0.85cm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage[french]{babel}
+\usepackage{mathptmx}
+\usepackage[table]{xcolor}
+\usepackage{array,tabularx,longtable}
+\usepackage{amsmath,amssymb}
+\usepackage{enumitem}
+\usepackage{fancyhdr}
+\usepackage{tikz}
+\usepackage{eso-pic}
+
+\definecolor{dkblue}{HTML}{1F4E78}
+\definecolor{dkred}{HTML}{C00000}
+\definecolor{lightgreen}{HTML}{E2EFDA}
+\definecolor{lightyellow}{HTML}{FFF2CC}
+\definecolor{cellgray}{HTML}{F2F2F2}
+\definecolor{peach}{HTML}{FCE4D6}
+\definecolor{seancefill}{HTML}{E6E6FF}
+\definecolor{watermark}{HTML}{E8E8E8}
+
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{2.5pt}
+\setlength{\tabcolsep}{4.5pt}
+\renewcommand{\arraystretch}{1.14}
+
+% Filigrane « KODJONE », comme sur la fiche témoin.
+\AddToShipoutPictureBG{%
+  \begin{tikzpicture}[remember picture,overlay]
+    \node[rotate=-32,text=watermark,opacity=0.65,
+      font=\fontsize{104}{104}\selectfont\bfseries]
+      at (current page.center) {KODJONE};
+  \end{tikzpicture}%
+}
+
+% En-tête et pied de page
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[C]{\textbf{\color{dkblue}\underline{FICHE PEDAGOGIQUE DE MATHEMATIQUES}}}
+\fancyfoot[R]{%
+  \begin{tikzpicture}[baseline=-0.75ex]
+    \node[draw=black,fill=peach,circle,inner sep=1.1pt]{\thepage};
+  \end{tikzpicture}\quad
+  \textit{\textbf{Maths 4\textsuperscript{e}}}%
+}
+\renewcommand{\headrulewidth}{0pt}
+\renewcommand{\footrulewidth}{0pt}
+
+% Commandes de mise en forme reprises de la fiche témoin
+\newcommand{\seance}[1]{%
+  \tikz[baseline=(n.base)]{%
+    \node[draw=dkblue,fill=seancefill,rounded corners=2pt,inner sep=2.5pt](n)
+      {\textbf{\color{dkblue}SEANCE #1}};}\par\vspace{2pt}%
+}
+\newcommand{\moment}[1]{{\color{dkblue}\textbf{#1}}\par}
+\newcommand{\tracetitle}[1]{{\color{dkred}\textbf{#1}}\par\vspace{1pt}}
+\newcommand{\exo}[1]{{\color{dkred}\textbf{\underline{#1}}}\par\vspace{1pt}}
+\newcommand{\resol}[1]{{\color{dkred}\textbf{#1}}\par\vspace{1pt}}
+\newcommand{\labelred}[1]{\textbf{\color{dkred}\underline{#1}}}
+\newcommand{\labelblack}[1]{\textbf{\underline{#1}}}
+\newcommand{\R}{$\mathbb{R}$}
+
+% --- Figures de la leçon Projection (4e) ---
+\newcommand{\figProjectionPoints}{%
+\begin{center}
+\begin{tikzpicture}[font=\footnotesize]
+\draw[very thick] (-0.5,0) -- (5.8,0);
+\coordinate (A) at (0.8,3.0);
+\coordinate (B) at (2.6,3.9);
+\coordinate (C) at (4.4,2.5);
+\draw[dashed] (A) -- (0.8,0);
+\draw[dashed] (B) -- (2.6,0);
+\draw[dashed] (C) -- (4.4,0);
+\foreach \X/\Y in {(0.8,3.0)/(0.8,0),(2.6,3.9)/(2.6,0),(4.4,2.5)/(4.4,0)} {\fill \X circle (2.2pt); \fill \Y circle (2.2pt);}
+\draw[<->,dashed,thick] (5.5,4.3) -- (5.5,0.3);
+\node[anchor=west] at (5.9,0) {$(d)$ axe};
+\node[rotate=90] at (5.85,2.3) {direction};
+\node[anchor=south east] at (A) {$A$};
+\node[anchor=south east] at (B) {$B$};
+\node[anchor=south east] at (C) {$C$};
+\node[anchor=north] at (0.8,-0.08) {$A'$};
+\node[anchor=north] at (2.6,-0.08) {$B'$};
+\node[anchor=north] at (4.4,-0.08) {$C'$};
+\end{tikzpicture}
+\end{center}}
+
+\newcommand{\figProjectionSegmentMilieu}{%
+\begin{center}
+\begin{tikzpicture}[font=\footnotesize]
+\draw[very thick] (-0.5,0) -- (6.5,0);
+\coordinate (A) at (1,3.6);
+\coordinate (B) at (4.8,2.2);
+\coordinate (I) at (2.9,2.9);
+\draw[very thick] (A) -- (B);
+\draw[very thick,red!75!black] (1,0) -- (4.8,0);
+\draw[dashed] (A) -- (1,0);
+\draw[dashed] (B) -- (4.8,0);
+\draw[dashed,blue!75!black] (I) -- (2.9,0);
+\draw (1,0.28) -- (1.28,0.28) -- (1.28,0);
+\draw (4.52,0.28) -- (4.8,0.28) -- (4.8,0);
+\fill (A) circle (2.2pt);
+\fill (B) circle (2.2pt);
+\fill (I) circle (2.2pt);
+\fill (1,0) circle (2.2pt);
+\fill (4.8,0) circle (2.2pt);
+\fill[blue!75!black] (2.9,0) circle (2.2pt);
+\node[anchor=south east] at (A) {$A$};
+\node[anchor=south west] at (B) {$B$};
+\node[anchor=south east] at (I) {$I$ milieu};
+\node[anchor=north] at (1,-0.08) {$A'$};
+\node[anchor=north] at (4.8,-0.08) {$B'$};
+\node[anchor=north,blue!75!black] at (2.9,-0.08) {$I'$};
+\node[anchor=west] at (6.6,0) {$(d)$};
+\end{tikzpicture}
+\end{center}}
+
+\newcommand{\figPartageSegment}{%
+\begin{center}
+\begin{tikzpicture}[font=\footnotesize]
+\coordinate (A) at (0,3);
+\coordinate (B) at (6,3);
+\draw[very thick] (A) -- (4,-2);
+\draw[very thick] (A) -- (B);
+\draw[very thick,blue!75!black] (3.2,-1) -- (6.4,3.6);
+\draw[very thick,red!75!black] (0.31,1.30) -- (1.29,2.70);
+\draw[very thick,red!75!black] (1.11,0.30) -- (2.09,1.70);
+\draw[very thick,red!75!black] (1.91,-0.70) -- (2.89,0.70);
+\foreach \X in {(0.8,2),(1.6,1),(2.4,0),(3.2,-1)} {\fill \X circle (2.2pt);}
+\foreach \X in {(1.5,3),(3,3),(4.5,3)} {\fill[red!75!black] \X circle (2.2pt);}
+\fill (A) circle (2.2pt);
+\fill (B) circle (2.2pt);
+\node[anchor=east] at (-0.12,3) {$A$};
+\node[anchor=west] at (6.12,3) {$B$};
+\node[anchor=west] at (0.95,2.05) {$J_1$};
+\node[anchor=west] at (1.75,1.05) {$J_2$};
+\node[anchor=west] at (2.55,0.05) {$J_3$};
+\node[anchor=west] at (3.35,-1.05) {$J_4$};
+\node[align=center] at (3.1,-2.5) {les parall\`eles \`a $J_4B$ d\'eterminent les points de partage sur $[AB]$};
+\end{tikzpicture}
+\end{center}}
+
+\begin{document}
+\fontsize{9}{11}\selectfont
+% ===== Tableau d'identification =====
+\begin{tabularx}{\textwidth}{|X|X|X|}
+\hline
+\rowcolor{cellgray}
+\labelred{NOM} : KODJONE \quad \labelred{GRADE} : PCEG &
+\labelred{DRE} : PLO &
+\labelred{FICHE N\textsuperscript{o}} : 12 \\
+\hline
+\rowcolor{cellgray}
+\labelred{PRENOM} : Kodjo &
+\labelred{IESG} : Kpalimé &
+\labelred{DISCIPLINE} : MATHS \\
+\hline
+\rowcolor{cellgray}
+\labelred{CONTACT} : 93 15 01 78 &
+\labelred{ETABLISSEMENT} : lycée Kpeta &
+\labelred{CLASSE} : 4\textsuperscript{e} \\
+\hline
+\labelred{EFFECTIF} : \quad \labelred{G} : ...... \qquad \labelred{F} : ...... \qquad \labelred{T} : ...... &
+\labelred{ANNEE SCOLAIRE} : 2026--2027 &
+\labelred{SEMAINE} : ...... \\
+\hline
+\end{tabularx}
+
+\vspace{3pt}
+
+% ===== Informations générales de la leçon =====
+\begin{tabularx}{\textwidth}{|X|}
+\hline
+\labelblack{COMPETENCE TERMINALE 1} : \textit{Résoudre des problèmes faisant appel aux configurations de l'espace et du plan, aux applications du plan, à l'outil vectoriel et à la géométrie analytique.} \\
+\hline
+\labelblack{THEME 3 : APPLICATIONS DU PLAN} \\
+\hline
+\labelblack{LEÇON 12 :}
+\hfill
+\fcolorbox{black}{peach}{\textbf{PROJECTION}}
+\hfill{} \\
+\hline
+\labelblack{NOMBRE DE SEANCES} : 4 \qquad
+\labelblack{DUREE D'UNE SEANCE} : 55 min \\
+\hline
+\labelblack{SUPPORTS DIDACTIQUES PRINCIPAUX} : Énoncé de la situation d'apprentissage ; Programme et guide d'exécution de mathématiques 4\textsuperscript{e} ; CIAM ; CARGO \\
+\hline
+\labelblack{MATERIEL DIDACTIQUE ORDINAIRE} : Ardoise ; cahier d'exercices ; crayon ; gomme \\
+\hline
+\labelblack{MATERIEL DIDACTIQUE ADAPTE} : Papier quadrillé ; équerre ; compas ; règle graduée \\
+\hline
+\labelblack{CONSIGNE POUR LE PROFESSEUR DE SUIVI} : ........................................................................................................................ \\
+\hline
+\labelblack{PREREQUIS} : point, droite, segment et milieu d'un segment (6\textsuperscript{e}/5\textsuperscript{e}) ; droites parallèles et perpendiculaires, constructions à l'équerre (6\textsuperscript{e}/5\textsuperscript{e}) ; propriété des parallèles interceptant des segments égaux (5\textsuperscript{e}/4\textsuperscript{e}) ; mesures de segments au compas et à la règle graduée (6\textsuperscript{e}). \\
+\hline
+\end{tabularx}
+
+\vspace{4pt}
+
+% ===== Tableau Capacités / Contenus (limité à la leçon) =====
+\begin{tabularx}{\textwidth}{|>{\raggedright\arraybackslash}p{0.24\textwidth}|X|}
+\hline
+\rowcolor{lightyellow}
+\multicolumn{1}{|c|}{\textbf{Capacités}} &
+\multicolumn{1}{c|}{\textbf{Contenus}} \\
+\hline
+Reconnaître et identifier une application du plan &
+Projection : présentation et vocabulaire (projeté, axe, direction) ; tableaux de correspondance. \\
+\hline
+Construire &
+Image d'un segment par une projection ; projeté du milieu ; partage d'un segment en segments de même longueur. \\
+\hline
+Justifier &
+Nature d'un point : le projeté du milieu d'un segment est le milieu du segment projeté (déductogrammes). \\
+\hline
+\end{tabularx}
+
+\vspace{4pt}
+
+{\color{dkred}\textbf{\underline{Stratégie pédagogique}}} : Observation et manipulation en petits groupes ; faire observer la correspondance qui lie un point à son projeté et la matérialiser par le tableau de correspondance ; méthode démonstrative et travail individuel pour les constructions (image d'un segment, projeté du milieu, partage d'un segment), en travaillant à la maîtrise des instruments de géométrie ; utilisation des définitions et propriétés pour justifier la nature d'un point (milieu), avec des déductogrammes.
+
+\vspace{3pt}
+
+% ===== Grand tableau didactique =====
+\fontsize{9}{11}\selectfont
+\renewcommand{\arraystretch}{1.13}
+\setlength{\LTpost}{0pt}
+\begin{longtable}{
+  |p{0.130\textwidth}
+  |p{0.200\textwidth}
+  |p{0.200\textwidth}
+  |p{0.425\textwidth}|}
+\hline
+\multicolumn{1}{|c|}{\cellcolor{lightgreen}{\textbf{\color{dkred}Moment didactique}}} &
+\multicolumn{1}{c|}{\cellcolor{lightgreen}{\textbf{\color{dkred}Activité de l'enseignant}}} &
+\multicolumn{1}{c|}{\cellcolor{lightgreen}{\textbf{\color{dkred}Activité de l'élève}}} &
+\multicolumn{1}{c|}{\cellcolor{lightgreen}{\textbf{\color{dkred}Trace écrite}}} \\
+\hline
+\endfirsthead
+\hline
+\multicolumn{1}{|c|}{\cellcolor{lightgreen}{\textbf{\color{dkred}Moment didactique}}} &
+\multicolumn{1}{c|}{\cellcolor{lightgreen}{\textbf{\color{dkred}Activité de l'enseignant}}} &
+\multicolumn{1}{c|}{\cellcolor{lightgreen}{\textbf{\color{dkred}Activité de l'élève}}} &
+\multicolumn{1}{c|}{\cellcolor{lightgreen}{\textbf{\color{dkred}Trace écrite}}} \\
+\hline
+\endhead
+
+% ---------- SÉANCE 1 ----------
+\seance{1}
+\moment{Prérequis (5 min)} &
+\exo{Exercice} : a) Placer un segment $[AB]$ de 8 cm et son milieu $I$ ; quelle est la longueur $AI$ ? b) Tracer, par deux points donnés au-dessus d'une droite $(d)$, les perpendiculaires à $(d)$. c) Deux parallèles coupent deux droites en interceptant des segments égaux sur l'une : que peut-on dire des segments interceptés sur l'autre ? &
+\resol{Résolution} : a) $I$ est le milieu de $[AB]$, donc $AI=IB=4$ cm. b) Perpendiculaires auxiliaires tracées à l'équerre. c) Ils sont aussi égaux (propriété des parallèles). &
+Rappel des classes antérieures : segment et milieu (6\textsuperscript{e}/5\textsuperscript{e}) ; perpendiculaires et parallèles à l'équerre (6\textsuperscript{e}/5\textsuperscript{e}) ; parallèles interceptant des segments égaux (5\textsuperscript{e}/4\textsuperscript{e}) ; report de longueurs au compas (6\textsuperscript{e}). \\
+\hline
+
+\moment{Présentation de la situation problème (5 min)} &
+Présenter la situation, puis la lire à haute voix en insistant sur le bord du préau (axe) et la direction des colonnes. Consignes du guide : observation et manipulation en petits groupes ; faire observer la correspondance qui lie un point à son projeté. &
+Lire la situation et repérer les éléments : un axe (le bord du préau), une direction (celle des colonnes), des points et leurs projetés. &
+\tracetitle{Situation d'apprentissage}
+Sur le plan de la cour, le bord du préau est une droite $(d)$ tracée en bas du plan. En suivant la direction des colonnes du préau, on veut associer à chaque point du plan son projeté sur $(d)$, puis construire l'image d'un segment, le projeté de son milieu, et partager un tuteur de 12 m en quatre parties égales.
+
+\textbf{Question 1.} Identifier l'axe et la direction de la projection sur le plan et compléter le tableau de correspondance de trois points.
+
+\textbf{Question 2.} Construire l'image d'un segment $[AB]$ et le projeté de son milieu $I$ : que peut-on dire de $I'$ ? Puis décrire le partage du tuteur de 12 m en quatre parties égales et le justifier. \\
+\hline
+
+\moment{Appropriation et organisation du travail (5 min)} &
+Faire expliquer les mots : projection, projeté d'un point, axe, direction, projetantes, tableau de correspondance, image d'un segment, partage en segments égaux ; puis répondre aux questions de compréhension. &
+Poser des questions de compréhension ; repérer les tâches (identifier axe et direction, construire des projetés, partager un segment). &
+Vocabulaire à construire : projeté, axe et direction d'une projection, tableau de correspondance ; image d'un segment ; projeté du milieu (propriété du milieu conservé) ; partage d'un segment en parts égales par des parallèles. \\
+\hline
+
+\moment{Travail individuel (5 min)} &
+Donner la situation aux élèves et les laisser chercher seuls, sans aide immédiate. &
+Chercher individuellement un début de résolution (projetés tracés, tableau commencé). &
+Recherches individuelles des élèves. \\
+\hline
+
+\moment{Travail en groupe (15 min)} &
+Distribuer papier quadrillé, équerres et compas. Circuler, observer les projetés tracés, les tableaux complétés et les essais de partage. &
+Manipuler en petits groupes ; chercher des réponses aux deux questions et préparer une présentation. &
+Plans des groupes, projetés tracés, tableaux de correspondance, essais de partage. \\
+\hline
+
+\moment{Mise en commun des premières recherches (20 min)} &
+Faire présenter les plans tracés, relever les accords et les difficultés, puis organiser la suite : la question 1 sera résolue et institutionnalisée à la séance 2, la question 2 à la séance 3 ; la séance 4 sera consacrée à l'évaluation et à la remédiation. &
+Présenter les projetés construits, le tableau de correspondance, le projeté du milieu et un essai de partage ; comparer les méthodes. &
+\textbf{Bilan provisoire}\par
+À chaque point du plan correspond un projeté sur l'axe, obtenu en suivant la direction donnée ; la correspondance se lit dans un tableau. L'image d'un segment est le segment joignant les projetés de ses extrémités, et le projeté du milieu semble être le milieu du segment image : il reste à systématiser ces constructions et leurs justifications, puis à les utiliser pour partager un segment en parts égales au moyen de parallèles.\par
+Organisation retenue : question 1 à la séance 2 ; question 2 à la séance 3 ; évaluation et remédiation à la séance 4. \\
+\hline
+
+% ---------- SÉANCE 2 ----------
+\seance{2}
+\moment{Synthèse : question 1} &
+Faire rappeler le plan de la situation. Faire identifier l'axe (bord du préau) et la direction (colonnes), puis compléter le tableau de correspondance des trois points. &
+Présenter l'axe $(d)$, la direction (verticale) et le tableau point/projeté complété. &
+\tracetitle{Synthèse : résolution de la question 1}
+L'\textbf{axe} est la droite $(d)$ du bord du préau ; la \textbf{direction} est celle des colonnes (verticale). Les projetés sont les pieds des perpendiculaires à $(d)$ : c'est une \textbf{projection orthogonale} sur $(d)$.
+
+\begin{center}
+\begin{tabular}{|c|c|c|c|}
+\hline
+point & $A$ & $B$ & $C$ \\
+\hline
+projet\'e & $A'$ & $B'$ & $C'$ \\
+\hline
+\end{tabular}
+\end{center} \\
+\hline
+
+\moment{Institutionnalisation} &
+Observation et manipulation en petits groupes. Consigne du guide : faire observer la correspondance qui lie un point à son projeté ; matérialiser une projection par le tableau de correspondance.
+
+\textbf{Évaluations visées (guide)} : reconnaissance d'une projection ; identification des éléments caractéristiques (axe, direction). &
+Reconnaître une projection et identifier ses éléments caractéristiques (axe support des projetés, direction des projetantes) ; lire et compléter un tableau de correspondance point/projeté ; distinguer la projection orthogonale (direction perpendiculaire à l'axe). &
+\tracetitle{1) Notion de projection : projeté, axe, direction, tableau de correspondance}
+
+Une \textbf{projection} sur un \textbf{axe} $(d)$ (une droite), \textbf{parallèlement à une direction donnée} (une droite $\delta$), associe à chaque point $M$ du plan un point $M'$, son \textbf{projeté} sur $(d)$ : on trace par $M$ la parallèle à $\delta$ (la \textbf{projetante}) ; son intersection avec $(d)$ est $M'$. Un point de $(d)$ est son propre projeté.
+
+Les \textbf{éléments caractéristiques} d'une projection sont l'\textbf{axe} $(d)$ et la \textbf{direction} $\delta$ : toutes les projetantes sont \textbf{parallèles} entre elles (à la direction donnée). Si la direction est \textbf{perpendiculaire} à l'axe, la projection est dite \textbf{orthogonale} (les projetantes sont les perpendiculaires à l'axe passant par les points).
+
+Le \textbf{tableau de correspondance} matérialise l'association point $\to$ projeté :
+
+\begin{center}
+\begin{tabular}{|c|c|c|c|}
+\hline
+point & $A$ & $B$ & $C$ \\
+\hline
+projet\'e sur $(d)$ & $A'$ & $B'$ & $C'$ \\
+\hline
+\end{tabular}
+\end{center}
+
+\figProjectionPoints \\
+\hline
+
+\moment{Exercice d'application} &
+Proposer un tableau à compléter à partir d'une figure décrite, circuler, vérifier les correspondances, puis corriger collectivement. &
+Compléter le tableau de correspondance d'une projection orthogonale (axe horizontal, trois points et leurs pieds). &
+\exo{Exercice d'application}
+Les points $P$, $Q$, $R$ sont projetés orthogonalement sur l'axe $(d)$ en $P'$, $Q'$, $R'$. Compléter le tableau de correspondance et préciser l'axe et la direction.
+\resol{Résolution}
+Tableau : $P\to P'$, $Q\to Q'$, $R\to R'$ ; axe $(d)$, direction perpendiculaire à $(d)$ (projection orthogonale). \\
+\hline
+
+\moment{Exercice de maison} &
+Donner une identification à domicile (projection oblique), avec l'axe et la direction à nommer. &
+Identifier l'axe et la direction d'une projection dont les projetantes sont obliques, et dire si elle est orthogonale. &
+\exo{Exercice de maison}
+Sur une figure, les projetantes de trois points sur une droite $(d)$ sont toutes parallèles à une droite inclinée $\delta$ non perpendiculaire à $(d)$. Identifier l'axe et la direction ; la projection est-elle orthogonale ? Justifier.
+\resol{Résolution}
+Axe $(d)$, direction $\delta$. La projection n'est pas orthogonale, car la direction $\delta$ n'est pas perpendiculaire à l'axe. \\
+\hline
+
+% ---------- SÉANCE 3 ----------
+\seance{3}
+\moment{Synthèse : question 2} &
+Faire rappeler le segment $[AB]$ de la situation et son milieu $I$. Faire construire les projetés $A'$, $B'$, $I'$ et conclure sur la nature de $I'$, puis présenter le partage du tuteur en quatre parties égales. &
+Présenter l'image $[A'B']$, le projeté $I'$ milieu de $[A'B']$, et le programme de partage du segment de 12 m en quatre parts de 3 m. &
+\tracetitle{Synthèse : résolution de la question 2}
+Projetés : $A'$, $B'$ sur l'axe ; image du segment : $[A'B']$. Le projeté $I'$ du milieu $I$ de $[AB]$ est le \textbf{milieu de $[A'B']$} (les parallèles $(AA')$, $(II')$, $(BB')$ interceptent des segments égaux sur $[AB]$, donc aussi sur l'axe).
+
+\textbf{Partage du tuteur de 12 m en quatre parties égales :} depuis une extrémité, reporter quatre segments égaux sur une demi-droite auxiliaire, joindre le quatrième point à l'autre extrémité, puis mener les parallèles à cette droite par les trois points intermédiaires : elles découpent le tuteur en \textbf{quatre parts de 3 m}. \\
+\hline
+
+\moment{Institutionnalisation} &
+Méthode démonstrative ; faire faire (travail individuel). Consigne du guide : construction de l'image par une projection d'un segment et du projeté du milieu ; travailler à la maîtrise des instruments de géométrie ; utilisation des définitions et propriétés pour justifier la nature d'un point (milieu), avec des déductogrammes.
+
+\textbf{Évaluations visées (guide)} : construction de l'image d'un segment par une projection ; construction du projeté du milieu ; justification de la nature d'un point (milieu d'un segment) ; partage d'un segment en segments de même longueur. &
+Construire l'image $[A'B']$ d'un segment en projetant ses extrémités ; construire le projeté du milieu et justifier qu'il est le milieu du segment image ; partager un segment en $n$ parts égales à l'aide d'une demi-droite auxiliaire et de parallèles, et justifier l'égalité des parts. &
+\tracetitle{2) Image d'un segment et projeté du milieu}
+
+\textbf{Image d'un segment.} L'image du segment $[AB]$ par la projection est le segment $[A'B']$ joignant les projetés des extrémités : construire $A'$ et $B'$ en menant par $A$ et $B$ les parallèles à la direction jusqu'à l'axe, puis tracer $[A'B']$.
+
+\textbf{Projeté du milieu.} Soit $I$ le milieu de $[AB]$ et $I'$ son projeté. Alors $I'$ est le \textbf{milieu de $[A'B']$} : les projetantes $(AA')$, $(II')$, $(BB')$ sont parallèles et interceptent sur $[AB]$ les segments égaux $AI$ et $IB$ ; par la propriété des parallèles, elles interceptent sur l'axe les segments égaux $A'I'$ et $I'B'$.
+
+\textbf{Déductogramme (nature du point $I'$) :} « $I$ milieu de $[AB]$ » $\Rightarrow$ « $AI=IB$ et projetantes parallèles » $\Rightarrow$ propriété des parallèles $\Rightarrow$ « $A'I'=I'B'$ : $I'$ milieu de $[A'B']$ ».
+
+\figProjectionSegmentMilieu
+
+\tracetitle{3) Partage d'un segment en segments de même longueur}
+
+\textbf{Programme de construction (partager $[AB]$ en $n$ parties égales).}
+
+\begin{enumerate}[label=\arabic*),leftmargin=*,nosep]
+\item Tracer une demi-droite d'origine $A$, différente de $(AB)$.
+\item Y reporter $n$ segments égaux consécutifs : $AJ_1=J_1J_2=\dots=J_{n-1}J_n$ (au compas).
+\item Joindre $J_nB$.
+\item Mener les parallèles à $(J_nB)$ passant par $J_1,\dots,J_{n-1}$ ; elles coupent $[AB]$ aux points de partage.
+\end{enumerate}
+
+\textbf{Justification.} Les parallèles menées interceptent sur la demi-droite $n$ segments égaux $AJ_1,\dots$ ; par la propriété des parallèles, elles interceptent sur $[AB]$ des segments \textbf{égaux} : les points obtenus partagent $[AB]$ en $n$ parties de même longueur. Pour $n=2$, on retrouve le projeté du milieu d'un segment. \\
+\hline
+
+\moment{Exercice d'application} &
+Proposer le partage d'un segment en quatre parties, circuler, vérifier le programme et les longueurs, puis corriger collectivement. &
+Partager un segment de 12 cm en quatre parties égales : décrire la construction et calculer la longueur de chaque part. &
+\exo{Exercice d'application}
+Partager un segment $[AB]$ de 12 cm en quatre parties égales. Décrire la construction et calculer la longueur de chaque partie.
+
+\figPartageSegment
+
+\resol{Résolution}
+Construction : demi-droite issue de $A$ avec quatre segments égaux $AJ_1$, $J_1J_2$, $J_2J_3$, $J_3J_4$ ; droite $(J_4B)$ ; parallèles à $(J_4B)$ par $J_1$, $J_2$, $J_3$ coupant $[AB]$ aux points de partage. Chaque part mesure $12\div4=3$ cm (les parallèles interceptent des segments égaux). \\
+\hline
+
+\moment{Exercice de maison} &
+Donner une construction d'image (projection oblique) à domicile, avec le projeté du milieu à tracer. &
+Construire, par une direction oblique donnée, les projetés des extrémités d'un segment et celui de son milieu sur un axe. &
+\exo{Exercice de maison}
+Un segment $[CD]$ est situé au-dessus d'un axe $(d)$. En projetant parallèlement à une direction oblique donnée, construire l'image $[C'D']$ et le projeté du milieu de $[CD]$.
+\resol{Résolution}
+On mène par $C$ et $D$ les parallèles à la direction donnée jusqu'à $(d)$ : on obtient $C'$ et $D'$ ; $[C'D']$ est l'image de $[CD]$. Le projeté du milieu de $[CD]$, construit de même, est le milieu de $[C'D']$. \\
+\hline
+
+% ---------- SÉANCE 4 ----------
+\seance{4}
+\moment{Évaluation et remédiation} &
+Faire rappeler la notion de projection (axe, direction, tableau de correspondance), la construction de l'image d'un segment, le projeté du milieu et sa justification, et le partage d'un segment en parts égales. Soumettre l'évaluation ci-contre (35 min), ramasser les copies, corriger collectivement les points sensibles, puis proposer les exercices de remédiation (20 min) selon les difficultés observées. &
+Composer individuellement, puis travailler les remédiations nécessaires selon les difficultés rencontrées. &
+\tracetitle{Résolution de l'évaluation et des remédiations}
+
+\textbf{Exercice 1 :} a) Axe : la droite $(d)$ horizontale support des projetés ; direction : verticale (perpendiculaire à $(d)$). b) Projection \textbf{orthogonale}, car la direction est perpendiculaire à l'axe. c) Tableau : $A\to A'$, $B\to B'$, $C\to C'$.
+
+\textbf{Exercice 2 :} a) Par $A$, mener la parallèle à la direction donnée jusqu'à l'axe : point $A'$ ; de même par $B$ : point $B'$. b) L'image de $[AB]$ est le segment $[A'B']$ joignant les projetés des extrémités.
+
+\textbf{Exercice 3 :} $I$ milieu de $[AB]$ et projetantes parallèles $\Rightarrow$ propriété des parallèles $\Rightarrow$ $A'I'=I'B'$ : $I'$ est le milieu de $[A'B']$.
+
+\textbf{Exercice 4 :} a) Programme : demi-droite issue de $A$ avec trois segments égaux $AJ_1,J_1J_2,J_2J_3$ ; joindre $J_3B$ ; parallèles à $(J_3B)$ par $J_1$ et $J_2$ coupant $[AB]$ aux points de partage. b) $9\div3=3$ cm par part ; les parallèles interceptent des segments égaux sur $[AB]$ comme sur la demi-droite, donc les trois parts sont égales.
+
+\textbf{Remédiations :} 1) Tableau : $M_1\to M_1'$, $M_2\to M_2'$, $M_3\to M_3'$ ; axe $(d)$ horizontal, direction verticale : projection orthogonale.
+
+2) $A'$ et $B'$ sont les pieds des perpendiculaires à $(d)$ menées par $A$ et $B$ ; l'image de $[AB]$ est $[A'B']$.
+
+3) $I'$ est le milieu de $[A'B']$ (propriété du projeté du milieu) ; $A'B'=8$ cm donc $A'I'=I'B'=4$ cm.
+
+4) Programme en quatre segments égaux sur la demi-droite, parallèles à $J_4B$ ; chaque part vaut $8\div4=2$ cm.
+
+Remédiations attendues : pour identifier, nommer l'axe (support des projetés) et la direction (parallèle des projetantes), puis compléter le tableau point/projeté ; pour construire, mener les parallèles (ou perpendiculaires en projection orthogonale) par les extrémités, puis joindre les projetés ; pour justifier le milieu, enchaîner « $I$ milieu » et « projetantes parallèles » par la propriété des parallèles ; pour partager, reporter des segments égaux au compas sur une demi-droite auxiliaire et mener les parallèles. \\
+\hline
+
+\moment{Évaluation (35 min) et remédiation (20 min)} &
+Surveiller l'évaluation, corriger les points sensibles et organiser ensuite le travail de remédiation en fonction des erreurs observées. &
+Traiter d'abord l'évaluation, puis les exercices de remédiation qui correspondent aux difficultés rencontrées. &
+\tracetitle{Évaluation (35 min)}
+
+\textbf{Exercice 1 (5 pts)}\par
+\begin{enumerate}[label=\arabic*),leftmargin=*,nosep]
+\item Sur une figure, trois points $A$, $B$, $C$ sont au-dessus d'une droite horizontale $(d)$ et leurs projetantes sont verticales. Quel est l'axe de la projection ? Quelle est sa direction ?
+\item La projection est-elle orthogonale ? Justifier.
+\item Compléter le tableau de correspondance des projetés $A'$, $B'$, $C'$ de $A$, $B$, $C$.
+\end{enumerate}
+
+\textbf{Exercice 2 (5 pts)}\par
+\begin{enumerate}[label=\arabic*),leftmargin=*,nosep]
+\item Un segment $[AB]$ est situé au-dessus d'un axe $(d)$ ; la direction de projection est une droite oblique donnée $\delta$. Décrire la construction des projetés $A'$ et $B'$ de $A$ et $B$.
+\item Quelle est l'image du segment $[AB]$ par cette projection ?
+\end{enumerate}
+
+\textbf{Exercice 3 (5 pts)}\par
+\begin{enumerate}[label=\arabic*),leftmargin=*,nosep]
+\item $I$ est le milieu d'un segment $[AB]$ et $I'$ est son projeté sur un axe $(d)$, parallèlement à une direction donnée. Justifier que $I'$ est le milieu du segment image $[A'B']$ (déductogramme ou phrases complètes).
+\end{enumerate}
+
+\textbf{Exercice 4 (5 pts)}\par
+\begin{enumerate}[label=\arabic*),leftmargin=*,nosep]
+\item Décrire la construction permettant de partager un segment $[AB]$ de 9 cm en trois parties égales.
+\item Calculer la longueur de chaque partie et justifier que les trois parties sont égales.
+\end{enumerate}
+
+\medskip
+\tracetitle{Exercices de remédiation (20 min)}
+\begin{enumerate}[label=\arabic*),leftmargin=*,nosep]
+\item Une droite horizontale $(d)$ est l'axe d'une projection de direction verticale. Les points $M_1$, $M_2$, $M_3$ ont pour projetés $M_1'$, $M_2'$, $M_3'$. Compléter le tableau de correspondance et préciser la nature de la projection.
+\item Construire l'image d'un segment $[AB]$, au-dessus d'un axe $(d)$, par la projection orthogonale sur $(d)$.
+\item Un segment $[AB]$ mesure 8 cm et son image $[A'B']$ par une projection a même longueur. $I$ est le milieu de $[AB]$ et $I'$ son projeté. Que peut-on dire de $I'$ sur $[A'B']$ ? Calculer $A'I'$.
+\item Décrire la construction qui partage un segment de 8 cm en quatre parties égales et calculer la longueur de chaque partie.
+\end{enumerate}
+
+\medskip
+Observation : \dotfill
+
+\dotfill
+
+\dotfill \\
+\hline
+
+\end{longtable}
+\end{document}
