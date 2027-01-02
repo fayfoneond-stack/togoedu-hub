@@ -1,0 +1,743 @@
+% Fiche pédagogique de mathématiques — Classe de 4e
+% Leçon : Triangles – Polygones réguliers — FICHE N°5, LEÇON 5 (Configurations du plan, classe de 4e)
+% À coller / téléverser dans Overleaf (pdfLaTeX).
+% Tous les calculs des exercices, de l'évaluation et des remédiations ont été vérifiés.
+% Toutes les représentations demandées sont dessinées (TikZ).
+
+\documentclass[11pt]{article}
+
+\usepackage[a4paper,landscape,left=1cm,right=1cm,top=1.15cm,bottom=1.25cm,
+  headheight=0.65cm,headsep=0.35cm,footskip=0.85cm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage[french]{babel}
+\usepackage{mathptmx}
+\usepackage[table]{xcolor}
+\usepackage{array,tabularx,longtable}
+\usepackage{amsmath,amssymb}
+\usepackage{enumitem}
+\usepackage{fancyhdr}
+\usepackage{tikz}
+\usepackage{eso-pic}
+
+\definecolor{dkblue}{HTML}{1F4E78}
+\definecolor{dkred}{HTML}{C00000}
+\definecolor{lightgreen}{HTML}{E2EFDA}
+\definecolor{lightyellow}{HTML}{FFF2CC}
+\definecolor{cellgray}{HTML}{F2F2F2}
+\definecolor{peach}{HTML}{FCE4D6}
+\definecolor{seancefill}{HTML}{E6E6FF}
+\definecolor{watermark}{HTML}{E8E8E8}
+
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{2.5pt}
+\setlength{\tabcolsep}{4.5pt}
+\renewcommand{\arraystretch}{1.14}
+
+% Filigrane « KODJONE », comme sur la fiche témoin.
+\AddToShipoutPictureBG{%
+  \begin{tikzpicture}[remember picture,overlay]
+    \node[rotate=-32,text=watermark,opacity=0.65,
+      font=\fontsize{104}{104}\selectfont\bfseries]
+      at (current page.center) {KODJONE};
+  \end{tikzpicture}%
+}
+
+% En-tête et pied de page
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[C]{\textbf{\color{dkblue}\underline{FICHE PEDAGOGIQUE DE MATHEMATIQUES}}}
+\fancyfoot[R]{%
+  \begin{tikzpicture}[baseline=-0.75ex]
+    \node[draw=black,fill=peach,circle,inner sep=1.1pt]{\thepage};
+  \end{tikzpicture}\quad
+  \textit{\textbf{Maths 4\textsuperscript{e}}}%
+}
+\renewcommand{\headrulewidth}{0pt}
+\renewcommand{\footrulewidth}{0pt}
+
+% Commandes de mise en forme reprises de la fiche témoin
+\newcommand{\seance}[1]{%
+  \tikz[baseline=(n.base)]{%
+    \node[draw=dkblue,fill=seancefill,rounded corners=2pt,inner sep=2.5pt](n)
+      {\textbf{\color{dkblue}SEANCE #1}};}\par\vspace{2pt}%
+}
+\newcommand{\moment}[1]{{\color{dkblue}\textbf{#1}}\par}
+\newcommand{\tracetitle}[1]{{\color{dkred}\textbf{#1}}\par\vspace{1pt}}
+\newcommand{\exo}[1]{{\color{dkred}\textbf{\underline{#1}}}\par\vspace{1pt}}
+\newcommand{\resol}[1]{{\color{dkred}\textbf{#1}}\par\vspace{1pt}}
+\newcommand{\labelred}[1]{\textbf{\color{dkred}\underline{#1}}}
+\newcommand{\labelblack}[1]{\textbf{\underline{#1}}}
+\newcommand{\R}{$\mathbb{R}$}
+
+% --- Figures de la leçon Triangles - Polygones réguliers (4e) ---
+\newcommand{\figDroiteMilieux}{%
+\begin{center}
+\begin{tikzpicture}[x=0.72cm,y=0.72cm,font=\footnotesize]
+\foreach \i in {0,...,10} {\draw[gray!22] (\i,0) -- (\i,6);}
+\foreach \j in {0,...,6} {\draw[gray!22] (0,\j) -- (10,\j);}
+\draw[very thick,blue!55!black] (5,6) -- (0,0) -- (10,0) -- cycle;
+\draw[very thick,red!70!black] (2.5,3) -- (7.5,3);
+\fill[red!70!black] (2.5,3) circle (2.4pt);
+\fill[red!70!black] (7.5,3) circle (2.4pt);
+\node[above] at (5,6.12) {$A$};
+\node[below left] at (0,0) {$B$};
+\node[below right] at (10,0) {$C$};
+\node[above left] at (2.45,3.05) {$M$};
+\node[above right] at (7.55,3.05) {$N$};
+\node[above] at (5,3.12) {$MN$};
+\node[below] at (5,-0.12) {$BC$};
+\end{tikzpicture}
+\end{center}}
+
+\newcommand{\figCentreCirconscrit}{%
+\begin{center}
+\begin{tikzpicture}[x=0.72cm,y=0.72cm,font=\footnotesize]
+\foreach \i in {0,...,10} {\draw[gray!22] (\i,0) -- (\i,6);}
+\foreach \j in {0,...,6} {\draw[gray!22] (0,\j) -- (10,\j);}
+\draw[blue!55!black] (5,0.92) circle (5.08);
+\draw[very thick,blue!55!black] (5,6) -- (0,0) -- (10,0) -- cycle;
+\draw[dashed,red!70!black] (0,5.08) -- (6.1,0);
+\draw[dashed,red!70!black] (10,5.08) -- (3.9,0);
+\draw[dashed,red!70!black] (5,0) -- (5,6);
+\draw[thin,gray] (5,0.92) -- (0,0);
+\draw[thin,gray] (5,0.92) -- (10,0);
+\fill[red!70!black] (5,0.92) circle (2.5pt);
+\node[above] at (5,6.12) {$A$};
+\node[below left] at (0,0) {$B$};
+\node[below right] at (10,0) {$C$};
+\node[anchor=west] at (5.18,0.92) {$O$};
+\node[anchor=west] at (7.6,5.35) {médiatrices};
+\end{tikzpicture}
+\end{center}}
+
+\newcommand{\figCentreInscrit}{%
+\begin{center}
+\begin{tikzpicture}[x=0.72cm,y=0.72cm,font=\footnotesize]
+\foreach \i in {0,...,10} {\draw[gray!22] (\i,0) -- (\i,6);}
+\foreach \j in {0,...,6} {\draw[gray!22] (0,\j) -- (10,\j);}
+\draw[very thick,blue!55!black] (5,6) -- (0,0) -- (10,0) -- cycle;
+\draw[blue!55!black] (5,2.34) circle (2.34);
+\draw[dashed,red!70!black] (5,6) -- (5,2.34);
+\draw[dashed,red!70!black] (0,0) -- (5,2.34);
+\draw[dashed,red!70!black] (10,0) -- (5,2.34);
+\draw[dashed,gray] (5,2.34) -- (5,0);
+\draw[dashed,gray] (5,2.34) -- (3.2,3.84);
+\draw[dashed,gray] (5,2.34) -- (6.8,3.84);
+\fill[red!70!black] (5,2.34) circle (2.5pt);
+\node[above] at (5,6.12) {$A$};
+\node[below left] at (0,0) {$B$};
+\node[below right] at (10,0) {$C$};
+\node[anchor=west] at (5.18,2.34) {$I$};
+\node[anchor=west] at (7.6,4.3) {bissectrices};
+\end{tikzpicture}
+\end{center}}
+
+\newcommand{\figOrthocentre}{%
+\begin{center}
+\begin{tikzpicture}[x=0.72cm,y=0.72cm,font=\footnotesize]
+\foreach \i in {0,...,10} {\draw[gray!22] (\i,0) -- (\i,6);}
+\foreach \j in {0,...,6} {\draw[gray!22] (0,\j) -- (10,\j);}
+\draw[very thick,blue!55!black] (5,6) -- (0,0) -- (10,0) -- cycle;
+\draw[dashed,red!70!black] (5,6) -- (5,0);
+\draw[dashed,red!70!black] (0,0) -- (5.9,4.92);
+\draw[dashed,red!70!black] (10,0) -- (4.1,4.92);
+\fill[red!70!black] (5,4.17) circle (2.5pt);
+\node[above] at (5,6.12) {$A$};
+\node[below left] at (0,0) {$B$};
+\node[below right] at (10,0) {$C$};
+\node[anchor=west] at (5.18,4.17) {$H$};
+\node[anchor=west] at (7.3,5.3) {hauteurs};
+\end{tikzpicture}
+\end{center}}
+
+\newcommand{\figCentreGravite}{%
+\begin{center}
+\begin{tikzpicture}[x=0.72cm,y=0.72cm,font=\footnotesize]
+\foreach \i in {0,...,10} {\draw[gray!22] (\i,0) -- (\i,6);}
+\foreach \j in {0,...,6} {\draw[gray!22] (0,\j) -- (10,\j);}
+\draw[very thick,blue!55!black] (5,6) -- (0,0) -- (10,0) -- cycle;
+\draw[dashed,red!70!black] (5,6) -- (5,0);
+\draw[dashed,red!70!black] (0,0) -- (7.5,3);
+\draw[dashed,red!70!black] (10,0) -- (2.5,3);
+\fill[blue!55!black] (5,0) circle (2.2pt);
+\fill[blue!55!black] (2.5,3) circle (2.2pt);
+\fill[blue!55!black] (7.5,3) circle (2.2pt);
+\fill[red!70!black] (5,2) circle (2.5pt);
+\node[above] at (5,6.12) {$A$};
+\node[below left] at (0,0) {$B$};
+\node[below right] at (10,0) {$C$};
+\node[anchor=west] at (5.18,2) {$G$};
+\node[anchor=west] at (7.4,5.1) {médianes};
+\end{tikzpicture}
+\end{center}}
+
+\newcommand{\figTriangleRectangle}{%
+\begin{center}
+\begin{tikzpicture}[x=0.72cm,y=0.72cm,font=\footnotesize]
+\foreach \i in {0,...,6} {\draw[gray!22] (\i,0) -- (\i,8);}
+\foreach \j in {0,...,8} {\draw[gray!22] (0,\j) -- (6,\j);}
+\draw[very thick,blue!55!black] (0,0) -- (6,0) -- (0,8) -- cycle;
+\draw[dashed,red!70!black] (0,0) -- (3.84,2.88);
+\draw (0.45,0) -- (0.45,0.45) -- (0,0.45);
+\fill[red!70!black] (3.84,2.88) circle (2.3pt);
+\node[below left] at (0,0) {$A$};
+\node[below right] at (6,0) {$B$};
+\node[above left] at (0,8) {$C$};
+\node[anchor=west] at (3.95,2.95) {$H$};
+\node[below] at (3,-0.12) {$AB=6$ cm};
+\node[anchor=east] at (-0.12,4) {$AC=8$ cm};
+\node[anchor=west] at (3.35,4.3) {$BC=10$ cm};
+\node[anchor=east] at (1.55,1.25) {$AH$};
+\end{tikzpicture}
+\end{center}}
+
+\newcommand{\figPolygonesReguliers}{%
+\begin{center}
+\begin{tikzpicture}[x=0.62cm,y=0.62cm,font=\footnotesize]
+\draw[very thick,blue!55!black] (0,0) -- (3,0) -- (1.5,2.6) -- cycle;
+\node[anchor=north] at (1.5,-0.18) {3 côtés};
+\draw[very thick,green!45!black] (4.2,0.2) rectangle (6.4,2.4);
+\node[anchor=north] at (5.3,-0.18) {4 côtés};
+\draw[very thick,red!70!black] (10.2,1.3) -- (9.55,2.43) -- (8.25,2.43) -- (7.6,1.3) -- (8.25,0.17) -- (9.55,0.17) -- cycle;
+\fill[red!70!black] (8.9,1.3) circle (2pt);
+\node[anchor=north] at (8.9,-0.18) {6 côtés};
+\draw[very thick,purple!70!black] (13.4,1.8) -- (12.7,2.5) -- (11.7,2.5) -- (11,1.8) -- (11,0.8) -- (11.7,0.1) -- (12.7,0.1) -- (13.4,0.8) -- cycle;
+\fill[purple!70!black] (12.2,1.3) circle (2pt);
+\node[anchor=north] at (12.2,-0.18) {8 côtés};
+\end{tikzpicture}
+\end{center}}
+
+\begin{document}
+\fontsize{9}{11}\selectfont
+% ===== Tableau d'identification =====
+\begin{tabularx}{\textwidth}{|X|X|X|}
+\hline
+\rowcolor{cellgray}
+\labelred{NOM} : KODJONE \quad \labelred{GRADE} : PCEG &
+\labelred{DRE} : PLO &
+\labelred{FICHE N\textsuperscript{o}} : 5 \\
+\hline
+\rowcolor{cellgray}
+\labelred{PRENOM} : Kodjo &
+\labelred{IESG} : Kpalimé &
+\labelred{DISCIPLINE} : MATHS \\
+\hline
+\rowcolor{cellgray}
+\labelred{CONTACT} : 93 15 01 78 &
+\labelred{ETABLISSEMENT} : lycée Kpeta &
+\labelred{CLASSE} : 4\textsuperscript{e} \\
+\hline
+\labelred{EFFECTIF} : \quad \labelred{G} : ...... \qquad \labelred{F} : ...... \qquad \labelred{T} : ...... &
+\labelred{ANNEE SCOLAIRE} : 2026--2027 &
+\labelred{SEMAINE} : ...... \\
+\hline
+\end{tabularx}
+
+\vspace{3pt}
+
+% ===== Informations générales de la leçon =====
+\begin{tabularx}{\textwidth}{|X|}
+\hline
+\labelblack{COMPETENCE TERMINALE 1} : \textit{Résoudre des problèmes faisant appel aux configurations de l'espace et du plan, aux applications du plan, à l'outil vectoriel et à la géométrie analytique.} \\
+\hline
+\labelblack{THEME 2 : CONFIGURATIONS DU PLAN} \\
+\hline
+\labelblack{LEÇON 5 :}
+\hfill
+\fcolorbox{black}{peach}{\textbf{TRIANGLES - POLYGONES REGULIERS}}
+\hfill{} \\
+\hline
+\labelblack{NOMBRE DE SEANCES} : 8 \qquad
+\labelblack{DUREE D'UNE SEANCE} : 55 min \\
+\hline
+\labelblack{SUPPORTS DIDACTIQUES PRINCIPAUX} : Énoncé de la situation d'apprentissage ; Programme et guide d'exécution de mathématiques 4\textsuperscript{e} ; CIAM ; CARGO \\
+\hline
+\labelblack{MATERIEL DIDACTIQUE ORDINAIRE} : Ardoise ; cahier d'exercices ; crayon ; gomme \\
+\hline
+\labelblack{MATERIEL DIDACTIQUE ADAPTE} : Papier quadrillé ; règle graduée ; équerre ; compas \\
+\hline
+\labelblack{CONSIGNE POUR LE PROFESSEUR DE SUIVI} : ........................................................................................................................ \\
+\hline
+\labelblack{PREREQUIS} : triangle isocèle, triangle équilatéral, triangle rectangle et vocabulaire (6\textsuperscript{e}/5\textsuperscript{e}) ; médiatrice d'un segment, bissectrice d'un angle (5\textsuperscript{e} et Leçon 3) ; hauteur et médiane d'un triangle (5\textsuperscript{e}) ; parallélisme de deux droites (5\textsuperscript{e}) ; aire d'un triangle : (base $\times$ hauteur)/2 (6\textsuperscript{e}/5\textsuperscript{e}) ; symétrie orthogonale et symétrie centrale : axes et centre (Leçon 1). \\
+\hline
+\end{tabularx}
+
+\vspace{4pt}
+
+% ===== Tableau Capacités / Contenus (limité à la leçon) =====
+\begin{tabularx}{\textwidth}{|>{\raggedright\arraybackslash}p{0.24\textwidth}|X|}
+\hline
+\rowcolor{lightyellow}
+\multicolumn{1}{|c|}{\textbf{Capacités}} &
+\multicolumn{1}{c|}{\textbf{Contenus}} \\
+\hline
+Reconnaître / Identifier &
+Droite des milieux (directe et réciproque) ; médiatrices et cercle circonscrit, bissectrices et cercle inscrit, hauteurs et orthocentre, médianes et centre de gravité ; polygones réguliers (triangle équilatéral, hexagone, carré, octogone). \\
+\hline
+Construire / Reproduire &
+Droite des milieux ; droites et points particuliers d'un triangle ; polygones réguliers et éléments de symétrie (axe, centre). \\
+\hline
+Calculer &
+Distance entre les milieux de deux côtés ; longueur d'un segment ; côtés d'un triangle rectangle (théorème de Pythagore, propriété métrique de l'aire). \\
+\hline
+Justifier &
+Nature d'un point (milieu, centres des cercles inscrit et circonscrit, orthocentre, centre de gravité) ; parallélisme par la droite des milieux ; nature d'un triangle (réciproque de Pythagore) ; nature d'un polygone régulier. \\
+\hline
+\end{tabularx}
+
+\vspace{4pt}
+
+{\color{dkred}\textbf{\underline{Stratégie pédagogique}}} : Observation et manipulation en petits groupes ; Méthode démonstrative ; Faire faire (travail individuel) ; faire conjecturer les élèves à partir de leurs exemples ; travailler la maîtrise des instruments de géométrie (programmes de construction) ; recours aux définitions et propriétés, avec appui sur des déductogrammes pour les justifications.
+
+\vspace{3pt}
+
+% ===== Grand tableau didactique =====
+\fontsize{9}{11}\selectfont
+\renewcommand{\arraystretch}{1.13}
+\setlength{\LTpost}{0pt}
+\begin{longtable}{
+  |p{0.130\textwidth}
+  |p{0.200\textwidth}
+  |p{0.200\textwidth}
+  |p{0.425\textwidth}|}
+\hline
+\multicolumn{1}{|c|}{\cellcolor{lightgreen}{\textbf{\color{dkred}Moment didactique}}} &
+\multicolumn{1}{c|}{\cellcolor{lightgreen}{\textbf{\color{dkred}Activité de l'enseignant}}} &
+\multicolumn{1}{c|}{\cellcolor{lightgreen}{\textbf{\color{dkred}Activité de l'élève}}} &
+\multicolumn{1}{c|}{\cellcolor{lightgreen}{\textbf{\color{dkred}Trace écrite}}} \\
+\hline
+\endfirsthead
+\hline
+\multicolumn{1}{|c|}{\cellcolor{lightgreen}{\textbf{\color{dkred}Moment didactique}}} &
+\multicolumn{1}{c|}{\cellcolor{lightgreen}{\textbf{\color{dkred}Activité de l'enseignant}}} &
+\multicolumn{1}{c|}{\cellcolor{lightgreen}{\textbf{\color{dkred}Activité de l'élève}}} &
+\multicolumn{1}{c|}{\cellcolor{lightgreen}{\textbf{\color{dkred}Trace écrite}}} \\
+\hline
+\endhead
+
+% ---------- SÉANCE 1 ----------
+\seance{1}
+\moment{Prérequis (5 min)} &
+\exo{Exercice} : a) Énoncer la propriété des points de la médiatrice d'un segment $[AB]$. b) Un point $M$ est sur la bissectrice d'un angle : que peut-on dire de ses distances aux deux côtés ? c) Calculer l'aire d'un triangle de base 10 cm et de hauteur 6 cm. &
+\resol{Résolution} : a) Tout point de la médiatrice de $[AB]$ est à égale distance de $A$ et de $B$. b) $M$ est à égale distance des deux côtés de l'angle (Leçon 3). c) Aire $=\frac{10\times6}{2}=30$ cm\textsuperscript{2}. &
+Rappel des classes antérieures : médiatrice d'un segment et bissectrice d'un angle (5\textsuperscript{e} et Leçon 3) ; hauteur et médiane d'un triangle ; aire du triangle ; symétrie orthogonale et centrale (Leçon 1) ; programmes de construction à la règle, à l'équerre et au compas. \\
+\hline
+
+\moment{Présentation de la situation problème (5 min)} &
+Présenter la situation, puis la lire à haute voix en insistant sur le triangle $ABC$ du plan quadrillé et sur les deux lampes. Consignes du guide : faire conjecturer les élèves à partir de leurs exemples ; travailler la maîtrise des instruments de géométrie par les apprenants. &
+Lire la situation et repérer le triangle, ses milieux, les sommets et les côtés dont il sera question. &
+\tracetitle{Situation d'apprentissage}
+Le club technique prépare un auvent pour la cour du lycée. Le plan quadrillé (1 carreau $=1$ m) montre le triangle $ABC$ qui servira de support. Il faudra placer des renforts, suspendre deux lampes, repérer deux points particuliers du triangle, vérifier une équerre de maquette et décorer avec un polygone régulier.
+
+\figDroiteMilieux
+
+\textbf{Question 1.} On joint les milieux des côtés $[AB]$ et $[AC]$. Quelle est la longueur du segment obtenu et que peut-on dire de sa direction par rapport à $[BC]$ ?
+
+\textbf{Question 2.} Une lampe doit être placée à égale distance des trois sommets $A$, $B$ et $C$. Où la placer ?
+
+\textbf{Question 3.} Une seconde lampe doit être placée à égale distance des trois côtés du triangle. Où la placer ?
+
+\textbf{Question 4.} Déterminer le point commun des trois hauteurs du triangle, puis le point commun des trois médianes.
+
+\textbf{Question 5.} Une équerre de maquette a pour côtés de l'angle droit 6 cm et 8 cm. Calculer la longueur de son troisième côté.
+
+\textbf{Question 6.} Construire à l'aide du compas un hexagone régulier de rayon 4 cm et indiquer le nombre de ses axes de symétrie. \\
+\hline
+
+\moment{Appropriation et organisation du travail (5 min)} &
+Faire expliquer les mots : milieu, droite des milieux, médiatrice, cercle circonscrit, bissectrice, cercle inscrit, hauteur, orthocentre, médiane, centre de gravité, angle droit et hypoténuse, polygone régulier, centre et axe de symétrie ; puis répondre aux questions de compréhension. &
+Poser des questions de compréhension ; repérer les tâches (joindre des milieux, placer des points à égale distance, trouver deux points communs, calculer un côté, construire un hexagone). &
+Vocabulaire à construire : droite des milieux ; centre du cercle circonscrit ; centre du cercle inscrit ; orthocentre ; centre de gravité ; théorème de Pythagore et sa réciproque ; polygones réguliers et leurs éléments de symétrie. \\
+\hline
+
+\moment{Travail individuel (5 min)} &
+Donner la situation aux élèves et les laisser chercher seuls, sans aide immédiate. &
+Chercher individuellement un début de résolution des six questions (milieux lus sur quadrillage, points tentés à main levée, construction esquissée). &
+Recherches individuelles des élèves. \\
+\hline
+
+\moment{Travail en groupe (15 min)} &
+Distribuer papier quadrillé, règles graduées, équerres et compas. Circuler, observer les segments de milieux tracés, les points placés et les premiers arcs de compas. &
+Manipuler en petits groupes ; chercher des réponses aux six questions et préparer une présentation. &
+Essais, tracés et constructions des groupes. \\
+\hline
+
+\moment{Mise en commun des premières recherches (20 min)} &
+Faire présenter les segments de milieux, les points placés à égale distance et les constructions tentées, relever les accords et les difficultés, puis organiser la suite : la question 1 sera résolue et institutionnalisée à la séance 2, la question 2 à la séance 3, la question 3 à la séance 4, la question 4 à la séance 5, la question 5 à la séance 6, la question 6 à la séance 7 ; la séance 8 sera consacrée à l'évaluation et à la remédiation. &
+Présenter milieux joints, points candidats pour les lampes et pour les points communs, côté calculé et hexagone esquissé ; comparer les méthodes. &
+\textbf{Bilan provisoire}\par
+Le quadrillage et les instruments permettent de tracer milieux, médiatrices, bissectrices, hauteurs et médianes, mais il reste à systématiser : la droite des milieux et ses propriétés directe et réciproque ; les quatre points particuliers du triangle ; le calcul des côtés d'un triangle rectangle par Pythagore ; la reconnaissance, la construction et la symétrie des polygones réguliers.\par
+Organisation retenue : question 1 à la séance 2 ; question 2 à la séance 3 ; question 3 à la séance 4 ; question 4 à la séance 5 ; question 5 à la séance 6 ; question 6 à la séance 7 ; évaluation et remédiation à la séance 8. \\
+\hline
+
+% ---------- SÉANCE 2 ----------
+\seance{2}
+\moment{Synthèse : question 1} &
+Faire rappeler le triangle du plan quadrillé et les milieux $M$ de $[AB]$, $N$ de $[AC]$. Faire mesurer $MN$ et $BC$ sur quadrillage et comparer leurs directions, avant de valider la synthèse de la question 1. &
+Présenter la longueur du segment des milieux et sa direction par rapport à $[BC]$. &
+\tracetitle{Synthèse : résolution de la question 1}
+$M$ milieu de $[AB]$, $N$ milieu de $[AC]$ : $MN=5$ carreaux, soit 5 m, alors que $BC=10$ m. Le segment $[MN]$ est \textbf{parallèle} à $[BC]$ et sa longueur est la moitié de celle de $[BC]$. \\
+\hline
+
+\moment{Institutionnalisation} &
+Observation et manipulation en petits groupes ; méthode démonstrative ; faire faire (travail individuel). Consignes du guide : renforcer et clarifier les notions déjà installées en 5\textsuperscript{e} ; faire conjecturer les élèves à partir de leurs exemples ; calcul de la distance entre les milieux de deux côtés.
+
+\textbf{Évaluations visées (guide)} : identification de la droite des milieux ; calcul de la distance entre les milieux de deux côtés ; justification du parallélisme par la droite des milieux. &
+Énoncer les propriétés directe et réciproque de la droite des milieux ; calculer la longueur du segment des milieux ; construire les milieux au compas. &
+\tracetitle{1) Droite des milieux : propriétés directe et réciproque}
+Dans un triangle $ABC$, $M$ milieu de $[AB]$ et $N$ milieu de $[AC]$ :
+
+\textbf{Propriété directe :} la droite $(MN)$ est \textbf{parallèle} à $(BC)$ et $MN=\frac{BC}{2}$.
+
+\textbf{Propriété réciproque :} la parallèle à $(BC)$ menée par le milieu $M$ de $[AB]$ coupe $[AC]$ en son milieu $N$.
+
+La droite $(MN)$ est la \textbf{droite des milieux} associée au sommet $A$ : elle joint les milieux de deux côtés et est parallèle au troisième côté, à une longueur moitié de celui-ci.
+
+Construction : placer les milieux des deux côtés à la règle et au compas (partage d'un segment en deux parties égales), puis joindre ces deux points.
+
+\figDroiteMilieux \\
+\hline
+
+\moment{Exercice d'application} &
+Proposer le calcul de longueur et la réciproque, circuler, vérifier les milieux placés et les parallèles tracées, puis corriger collectivement. &
+Calculer la longueur d'un segment des milieux ; justifier un milieu par la propriété réciproque. &
+\exo{Exercice d'application}
+\begin{enumerate}[label=\arabic*),leftmargin=*,nosep]
+\item Dans le triangle $DEF$, $M$ et $N$ sont les milieux de $[DE]$ et $[DF]$, et $EF=14$ cm. Que peut-on dire de $(MN)$ par rapport à $(EF)$ ? Calculer $MN$.
+\item Dans le triangle $ABC$, la parallèle à $(BC)$ menée par le milieu $M$ de $[AB]$ coupe $[AC]$ en $N$. Nature de $N$ pour le segment $[AC]$ ? Justifier.
+\end{enumerate}
+\resol{Résolution}
+1) $(MN)$ est parallèle à $(EF)$ et $MN=\frac{14}{2}=7$ cm.
+
+2) Par la propriété réciproque, $N$ est le milieu de $[AC]$. \\
+\hline
+
+\moment{Exercice de maison} &
+Donner le calcul de longueur à domicile et exiger la mention des deux propriétés (direction et longueur). &
+Calculer la longueur d'un segment des milieux dans un triangle donné. &
+\exo{Exercice de maison}
+Dans le triangle $GHI$, $M$ et $N$ sont les milieux de $[GH]$ et $[GI]$, et $HI=17$ cm. Calculer $MN$ et préciser la direction de $(MN)$ par rapport à $(HI)$.
+\resol{Résolution}
+$(MN)$ est parallèle à $(HI)$ et $MN=\frac{17}{2}=8{,}5$ cm. \\
+\hline
+
+% ---------- SÉANCE 3 ----------
+\seance{3}
+\moment{Synthèse : question 2} &
+Faire rappeler la lampe à égale distance des trois sommets. Faire tracer les médiatrices de deux côtés, repérer leur intersection et vérifier l'égalité des trois distances, avant de valider la synthèse de la question 2. &
+Présenter le point placé à égale distance de $A$, $B$ et $C$ et les médiatrices tracées. &
+\tracetitle{Synthèse : résolution de la question 2}
+La lampe doit être placée au point $O$, intersection des médiatrices des côtés : $OA=OB=OC$. $O$ est le \textbf{centre du cercle circonscrit} au triangle $ABC$, qui passe par les trois sommets. \\
+\hline
+
+\moment{Institutionnalisation} &
+Méthode démonstrative ; faire faire (travail individuel). Consignes du guide : calculs de distance entre deux points et de longueur d'un segment ; justification de la nature d'un point (centre du cercle circonscrit) par les médiatrices.
+
+\textbf{Évaluations visées (guide)} : identification des médiatrices et du centre du cercle circonscrit ; justification de la nature d'un point par l'égalité des distances. &
+Tracer les médiatrices des côtés ; déterminer leur point commun ; justifier qu'il est à égale distance des trois sommets et tracer le cercle circonscrit. &
+\tracetitle{2) Médiatrices et centre du cercle circonscrit}
+Les trois \textbf{médiatrices} des côtés d'un triangle sont \textbf{concurrentes} en un point $O$, le \textbf{centre du cercle circonscrit} : $OA=OB=OC$. Le cercle de centre $O$ et de rayon $OA$ passe par les trois sommets $A$, $B$ et $C$ : c'est le cercle circonscrit au triangle.
+
+\textbf{Justification de la nature du point :} si un point $P$ est sur les médiatrices de $[AB]$ et de $[AC]$, alors $PA=PB$ et $PA=PC$, donc $PA=PB=PC$ : $P$ est le centre du cercle circonscrit.
+
+Construction : tracer les médiatrices de deux côtés au compas, marquer leur point commun $O$, puis tracer le cercle de centre $O$ passant par un sommet. Dans un triangle aigu, $O$ est intérieur ; dans un triangle rectangle, $O$ est le milieu de l'hypoténuse ; dans un triangle obtus, $O$ est extérieur.
+
+\figCentreCirconscrit \\
+\hline
+
+\moment{Exercice d'application} &
+Proposer la justification et le programme de construction, circuler, vérifier les médiatrices tracées au compas et le cercle passant par les trois sommets, puis corriger collectivement. &
+Justifier qu'un point des médiatrices est le centre du cercle circonscrit ; énoncer le programme de construction de ce cercle. &
+\exo{Exercice d'application}
+\begin{enumerate}[label=\arabic*),leftmargin=*,nosep]
+\item Un point $P$ est situé sur les médiatrices de $[AB]$ et de $[AC]$. Justifier que $PA=PB=PC$.
+\item Énoncer le programme de construction du cercle circonscrit à un triangle $ABC$.
+\end{enumerate}
+\resol{Résolution}
+1) $P$ sur la médiatrice de $[AB]$ donne $PA=PB$ ; $P$ sur la médiatrice de $[AC]$ donne $PA=PC$. Donc $PA=PB=PC$ : $P$ est le centre du cercle circonscrit.
+
+2) Tracer les médiatrices de $[AB]$ et $[AC]$ au compas ; marquer leur intersection $O$ ; tracer le cercle de centre $O$ passant par $A$ (il passe aussi par $B$ et $C$). \\
+\hline
+
+\moment{Exercice de maison} &
+Donner la justification à domicile par les deux médiatrices. &
+Justifier la nature du centre du cercle circonscrit par l'égalité des distances. &
+\exo{Exercice de maison}
+Justifier que le point commun aux médiatrices de $[AB]$ et de $[BC]$ est à égale distance des trois sommets du triangle $ABC$.
+\resol{Résolution}
+Appelons $P$ ce point : sur la médiatrice de $[AB]$, $PA=PB$ ; sur la médiatrice de $[BC]$, $PB=PC$. Donc $PA=PB=PC$ : $P$ est le centre du cercle circonscrit à $ABC$. \\
+\hline
+
+% ---------- SÉANCE 4 ----------
+\seance{4}
+\moment{Synthèse : question 3} &
+Faire rappeler la seconde lampe, à égale distance des trois côtés. Faire tracer les bissectrices de deux angles, repérer leur intersection et mesurer ses distances aux trois côtés, avant de valider la synthèse de la question 3. &
+Présenter le point placé à égale distance des trois côtés et les bissectrices tracées. &
+\tracetitle{Synthèse : résolution de la question 3}
+La lampe doit être placée au point $I$, intersection des bissectrices intérieures : ses distances aux trois côtés sont égales. $I$ est le \textbf{centre du cercle inscrit}, tangent aux trois côtés du triangle. \\
+\hline
+
+\moment{Institutionnalisation} &
+Méthode démonstrative ; faire faire (travail individuel). Consignes du guide : construction des bissectrices et des droites particulières ; justification de la nature d'un point (centre du cercle inscrit) par l'égalité des distances.
+
+\textbf{Évaluations visées (guide)} : identification des bissectrices et du centre du cercle inscrit ; justification de la nature d'un point par l'égalité des distances aux côtés. &
+Tracer les bissectrices intérieures au compas ; déterminer leur point commun ; justifier qu'il est à égale distance des trois côtés et tracer le cercle inscrit. &
+\tracetitle{3) Bissectrices et centre du cercle inscrit}
+Les trois \textbf{bissectrices intérieures} des angles d'un triangle sont \textbf{concurrentes} en un point $I$, le \textbf{centre du cercle inscrit} : $I$ est à \textbf{égale distance des trois côtés} du triangle. Le cercle de centre $I$ et de rayon égal à cette distance est \textbf{tangent} aux trois côtés : c'est le cercle inscrit au triangle.
+
+\textbf{Justification de la nature du point :} un point intérieur situé sur les bissectrices de deux angles est à égale distance des côtés de chaque angle, donc à égale distance des trois côtés : c'est le centre du cercle inscrit.
+
+Construction : tracer les bissectrices de deux angles au compas (rappel de la Leçon 3), marquer leur point commun $I$, abaisser les perpendiculaires de $I$ sur les côtés, puis tracer le cercle de centre $I$ de rayon égal à la distance commune.
+
+\figCentreInscrit \\
+\hline
+
+\moment{Exercice d'application} &
+Proposer les mesures sur la figure et la justification, circuler, vérifier les perpendiculaires aux côtés et l'égalité des distances mesurées, puis corriger collectivement. &
+Mesurer les distances du centre inscrit aux trois côtés ; justifier la nature d'un point intérieur. &
+\exo{Exercice d'application}
+\begin{enumerate}[label=\arabic*),leftmargin=*,nosep]
+\item Sur la figure, mesurer les distances de $I$ aux trois côtés (en carreaux). Que remarque-t-on ?
+\item Un point $P$, intérieur au triangle, est sur les bissectrices de deux angles. Pourquoi est-il à égale distance des trois côtés ?
+\end{enumerate}
+\resol{Résolution}
+1) Environ 2{,}3 carreaux pour les trois côtés : les distances sont égales (rayon du cercle inscrit).
+
+2) Sur la première bissectrice, $P$ est à égale distance des deux côtés de cet angle ; sur la seconde, à égale distance des deux côtés du second angle. Les trois distances sont donc égales. \\
+\hline
+
+\moment{Exercice de maison} &
+Donner le programme de construction à domicile et exiger les étapes numérotées. &
+Énoncer le programme de construction du cercle inscrit à un triangle. &
+\exo{Exercice de maison}
+Énoncer, en étapes numérotées, le programme de construction du cercle inscrit à un triangle $ABC$ (bissectrices, centre, rayon, cercle).
+\resol{Résolution}
+1) Tracer au compas les bissectrices de deux angles. 2) Marquer leur point commun $I$. 3) Abaisser de $I$ les perpendiculaires aux côtés et mesurer la distance commune $r$. 4) Tracer le cercle de centre $I$ et de rayon $r$ : il est tangent aux trois côtés. \\
+\hline
+
+% ---------- SÉANCE 5 ----------
+\seance{5}
+\moment{Synthèse : question 4} &
+Faire rappeler les hauteurs et les médianes du triangle de la situation. Faire tracer les hauteurs à l'équerre et les médianes par les milieux des côtés, repérer les deux points communs, avant de valider la synthèse de la question 4. &
+Présenter le point commun des hauteurs et le point commun des médianes. &
+\tracetitle{Synthèse : résolution de la question 4}
+Le point commun des trois hauteurs est l'\textbf{orthocentre} $H$ du triangle. Le point commun des trois médianes est le \textbf{centre de gravité} $G$ du triangle. \\
+\hline
+
+\moment{Institutionnalisation} &
+Méthode démonstrative ; faire faire (travail individuel). Consignes du guide : construction/reproduction des droites et points particuliers (hauteurs, médianes) ; justification de la nature d'un point (orthocentre, centre de gravité).
+
+\textbf{Évaluations visées (guide)} : identification des hauteurs et de l'orthocentre ; identification des médianes et du centre de gravité ; justification de la nature d'un point. &
+Tracer les hauteurs à l'équerre et déterminer l'orthocentre ; tracer les médianes par les milieux des côtés et déterminer le centre de gravité et le rapport sur une médiane. &
+\tracetitle{4) Hauteurs, orthocentre, médianes et centre de gravité}
+
+\textbf{a) Hauteurs et orthocentre.} Une \textbf{hauteur} est la droite perpendiculaire à un côté menée par le sommet opposé ; le point commun du côté et de la hauteur est le \textbf{pied} de la hauteur. Les trois hauteurs d'un triangle sont \textbf{concurrentes} en un point $H$, l'\textbf{orthocentre}. Construction : élever à l'équerre la perpendiculaire à chaque côté par le sommet opposé. Dans un triangle aigu, $H$ est intérieur ; dans un triangle obtus, les hauteurs se coupent à l'extérieur (sur les droites des côtés).
+
+\figOrthocentre
+
+\textbf{b) Médianes et centre de gravité.} Une \textbf{médiane} est le segment joignant un sommet au \textbf{milieu} du côté opposé. Les trois médianes sont \textbf{concurrentes} en un point $G$, le \textbf{centre de gravité} du triangle. Pour une médiane $[AD]$ ($D$ milieu de $[BC]$) : $AG=\frac23 AD$ et $GD=\frac13 AD$ : le centre de gravité est aux deux tiers de la médiane en partant du sommet. Construction : placer les milieux des côtés au compas, joindre chaque sommet au milieu du côté opposé et marquer le point commun.
+
+\figCentreGravite \\
+\hline
+
+\moment{Exercice d'application} &
+Proposer le calcul sur une médiane et la justification d'une hauteur, circuler, vérifier les milieux placés, les perpendiculaires tracées à l'équerre et le calcul du rapport, puis corriger collectivement. &
+Calculer les segments d'une médiane au centre de gravité ; justifier qu'une droite passant par l'orthocentre est une hauteur. &
+\exo{Exercice d'application}
+\begin{enumerate}[label=\arabic*),leftmargin=*,nosep]
+\item $D$ est le milieu de $[BC]$ et $AD=9$ cm est une médiane ; $G$ est le centre de gravité. Calculer $AG$ et $GD$.
+\item Le point $H$ est l'orthocentre du triangle $ABC$. Justifier que la droite $(CH)$ est la hauteur issue de $C$.
+\end{enumerate}
+\resol{Résolution}
+1) $AG=\frac23\times9=6$ cm et $GD=9-6=3$ cm.
+
+2) Les trois hauteurs concourent en $H$ : la droite passant par $C$ et $H$ est donc la hauteur issue de $C$, perpendiculaire à $(AB)$. \\
+\hline
+
+\moment{Exercice de maison} &
+Donner le calcul du rapport sur une médiane à domicile. &
+Calculer les deux segments d'une médiane de longueur donnée au centre de gravité. &
+\exo{Exercice de maison}
+Dans le triangle $ABC$, $D$ est le milieu de $[BC]$, $AD=12$ cm et $G$ est le centre de gravité. Calculer $AG$ et $GD$.
+\resol{Résolution}
+$AG=\frac23\times12=8$ cm et $GD=12-8=4$ cm. \\
+\hline
+
+% ---------- SÉANCE 6 ----------
+\seance{6}
+\moment{Synthèse : question 5} &
+Faire rappeler l'équerre de maquette (côtés de l'angle droit de 6 cm et 8 cm). Faire appliquer le théorème de Pythagore au triangle rectangle formé par l'équerre, avant de valider la synthèse de la question 5. &
+Présenter le calcul de la longueur du troisième côté de l'équerre. &
+\tracetitle{Synthèse : résolution de la question 5}
+Pour le triangle rectangle d'hypoténuse $BC$ et de côtés $AB=6$ cm, $AC=8$ cm : $BC^2=AB^2+AC^2=36+64=100$, donc $BC=10$ cm. \\
+\hline
+
+\moment{Institutionnalisation} &
+Observation et manipulation en petits groupes ; méthode démonstrative ; faire faire (travail individuel). Consignes du guide : calculs de grandeurs (distance de deux points, longueur d'un segment, côtés d'un triangle rectangle) ; propriété métrique induite par l'aire d'un triangle rectangle ; nature d'un triangle par la réciproque de Pythagore.
+
+\textbf{Évaluations visées (guide)} : calculs de côtés d'un triangle rectangle (Pythagore) ; propriété métrique de l'aire ; justification de la nature d'un triangle (réciproque de Pythagore). &
+Calculer un côté d'un triangle rectangle par Pythagore ; calculer la distance de deux points sur quadrillage ; utiliser l'égalité des aires pour la hauteur sur l'hypoténuse ; justifier qu'un triangle est rectangle par la réciproque. &
+\tracetitle{5) Théorème de Pythagore, distance et propriété métrique de l'aire}
+
+\textbf{Théorème de Pythagore.} Dans un triangle rectangle, le carré de l'\textbf{hypoténuse} (côté opposé à l'angle droit) est égal à la somme des carrés des deux autres côtés : si le triangle $ABC$ est rectangle en $A$, alors $BC^2=AB^2+AC^2$ et $BC=\sqrt{AB^2+AC^2}$.
+
+\textbf{Distance de deux points.} Sur quadrillage, les décalages horizontal $dx$ et vertical $dy$ de deux points forment un triangle rectangle d'hypoténuse la distance cherchée : $d^2=dx^2+dy^2$.
+
+\textbf{Propriété métrique de l'aire.} Dans le triangle rectangle $ABC$ ($A$ angle droit), la hauteur $[AH]$ sur l'hypoténuse vérifie, par l'aire $\frac{AB\times AC}{2}=\frac{BC\times AH}{2}$ : $AH=\frac{AB\times AC}{BC}$. Exemple : côtés 6 cm et 8 cm, hypoténuse 10 cm : $AH=\frac{6\times8}{10}=4{,}8$ cm.
+
+\textbf{Théorème réciproque.} Si, dans un triangle, le carré du plus grand côté est égal à la somme des carrés des deux autres côtés, alors le triangle est \textbf{rectangle}, avec l'angle droit opposé au plus grand côté. Exemple : $5^2+12^2=25+144=169=13^2$, donc un triangle de côtés 5, 12 et 13 est rectangle.
+
+\figTriangleRectangle \\
+\hline
+
+\moment{Exercice d'application} &
+Proposer la propriété métrique et la réciproque, circuler, vérifier les carrés calculés et l'identification du plus grand côté, puis corriger collectivement. &
+Calculer la hauteur sur l'hypoténuse par l'aire ; justifier la nature rectangle d'un triangle par la réciproque. &
+\exo{Exercice d'application}
+\begin{enumerate}[label=\arabic*),leftmargin=*,nosep]
+\item Un triangle rectangle a pour côtés de l'angle droit 9 cm et 12 cm (hypoténuse 15 cm). Calculer la longueur de la hauteur sur l'hypoténuse.
+\item Un triangle a pour côtés 5 cm, 12 cm et 13 cm. Est-il rectangle ? Justifier.
+\end{enumerate}
+\resol{Résolution}
+1) Par l'aire : $AH=\frac{9\times12}{15}=\frac{108}{15}=7{,}2$ cm.
+
+2) $13^2=169$ et $5^2+12^2=25+144=169$ : par la réciproque de Pythagore, le triangle est rectangle (angle droit opposé au côté 13 cm). \\
+\hline
+
+\moment{Exercice de maison} &
+Donner la distance de deux points à domicile et exiger le passage par le triangle rectangle des décalages. &
+Calculer la distance de deux points sur quadrillage par Pythagore. &
+\exo{Exercice de maison}
+Sur quadrillage, calculer la distance des points $P(1;2)$ et $Q(6;14)$ (décalages $dx=5$ carreaux, $dy=12$ carreaux).
+\resol{Résolution}
+$PQ^2=5^2+12^2=25+144=169$, donc $PQ=13$ carreaux. \\
+\hline
+
+% ---------- SÉANCE 7 ----------
+\seance{7}
+\moment{Synthèse : question 6} &
+Faire rappeler l'hexagone régulier de rayon 4 cm à construire au compas. Faire tracer le cercle de centre $O$, reporter le rayon six fois sur le cercle et compter les axes de symétrie, avant de valider la synthèse de la question 6. &
+Présenter la construction de l'hexagone régulier et le nombre de ses axes de symétrie. &
+\tracetitle{Synthèse : résolution de la question 6}
+Cercle de centre $O$ et de rayon 4 cm ; reporter la longueur 4 cm six fois sur le cercle avec le compas : les six points obtenus sont les sommets d'un hexagone régulier de côté 4 cm (le côté égale le rayon). Il possède \textbf{6 axes de symétrie} (et un centre de symétrie). \\
+\hline
+
+\moment{Institutionnalisation} &
+Observation et manipulation en petits groupes ; méthode démonstrative ; faire faire (travail individuel). Consignes du guide : renforcer les notions déjà installées en 5\textsuperscript{e} ; identification des polygones réguliers (triangle équilatéral, hexagone, carré, octogone) ; reconnaissance d'un élément de symétrie ; construction/reproduction des configurations ; justification de la nature d'un polygone.
+
+\textbf{Évaluations visées (guide)} : identification d'un polygone régulier ; construction d'un polygone régulier ; reconnaissance d'axes et d'un centre de symétrie ; justification de la nature d'un polygone. &
+Définir un polygone régulier ; identifier le triangle équilatéral, le carré, l'hexagone et l'octogone réguliers ; construire ces polygones au compas et à l'équerre ; compter leurs axes de symétrie et préciser l'existence d'un centre de symétrie. &
+\tracetitle{6) Polygones réguliers : nature, construction et symétrie}
+
+Un \textbf{polygone régulier} est un polygone dont \textbf{tous les côtés ont la même longueur et tous les angles la même mesure}. Son \textbf{centre} est le point à égale distance des sommets (et des côtés) ; le \textbf{rayon} est cette distance du centre à un sommet.
+
+\textbf{Les quatre polygones au programme.} \textit{Triangle équilatéral} : 3 côtés égaux, angles de 60\textsuperscript{o}, 3 axes de symétrie, pas de centre de symétrie. \textit{Carré} : 4 côtés égaux, angles droits, 4 axes de symétrie, centre de symétrie. \textit{Hexagone régulier} : 6 côtés égaux, angles de 120\textsuperscript{o}, 6 axes de symétrie, centre de symétrie. \textit{Octogone régulier} : 8 côtés égaux, angles de 135\textsuperscript{o}, 8 axes de symétrie, centre de symétrie.
+
+\textbf{Constructions.} \textit{Triangle équilatéral} de côté $a$ : tracer $[AB]$, puis les arcs de cercles de centres $A$ et $B$ et de rayon $a$ ; leur point commun $C$ donne le triangle. \textit{Hexagone régulier} de rayon $R$ : tracer le cercle de centre $O$ et de rayon $R$, puis reporter la longueur $R$ six fois sur le cercle avec le compas ; joindre les six points (chaque côté vaut $R$). \textit{Carré} : les extrémités de deux diamètres perpendiculaires d'un même cercle sont les quatre sommets. \textit{Octogone régulier} : à partir des quatre sommets du carré ci-dessus, partager chaque angle au centre en deux par sa bissectrice (rayons à 45\textsuperscript{o}) pour obtenir les quatre autres sommets.
+
+\textbf{Symétrie et justification.} Un polygone régulier à $n$ côtés a $n$ axes de symétrie passant par son centre ; il a un centre de symétrie seulement si $n$ est pair. Des sommets répartis en arcs égaux sur un cercle donnent des côtés égaux : le polygone ainsi construit est régulier.
+
+\figPolygonesReguliers \\
+\hline
+
+\moment{Exercice d'application} &
+Proposer l'identification de l'octogone et la justification de l'hexagone, circuler, vérifier le comptage des axes et les reports au compas, puis corriger collectivement. &
+Identifier un octogone régulier et ses éléments de symétrie ; justifier la régularité d'un hexagone construit sur un cercle. &
+\exo{Exercice d'application}
+\begin{enumerate}[label=\arabic*),leftmargin=*,nosep]
+\item Un octogone régulier est dessiné sur la figure. Combien a-t-il de côtés et d'axes de symétrie ? A-t-il un centre de symétrie ?
+\item Six points équidistants sont placés sur un cercle et joints dans l'ordre. Pourquoi le polygone obtenu est-il régulier ?
+\end{enumerate}
+\resol{Résolution}
+1) 8 côtés, 8 axes de symétrie, et oui un centre de symétrie ($8$ est pair).
+
+2) Les arcs entre sommets consécutifs sont égaux, donc les côtés (cordes de ces arcs) sont égaux ; les angles sont égaux par régularité de la répartition sur le cercle. Le polygone est donc régulier. \\
+\hline
+
+\moment{Exercice de maison} &
+Donner le programme de construction à domicile et exiger les étapes numérotées. &
+Énoncer le programme de construction d'un triangle équilatéral au compas. &
+\exo{Exercice de maison}
+Énoncer, en étapes numérotées, le programme de construction d'un triangle équilatéral de côté 5 cm à la règle et au compas.
+\resol{Résolution}
+1) Tracer un segment $[AB]$ de 5 cm. 2) Tracer le cercle de centre $A$ et de rayon 5 cm. 3) Tracer le cercle de centre $B$ et de rayon 5 cm. 4) Marquer $C$, un point commun aux deux cercles. 5) Joindre $[AC]$ et $[BC]$ : le triangle $ABC$ est équilatéral. \\
+\hline
+
+% ---------- SÉANCE 8 ----------
+\seance{8}
+\moment{Évaluation et remédiation} &
+Faire rappeler la droite des milieux, les médiatrices et le cercle circonscrit, les bissectrices et le cercle inscrit, les hauteurs et l'orthocentre, les médianes et le centre de gravité, le théorème de Pythagore et sa réciproque, la propriété métrique de l'aire et les polygones réguliers avec leurs symétries. Soumettre l'évaluation ci-contre (35 min), ramasser les copies, corriger collectivement les points sensibles, puis proposer les exercices de remédiation (20 min) selon les difficultés observées. &
+Composer individuellement, puis travailler les remédiations nécessaires selon les difficultés rencontrées. &
+\tracetitle{Résolution de l'évaluation et des remédiations}
+
+\textbf{Exercice 1 :} a) $(MN)$ est parallèle à $(BC)$ et $MN=\frac{BC}{2}=7$ cm. b) $15^2=225$ et $9^2+12^2=81+144=225$ : par la réciproque de Pythagore, le triangle est rectangle, avec l'angle droit opposé au côté de 15 cm.
+
+\textbf{Exercice 2 :} a) Le centre du cercle circonscrit est le point commun des médiatrices des côtés ; il est à égale distance des trois sommets ($OA=OB=OC$). b) Le centre du cercle inscrit est le point commun des bissectrices intérieures ; il est à égale distance des trois côtés. c) $P$ sur la médiatrice de $[AB]$ donne $PA=PB$ ; $P$ sur la médiatrice de $[AC]$ donne $PA=PC$ ; donc $PA=PB=PC$.
+
+\textbf{Exercice 3 :} a) Hauteur : perpendiculaire à un côté passant par le sommet opposé ; médiane : segment joignant un sommet au milieu du côté opposé. Leur point commun (hauteurs) est l'orthocentre ; celui des médianes est le centre de gravité. b) $AG=\frac23\times12=8$ cm et $GD=12-8=4$ cm. c) Par l'aire : $\frac{6\times8}{2}=\frac{10\times AH}{2}$, donc $AH=\frac{48}{10}=4{,}8$ cm.
+
+\textbf{Exercice 4 :} a) Un polygone régulier a tous ses côtés égaux et tous ses angles égaux. Triangle équilatéral : 3 axes, pas de centre de symétrie. Hexagone régulier : 6 axes et un centre de symétrie. b) Tracer le cercle de centre $O$ et de rayon 5 cm, reporter 5 cm six fois sur le cercle, joindre les six points : hexagone régulier de côté 5 cm. c) Octogone régulier : 8 côtés, 8 axes de symétrie, centre de symétrie oui ($8$ pair).
+
+\textbf{Remédiations :} 1) $MN=\frac{18}{2}=9$ cm, parallèle à $(BC)$ ; distance : $d^2=3^2+4^2=25$, $d=5$ carreaux.
+
+2) Médiatrices $\to$ point à égale distance des sommets (centre circonscrit) ; bissectrices $\to$ point à égale distance des côtés (centre inscrit).
+
+3) $AG=\frac23\times15=10$ cm, $GD=5$ cm ; hauteur : $AH=\frac{9\times12}{15}=7{,}2$ cm.
+
+4) Carré : 4 axes et centre de symétrie ; octogone régulier : 8 axes et centre de symétrie. Triangle équilatéral : segment $[AB]$, deux arcs de rayon $AB$ de centres $A$ et $B$, point commun $C$, côtés tracés.
+
+Remédiations attendues : pour la droite des milieux, énoncer toujours le parallélisme et la moitié de la longueur ; pour les centres, justifier par l'égalité des distances (médiatrice $\to$ sommets, bissectrice $\to$ côtés) ; pour les hauteurs et médianes, passer par le pied perpendiculaire ou le milieu du côté opposé ; pour Pythagore, écrire d'abord le carré du plus grand côté ; pour un polygone régulier, vérifier l'égalité des côtés et des angles et compter les axes de symétrie. \\
+\hline
+
+\moment{Évaluation (35 min) et remédiation (20 min)} &
+Surveiller l'évaluation, corriger les points sensibles et organiser ensuite le travail de remédiation en fonction des erreurs observées. &
+Traiter d'abord l'évaluation, puis les exercices de remédiation qui correspondent aux difficultés rencontrées. &
+\tracetitle{Évaluation (35 min)}
+
+\textbf{Exercice 1 (5 pts)}\par
+\begin{enumerate}[label=\arabic*),leftmargin=*,nosep]
+\item Dans le triangle $ABC$, $M$ et $N$ sont les milieux de $[AB]$ et $[AC]$, avec $BC=14$ cm. Dire la direction de $(MN)$ par rapport à $(BC)$ et calculer la longueur $MN$.
+\item Un triangle a pour côtés 9 cm, 12 cm et 15 cm. Est-il rectangle ? Justifier.
+\end{enumerate}
+
+\textbf{Exercice 2 (5 pts)}\par
+\begin{enumerate}[label=\arabic*),leftmargin=*,nosep]
+\item Définir le centre du cercle circonscrit à un triangle et énoncer sa propriété de distances.
+\item Définir le centre du cercle inscrit à un triangle et énoncer sa propriété de distances.
+\item Un point $P$ est situé sur les médiatrices de $[AB]$ et de $[AC]$. Justifier que $PA=PB=PC$.
+\end{enumerate}
+
+\textbf{Exercice 3 (5 pts)}\par
+\begin{enumerate}[label=\arabic*),leftmargin=*,nosep]
+\item Définir une hauteur, une médiane, l'orthocentre et le centre de gravité d'un triangle.
+\item Dans le triangle $ABC$, $D$ est le milieu de $[BC]$, $AD=12$ cm et $G$ est le centre de gravité. Calculer $AG$ et $GD$.
+\item Un triangle rectangle a pour hypoténuse 10 cm et pour côtés de l'angle droit 6 cm et 8 cm. Calculer la longueur $AH$ de la hauteur sur l'hypoténuse en utilisant l'aire.
+\end{enumerate}
+
+\textbf{Exercice 4 (5 pts)}\par
+\begin{enumerate}[label=\arabic*),leftmargin=*,nosep]
+\item Définir un polygone régulier. Pour le triangle équilatéral et pour l'hexagone régulier, donner le nombre d'axes de symétrie et dire s'il y a un centre de symétrie.
+\item Énoncer la construction d'un hexagone régulier de rayon 5 cm à l'aide du compas.
+\item Pour un octogone régulier, donner le nombre de côtés, le nombre d'axes de symétrie et dire s'il y a un centre de symétrie.
+\end{enumerate}
+
+\medskip
+\tracetitle{Exercices de remédiation (20 min)}
+\begin{enumerate}[label=\arabic*),leftmargin=*,nosep]
+\item Dans le triangle $ABC$, $M$ et $N$ sont les milieux de $[AB]$ et $[AC]$, avec $BC=18$ cm : calculer $MN$ et préciser sa direction. Calculer ensuite la distance de deux points de décalages $dx=3$ carreaux et $dy=4$ carreaux.
+\item Rappeler les définitions du centre du cercle circonscrit et du centre du cercle inscrit, avec leurs propriétés de distances aux sommets et aux côtés.
+\item $D$ est le milieu de $[BC]$, $AD=15$ cm et $G$ est le centre de gravité : calculer $AG$ et $GD$. Dans un triangle rectangle de côtés 9 cm, 12 cm et d'hypoténuse 15 cm, calculer la hauteur sur l'hypoténuse.
+\item Donner le nombre d'axes de symétrie et l'existence d'un centre de symétrie pour le carré et pour l'octogone régulier. Énoncer la construction d'un triangle équilatéral.
+\end{enumerate}
+
+\medskip
+Observation : \dotfill
+
+\dotfill
+
+\dotfill \\
+\hline
+
+\end{longtable}
+\end{document}
