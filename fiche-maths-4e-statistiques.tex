@@ -71,7 +71,7 @@
 \newcommand{\R}{$\mathbb{R}$}
 
 % --- Figures de la leçon Statistiques (4e) ---
-\newcommand{\figDiagrammeBatons}{%
+\newcommand{\figDiagrammeBatons}{%\par
 \begin{center}
 \begin{tikzpicture}[font=\footnotesize]
 \draw[->,very thick] (0,0) -- (6.4,0);
@@ -89,7 +89,7 @@
 \end{tikzpicture}
 \end{center}}
 
-\newcommand{\figDiagrammeCirculaire}{%
+\newcommand{\figDiagrammeCirculaire}{%\par
 \begin{center}
 \begin{tikzpicture}[font=\footnotesize]
 \coordinate (O) at (0,0);
@@ -99,14 +99,14 @@
 \fill[red!45] (O) -- ++(306:2.2) arc[start angle=306, delta angle=54, radius=2.2] -- cycle;
 \draw[thick] (O) circle (2.2);
 \fill (O) circle (2pt);
-\node at (0.85,2.62) {Football\\40\,\%};
-\node at (-2.78,-0.43) {Basket\\25\,\%};
-\node at (0,-2.85) {Handball\\20\,\%};
-\node at (2.55,-1.3) {Athl\'e.\\15\,\%};
+\node[align=center] at (0.85,2.62) {Football\\40\,\%};
+\node[align=center] at (-2.78,-0.43) {Basket\\25\,\%};
+\node[align=center] at (0,-2.85) {Handball\\20\,\%};
+\node[align=center] at (2.55,-1.3) {Athl\'e.\\15\,\%};
 \end{tikzpicture}
 \end{center}}
 
-\newcommand{\figDiagrammeBandes}{%
+\newcommand{\figDiagrammeBandes}{%\par
 \begin{center}
 \begin{tikzpicture}[font=\footnotesize]
 \fill[blue!55] (0,0.55) rectangle (2.56,1.05);
