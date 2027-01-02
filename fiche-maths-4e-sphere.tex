@@ -1,0 +1,385 @@
+% Fiche pédagogique de mathématiques — Classe de 4e
+% Leçon : Sphère — FICHE N°16, LEÇON 16 (Configurations de l'espace, classe de 4e)
+% À coller / téléverser dans Overleaf (pdfLaTeX).
+% Tous les calculs des exercices, de l'évaluation et des remédiations ont été vérifiés.
+% Toutes les représentations demandées sont dessinées (TikZ).
+
+\documentclass[11pt]{article}
+
+\usepackage[a4paper,landscape,left=1cm,right=1cm,top=1.15cm,bottom=1.25cm,
+  headheight=0.65cm,headsep=0.35cm,footskip=0.85cm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage[french]{babel}
+\usepackage{mathptmx}
+\usepackage[table]{xcolor}
+\usepackage{array,tabularx,longtable}
+\usepackage{amsmath,amssymb}
+\usepackage{enumitem}
+\usepackage{fancyhdr}
+\usepackage{tikz}
+\usepackage{eso-pic}
+
+\definecolor{dkblue}{HTML}{1F4E78}
+\definecolor{dkred}{HTML}{C00000}
+\definecolor{lightgreen}{HTML}{E2EFDA}
+\definecolor{lightyellow}{HTML}{FFF2CC}
+\definecolor{cellgray}{HTML}{F2F2F2}
+\definecolor{peach}{HTML}{FCE4D6}
+\definecolor{seancefill}{HTML}{E6E6FF}
+\definecolor{watermark}{HTML}{E8E8E8}
+
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{2.5pt}
+\setlength{\tabcolsep}{4.5pt}
+\renewcommand{\arraystretch}{1.14}
+
+% Filigrane « KODJONE », comme sur la fiche témoin.
+\AddToShipoutPictureBG{%
+  \begin{tikzpicture}[remember picture,overlay]
+    \node[rotate=-32,text=watermark,opacity=0.65,
+      font=\fontsize{104}{104}\selectfont\bfseries]
+      at (current page.center) {KODJONE};
+  \end{tikzpicture}%
+}
+
+% En-tête et pied de page
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[C]{\textbf{\color{dkblue}\underline{FICHE PEDAGOGIQUE DE MATHEMATIQUES}}}
+\fancyfoot[R]{%
+  \begin{tikzpicture}[baseline=-0.75ex]
+    \node[draw=black,fill=peach,circle,inner sep=1.1pt]{\thepage};
+  \end{tikzpicture}\quad
+  \textit{\textbf{Maths 4\textsuperscript{e}}}%
+}
+\renewcommand{\headrulewidth}{0pt}
+\renewcommand{\footrulewidth}{0pt}
+
+% Commandes de mise en forme reprises de la fiche témoin
+\newcommand{\seance}[1]{%
+  \tikz[baseline=(n.base)]{%
+    \node[draw=dkblue,fill=seancefill,rounded corners=2pt,inner sep=2.5pt](n)
+      {\textbf{\color{dkblue}SEANCE #1}};}\par\vspace{2pt}%
+}
+\newcommand{\moment}[1]{{\color{dkblue}\textbf{#1}}\par}
+\newcommand{\tracetitle}[1]{{\color{dkred}\textbf{#1}}\par\vspace{1pt}}
+\newcommand{\exo}[1]{{\color{dkred}\textbf{\underline{#1}}}\par\vspace{1pt}}
+\newcommand{\resol}[1]{{\color{dkred}\textbf{#1}}\par\vspace{1pt}}
+\newcommand{\labelred}[1]{\textbf{\color{dkred}\underline{#1}}}
+\newcommand{\labelblack}[1]{\textbf{\underline{#1}}}
+\newcommand{\R}{$\mathbb{R}$}
+
+% --- Figures de la leçon Sphère (4e) ---
+\newcommand{\figSphereBoule}{%\par
+\begin{center}
+\begin{tikzpicture}[font=\footnotesize]
+\begin{scope}
+\draw[thick] (1.8,1.9) circle (1.6);
+\draw[dashed] (0.2,1.9) -- (3.4,1.9);
+\draw[dashed,red!75!black] (1.8,1.9) -- (3.11,2.82);
+\fill (1.8,1.9) circle (2.2pt);
+\fill[red!75!black] (3.11,2.82) circle (2.2pt);
+\node[below left] at (1.8,1.9) {$O$};
+\node[above right] at (3.11,2.82) {$A$};
+\node at (2.6,2.45) {$R$};
+\node at (0.85,1.55) {$2R$};
+\node at (1.8,-0.55) {sphère : surface seule};
+\end{scope}
+\begin{scope}[xshift=4.6cm]
+\fill[blue!15] (1.8,1.9) circle (1.6);
+\draw[thick] (1.8,1.9) circle (1.6);
+\draw[dashed,red!75!black] (1.8,1.9) -- (3.4,1.9);
+\fill (1.8,1.9) circle (2.2pt);
+\node[below left] at (1.8,1.9) {$O$};
+\node at (2.6,2.15) {$R$};
+\node at (1.8,-0.55) {boule : solide plein};
+\end{scope}
+\end{tikzpicture}
+\end{center}}
+
+\begin{document}
+\fontsize{9}{11}\selectfont
+% ===== Tableau d'identification =====
+\begin{tabularx}{\textwidth}{|X|X|X|}
+\hline
+\rowcolor{cellgray}
+\labelred{NOM} : KODJONE \quad \labelred{GRADE} : PCEG &
+\labelred{DRE} : PLO &
+\labelred{FICHE N\textsuperscript{o}} : 16 \\
+\hline
+\rowcolor{cellgray}
+\labelred{PRENOM} : Kodjo &
+\labelred{IESG} : Kpalimé &
+\labelred{DISCIPLINE} : MATHS \\
+\hline
+\rowcolor{cellgray}
+\labelred{CONTACT} : 93 15 01 78 &
+\labelred{ETABLISSEMENT} : lycée Kpeta &
+\labelred{CLASSE} : 4\textsuperscript{e} \\
+\hline
+\labelred{EFFECTIF} : \quad \labelred{G} : ...... \qquad \labelred{F} : ...... \qquad \labelred{T} : ...... &
+\labelred{ANNEE SCOLAIRE} : 2026--2027 &
+\labelred{SEMAINE} : ...... \\
+\hline
+\end{tabularx}
+
+\vspace{3pt}
+
+% ===== Informations générales de la leçon =====
+\begin{tabularx}{\textwidth}{|X|}
+\hline
+\labelblack{COMPETENCE TERMINALE 1} : \textit{Résoudre des problèmes faisant appel aux configurations de l'espace et du plan, aux applications du plan, à l'outil vectoriel et à la géométrie analytique.} \\
+\hline
+\labelblack{THEME 1 : CONFIGURATIONS DE L'ESPACE} \\
+\hline
+\labelblack{LEÇON 16 :}
+\hfill
+\fcolorbox{black}{peach}{\textbf{SPHERE}}
+\hfill{} \\
+\hline
+\labelblack{NOMBRE DE SEANCES} : 3 \qquad
+\labelblack{DUREE D'UNE SEANCE} : 55 min \\
+\hline
+\labelblack{SUPPORTS DIDACTIQUES PRINCIPAUX} : Énoncé de la situation d'apprentissage ; Programme et guide d'exécution de mathématiques 4\textsuperscript{e} ; CIAM ; CARGO \\
+\hline
+\labelblack{MATERIEL DIDACTIQUE ORDINAIRE} : Ardoise ; cahier d'exercices ; crayon ; gomme \\
+\hline
+\labelblack{MATERIEL DIDACTIQUE ADAPTE} : Ballon, billes et objets de la vie courante (sphères et autres solides) ; règle graduée ; compas \\
+\hline
+\labelblack{CONSIGNE POUR LE PROFESSEUR DE SUIVI} : ........................................................................................................................ \\
+\hline
+\labelblack{PREREQUIS} : cercle, centre, rayon et diamètre (6\textsuperscript{e}) ; solide et surface/cubage, autres solides (cube, cylindre, cône, pyramide) (6\textsuperscript{e}/5\textsuperscript{e}) ; aire du disque $ \pi R^2$ et circonférence $2\pi R$ (5\textsuperscript{e}) ; puissances $R^2$, $R^3$ (4\textsuperscript{e}) ; droites et plans de l'espace, sections (4\textsuperscript{e}, fiche Droites et plans). \\
+\hline
+\end{tabularx}
+
+\vspace{4pt}
+
+% ===== Tableau Capacités / Contenus (limité à la leçon) =====
+\begin{tabularx}{\textwidth}{|>{\raggedright\arraybackslash}p{0.24\textwidth}|X|}
+\hline
+\rowcolor{lightyellow}
+\multicolumn{1}{|c|}{\textbf{Capacités}} &
+\multicolumn{1}{c|}{\textbf{Contenus}} \\
+\hline
+Reconnaître/identifier un solide ; décrire un solide &
+Sphère : définition, vocabulaire (centre, rayon, diamètre, grand cercle), caractéristiques du solide (surface courbe, sans faces ni arêtes) ; distinction sphère (surface) / boule (solide). \\
+\hline
+Calculer des grandeurs &
+Aire d'une sphère : $\mathcal{A}=4\pi R^2$ ; volume d'une boule : $\mathcal{V}=\frac{4}{3}\pi R^3$ (application des formules). \\
+\hline
+\end{tabularx}
+
+\vspace{4pt}
+
+{\color{dkred}\textbf{\underline{Stratégie pédagogique}}} : Travail individuel ou en petits groupes, avec une situation d'observation réelle du solide (prévoir le matériel individuel et collectif : ballons, billes et objets divers) et la découverte des éléments caractéristiques ; reconnaissance d'une sphère dans un groupe de solides ; méthode démonstrative et faire-faire pour le calcul des grandeurs par application des formules (aire de la sphère, volume de la boule).
+
+\vspace{3pt}
+
+% ===== Grand tableau didactique =====
+\fontsize{9}{11}\selectfont
+\renewcommand{\arraystretch}{1.13}
+\setlength{\LTpost}{0pt}
+\begin{longtable}{
+  |p{0.130\textwidth}
+  |p{0.200\textwidth}
+  |p{0.200\textwidth}
+  |p{0.425\textwidth}|}
+\hline
+\multicolumn{1}{|c|}{\cellcolor{lightgreen}{\textbf{\color{dkred}Moment didactique}}} &
+\multicolumn{1}{c|}{\cellcolor{lightgreen}{\textbf{\color{dkred}Activité de l'enseignant}}} &
+\multicolumn{1}{c|}{\cellcolor{lightgreen}{\textbf{\color{dkred}Activité de l'élève}}} &
+\multicolumn{1}{c|}{\cellcolor{lightgreen}{\textbf{\color{dkred}Trace écrite}}} \\
+\hline
+\endfirsthead
+\hline
+\multicolumn{1}{|c|}{\cellcolor{lightgreen}{\textbf{\color{dkred}Moment didactique}}} &
+\multicolumn{1}{c|}{\cellcolor{lightgreen}{\textbf{\color{dkred}Activité de l'enseignant}}} &
+\multicolumn{1}{c|}{\cellcolor{lightgreen}{\textbf{\color{dkred}Activité de l'élève}}} &
+\multicolumn{1}{c|}{\cellcolor{lightgreen}{\textbf{\color{dkred}Trace écrite}}} \\
+\hline
+\endhead
+
+% ---------- SÉANCE 1 ----------
+\seance{1}
+\moment{Prérequis (5 min)} &
+\exo{Exercice} : a) Sur un cercle de centre $O$ et de rayon 3 cm, nommer le diamètre et calculer la circonférence. b) Calculer l'aire du disque de rayon 3 cm. c) Parmi un cube, un cylindre et un ballon, lequel n'a ni faces, ni arêtes, ni sommets ? &
+\resol{Résolution} : a) Diamètre $6$ cm ; circonférence $2\pi\times3=6\pi$ cm. b) Aire du disque : $\pi\times3^2=9\pi$ cm$^2$. c) Le ballon (surface courbe). &
+Rappel des classes antérieures : cercle, rayon, diamètre, circonférence et aire du disque (6\textsuperscript{e}/5\textsuperscript{e}) ; solides et répartition faces/arêtes/sommets (6\textsuperscript{e}/5\textsuperscript{e}) ; puissances $R^2$, $R^3$ (4\textsuperscript{e}). \\
+\hline
+
+\moment{Présentation de la situation problème (5 min)} &
+Présenter la situation, puis la lire à haute voix en insistant sur le ballon (surface) et la bille pleine (solide). Consignes du guide : mettre la classe en situation d'observation réelle du solide (prévoir le matériel individuel et collectif) ; observation du solide et découverte des éléments caractéristiques. &
+Lire la situation et manipuler/observer les objets : ballon, billes, autres solides présentés. &
+\tracetitle{Situation d'apprentissage}
+Au club sport, on observe un ballon de football et des billes pleines, mélangés à d'autres solides (cube, cylindre, cône). Le responsable veut connaître la quantité de cuir nécessaire pour un ballon sphérique de rayon 15 cm, et le volume de matière d'une bille pleine de rayon 2 cm. Il faut identifier les sphères parmi les solides, nommer leurs éléments caractéristiques, puis calculer une aire et un volume.
+
+\textbf{Question 1.} Identifier la sphère et la boule parmi les solides et nommer leurs éléments caractéristiques sur un schéma (centre, rayon, diamètre, grand cercle) ; puis calculer la surface du cuir du ballon de rayon 15 cm et le volume de la bille pleine de rayon 2 cm. \\
+\hline
+
+\moment{Appropriation et organisation du travail (5 min)} &
+Faire manipuler les objets et expliquer les mots : sphère, boule, centre, rayon, diamètre, grand cercle, surface courbe, aire de la sphère, volume de la boule ; puis répondre aux questions de compréhension. &
+Poser des questions de compréhension ; repérer les tâches (identifier et décrire le solide, calculer une aire et un volume). &
+Vocabulaire à construire : sphère (surface) et boule (solide) ; centre, rayon, diamètre, grand cercle ; caractéristiques (surface courbe, sans faces/arêtes) ; formules $4\pi R^2$ et $\frac43\pi R^3$. \\
+\hline
+
+\moment{Travail individuel (5 min)} &
+Donner la situation aux élèves et les laisser chercher seuls, sans aide immédiate. &
+Chercher individuellement un début de résolution (solides classés, rayon repéré, formules cherchées). &
+Recherches individuelles des élèves. \\
+\hline
+
+\moment{Travail en groupe (15 min)} &
+Distribuer les objets (ballons, billes, solides divers) et des règles graduées. Circuler, observer les classifications, les éléments repérés et les calculs commencés. &
+Manipuler en petits groupes ; chercher des réponses à la question et préparer une présentation. &
+Objets classés des groupes, éléments caractéristiques repérés, calculs commencés. \\
+\hline
+
+\moment{Mise en commun des premières recherches (20 min)} &
+Faire présenter les objets classés et les calculs, relever les accords et les difficultés, puis organiser la suite : la question 1 sera résolue et institutionnalisée à la séance 2 ; la séance 3 sera consacrée à l'évaluation et à la remédiation. &
+Présenter les sphères reconnues, le vocabulaire repéré, la surface du cuir et le volume de la bille calculés ; comparer les méthodes. &
+\textbf{Bilan provisoire}\par
+Le ballon et les billes ont une surface courbe, sans faces, arêtes ni sommets : le ballon est une sphère (surface seule), la bille pleine est une boule (solide). Chaque point de la surface est à la même distance $R$ du centre $O$ ; un plan passant par $O$ coupe la sphère selon un grand cercle de rayon $R$. La surface du ballon de rayon 15 cm vaut $900\pi$ cm$^2$ et le volume de la bille de rayon 2 cm vaut $\frac{32\pi}{3}$ cm$^3$. Il reste à systématiser les définitions, le vocabulaire et les formules de calcul.\par
+Organisation retenue : question 1 à la séance 2 ; évaluation et remédiation à la séance 3. \\
+\hline
+
+% ---------- SÉANCE 2 ----------
+\seance{2}
+\moment{Synthèse : question 1} &
+Faire rappeler les objets observés. Faire identifier sphère et boule parmi les solides, nommer les éléments sur le schéma, puis calculer la surface du cuir et le volume de la bille en appliquant les formules. &
+Présenter la distinction sphère/boule, les éléments (centre, rayon, diamètre, grand cercle) et les deux calculs ($900\pi$ cm$^2$ ; $\frac{32\pi}{3}$ cm$^3$). &
+\tracetitle{Synthèse : résolution de la question 1}
+Le ballon est une \textbf{sphère} (surface seule) ; la bille pleine est une \textbf{boule} (solide). Éléments : \textbf{centre} $O$, \textbf{rayon} $R$ (distance du centre à un point de la surface), \textbf{diamètre} $2R$, \textbf{grand cercle} (section par un plan passant par $O$, de rayon $R$).
+
+\textbf{Surface du cuir} (aire de la sphère de rayon 15 cm) : $4\pi\times15^2=900\pi$ cm$^2$ $\approx2827{,}4$ cm$^2$.
+
+\textbf{Volume de la bille} (boule de rayon 2 cm) : $\frac43\pi\times2^3=\frac{32\pi}{3}$ cm$^3$ $\approx33{,}5$ cm$^3$. \\
+\hline
+
+\moment{Institutionnalisation} &
+Travail individuel ou en petits groupes : observation du solide et découverte des éléments caractéristiques, avec le matériel prévu. Consignes du guide : reconnaissance d'une sphère dans un groupe de solides ; méthode démonstrative et faire-faire pour appliquer les formules (calcul des grandeurs par application des formules).
+
+\textbf{Évaluations visées (guide)} : reconnaissance d'une sphère dans un groupe de solides ; calcul des grandeurs (aire et volume) par application des formules. &
+Identifier une sphère/boule parmi des solides et décrire ses éléments caractéristiques ; appliquer les formules de l'aire de la sphère et du volume de la boule. &
+\tracetitle{1) Sphère et boule : définitions, vocabulaire, caractéristiques}
+
+Soient un point $O$ (le \textbf{centre}) et un nombre $R>0$ (le \textbf{rayon}).
+
+\begin{itemize}[leftmargin=*,nosep]
+\item La \textbf{sphère} de centre $O$ et de rayon $R$ est la \textbf{surface} formée par tous les points situés à la distance $R$ de $O$.
+\item La \textbf{boule} de centre $O$ et de rayon $R$ est le \textbf{solide} formé par tous les points situés à une distance inférieure ou égale à $R$ de $O$ : sa surface est la sphère de même centre et même rayon.
+\end{itemize}
+
+\textbf{Vocabulaire et caractéristiques.} Le segment joignant deux points opposés de la sphère en passant par $O$ est un \textbf{diamètre}, de longueur $2R$. Un plan passant par $O$ coupe la sphère selon un \textbf{grand cercle} de centre $O$ et de rayon $R$ (le plus grand des cercles de la sphère). La sphère/boule n'a \textbf{ni faces, ni arêtes, ni sommets} : sa surface est une surface courbe, partout à la même distance du centre.
+
+\figSphereBoule
+
+\tracetitle{2) Calculer : aire de la sphère et volume de la boule}
+
+\textbf{Formules à appliquer.}
+
+\[
+\text{aire de la sphère : }\mathcal{A}=4\pi R^{2}
+\qquad\qquad
+\text{volume de la boule : }\mathcal{V}=\frac{4}{3}\pi R^{3}.
+\]
+
+Méthode : lire le rayon $R$ dans l'énoncé, calculer $R^2$ (ou $R^3$), puis appliquer la formule ; donner le résultat exact en fonction de $\pi$, avec une valeur approchée si une mesure numérique est demandée. L'\textbf{aire} s'exprime en unités$^2$ (surface), le \textbf{volume} en unités$^3$ (solide). \\
+\hline
+
+\moment{Exercice d'application} &
+Proposer un calcul d'aire et un calcul de volume, circuler, vérifier les substitutions dans les formules, puis corriger collectivement. &
+Calculer l'aire d'une sphère de rayon 5 cm et le volume d'une boule de rayon 3 cm, en appliquant les formules. &
+\exo{Exercice d'application}
+a) Calculer l'aire d'une sphère de rayon 5 cm. b) Calculer le volume d'une boule de rayon 3 cm. Donner les valeurs exactes puis approchées.
+\resol{Résolution}
+a) $\mathcal{A}=4\pi\times5^2=100\pi$ cm$^2$ $\approx314{,}2$ cm$^2$.
+
+b) $\mathcal{V}=\frac43\pi\times3^3=36\pi$ cm$^3$ $\approx113{,}1$ cm$^3$. \\
+\hline
+
+\moment{Exercice de maison} &
+Donner deux calculs à domicile (aire et volume), avec les valeurs approchées à arrondir. &
+Calculer l'aire d'une sphère de rayon 6 cm et le volume d'une boule de rayon 4 cm. &
+\exo{Exercice de maison}
+a) Calculer l'aire d'une sphère de rayon 6 cm. b) Calculer le volume d'une boule de rayon 4 cm.
+\resol{Résolution}
+a) $\mathcal{A}=4\pi\times6^2=144\pi$ cm$^2$ $\approx452{,}4$ cm$^2$.
+
+b) $\mathcal{V}=\frac43\pi\times4^3=\frac{256\pi}{3}$ cm$^3$ $\approx268{,}1$ cm$^3$. \\
+\hline
+
+% ---------- SÉANCE 3 ----------
+\seance{3}
+\moment{Évaluation et remédiation} &
+Faire rappeler les définitions de la sphère et de la boule, le vocabulaire (centre, rayon, diamètre, grand cercle), les caractéristiques du solide et les formules de l'aire et du volume. Soumettre l'évaluation ci-contre (35 min), ramasser les copies, corriger collectivement les points sensibles, puis proposer les exercices de remédiation (20 min) selon les difficultés observées. &
+Composer individuellement, puis travailler les remédiations nécessaires selon les difficultés rencontrées. &
+\tracetitle{Résolution de l'évaluation et des remédiations}
+
+\textbf{Exercice 1 :} a) Sphère : surface seule, points à distance $R$ du centre $O$ ; boule : solide plein, points à distance $\leq R$ de $O$. b) Rayon $R$ : distance du centre à un point de la surface ; diamètre : $2R$ ; grand cercle : section plane par $O$, rayon $R$. c) Ni faces, ni arêtes, ni sommets : surface courbe partout à distance $R$ de $O$.
+
+\textbf{Exercice 2 :} $\mathcal{A}=4\pi\times4^2=64\pi$ cm$^2$ $\approx201{,}1$ cm$^2$.
+
+\textbf{Exercice 3 :} $\mathcal{V}=\frac43\pi\times3^3=36\pi$ cm$^3$ $\approx113{,}1$ cm$^3$.
+
+\textbf{Exercice 4 :} a) Le ballon est une sphère (surface seule, creuse) ; la bille pleine est une boule (solide). b) Surface du cuir : $4\pi\times12^2=576\pi$ cm$^2$ $\approx1809{,}6$ cm$^2$. c) Volume utile : boule de rayon 12 cm, $\mathcal{V}=\frac43\pi\times12^3=2304\pi$ cm$^3$ $\approx7238{,}2$ cm$^3$.
+
+\textbf{Remédiations :} 1) Sphère = surface des points à distance $R$ de $O$ ; boule = solide des points à distance $\leq R$ de $O$ ; éléments : centre $O$, rayon $R$, diamètre $2R$, grand cercle de rayon $R$.
+
+2) $\mathcal{A}=4\pi\times3^2=36\pi$ cm$^2$ $\approx113{,}1$ cm$^2$.
+
+3) $\mathcal{V}=\frac43\pi\times2^3=\frac{32\pi}{3}$ cm$^3$ $\approx33{,}5$ cm$^3$.
+
+4) $\mathcal{A}=4\pi\times10^2=400\pi$ cm$^2$ $\approx1256{,}6$ cm$^2$ de cuir.
+
+Remédiations attendues : pour décrire, distinguer surface (sphère) et solide (boule) puis nommer centre, rayon, diamètre et grand cercle ; pour calculer, repérer le rayon $R$, appliquer $\mathcal{A}=4\pi R^2$ (surface, en unités$^2$) ou $\mathcal{V}=\frac43\pi R^3$ (solide, en unités$^3$) sans confondre les deux formules. \\
+\hline
+
+\moment{Évaluation (35 min) et remédiation (20 min)} &
+Surveiller l'évaluation, corriger les points sensibles et organiser ensuite le travail de remédiation en fonction des erreurs observées. &
+Traiter d'abord l'évaluation, puis les exercices de remédiation qui correspondent aux difficultés rencontrées. &
+\tracetitle{Évaluation (35 min)}
+
+\textbf{Exercice 1 (5 pts)}\par
+\begin{enumerate}[label=\arabic*),leftmargin=*,nosep]
+\item Définir la sphère et la boule de centre $O$ et de rayon $R$.
+\item Nommer le rayon, le diamètre et le grand cercle d'une sphère.
+\item Citer les caractéristiques du solide (faces, arêtes, sommets).
+\end{enumerate}
+
+\textbf{Exercice 2 (5 pts)}\par
+\begin{enumerate}[label=\arabic*),leftmargin=*,nosep]
+\item Calculer l'aire d'une sphère de rayon 4 cm. Donner la valeur exacte puis la valeur approchée.
+\end{enumerate}
+
+\textbf{Exercice 3 (5 pts)}\par
+\begin{enumerate}[label=\arabic*),leftmargin=*,nosep]
+\item Calculer le volume d'une boule de rayon 3 cm. Donner la valeur exacte puis la valeur approchée.
+\end{enumerate}
+
+\textbf{Exercice 4 (5 pts)}\par
+\begin{enumerate}[label=\arabic*),leftmargin=*,nosep]
+\item Un ballon est sphérique et creux, de rayon 12 cm ; une bille est pleine et sphérique. Lesquels relèvent de la sphère, lesquels de la boule ?
+\item Calculer la surface de cuir nécessaire pour ce ballon.
+\item Calculer le volume intérieur de ce ballon (volume de la boule de même rayon).
+\end{enumerate}
+
+\medskip
+\tracetitle{Exercices de remédiation (20 min)}
+\begin{enumerate}[label=\arabic*),leftmargin=*,nosep]
+\item Définir la sphère et la boule, et nommer leurs éléments caractéristiques (centre, rayon, diamètre, grand cercle).
+\item Calculer l'aire d'une sphère de rayon 3 cm (valeur exacte et approchée).
+\item Calculer le volume d'une boule de rayon 2 cm (valeur exacte et approchée).
+\item Un ballon sphérique de rayon 10 cm doit être recouvert de cuir. Calculer la surface de cuir nécessaire.
+\end{enumerate}
+
+\medskip
+Observation : \dotfill
+
+\dotfill
+
+\dotfill \\
+\hline
+
+\end{longtable}
+\end{document}
